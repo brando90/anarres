@@ -12,6 +12,7 @@ from typing import Any
 from anarres.core import SourceManifestError, consume_adapter_invocation, load_source_manifest
 from anarres.environments import write_profile_input
 
+from .run_plan import verify_run_plan
 from .source import (
     ADAPTER_NAME,
     ADAPTER_VERSION,
@@ -308,6 +309,7 @@ def _verify_payload(study_dir: Path) -> dict[str, Any]:
     )
     if not all(invariants):
         raise ChemistrySourceError("study verification invariants failed")
+    verify_run_plan(study_dir)
     digests = {
         candidate["profile_file"]: _verify_candidate_profile(study_dir, name, candidate)
         for name, candidate in sorted(proto["candidates"].items())

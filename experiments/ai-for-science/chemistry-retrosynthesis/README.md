@@ -50,6 +50,14 @@ It integrates into the `anarres` monorepo today and can move into a dedicated
   `LiteFold/RetroEnv-Curated` `train`, exported Anarres
   `environment-profile-input.v1` records under `PROSPECTIVE_PROFILES/`, and
   verified compatibility with `anarres measure` and `anarres design`.
+- **Prospective run plan (`PROSPECTIVE_RUN_PLAN.json`):** Records the full
+  claim-bearing experiment before any training: the `24`-run matrix (`4`
+  candidates x `2` KL values x `3` seeds) and fixed episode budget, checkpoint
+  cadence, the validation-only selection rule, evaluation and scoring settings,
+  the primary ordering, regression and regret metrics, the predicted candidate
+  ranking with an abstain on one pair, and the completeness gate that keeps the
+  sealed `heldout` split closed until every run is valid. It awaits review, and
+  prospective training has not started.
 
 ## Quick start (offline)
 

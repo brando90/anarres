@@ -3,10 +3,13 @@
 Date: 11-29-2026
 
 **Status:** Phase 1 (source and live CPU qualification), Phase 2 (retrospective
-bridge over 42 released GRPO checkpoints), and Phase 3 (frozen 4-candidate
-prospective design and Anarres profile validation) are complete and verified.
-Prospective GPU training has not started, and the `300`-task `heldout` split
-in `LiteFold/RetroEnv-Curated` remains sealed and unopened.
+bridge over 42 released GRPO checkpoints), and the candidate-pool part of
+Phase 3 (four frozen candidate pools and Anarres profile validation) are done
+and verified. The run plan for the prospective comparison is written in
+`PROSPECTIVE_RUN_PLAN.json` and awaits review; Phase 3 is not complete until a
+reviewer approves it. Prospective GPU training has not started, and the
+`300`-task `heldout` split in `LiteFold/RetroEnv-Curated` remains sealed and
+unopened.
 
 ## 1. Source qualification (`SOURCE_AUDIT.json`)
 
@@ -102,3 +105,37 @@ Four equal-size (`N = 2,000`, `seed = 20261129`) candidate pools from
 | `retroenv-difficulty-balanced-2k` | `1.098612` | `3.3005` | `0.0665` | `3.293984` | `0.7990` |
 | `retroenv-reaction-diverse-2k` | `0.944526` | `2.9505` | `0.0930` | `3.610640` | `0.7575` |
 | `retroenv-constraint-enriched-2k` | `0.832685` | `2.6405` | `0.6000` | `3.286448` | `0.6250` |
+
+## 5. Prospective run plan (`PROSPECTIVE_RUN_PLAN.json`)
+
+Written before any prospective training and bound to the protocol by its
+SHA-256. Editing it after the first run starts voids the claim-bearing status
+of every run. The values below are defaults chosen from the retrospective
+bridge and wait for reviewer approval.
+
+- **Run matrix:** `4` candidates x `2` KL values (`beta = 0` and `0.02`) x `3`
+  training seeds (`1`, `2`, `3`) = `24` runs, each from the base policy.
+- **Budget:** `300` optimizer steps x `16` tasks x `8` rollouts = `38,400`
+  episodes per run and `921,600` in total. The unit is episodes; GPU-hours are
+  reported and never used to stop a run. No run is extended or given extra
+  seeds.
+- **Checkpoints and selection:** a checkpoint every `25` steps; one checkpoint
+  per run, the highest `validation` pass@1, ties to the earlier step.
+  `validation` is the only data read for selection.
+- **Evaluation:** `4` attempts per task at temperature `0.8`, thinking on at
+  `low` effort, full toolset, v8 reward, solved at `>= 0.70`; task score is the
+  share of solved attempts. Attempts with no score are retried twice and never
+  scored as `0`; a run is valid with at least `99%` of episodes graded.
+- **Primary metrics:** candidate gain over the base policy on `heldout`, Kendall
+  tau-b against the predicted ranking, pairwise accuracy, rank MAE, and top-1
+  regret. Three seeds cannot resolve small differences (the smallest two-sided
+  sign-flip p over `3` seed pairs is `0.25`), so the study reports per-seed
+  paired differences and makes no significance claim from the seed test.
+- **Predicted ranking:** difficulty-balanced and reaction-diverse tied first,
+  constraint-enriched next, easy-only last, with an explicit abstain on the
+  balanced versus diverse pair. The prediction is a hypothesis; the
+  retrospective evidence behind it is confounded by continuation.
+- **Completeness gate:** `heldout` opens only when all `24` runs are valid, the
+  selection manifest is committed, and a reviewer other than the author has
+  approved the plan. An invalid run is restarted once; a second failure leaves
+  the study incomplete and `heldout` sealed.

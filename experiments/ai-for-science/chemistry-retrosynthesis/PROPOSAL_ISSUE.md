@@ -46,10 +46,12 @@ per-subproject repositories.
    equal-size (`N=2,000`) candidate training pools from `LiteFold/RetroEnv-Curated`
    `train` and export Anarres `environment-profile-input.v1` records validated
    with `anarres measure` and `anarres design`.
-4. **Prospective execution (`status:ready`):** Run matched-budget AsyncGRPO
-   training on free cluster GPUs across the 4 frozen candidate pools plus a KL
-   penalty ablation (`beta=0.0` vs `beta=0.02`), selecting checkpoints strictly on
-   `validation` (150 tasks).
-5. **Scoring and release (`status:blocked` on Step 4):** Perform one-shot final
-   evaluation on the sealed 300-task `heldout` split, score prospective utility
-   predictions, and publish compact results.
+4. **Prospective execution (`status:needs-design` until the run plan is
+   approved):** Run matched-budget AsyncGRPO training from the base policy
+   across the 4 frozen candidate pools, 2 KL values (`beta=0.0` vs `beta=0.02`)
+   and 3 seeds as written in `PROSPECTIVE_RUN_PLAN.json` (24 runs, 38,400
+   episodes each), selecting checkpoints strictly on `validation` (150 tasks).
+5. **Scoring and release (`status:blocked` on Step 4):** After the completeness
+   gate in the run plan passes, perform one-shot final evaluation on the sealed
+   300-task `heldout` split, score the predicted ranking with the primary
+   metrics in the run plan, and publish compact results.

@@ -1,0 +1,183 @@
+{
+  "schema_version": "anarres.chemistry.prospective-run-plan.v1",
+  "status": "frozen_pending_review_no_training_started",
+  "heldout_accessed": false,
+  "frozen_on": "2026-12-01",
+  "protocol_file": "PROSPECTIVE_STUDY_PROTOCOL.json",
+  "protocol_sha256": "e335235c54c5a28fbaadd9f9f0f5ac03b1163d34263119c3965b961aa5f071f5",
+  "candidate_membership_sha256": {
+    "retroenv-easy-only-2k": "4a19192f9f47b428c242fd487fd31c17404c85e34ade34e2d87221ca5cc1df0d",
+    "retroenv-difficulty-balanced-2k": "abcc8ba6a232d0aa344a7c6ba76b242ef5d083bdb6ecb1396b847bfa6f1ac79b",
+    "retroenv-reaction-diverse-2k": "25a15acca7dd980947fb2e94ca6dff7af3082d245ef92e1b588d2b928c202945",
+    "retroenv-constraint-enriched-2k": "67f81c274c24358b2c7eaf7e0691a751e04275842c13565e721d0a009a360d44"
+  },
+  "change_rule": "Any edit to this file after the first prospective run starts voids the claim-bearing status of every run; a changed plan is a new study with a new file.",
+  "run_matrix": {
+    "factors": {
+      "candidates": [
+        "retroenv-easy-only-2k",
+        "retroenv-difficulty-balanced-2k",
+        "retroenv-reaction-diverse-2k",
+        "retroenv-constraint-enriched-2k"
+      ],
+      "kl_beta": [
+        0.0,
+        0.02
+      ],
+      "training_seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    "run_count": 24,
+    "run_ids": [
+      "retroenv-easy-only-2k__kl0__s1",
+      "retroenv-easy-only-2k__kl0__s2",
+      "retroenv-easy-only-2k__kl0__s3",
+      "retroenv-easy-only-2k__kl0p02__s1",
+      "retroenv-easy-only-2k__kl0p02__s2",
+      "retroenv-easy-only-2k__kl0p02__s3",
+      "retroenv-difficulty-balanced-2k__kl0__s1",
+      "retroenv-difficulty-balanced-2k__kl0__s2",
+      "retroenv-difficulty-balanced-2k__kl0__s3",
+      "retroenv-difficulty-balanced-2k__kl0p02__s1",
+      "retroenv-difficulty-balanced-2k__kl0p02__s2",
+      "retroenv-difficulty-balanced-2k__kl0p02__s3",
+      "retroenv-reaction-diverse-2k__kl0__s1",
+      "retroenv-reaction-diverse-2k__kl0__s2",
+      "retroenv-reaction-diverse-2k__kl0__s3",
+      "retroenv-reaction-diverse-2k__kl0p02__s1",
+      "retroenv-reaction-diverse-2k__kl0p02__s2",
+      "retroenv-reaction-diverse-2k__kl0p02__s3",
+      "retroenv-constraint-enriched-2k__kl0__s1",
+      "retroenv-constraint-enriched-2k__kl0__s2",
+      "retroenv-constraint-enriched-2k__kl0__s3",
+      "retroenv-constraint-enriched-2k__kl0p02__s1",
+      "retroenv-constraint-enriched-2k__kl0p02__s2",
+      "retroenv-constraint-enriched-2k__kl0p02__s3"
+    ],
+    "start": "base policy (Qwen/Qwen3.8-27B at the protocol revision), never from an earlier checkpoint",
+    "seed_note": "Training seed s is the same across candidates and KL values, so runs pair by seed."
+  },
+  "compute_budget": {
+    "unit": "episodes (identical for every run); wall-clock and GPU-hours are reported, never used as a stop rule",
+    "optimizer_steps_per_run": 300,
+    "tasks_per_step": 16,
+    "rollouts_per_task": 8,
+    "episodes_per_run": 38400,
+    "total_episodes": 921600,
+    "extension_rule": "No run is extended, shortened or given extra seeds. A run that crashes is restarted from step 0 with the same seed, at most once.",
+    "choice_basis": "Defaults chosen from the retrospective bridge: from-base runs peaked between step 125 and 525 and collapsed after the peak at beta=0, so 300 steps covers the peak window for the beta=0 arm."
+  },
+  "checkpointing": {
+    "cadence_steps": 25,
+    "checkpoint_steps": [
+      25,
+      50,
+      75,
+      100,
+      125,
+      150,
+      175,
+      200,
+      225,
+      250,
+      275,
+      300
+    ],
+    "cadence_basis": "The released checkpoints sit at multiples of 25 steps."
+  },
+  "selection_rule": {
+    "split": "validation (150 tasks)",
+    "metric": "mean task-level pass@1 over 4 attempts",
+    "rule": "For each run, pick the checkpoint with the highest validation pass@1; ties go to the earlier step.",
+    "data_allowed": "validation only. Neither core150 (test) nor heldout is read for selection, early stopping or hyperparameter changes.",
+    "selection_manifest": "One JSON file per study listing run id, chosen step, validation pass@1 and the checkpoint SHA-256, committed before the heldout split is opened."
+  },
+  "evaluation": {
+    "attempts_per_task": 4,
+    "temperature": 0.8,
+    "thinking": true,
+    "effort": "low",
+    "toolset": "full",
+    "reward": "v8-FINAL; an attempt is solved when reward >= 0.70",
+    "task_score": "fraction of the 4 attempts that are solved",
+    "run_score": "mean task score over the evaluation split",
+    "infrastructure_failures": "An attempt with no score (timeout, crash) is retried up to 2 times and is never scored as 0. A run is valid when at least 99% of its evaluation episodes are graded.",
+    "same_settings_for": [
+      "validation selection",
+      "heldout scoring",
+      "base-policy reference run"
+    ],
+    "base_policy_reference": "The untrained base policy is scored once on heldout with the same settings and is the zero point of every gain."
+  },
+  "primary_metrics": {
+    "candidate_score": "mean heldout run score of the candidate's 6 valid runs (2 KL values x 3 seeds), reported as gain over the base policy in pass@1 points; per-seed and per-KL values are listed beside it.",
+    "ordering": "Kendall tau-b between the predicted ranking and the observed candidate ranking by candidate_score; pairs the prediction leaves tied are scored as half.",
+    "pairwise_accuracy": "Share of candidate pairs the prediction orders and the observed ranking orders the same way, over the pairs the prediction does not abstain on.",
+    "regression": "Mean absolute error between predicted rank and observed rank of the four candidates.",
+    "regret": "Observed candidate_score of the best candidate minus the mean observed candidate_score of the candidate(s) the prediction ranks first, in pass@1 points.",
+    "secondary": [
+      "hard-tier pass@1 (H1)",
+      "constrained-variant compliance (H2)",
+      "validation-to-heldout drop after selection",
+      "late-step collapse at beta=0 vs beta=0.02 (H3)",
+      "correlations, reported last and never as a headline"
+    ],
+    "inference_limit": "Three seeds per cell cannot resolve small differences: a paired sign-flip test over 3 seeds has a smallest two-sided p of 0.25. The study reports per-seed paired differences and effect sizes, and makes no significance claim from the seed test."
+  },
+  "predicted_ranking": {
+    "written_before_training": true,
+    "decision": "train",
+    "decision_rule": "Abstain and train nothing when the completeness precheck below fails or when no ordering can be stated; the retrospective evidence supports only a partial ordering, so the ranking below states ties where it has no basis.",
+    "ranking": [
+      {
+        "rank": 1,
+        "candidates": [
+          "retroenv-difficulty-balanced-2k",
+          "retroenv-reaction-diverse-2k"
+        ],
+        "relation": "tied (no basis to order the two)"
+      },
+      {
+        "rank": 2,
+        "candidates": [
+          "retroenv-constraint-enriched-2k"
+        ],
+        "relation": "below the first group on overall heldout pass@1"
+      },
+      {
+        "rank": 3,
+        "candidates": [
+          "retroenv-easy-only-2k"
+        ],
+        "relation": "lowest"
+      }
+    ],
+    "basis": "Mixed-difficulty continuations reached hard-tier first-attempt rates of 0.16 and 0.18 against 0.02 for the easy-only run, and easy-only has the lowest tier entropy and mean route depth. The evidence is confounded by continuation and by cumulative steps, so the ranking is a hypothesis for the matched from-base comparison.",
+    "abstained_pairs": [
+      [
+        "retroenv-difficulty-balanced-2k",
+        "retroenv-reaction-diverse-2k"
+      ]
+    ],
+    "launch_precheck": [
+      "every candidate membership hash above matches its profile file",
+      "the protocol hash above matches",
+      "the heldout split is absent from every training and evaluation path",
+      "one reviewer other than the author has approved this file"
+    ]
+  },
+  "completeness_gate": {
+    "heldout_state": "sealed until the gate passes",
+    "opens_only_when": [
+      "all 24 runs listed in run_matrix.run_ids are valid",
+      "every run has a selection-manifest entry chosen on validation only",
+      "the selection manifest and this file are committed to main",
+      "the base-policy reference run on validation is scored with the same settings"
+    ],
+    "on_invalid_run": "Restart that run once from step 0 with the same seed. If it is invalid again the study is reported as incomplete and heldout stays sealed; no run is dropped, replaced or substituted.",
+    "heldout_use": "One evaluation of the 300 tasks per selected checkpoint, with no re-evaluation after the scores are seen."
+  }
+}
