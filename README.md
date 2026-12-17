@@ -1,3 +1,7 @@
+## Goal of this fork (Brando, 12-17-2026; read before running any experiment)
+
+Anarres is Brando's priority project (with VeriBench, VeriBench private and corr vs ce). The goal: measure and compare training environments before committing the full training budget, so the choice of environment is predicted, not guessed. The current gate is **D12**: does the Qwen3-4B reinforcement learning (RL) pipeline reproduce the paper? It runs on included compute only (free queues and subscription plans), with no paid or non-included compute, and the label "does not reproduce" is locked before any data. Keep it moving; use another included GPU source rather than stalling.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/anarres-logo-dark.png">
