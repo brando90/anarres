@@ -1,6 +1,6 @@
 PYTHON ?= uv run python
 CARGO ?= cargo
-PYTHONPATH := packages/core/src:packages/environments/src:packages/evaluation/src:packages/finance/src:packages/legal/src:packages/vulnerability/src:experiments/agentic/coding-environment-selection/src
+PYTHONPATH := packages/core/src:packages/environments/src:packages/evaluation/src:packages/finance/src:packages/legal/src:packages/robotics/src:packages/surrogate/src:packages/vulnerability/src:experiments/agentic/coding-environment-selection/src
 UV_CACHE_DIR ?= .uv-cache
 export PYTHONPATH
 export UV_CACHE_DIR
@@ -36,8 +36,12 @@ test:
 	$(PYTHON) -m unittest discover -s packages/evaluation/tests -p 'test_*.py'
 	$(PYTHON) -m unittest discover -s packages/finance/tests -p 'test_*.py'
 	$(PYTHON) -m unittest discover -s packages/legal/tests -p 'test_*.py'
+	$(PYTHON) -m unittest discover -s packages/robotics/tests -p 'test_*.py'
+	$(PYTHON) -m unittest discover -s packages/surrogate/tests -p 'test_*.py'
 	$(PYTHON) -m unittest discover -s packages/vulnerability/tests -p 'test_*.py'
 	$(PYTHON) -m unittest discover -s experiments/agentic/coding-environment-selection/tests -p 'test_*.py'
+	$(PYTHON) -m unittest discover -s experiments/healthcare/clinical-documentation-environment-selection/tests -p 'test_*.py'
+	$(PYTHON) -m unittest discover -s experiments/agentic/trace-behavior-environment-prediction/tests -p 'test_*.py'
 	$(PYTHON) -m unittest discover -s tests/integration -p 'test_*.py'
 
 schemas:

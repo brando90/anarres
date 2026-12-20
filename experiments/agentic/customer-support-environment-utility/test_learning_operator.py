@@ -125,6 +125,7 @@ class LearningOperatorTest(unittest.TestCase):
             "gateway",
             "unused",
             1,
+            "low",
         )
         self.assertIn("scripts/anarres_gateway_run_batch.py", command)
         self.assertEqual(command[command.index("--num-runs") + 1], "1")
@@ -135,6 +136,7 @@ class LearningOperatorTest(unittest.TestCase):
         )
         self.assertNotIn("--agent-provider", command)
         self.assertNotIn("--agent-api-key-var", command)
+        self.assertEqual(command[command.index("--score-reasoning-effort") + 1], "low")
 
     def test_gateway_messages_place_every_result_after_its_tool_call(self):
         conversation = [

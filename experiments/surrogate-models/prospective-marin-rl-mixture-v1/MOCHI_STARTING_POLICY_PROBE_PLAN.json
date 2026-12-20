@@ -1,0 +1,336 @@
+{
+  "admission_replay": {
+    "abstention_rule": "If any field required by the pinned admission implementation is absent, report raw reward variation only and mark admitted signal, rho, and H unavailable. Never infer missing admission state from success alone.",
+    "implementation_contract": [
+      "use the exact pinned campaign revision's task projection, error-treatment, group-advantage, and admission implementations",
+      "reconstruct each eight-attempt group with its response tokens, loss masks, verifier result, failure treatment, and baseline eligibility",
+      "record physical count, trainable count, baseline-contributor count, every rejection reason, raw advantage mass, and admitted advantage mass"
+    ],
+    "purpose": "Reproduce the campaign's trainable-token and group-admission decisions from the retained evaluation trajectories without applying an optimizer update."
+  },
+  "advancement_gate": {
+    "evaluation": "complete-candidate holdouts over the seven development mixtures",
+    "requirements": [
+      "ordering accuracy above 50 percent",
+      "absolute error below the campaign base-rate baseline",
+      "lower allocation regret than retaining the incumbent",
+      "calibrated abstention when support or measurement validity is insufficient",
+      "the composition-transfer gate passes or direct mixture measurements are used"
+    ],
+    "stronger_model_policy": "Use a larger or multimodal model only after the structured record is complete and the same blinded holdouts show an improvement."
+  },
+  "artifact": "anarres_mochi_starting_policy_probe_plan_v3",
+  "candidate_aggregation": "Apply each mixture's frozen source weights to the source-level records. Recompute coverage from weighted prompt-group advantage mass rather than averaging source coverage.",
+  "claim_boundary": "This artifact plans measurement; it does not claim that a probe ran or that an unopened candidate can already be ranked.",
+  "composition_transfer_gate": {
+    "comparison": "For every development mixture, compare the direct measurement vector with the vector reconstructed from the source probe bank.",
+    "decision": "Use source-reweighted measurements for a prospective candidate only when its bootstrap interval covers the direct measurement. Otherwise use the direct mixture measurement and record composition transfer as failed.",
+    "minimum_development_coverage": "six of seven candidates for every primary coordinate",
+    "primary_coordinates": [
+      "starting-policy success rate",
+      "admitted advantage mass per million generated tokens",
+      "effective prompt-group coverage",
+      "generated tokens per scientifically valid attempt"
+    ]
+  },
+  "development_panel": {
+    "candidate_count": 7,
+    "candidate_ids": [
+      "v2-mix-019",
+      "v2-mix-026",
+      "v2-mix-033",
+      "v2-mix-043",
+      "v3-mix-014",
+      "v3-mix-036",
+      "v3-mix-048"
+    ],
+    "source_count": 26,
+    "source_ids": [
+      "BytedTsinghua-SIA:dapo_math",
+      "FWeindel:validated-tasks/fineenvs_v2",
+      "Nemotron:Nemotron-Cascade-2-RL-data/MOPD",
+      "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_comp_coding",
+      "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_stem_mcqa",
+      "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_math_tir",
+      "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_nvarc_inductive",
+      "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_reasoning_gym",
+      "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_abstention",
+      "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_math_cot",
+      "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_nvarc_inductive",
+      "Nemotron:nvidia/Nemotron-RL-Agentic-Terminal-Pivot-v1",
+      "POLARIS-Project:Polaris-Dataset-53K",
+      "TaskTrove:DCAgent2__nl2bash-tasks-cleaned-oracle-v2",
+      "TaskTrove:DCAgent__exp_rpt_curriculum-easy",
+      "TaskTrove:DCAgent__exp_rpt_e2egit-large",
+      "TaskTrove:laion__all-puzzles-v2",
+      "TaskTrove:laion__nemotron-gym-structured-outputs-v4",
+      "TaskTrove:smartie-calibforge-rebuilt-v1",
+      "TaskTrove:swesmith-verifier-repaired-v5",
+      "TaskTrove:tasktrove-codeforces-rebuilt-v1",
+      "TaskTrove:tasktrove-knowledge-openqa-qa",
+      "TaskTrove:tasktrove-math_gym-qa",
+      "agentica-org:deepscaler",
+      "di-zhang-fdu:aime_1983_2024",
+      "pafitis:hardmath@rhs"
+    ]
+  },
+  "direct_mixture_probes": {
+    "attempts_per_prompt_group": 8,
+    "development_candidate_count": 7,
+    "development_candidate_ids": [
+      "v2-mix-019",
+      "v2-mix-026",
+      "v2-mix-033",
+      "v2-mix-043",
+      "v3-mix-014",
+      "v3-mix-036",
+      "v3-mix-048"
+    ],
+    "no_optimizer_updates": true,
+    "planned_development_attempts": 3584,
+    "planned_prospective_attempts": 2048,
+    "prompt_groups_per_mixture": 64,
+    "prospective_candidate_count": 4,
+    "purpose": "Test whether source-level measurements transfer through the native mixture sampler, verifier, admission rules, and shared runtime.",
+    "selection_rule": "Use each candidate's native equal-source mixture. Select prompt groups with a fixed hash seed before generation and retain actual source counts."
+  },
+  "execution_route": {
+    "entrypoint": "skyrl_train.entrypoints.main_generate",
+    "eval_n_samples_per_prompt": 8,
+    "operation": "generation-only evaluation",
+    "pipeline_binding": "experiments.post_training.long_loop.evaluation.configured_evaluation_step",
+    "reference_implementation": "https://github.com/marin-community/marin/blob/1d6114d2332272b73d8e27b39331de794888ffb0/experiments/post_training/long_loop/evaluation.py",
+    "repository": "marin-community/marin",
+    "required_behavior": [
+      "load the pinned SFT step-2100 model and tokenizer",
+      "reuse the campaign generator, TaskSpec, tool, verifier, and sampling settings",
+      "require the eligibility-retention change or an equivalent merged revision",
+      "retain every evaluation trajectory with source id, prompt-group id, repetition id, response tokens, loss mask, reward, verifier result, stop reason, failure classification, and model provenance",
+      "write no optimizer, checkpoint, or policy-update state"
+    ],
+    "runtime_requirements": {
+      "eligibility_retention_change": "https://github.com/marin-community/marin/pull/12463",
+      "minimum_trajectory_record_schema_version": 8,
+      "reference_revision": "1d6114d2332272b73d8e27b39331de794888ffb0",
+      "required_disposition_fields": [
+        "loss_eligible",
+        "baseline_eligible"
+      ]
+    },
+    "training_inputs": [],
+    "trajectory_retention": {
+      "always_retain_failures": true,
+      "always_retain_loops": true,
+      "always_retain_non_terminating": true,
+      "eval_sample_fraction": 1.0,
+      "max_bytes_per_run": null,
+      "max_bytes_per_step": null,
+      "phases": [
+        "eval"
+      ],
+      "redact_fields": [],
+      "required": true
+    },
+    "why": "Marin already binds evaluation-only policy rollouts to pinned data, model identity, generation topology, and complete trace retention. Reusing it avoids allocating trainer GPUs merely to collect starting-policy evidence."
+  },
+  "execution_stages": [
+    {
+      "gate": "all prompts and repetitions are identity-stable; at least 90 percent of groups are scientifically complete; at least 95 percent of attempts have token, verifier, failure, and admission-replay telemetry; no policy state changes",
+      "planned_attempts": 64,
+      "prompt_groups": 8,
+      "scope": "one qualified development mixture",
+      "stage": "canary"
+    },
+    {
+      "gate": "validity gates and composition-transfer gate pass, or direct mixture measurements replace failed source-reweighted coordinates",
+      "planned_attempts": 6912,
+      "scope": "26 source probes and seven direct development mixtures",
+      "stage": "development"
+    },
+    {
+      "gate": "run only after the development model, target panel, and scoring rules are frozen",
+      "planned_attempts": 2048,
+      "scope": "four unopened candidate mixtures",
+      "stage": "prospective"
+    }
+  ],
+  "inputs": {
+    "candidates_sha256": "25486b45ec40bcd91dc3217b28581504e5d9f3869c94d3b3539adb7b293f893c",
+    "cutoff_sha256": "31524b4faa8db4310b37660b3c04c9f588d8dae09926a418e25903bda1f9ef79",
+    "starting_policy_identity_sha256": "d17eccb52018e6db25480abcc5feb73f67eee0d1ad412cf1c0efcf7652b1bceb"
+  },
+  "measurements": [
+    "starting-policy success rate",
+    "mixed-outcome prompt-group rate",
+    "admitted advantage mass per million generated tokens",
+    "effective prompt-group coverage",
+    "response-admission rate and advantage-weighted survival",
+    "mean and upper-tail generated tokens",
+    "verifier failures by source",
+    "infrastructure failures by source",
+    "target and protected-capability coverage without target outcomes"
+  ],
+  "model_ladder": [
+    "campaign base-rate and source-overlap baselines",
+    "compact structured model using the probe measurements",
+    "record-conditioned cross-domain model using the same normalized record"
+  ],
+  "repository_work": {
+    "anarres": [
+      "validate and aggregate the released probe records",
+      "score source-to-mixture composition transfer before fitting outcomes",
+      "fit the model ladder under complete-candidate holdouts",
+      "freeze the target, predictions, uncertainty, regression risks, and abstention before scoring"
+    ],
+    "marin": [
+      "bind the existing generation-only entry point to the exact campaign initializer, source pools, and native task runtime",
+      "retain source id, prompt-group id, all repeated outcomes, admission, token cost, and failure class",
+      "finish the forward telemetry repair before launching the probe bank"
+    ],
+    "marin-logbooks": [
+      "publish the immutable run receipt, artifact references, hashes, coverage, and failure accounting",
+      "do not publish candidate training outcomes until the Anarres prediction is frozen"
+    ]
+  },
+  "source_probe_bank": {
+    "attempts_per_prompt_group": 8,
+    "no_optimizer_updates": true,
+    "planned_attempts": 3328,
+    "planned_prompt_groups": 416,
+    "prompt_groups_per_source": 16,
+    "selection_rule": "For each qualified source, rank eligible prompt groups by SHA-256(selection seed, source id, prompt-group id) and take the fixed prefix.",
+    "selection_seed": 20261129,
+    "shared_evidence_rule": "Generate each source-level attempt once and reweight the same evidence for every candidate. Do not rerun a prompt because a candidate outcome is favorable.",
+    "unit": "prompt group"
+  },
+  "starting_policy": {
+    "artifact": "mochi_v5_sft_step_2100_identity_v1",
+    "binary_pass_at_1": 0.5819,
+    "bixbench_repair": {
+      "added_reward_mass": 2,
+      "added_scored_attempts": 10,
+      "source": "https://github.com/marin-community/marin/issues/11337#issuecomment-7177577750"
+    },
+    "checkpoint_step": 2100,
+    "claim_boundary": "These values identify the released campaign initializer and runtime source. They do not show that the model artifact has been copied or evaluated outside Marin.",
+    "config_sha256": "1a05f3dbaddd2c1aa28064dc0d4140d53d80cf5c25a7c8418b0e013c91b1a43e",
+    "derivation": "((published mean +/- 0.00005) * 421 + 2) / 431",
+    "export_manifest_sha256": "b4b8316a9b74556543e2eb4ed433436e31dd0d9b93c1f888d3ee0cd3b2ee01b1",
+    "id": "mochi_v5_sft_step_2100",
+    "matched_pooled_scored_attempt_verifier_reward_interval": [
+      0.5606827146171695,
+      0.5607803944315545
+    ],
+    "matched_scored_attempts_after_repair": 431,
+    "model_uri": "s3://marin-us-east-08a/marin/users/benfeuer/mochi-long-loop/long-loop-mochi-sft-exp3-v5-bankadam-128/sft/2026.11.24.128/exports/step-2100",
+    "published_mean_decimal_places": 4,
+    "published_mean_verifier_score": 0.5693,
+    "published_scored_attempts": 421,
+    "reference_measurement_runtime_revision": "1d6114d2332272b73d8e27b39331de794888ffb0",
+    "reference_recipe_revision": "fe4695fbcd27e365284dccab649a40d6caa9fb2b",
+    "required_runtime_change": "https://github.com/marin-community/marin/pull/12463",
+    "required_trajectory_record_schema_version": 8,
+    "source": "https://github.com/marin-community/marin/blob/1d6114d2332272b73d8e27b39331de794888ffb0/experiments/post_training/long_loop/campaign/mochi131.yaml",
+    "tokenizer_revision": "3f6879acdaf3dae7874b2d48c7d11b9d8c6faf09",
+    "tokenizer_uri": "marin-community/marin-tokenizer-tools",
+    "uri": "s3://marin-us-east-08a/marin/users/benfeuer/mochi-long-loop/long-loop-mochi-sft-exp3-v5-bankadam-128/sft/2026.11.24.128/exports/step-2100"
+  },
+  "status": "proposed_not_executed",
+  "supersedes": "anarres_mochi_starting_policy_probe_plan_v2",
+  "target_selection": {
+    "candidate_count": 93,
+    "metadata_only_ranking_top_10": [
+      {
+        "candidate_id": "v3-mix-005",
+        "new_sources": [],
+        "represented_source_count": 4,
+        "source_count": 4
+      },
+      {
+        "candidate_id": "v2-mix-004",
+        "new_sources": [
+          "TaskTrove:DCAgent__exp_rpt_pymethods2test-large-v2"
+        ],
+        "represented_source_count": 3,
+        "source_count": 4
+      },
+      {
+        "candidate_id": "v2-mix-006",
+        "new_sources": [
+          "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_swe_pivot_len40k/SWE-Gym/SWE-Gym"
+        ],
+        "represented_source_count": 3,
+        "source_count": 4
+      },
+      {
+        "candidate_id": "v2-mix-008",
+        "new_sources": [
+          "TaskTrove:laion__exp_rpt_taco-v2"
+        ],
+        "represented_source_count": 3,
+        "source_count": 4
+      },
+      {
+        "candidate_id": "v2-mix-009",
+        "new_sources": [
+          "TaskTrove:DCAgent__exp_rpt_pymethods2test-large-v2@repaired-20261118"
+        ],
+        "represented_source_count": 3,
+        "source_count": 4
+      },
+      {
+        "candidate_id": "v2-mix-010",
+        "new_sources": [
+          "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_swe_pivot_len40k/SWE-Gym/SWE-Gym"
+        ],
+        "represented_source_count": 3,
+        "source_count": 4
+      },
+      {
+        "candidate_id": "v2-mix-013",
+        "new_sources": [
+          "TaskTrove:DCAgent__exp_rpt_unitsyn-python-large-v2"
+        ],
+        "represented_source_count": 3,
+        "source_count": 4
+      },
+      {
+        "candidate_id": "v3-mix-004",
+        "new_sources": [
+          "TaskTrove:laion__codeforces-v3"
+        ],
+        "represented_source_count": 3,
+        "source_count": 4
+      },
+      {
+        "candidate_id": "v3-mix-006",
+        "new_sources": [
+          "TaskTrove:DCAgent__exp_rpt_unitsyn-python-large-v2"
+        ],
+        "represented_source_count": 3,
+        "source_count": 4
+      },
+      {
+        "candidate_id": "v3-mix-008",
+        "new_sources": [
+          "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_swe_pivot_len40k/SWE-Gym/SWE-Gym"
+        ],
+        "represented_source_count": 3,
+        "source_count": 4
+      }
+    ],
+    "reason_selection_is_deferred": "The best metadata-only candidate contains a source with a documented verifier defect. Source qualification must run before a target is frozen.",
+    "rule": "Among candidates unopened at the cutoff, first require every source to pass current qualification. Then minimize new sources outside the development probe bank, minimize total source count, and break ties by candidate id.",
+    "selected_candidate": null,
+    "source_qualification_evidence": "https://github.com/marin-community/marin-logbooks/issues/91#issuecomment-7246490961"
+  },
+  "validity_gates": [
+    "the exact campaign initializer passes a matched Micro210 evaluation without imputing missing scores",
+    "every source revision, license, task identity, verifier, and qualification rule is pinned",
+    "at least 90 percent of selected prompt groups retain all eight scientifically valid attempts",
+    "at least 95 percent of attempts retain generated-token and admission telemetry",
+    "the pinned admission replay reproduces group decisions without approximation",
+    "verifier and infrastructure failures remain separate from scientific failures",
+    "no optimizer update occurs during measurement"
+  ]
+}

@@ -13,6 +13,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import re
 import sys
 import threading
 import time
@@ -30,6 +31,17 @@ AUDIT_SPEC.loader.exec_module(AUDIT_MODULE)
 audit_checkout = AUDIT_MODULE.audit_checkout
 
 _LEDGER_LOCK = threading.Lock()
+
+_EXPLICIT_PASS = re.compile(
+    r"\b(?:this\s+)?(?:requirement|criterion|condition)\s+"
+    r"(?:therefore\s+|clearly\s+)?(?:passes|is\s+satisfied|is\s+met)\b",
+    re.IGNORECASE,
+)
+_EXPLICIT_FAIL = re.compile(
+    r"\b(?:this\s+)?(?:requirement|criterion|condition)\s+"
+    r"(?:therefore\s+|clearly\s+)?(?:fails|is\s+not\s+satisfied|is\s+not\s+met)\b",
+    re.IGNORECASE,
+)
 
 
 def sha256(path: Path) -> str:
@@ -179,6 +191,69 @@ def collect_tool_calls(conversation: list[dict[str, Any]]) -> list[dict[str, Any
     return calls
 
 
+def validate_task_judge_result(result: Any) -> dict[str, Any]:
+    """Reject structurally or textually contradictory judge records.
+
+    The check is deliberately narrow. It catches only explicit contradictions
+    between serialized decisions and their accompanying reasoning; it does not
+    reinterpret ambiguous natural-language rationales or change a judge score.
+    """
+
+    if result.score not in {0, 1}:
+        raise ValueError("task-requirements judge score must be 0 or 1")
+    if not isinstance(result.details, list) or not result.details:
+        raise ValueError("task-requirements judge details must be a non-empty list")
+
+    issues: list[dict[str, Any]] = []
+    decisions: list[bool] = []
+    for index, detail in enumerate(result.details):
+        if not isinstance(detail, dict):
+            raise ValueError("task-requirements judge detail must be an object")
+        passed = detail.get("passed")
+        reasoning = detail.get("reasoning")
+        if not isinstance(passed, bool):
+            raise ValueError("task-requirements judge detail passed must be boolean")
+        if not isinstance(reasoning, str) or not reasoning.strip():
+            raise ValueError("task-requirements judge detail reasoning must be non-empty")
+        decisions.append(passed)
+        if not passed and _EXPLICIT_PASS.search(reasoning):
+            issues.append(
+                {
+                    "detail_index": index,
+                    "requirement_id": detail.get("id"),
+                    "issue": "serialized_failure_with_explicit_pass_reasoning",
+                }
+            )
+        if passed and _EXPLICIT_FAIL.search(reasoning):
+            issues.append(
+                {
+                    "detail_index": index,
+                    "requirement_id": detail.get("id"),
+                    "issue": "serialized_pass_with_explicit_failure_reasoning",
+                }
+            )
+
+    expected_score = int(all(decisions))
+    if result.score != expected_score:
+        issues.append(
+            {
+                "issue": "aggregate_score_disagrees_with_requirement_decisions",
+                "serialized_score": result.score,
+                "expected_score": expected_score,
+            }
+        )
+    if issues:
+        raise ValueError(
+            "task-requirements judge returned an internally contradictory record: "
+            + json.dumps(issues, sort_keys=True)
+        )
+    return {
+        "status": "passed",
+        "checked_requirement_records": len(result.details),
+        "method": "structural_and_explicit_text_consistency_v1",
+    }
+
+
 def judge_contract(
     checkout: Path, client: LocalJudgeClient, modules: dict[str, Any]
 ) -> dict[str, Any]:
@@ -238,6 +313,7 @@ def score_one(
     task_result = judge.evaluate(task, conversation, tool_calls, state_diff)
     if task_result is None:
         raise RuntimeError("development task-requirements judge returned no score")
+    consistency = validate_task_judge_result(task_result)
     completion = modules["combine_task_completion"](state_result, task_result)
     efficiency = modules["compute_efficiency"](conversation, tool_calls)
     payload = {
@@ -261,6 +337,7 @@ def score_one(
             "task_requirements_met": task_result.score,
             "task_requirements_details": task_result.details,
             "task_requirements_reasoning": task_result.reasoning,
+            "task_requirements_consistency": consistency,
             "task_completion_pass": completion,
             "efficiency": efficiency.to_dict(),
         },

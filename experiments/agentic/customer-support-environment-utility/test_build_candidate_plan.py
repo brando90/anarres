@@ -30,6 +30,13 @@ def synthetic_measurement() -> dict:
                 "output_tokens": output_tokens,
                 "tool_calls": 10,
                 "cost_usd": 0.1,
+                "mean_ux_score": 3.0 + 0.1 * (index % 3),
+                "mean_ux_user_control": 3.0,
+                "mean_ux_user_effort": 3.5,
+                "mean_ux_response_density": 4.0,
+                "successful_attempts_below_good_ux": index % 2,
+                "confirmed_actions": 1,
+                "confirmed_actions_with_preview_and_intervening_user_turn": index % 2,
             }
         )
     return {
@@ -76,12 +83,26 @@ class CandidatePlanTest(unittest.TestCase):
             self.assertEqual(candidate["count"], 8)
             self.assertEqual(len(candidate["task_ids"]), 8)
             self.assertEqual(len(candidate["membership_sha256"]), 64)
+            self.assertIn("starting_agent_mean_ux_score", candidate)
+            self.assertIn("starting_agent_mean_ux_user_control", candidate)
+            self.assertIn("starting_agent_successful_attempts_below_good_ux", candidate)
+            self.assertTrue(candidate["starting_agent_action_sequence_complete"])
+            self.assertEqual(candidate["starting_agent_confirmed_actions"], 8)
 
     def test_incomplete_measurement_is_rejected(self):
         measurement = synthetic_measurement()
         measurement["summary"]["invalid_attempts"] = {"missing_file": 1}
         with self.assertRaisesRegex(ValueError, "infrastructure-invalid"):
             MODULE.build_plan(measurement, synthetic_protocol(), 8, 9)
+
+    def test_quality_diagnostics_are_optional_for_legacy_measurements(self):
+        measurement = synthetic_measurement()
+        for record in measurement["summary"]["per_task"]:
+            record.pop("mean_ux_user_effort")
+        plan = MODULE.build_plan(measurement, synthetic_protocol(), 8, 9)
+        for candidate in plan["candidates"].values():
+            self.assertFalse(candidate["starting_agent_experience_quality_complete"])
+            self.assertIsNone(candidate["starting_agent_mean_ux_score"])
 
 
 if __name__ == "__main__":

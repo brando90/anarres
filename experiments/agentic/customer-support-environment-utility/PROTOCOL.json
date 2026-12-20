@@ -28,6 +28,8 @@
     "starting_agent_task_completion",
     "starting_agent_outcome_variation",
     "valid_execution_and_tool_behavior",
+    "starting_agent_user_control_user_effort_and_response_density",
+    "task_completion_and_experience_quality_disagreement",
     "generated_output_and_inference_cost",
     "coverage_across_task_families"
   ],
@@ -64,6 +66,7 @@
     "infrastructure-attempt ledger and retry-cost accounting",
     "candidate size, membership, and deterministic tie breaking",
     "candidate coordinate definitions and estimators",
+    "human interaction-quality panel and automated-judge calibration before any human-preference claim",
     "learning operator and retrieval limit",
     "prediction and uncertainty rule",
     "regression definition and multiplicity policy",

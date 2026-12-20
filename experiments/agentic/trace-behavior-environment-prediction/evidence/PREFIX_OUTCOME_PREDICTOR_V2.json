@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "study_id": "agent_trace_prefix_outcome_predictor_v2",
+  "evidence_tier": "exploratory_development",
+  "source": {
+    "id": "failure_as_a_process_cli_trajectories",
+    "revision": "d80f527918762bdb2dc0c6746964d908198ee10b",
+    "trajectory_count": 1794,
+    "prefix_row_count": 63276
+  },
+  "new_task_prediction": {
+    "landmark_step": 8,
+    "active_trajectory_count": 1569,
+    "split": "five-fold complete-task holdout",
+    "conditions": {
+      "training_fold_outcome_rate": {
+        "log_loss": 0.6305246237480119,
+        "brier_score": 0.21926557247004774,
+        "roc_auc": 0.4795644040520206
+      },
+      "surface": {
+        "log_loss": 0.6751148156324029,
+        "brier_score": 0.22712981906425456,
+        "roc_auc": 0.5377291210042677
+      },
+      "behavior": {
+        "log_loss": 0.6840940191248892,
+        "brier_score": 0.2296054738581672,
+        "roc_auc": 0.5173383317713215
+      },
+      "behavior_and_text": {
+        "log_loss": 0.6653997241882563,
+        "brier_score": 0.22722496492119668,
+        "roc_auc": 0.5332475160277353
+      }
+    },
+    "decision": "No learned condition improves log loss over the training-fold outcome rate. Do not use this predictor for new-task decisions."
+  },
+  "task_supported_prediction": [
+    {
+      "landmark_step": 4,
+      "active_trajectory_count": 1725,
+      "eligible_task_count": 43,
+      "behavior_mean_roc_auc": 0.5524088846408444,
+      "behavior_and_text_mean_roc_auc": 0.5810778260704366
+    },
+    {
+      "landmark_step": 8,
+      "active_trajectory_count": 1569,
+      "eligible_task_count": 40,
+      "behavior_mean_roc_auc": 0.5828997665499766,
+      "behavior_and_text_mean_roc_auc": 0.5670231495133018
+    },
+    {
+      "landmark_step": 16,
+      "active_trajectory_count": 1164,
+      "eligible_task_count": 26,
+      "behavior_mean_roc_auc": 0.5174397441945519,
+      "behavior_and_text_mean_roc_auc": 0.4803208712583712
+    }
+  ],
+  "task_support_rule": "At least three successful and three failed attempts per task, evaluated with stratified three-fold splits within each task.",
+  "interpretation": "The source contains modest task-specific trace signal. More observed steps do not improve the result monotonically because the active population and eligible tasks change at each landmark.",
+  "claim_boundary": "The source, features, landmarks, and model families were selected after outcomes were public. This is development evidence, not a reproduction of EarlyEval or Precog-RM and not prospective evidence of post-training effects."
+}

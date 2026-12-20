@@ -10,6 +10,8 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from inspect_release import build_report
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -111,6 +113,18 @@ def audit_prospective() -> None:
         require(decision["integrity_pass"] and decision["rl_launch_permitted"], f"{scale}: Stage-D integrity gate passed before RL")
 
 
+def audit_evidence_ledger() -> None:
+    report = build_report()
+    require(
+        report["prediction"]["curve_rmse_pp"] == 2.29,
+        "evidence ledger preserves the prospective 14B curve score",
+    )
+    require(
+        len(report["budget_decisions"]) == 3, "evidence ledger preserves all three 14B decisions"
+    )
+    require(len(report["claims"]) == 5, "evidence ledger preserves five scoped claim boundaries")
+
+
 def audit_manifest() -> None:
     manifest = ROOT / "MANIFEST.sha256"
     if not manifest.exists():
@@ -127,5 +141,6 @@ if __name__ == "__main__":
     audit_configs()
     audit_results()
     audit_prospective()
+    audit_evidence_ledger()
     audit_manifest()
     print("\nAll study integrity checks passed.")

@@ -1,0 +1,74 @@
+{
+  "artifact": "anarres_mochi_rl_data_campaign_cutoff_v1",
+  "information_cutoff": "2026-11-29T03:23:35Z",
+  "source": {
+    "url": "https://github.com/marin-community/marin-logbooks/issues/91",
+    "updated_at": "2026-11-29T02:52:25Z"
+  },
+  "starting_policy": {
+    "id": "mochi_sft_step_400407",
+    "micro210_score": 0.5971
+  },
+  "observed_outcomes": [
+    {
+      "candidate_id": "v2-mix-019",
+      "micro210_score": 0.5613785184,
+      "delta_vs_starting_policy": -0.035721481599999994,
+      "source_count": 5,
+      "outcome_status": "eval_succeeded"
+    },
+    {
+      "candidate_id": "v2-mix-026",
+      "micro210_score": 0.6118904207,
+      "delta_vs_starting_policy": 0.014790420700000029,
+      "source_count": 6,
+      "outcome_status": "eval_succeeded"
+    },
+    {
+      "candidate_id": "v2-mix-033",
+      "micro210_score": 0.5862276597,
+      "delta_vs_starting_policy": -0.01087234029999995,
+      "source_count": 7,
+      "outcome_status": "eval_succeeded"
+    },
+    {
+      "candidate_id": "v2-mix-043",
+      "micro210_score": 0.6,
+      "delta_vs_starting_policy": 0.0029000000000000137,
+      "source_count": 8,
+      "outcome_status": "eval_succeeded"
+    },
+    {
+      "candidate_id": "v3-mix-014",
+      "micro210_score": 0.601401,
+      "delta_vs_starting_policy": 0.004300999999999999,
+      "source_count": 5,
+      "outcome_status": "eval_succeeded"
+    },
+    {
+      "candidate_id": "v3-mix-036",
+      "micro210_score": 0.584,
+      "delta_vs_starting_policy": -0.0131,
+      "source_count": 7,
+      "outcome_status": "eval_succeeded"
+    },
+    {
+      "candidate_id": "v3-mix-048",
+      "micro210_score": 0.573,
+      "delta_vs_starting_policy": -0.02410000000000001,
+      "source_count": 8,
+      "outcome_status": "eval_succeeded"
+    }
+  ],
+  "excluded_from_prediction_targets": [
+    "v2-mix-019",
+    "v2-mix-026",
+    "v2-mix-033",
+    "v2-mix-043",
+    "v3-mix-014",
+    "v3-mix-036",
+    "v3-mix-048"
+  ],
+  "unopened_candidate_count": 93,
+  "claim_boundary": "Only Micro210 outcomes present in the public campaign ledger at the cutoff are development evidence. All other candidate outcomes remain prediction targets. Training reward, partial progress, and post-cutoff results are excluded."
+}

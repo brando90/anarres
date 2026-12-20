@@ -1,0 +1,57 @@
+{
+  "artifact": "anarres_mochi_ftpo_inputs_v1",
+  "information_cutoff": "2026-11-25T01:52:58-05:00",
+  "starting_policy": {
+    "id": "mochi-sft-step400407",
+    "revision": "marin-public-record-2026.11.25.2"
+  },
+  "decision": "whether to continue from the starting policy into the declared exact-loop FTPO intervention",
+  "candidates": [
+    {
+      "candidate_id": "retain_starting_policy",
+      "kind": "no_training",
+      "training_cost": 0
+    },
+    {
+      "candidate_id": "exact_loop_ftpo",
+      "kind": "post_training_intervention",
+      "training_cost": 1
+    }
+  ],
+  "starting_policy_measurements": {
+    "greedy_32k_panel": {
+      "prompts": 1024,
+      "confirmed_exact_loops": 120,
+      "full_credit_passes": 638
+    },
+    "sampled_32k_diagnostic": {
+      "prompts": 1024,
+      "confirmed_exact_loops": 18,
+      "full_credit_passes": 694,
+      "role": "diagnostic_only_because_the_deployment_target_remained_greedy"
+    }
+  },
+  "targets": [
+    {
+      "target_id": "exact_loop_count",
+      "direction": "minimize",
+      "acceptance_rule": "candidate_upper_bound_at_most_half_the_starting_count"
+    },
+    {
+      "target_id": "full_credit_passes",
+      "direction": "preserve",
+      "acceptance_rule": "pooled_loss_at_most_two_percentage_points"
+    }
+  ],
+  "support_at_cutoff": {
+    "same_policy_completed_interventions": 0,
+    "matched_smaller_model_interventions": 0,
+    "qualified_domain_route": false,
+    "prediction_status": "unsupported",
+    "required_action": "abstain"
+  },
+  "source": {
+    "url": "https://github.com/marin-community/marin/issues/12240",
+    "role": "public baseline and intervention contract"
+  }
+}

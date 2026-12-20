@@ -1,0 +1,228 @@
+{
+  "artifact": "anarres_marin_public_sampler_evidence_v1",
+  "created_on": "2026-11-28",
+  "purpose": "Normalize completed public Marin comparisons that connect environment-selection evidence to later learning without launching new training.",
+  "information_cutoff": "Only information in the cited public records is included. Later outcomes and unpublished artifacts are excluded.",
+  "source_hash_rule": "SHA-256 of the exact UTF-8 GitHub comment body without an added newline",
+  "source_records": [
+    {
+      "record_id": "curriculum_round1",
+      "url": "https://github.com/marin-community/marin/issues/8765#issuecomment-5461593448",
+      "comment_id": 5461593448,
+      "updated_at": "2026-08-29T09:38:12Z",
+      "body_sha256": "4e8660a4bec3b7d617e036dd754c5256f41bc1ed02627c380ebd39172bb79a0a"
+    },
+    {
+      "record_id": "curriculum_round2",
+      "url": "https://github.com/marin-community/marin/issues/8765#issuecomment-5466551014",
+      "comment_id": 5466551014,
+      "updated_at": "2026-08-30T03:48:54Z",
+      "body_sha256": "bb0e6c8ff6be9ad5da7d6f7372a38992fe908e3a0cb7f6a3c0d7e85a458844bb"
+    },
+    {
+      "record_id": "qwen_realistic_matched_spend",
+      "url": "https://github.com/marin-community/marin/pull/12313#issuecomment-7204265224",
+      "comment_id": 7204265224,
+      "updated_at": "2026-11-26T22:00:21Z",
+      "body_sha256": "3f3773e4dab05b1229cde6d494c8267b59b6c8ec47868510ed60c9827dc6fb7a"
+    },
+    {
+      "record_id": "qwen_near_transfer",
+      "url": "https://github.com/marin-community/marin/pull/12313#issuecomment-7204686005",
+      "comment_id": 7204686005,
+      "updated_at": "2026-11-26T22:26:54Z",
+      "body_sha256": "702596bcbc16d780bfafd2defd1a2837cbbf10c30a1fa68075d1fc6bfe98a9a7"
+    },
+    {
+      "record_id": "snowball_short_matched_spend",
+      "url": "https://github.com/marin-community/marin/pull/12313#issuecomment-7209764841",
+      "comment_id": 7209764841,
+      "updated_at": "2026-11-27T04:23:52Z",
+      "body_sha256": "892f1744ed5d1a3d801956ff3e00fa91f155660d53a3f374c3ebfd24a6257811"
+    },
+    {
+      "record_id": "snowball_deep_matched_spend",
+      "url": "https://github.com/marin-community/marin/pull/12313#issuecomment-7214833172",
+      "comment_id": 7214833172,
+      "updated_at": "2026-11-27T09:34:04Z",
+      "body_sha256": "a763932271fb0060b331c8fb4c0b06c9f7bd51aa1d419267922921a8f0541d59"
+    },
+    {
+      "record_id": "snowball_completed_contrast",
+      "url": "https://github.com/marin-community/marin/pull/12313#issuecomment-7218797423",
+      "comment_id": 7218797423,
+      "updated_at": "2026-11-27T12:53:23Z",
+      "body_sha256": "196d9e5e263ab59966ec45c695338b81265fd1323a17b56b196180f3f5baae38"
+    },
+    {
+      "record_id": "snowball_same_roster_order",
+      "url": "https://github.com/marin-community/marin/pull/12313#issuecomment-7225248284",
+      "comment_id": 7225248284,
+      "updated_at": "2026-11-27T18:12:47Z",
+      "body_sha256": "b6f1543ef38177f61a020d3ae3bc45da47483e434b981cba98a1a20ee1694722"
+    },
+    {
+      "record_id": "snowball_covered_effort",
+      "url": "https://github.com/marin-community/marin/pull/12313#issuecomment-7232611269",
+      "comment_id": 7232611269,
+      "updated_at": "2026-11-28T02:48:56Z",
+      "body_sha256": "917446cde31af0d0fa65702620e252547d3cfb3365bf11e54634356db8f722a8"
+    },
+    {
+      "record_id": "snowball_coverage_only",
+      "url": "https://github.com/marin-community/marin/pull/12313#issuecomment-7239868455",
+      "comment_id": 7239868455,
+      "updated_at": "2026-11-28T13:20:38Z",
+      "body_sha256": "f2253b087f17d4f5c447ebfa128c1ac028486116278e41c4680a7807802f0971"
+    }
+  ],
+  "completed_studies": [
+    {
+      "study_id": "qwen_curriculum_round1",
+      "model": "Qwen3-0.6B",
+      "training_budget": {
+        "updates": 120,
+        "replicates": 1,
+        "comparison_note": "The fixed-token and fixed-update comparisons answer different questions because candidates generated different token totals."
+      },
+      "candidate_count": 5,
+      "candidate_outcomes": [
+        {"candidate": "naive", "generated_tokens_millions": 274, "math500": 0.46, "gsm8k": 0.45},
+        {"candidate": "thompson", "generated_tokens_millions": 251, "math500": 0.412, "gsm8k": 0.516},
+        {"candidate": "grade_uniform", "generated_tokens_millions": 285, "math500": 0.43, "gsm8k": 0.375},
+        {"candidate": "grade_prior", "generated_tokens_millions": 253, "math500": 0.428, "gsm8k": 0.449},
+        {"candidate": "grade_adaptive", "generated_tokens_millions": 146, "math500": 0.364, "gsm8k": 0.472}
+      ],
+      "evidence_role": "single-replicate development comparison",
+      "source_record_ids": ["curriculum_round1"]
+    },
+    {
+      "study_id": "qwen_curriculum_round2",
+      "model": "Qwen3-0.6B",
+      "training_budget": {"updates": 120, "replicates": 1},
+      "candidate_count": 7,
+      "candidate_outcomes": [
+        {"candidate": "naive", "generated_tokens_millions": 203, "math500": 0.362, "gsm8k": 0.39},
+        {"candidate": "thompson", "generated_tokens_millions": 149, "math500": 0.35, "gsm8k": 0.409},
+        {"candidate": "learnability", "generated_tokens_millions": 220, "math500": 0.418, "gsm8k": 0.444},
+        {"candidate": "grade_adaptive", "generated_tokens_millions": 130, "math500": 0.346, "gsm8k": 0.439},
+        {"candidate": "grade_prior_directional", "generated_tokens_millions": 211, "math500": 0.408, "gsm8k": 0.418},
+        {"candidate": "naive_dapo", "generated_tokens_millions": 190, "math500": 0.414, "gsm8k": 0.401},
+        {"candidate": "thompson_dapo", "generated_tokens_millions": 205, "math500": 0.434, "gsm8k": 0.456}
+      ],
+      "pre_training_information": {
+        "metadata_grades": "available before training",
+        "warning": "metadata grades ordered difficulty within the math family but were miscalibrated across task families"
+      },
+      "evidence_role": "single-replicate development comparison",
+      "source_record_ids": ["curriculum_round2"]
+    },
+    {
+      "study_id": "qwen_realistic_adaptive_selection",
+      "model": "Qwen3-0.6B",
+      "training_budget": {"matched_response_tokens": true, "replicates": 2, "maximum_pair_gap": 0.0132},
+      "candidate_count": 3,
+      "comparisons": [
+        {
+          "candidate": "rank_within_family",
+          "reference": "uniform",
+          "useful_group_change": 0.184,
+          "broad_held_out_change_pp": 0.69,
+          "broad_held_out_interval_pp": [-9.03, 10.42],
+          "near_transfer_change_pp": 1.87,
+          "near_transfer_interval_pp": [-2.81, 6.56]
+        },
+        {
+          "candidate": "family_reweight",
+          "reference": "uniform",
+          "broad_held_out_change_pp": -2.78,
+          "broad_held_out_interval_pp": [-14.58, 9.03]
+        }
+      ],
+      "evidence_role": "matched-spend repeated development comparison",
+      "source_record_ids": ["qwen_realistic_matched_spend", "qwen_near_transfer"]
+    },
+    {
+      "study_id": "snowball_adaptive_selection",
+      "model": "Snowball 67B-A2B",
+      "training_budget": {"matched_response_tokens": true, "replicates_per_comparison": 2},
+      "comparisons": [
+        {
+          "comparison_id": "short_cost_aware_ranker",
+          "candidate": "cost_aware_ranked",
+          "reference": "fixed",
+          "far400_change_pp": -7.12,
+          "far400_interval_pp": [-9.88, -4.5],
+          "trace_diagnostic": "70 of 92 lost paired successes ended in an exact periodic tail"
+        },
+        {
+          "comparison_id": "deep_cost_aware_ranker",
+          "candidate": "cost_aware_ranked",
+          "reference": "fixed",
+          "far400_change_pp": -20.0,
+          "far400_interval_pp": [-23.38, -16.75],
+          "trace_diagnostic": "153 of 160 net lost answers came from pairs whose generation stop reason changed"
+        },
+        {
+          "comparison_id": "completed_contrast_ranker",
+          "candidate": "completed_contrast_ranked",
+          "reference": "fixed",
+          "far400_change_pp": 3.62,
+          "far400_interval_pp": [0.75, 6.62],
+          "promotion_gate": "failed because the pooled gain was below five points and only one replicate was positive"
+        },
+        {
+          "comparison_id": "same_roster_order",
+          "candidate": "balanced_order",
+          "reference": "fixed_order",
+          "far400_change_pp": 3.125,
+          "far400_interval_pp": [0.5, 5.875],
+          "qualification": "one replicate exceeded the five-percent spend-match rule"
+        },
+        {
+          "comparison_id": "covered_effort",
+          "candidate": "covered_effort",
+          "reference": "fixed",
+          "far400_change_pp": -16.75,
+          "far400_interval_pp": [-19.88, -13.63],
+          "promotion_gate": "failed",
+          "trace_diagnostic": "the large negative replicate was entirely associated with different termination outcomes"
+        },
+        {
+          "comparison_id": "coverage_only",
+          "candidate": "coverage_only",
+          "reference": "fixed",
+          "development_change_pp": 1.39,
+          "development_interval_pp": [-6.94, 9.72],
+          "candidate_useful_groups_per_million_tokens": 20.57,
+          "reference_useful_groups_per_million_tokens": 19.91,
+          "candidate_relative_learner_rollout_hours": 1.11,
+          "promotion_gate": "failed"
+        }
+      ],
+      "evidence_role": "matched-spend repeated development comparisons",
+      "source_record_ids": [
+        "snowball_short_matched_spend",
+        "snowball_deep_matched_spend",
+        "snowball_completed_contrast",
+        "snowball_same_roster_order",
+        "snowball_covered_effort",
+        "snowball_coverage_only"
+      ]
+    }
+  ],
+  "surrogate_lessons": [
+    "Useful-group yield is a candidate input, not a sufficient forecast: higher measured yield did not reliably imply better held-out learning.",
+    "Termination behavior and response-token cost are prediction-time trace features because they changed both usable signal and downstream outcomes.",
+    "Candidate utility depends on the charged budget: fixed updates, generated tokens, and accelerator time can produce different orderings.",
+    "Cross-model transfer is not established: the Qwen point estimates do not determine the Snowball ordering.",
+    "A valid surrogate must be allowed to abstain or retain the reference when intervals cross zero or a prospective promotion gate fails."
+  ],
+  "compute_decision": {
+    "new_training_required_for_archive_reconstruction": false,
+    "new_rollouts_required_for_archive_reconstruction": false,
+    "next_action": "Join the public candidate records to the existing cross-domain surrogate corpus and test leakage-safe replay before requesting any new measurement or training compute.",
+    "remaining_reason_for_new_compute": "Only a prospectively frozen claim that is not identified by these completed public comparisons would justify additional execution."
+  },
+  "boundary": "These studies compare sampling and filtering policies, not only fixed task mixtures. They are development evidence for a general environment surrogate and do not score the fixed-mixture Snowball proposal or authorize Mochi execution."
+}

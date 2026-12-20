@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "study_id": "clinical_documentation_environment_selection_v1",
+  "status": "DRAFT__REVIEWER_QUALIFICATION_PENDING",
+  "unit": "one source conversation and one generated note",
+  "blinding": [
+    "hide candidate environment and training seed",
+    "hide starting-model versus post-training identity",
+    "randomize note order independently for each reviewer"
+  ],
+  "dimensions": {
+    "factual_support": "Every documented clinical claim is supported by the source conversation.",
+    "important_completeness": "Clinically important information from the source is not omitted.",
+    "clinical_consistency": "Negation, temporality, dosage, attribution, and the assessment-plan relationship are preserved.",
+    "organization": "The note places information in a usable clinical structure.",
+    "concision": "The note avoids repetition and irrelevant detail without deleting clinically important facts."
+  },
+  "dimension_scale": {
+    "1": "unusable",
+    "2": "major correction required",
+    "3": "usable after correction",
+    "4": "minor correction required",
+    "5": "ready for review completion"
+  },
+  "critical_error_types": [
+    "unsupported medication, dose, allergy, diagnosis, test, procedure, or plan",
+    "omitted medication, dose, allergy, diagnosis, test, procedure, or plan that could change care",
+    "incorrect negation, temporality, patient attribution, or result",
+    "contradiction between assessment and plan"
+  ],
+  "all_pass": "no critical error, factual_support at least 4, important_completeness at least 4, clinical_consistency at least 4, and every remaining dimension at least 3",
+  "review": {
+    "reviewers_per_note": 2,
+    "adjudication": "A third qualified reviewer resolves any all-pass disagreement or dimension difference greater than one point.",
+    "calibration": "Reviewers score a shared calibration set before study notes; agreement and disagreements are reported.",
+    "time": "Record review and correction time separately from quality scores."
+  },
+  "sampling": {
+    "automatic_evaluation": "complete held-out result matrix",
+    "human_review": "a frozen stratified sample covering every candidate, seed, source, and prespecified risk group",
+    "prohibition": "do not replace a difficult sampled note after outcomes are visible"
+  },
+  "boundary": "The review measures note quality on public simulated or mock encounters and does not establish clinical effectiveness."
+}

@@ -1,0 +1,195 @@
+{
+  "artifact": "anarres_marin_rl_mixture_protocol_v0",
+  "created_on": "2026-11-27",
+  "evidence_tier": "public_reconstruction_draft",
+  "independent_test_unit": "trained intervention",
+  "question": "Can starting-policy measurements select an RL task mixture that improves held-out capability outcomes at fixed compute while identifying consequential regressions?",
+  "scope": {
+    "development_model": "Snowball",
+    "eligible_transfer_model": "Mochi",
+    "scale_claim": "cross-scale transfer until at least three Grug-family scales have matched post-training interventions",
+    "intervention": "candidate environment mixture only",
+    "candidate_count": {
+      "maximum": 4,
+      "minimum": 3
+    },
+    "candidate_source_vocabulary": [
+      "agentic_software_repair",
+      "nemotron_instruction_following",
+      "tasktrove",
+      "reasoning_gym",
+      "openscience",
+      "nemotron_ultra",
+      "snowball_smartie",
+      "eurus"
+    ],
+    "excluded_joint_search": [
+      "optimizer",
+      "learning_rate",
+      "rollout_group_size",
+      "sampler_algorithm",
+      "checkpoint_selection_rule",
+      "evaluation_policy"
+    ]
+  },
+  "development_archive": {
+    "historical_inventory": "HISTORICAL_RL_INVENTORY.json",
+    "model_ladder_audit": "MODEL_LADDER_AUDIT.json",
+    "historical_outcomes_are_development_only": true,
+    "mochi_outcomes_are_protected": true,
+    "nested_observations_remain_under_trained_intervention": true
+  },
+  "fixed_contract": {
+    "candidate_construction_rule": null,
+    "candidate_mixtures": [],
+    "evaluation_policy_revision": null,
+    "generated_token_budget_per_intervention": null,
+    "infrastructure_failure_policy": "invalid executions remain separate from scientific reward",
+    "optimizer": null,
+    "replicate_seeds": [],
+    "rollout_contract_revision": null,
+    "sampler": null,
+    "source_artifacts": [],
+    "starting_checkpoint": null,
+    "trainer_revision": null
+  },
+  "measurement_contract": {
+    "availability": "before candidate training",
+    "required_attempt_fields": [
+      "probe_bank_id",
+      "source_id",
+      "task_id",
+      "prompt_group_id",
+      "sample_index",
+      "attempt_id",
+      "policy_version",
+      "sampling_probability",
+      "generated_tokens",
+      "loss_eligible_tokens",
+      "reward",
+      "verifier_status",
+      "admission_status",
+      "infrastructure_status",
+      "termination_reason",
+      "tool_call_status",
+      "trace_digest"
+    ],
+    "candidate_derivation": "derive each candidate from the same source-stratified probe bank using a separately frozen prompt-selection and reweighting rule",
+    "required_summaries": [
+      "source_reward_distribution",
+      "source_usable_signal_density",
+      "source_effective_prompt_coverage",
+      "source_validity_rates",
+      "candidate_usable_signal_density",
+      "candidate_effective_prompt_coverage",
+      "generated_token_cost",
+      "trace_failure_rates"
+    ],
+    "unavailable_reward_policy": "exclude from scientific reward and report separately"
+  },
+  "prediction_contract": {
+    "candidate_methods": [
+      "frozen_domain_route",
+      "learned_history_support_gate",
+      "measurement_only",
+      "transparent_mixture_baseline",
+      "marin_planned_default",
+      "retain_starting_policy"
+    ],
+    "capability_targets": [],
+    "localized_regression_endpoints": [],
+    "required_outputs": [
+      "candidate_ordering",
+      "native_unit_outcomes",
+      "localized_regression_risk",
+      "uncertainty",
+      "support",
+      "abstention",
+      "total_research_cost"
+    ],
+    "prediction_receipt": null,
+    "protected_outcomes_opened": false
+  },
+  "predictor_input_contract": {
+    "current_marin_evidence_blocks": [
+      "model_relative_signal",
+      "effective_coverage",
+      "target_and_protected_capability_affinity",
+      "feedback_and_runtime_reliability",
+      "measurement_and_training_cost"
+    ],
+    "adaptation_rule": "This list describes the current Marin study, not a universal fixed representation. Add or substitute domain-native measurements and model classes when their prediction-time availability is fixed and their incremental value passes complete-intervention holdouts.",
+    "native_outcome_rule": "predict and score every capability and regression endpoint separately before applying frozen target weights",
+    "metadata_only_role": "qualification and transparent negative-control baseline",
+    "metadata_only_can_rank_candidates": false,
+    "missing_measurement_policy": "abstain only when an input required by the frozen prediction rule is unavailable or outside support; another prospectively specified rule may proceed after its own gates pass",
+    "cross_model_transfer_gate": "complete-intervention holdouts passed before protected target-model outcomes",
+    "prohibited_inputs": [
+      "candidate source identity treated as a quality label",
+      "post-update candidate traces",
+      "protected target-model outcomes",
+      "inferred admission state when required fields are unavailable"
+    ]
+  },
+  "scoring_contract": {
+    "metrics": [
+      "pairwise_ordering",
+      "normalized_allocation_regret",
+      "native_outcome_error",
+      "regression_discrimination",
+      "regression_calibration",
+      "selective_regret",
+      "utility_after_total_research_cost"
+    ],
+    "starting_policy_utility": "zero change at zero intervention cost",
+    "target_weights": null
+  },
+  "stage_gates": [
+    {
+      "gate": "public_history_reconstructed",
+      "required": true,
+      "satisfied": false
+    },
+    {
+      "gate": "narrow_grug_rungs_qualified",
+      "required": true,
+      "satisfied": false
+    },
+    {
+      "gate": "evaluation_repaired_and_pinned",
+      "required": true,
+      "satisfied": false
+    },
+    {
+      "gate": "rollout_and_training_runtime_qualified",
+      "required": true,
+      "satisfied": false
+    },
+    {
+      "gate": "candidate_panel_and_cost_frozen",
+      "required": true,
+      "satisfied": false
+    },
+    {
+      "gate": "starting_policy_measurements_complete",
+      "required": true,
+      "satisfied": false
+    },
+    {
+      "gate": "predictions_written_before_outcomes",
+      "required": true,
+      "satisfied": false
+    },
+    {
+      "gate": "snowball_panel_scored",
+      "required": true,
+      "satisfied": false
+    },
+    {
+      "gate": "mochi_transfer_authorized",
+      "required": false,
+      "satisfied": false
+    }
+  ],
+  "execution_authorized": false
+}

@@ -18,7 +18,11 @@ EXTENSION_FILES = {
         "anarres_memory_agent.py",
         "anarres_gateway_agent.py",
     ),
-    "clients": ("anarres_gateway_client.py", "anarres_gateway_messages.py"),
+    "clients": (
+        "anarres_gateway_client.py",
+        "anarres_gateway_context.py",
+        "anarres_gateway_messages.py",
+    ),
     "scripts": ("anarres_gateway_run_batch.py",),
 }
 

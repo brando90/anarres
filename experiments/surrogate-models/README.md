@@ -294,6 +294,13 @@ model is therefore not qualified. The next valid test is a frozen independent
 intervention with one native endpoint, the existing domain model, a
 measurement-only baseline, and the option to retain the starting policy.
 
+The first candidate for that independent test is the
+[prospective Marin RL-mixture study](prospective-marin-rl-mixture-v1/README.md).
+It proposes matched Snowball mixture interventions followed by an eligible
+Mochi scale-transfer test. The current artifact is a coordination draft. It
+does not authorize execution or treat Marin's published Snowball and Mochi
+outcomes as prospective Anarres evidence.
+
 Reproduce the gate with:
 
 ```bash
@@ -316,6 +323,11 @@ uv run --group surrogate-test python \
 ### 2. Learned multimodal surrogate
 
 The [model program](MULTIMODAL_SURROGATE.md) compares a fixed ladder of structured, record-conditioned, and multimodal predictors under identical information cutoffs. Multimodality is central to the research question, but each modality must earn its place through held-out ablation. The independent unit remains a training intervention, not a task, checkpoint, trace, or evaluation row.
+
+The [representation-compatibility ablation](representation-compatibility-v1/README.md)
+tests one such modality on Marin's released model ladder. Its activation
+features do not improve complete-scale prediction over the existing transfer
+baseline, so they do not advance to the Mochi probe.
 
 Primary transfer tests hold out complete studies, model families, time periods, or domains. Methods must expose support and uncertainty and may abstain when a candidate lies outside the evidence represented in the archive.
 
@@ -363,5 +375,6 @@ Study-local records should first exercise the lifecycle described in [RFC 0004](
 17. [Domain pairwise ranker result](DOMAIN_PAIRWISE_RANKER_RESULTS.json)
 18. [History-support gate result](HISTORY_SUPPORT_GATE_RESULTS.json)
 19. [Localized-regression evidence audit](REGRESSION_EVIDENCE_AUDIT.json)
-20. [Multimodal surrogate program](MULTIMODAL_SURROGATE.md)
-21. [Mathematics reference fixture](MATHEMATICS_REFERENCE.md)
+20. [Prospective Marin RL-mixture study](prospective-marin-rl-mixture-v1/README.md)
+21. [Multimodal surrogate program](MULTIMODAL_SURROGATE.md)
+22. [Mathematics reference fixture](MATHEMATICS_REFERENCE.md)

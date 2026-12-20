@@ -1,0 +1,130 @@
+{
+  "artifact": "anarres_mochi_loop_candidate_readiness_v1",
+  "audited_on": "2026-11-28",
+  "candidate_panel_ready": false,
+  "claim_boundary": "These are public source and starting-policy measurements. No candidate was materialized, no candidate training outcome was opened, and no environment ordering is claimed.",
+  "independent_measurement": {
+    "artifact": "MOCHI_PUBLIC_LOOP_SOURCE_MEASUREMENTS.json",
+    "result": "exact_match_to_published_public_audit",
+    "sha256": "c81836d86ab30211cc939244f997a94dd79501eccf99a7f8382dff729a71666c",
+    "derived_observations": {
+      "noop_run_8_fraction": 0.0117330256,
+      "detector_fire_fraction_within_noop_run_8_set": 0.2459016393,
+      "noop_share_after_unchanged_output": 0.9399332592,
+      "stackexchange_overflow_share_of_noop_run_8": 0.8196721311,
+      "all_wait_run_8_records_are_exp_tas": true
+    },
+    "interpretation": "The behavior is source-concentrated, and the current detector fires on only a subset of the empty-command runs. These fractions are audit statistics, not detector recall, because every trace was not manually labeled."
+  },
+  "ambiguous_trace_audit": {
+    "receipt": "MOCHI_PUBLIC_LOOP_AUDIT_BANK_RECEIPT.json",
+    "audit_bank_sha256": "a9bb1a47b1c0cf7917778b26621e911e2a021139c0e63025f55459228d006141",
+    "records": 133,
+    "empty_noop_runs": 122,
+    "explicit_wait_runs": 11,
+    "overlap": 0,
+    "current_filter_fires": 30,
+    "interpretation": "The generated bank gives every ambiguous trace a stable identity and compact behavior features. It contains no manual labels, so it supports review but does not define candidate membership."
+  },
+  "blinded_review": {
+    "protocol": "MOCHI_LOOP_REVIEW_PROTOCOL.json",
+    "records": 133,
+    "review_artifact_sha256": "2d1954545ae991f0ec4f5e0dc140f4ab901fa70f2ab4060505524ebc67213d45",
+    "required_reviewers": 2,
+    "status": "awaiting_independent_labels",
+    "interpretation": "The fixed review contract separates label collection from detector scoring. Until both reviews and adjudication are complete, the labels cannot define filter membership."
+  },
+  "published_mochi_starting_policy": {
+    "source": "https://github.com/marin-community/marin/issues/12264#issuecomment-7190461858",
+    "comment_id": 7190461858,
+    "body_sha256": "7f96514b32f266dac552c93872f42c09cf72543847d75c3faddf6ebddb46b730",
+    "sealed_trials": 823,
+    "assessed_trials": 796,
+    "infrastructure_trials": 27,
+    "detector_fires": 61,
+    "detector_manual_precision": {
+      "genuine": 29,
+      "reviewed": 30,
+      "fraction": 0.9666666667
+    },
+    "benchmarks": {
+      "terminal_bench_2": {
+        "assessed": 250,
+        "loop_trials": 34,
+        "upper_bound_loop_trials": 51,
+        "passes": 54,
+        "mean_reward": 0.216
+      },
+      "terminal_bench_lite": {
+        "assessed": 194,
+        "loop_trials": 20,
+        "upper_bound_loop_trials": 26,
+        "passes": 66,
+        "mean_reward": 0.372441
+      },
+      "swebench_verified_100": {
+        "assessed": 99,
+        "loop_trials": 3,
+        "upper_bound_loop_trials": 4,
+        "passes": 52,
+        "mean_reward": 0.525253
+      },
+      "swesmith_heldout": {
+        "assessed": 253,
+        "loop_trials": 13,
+        "upper_bound_loop_trials": 16,
+        "passes": 117,
+        "mean_reward": 0.462451
+      }
+    }
+  },
+  "public_sft_manifest": {
+    "artifact": "MOCHI_PUBLIC_SFT_MANIFEST_AUDIT.json",
+    "stores": 216,
+    "packed_sequences": 968596,
+    "agenttrove_base_fraction": 0.0206360547,
+    "credential_free_store_urls": 0,
+    "declared_store_sha256_fields": 0,
+    "candidate_memberships_available": false,
+    "interpretation": "The released manifest fixes the original mixture composition, but it provides no record memberships, declared store digests, or credential-free store URLs. The reproduced AgentTrove audit covers only one base store and cannot define the filtered or wait-demonstration candidates by itself."
+  },
+  "published_cross_source_audit": {
+    "artifact": "MOCHI_PUBLISHED_CROSS_SOURCE_LOOP_AUDIT.json",
+    "samples": 17396,
+    "sources": 4,
+    "independently_reproduced_sources": 3,
+    "independent_measurement_artifact": "MOCHI_PUBLIC_CROSS_SOURCE_LOOP_MEASUREMENTS.json",
+    "independent_measurement_sha256": "f87eb6a1891dd9224279c5f833d031a40d9793f7e15e30b3903adaf83b541bdc",
+    "independent_nemotron_memberships_match_published_sample": false,
+    "interpretation": "The AgentTrove and two Open-SWE measurements are independently reproduced. A separate deterministic Nemotron sample matches the published zero-fire direction without reproducing its unpublished memberships. These bounded samples do not replace full-mixture measurement or candidate memberships."
+  },
+  "candidate_requirements": {
+    "current_mix": [
+      "content-address the exact source mixture and weights",
+      "measure every source under the same loop and wait definitions"
+    ],
+    "loop_filtered_mix": [
+      "distinguish empty no-op turns from explicit waits",
+      "report detector recall and false positives by source",
+      "freeze content-addressed retained memberships",
+      "match training tokens after filtering"
+    ],
+    "wait_demonstration_mix": [
+      "materialize demonstrations with real elapsed waiting or polling",
+      "exclude empty command lists that wait zero seconds",
+      "freeze source, duration, outcome, and membership provenance",
+      "match training tokens after replacement"
+    ],
+    "loop_filtered_wait_mix": [
+      "satisfy both intervention-specific gates without changing another training axis"
+    ]
+  },
+  "decision": "do not freeze predictions or start Snowball candidate training until all four environments pass their construction gates",
+  "next_measurements": [
+    "run the corrected detector over every source in the intended Mochi mixture",
+    "measure false positives on genuine polling and false negatives on empty no-op loops",
+    "measure candidate exposure to each Mochi starting-policy failure and retention stratum",
+    "record token replacement and source-concentration changes caused by each intervention"
+  ],
+  "execution_authorized": false
+}

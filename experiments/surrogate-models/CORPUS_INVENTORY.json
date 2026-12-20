@@ -5,10 +5,10 @@
   "programs_without_released_labels": [
     {
       "artifact": {
-        "bytes": 19255,
+        "bytes": 26332,
         "media_type": "text/markdown",
         "path": "experiments/agentic/customer-support-environment-utility/README.md",
-        "sha256": "497f158738192705b836b763d67e448004589e55e9711c8b61b38ce5ecddfa06"
+        "sha256": "595a0b82bacab376d1f67037d719cd36965950165ca8a20d9703377588ceac07"
       },
       "domain": "agentic_systems",
       "program_id": "agentic_customer_support",
@@ -17,10 +17,10 @@
     },
     {
       "artifact": {
-        "bytes": 6412,
+        "bytes": 6577,
         "media_type": "text/markdown",
         "path": "experiments/cyber/formal-verification/README.md",
-        "sha256": "97e5cb36fb61669a996478f42852d4be447e1b41ff0bfbbd8f097ebcf26500a0"
+        "sha256": "abc8a899f9e0acdc19e88a2c8d284d04c3a3429d0fac34c138d0a4425e393b84"
       },
       "domain": "cyber",
       "program_id": "cyber_formal_verification",
@@ -29,14 +29,14 @@
     },
     {
       "artifact": {
-        "bytes": 3614,
+        "bytes": 3538,
         "media_type": "text/markdown",
         "path": "experiments/cyber/README.md",
-        "sha256": "5119832894c9289e081d450968a7b01a31e65a427a9de7b0588a1107a2dac3c0"
+        "sha256": "5f189e482fce5dfed7ee22393cb92bc4ab762051d95f1c52d9815626d7e1338a"
       },
       "domain": "cyber",
       "program_id": "cyber_vulnerability_exploitation",
-      "reason": "starting-policy measurement evidence exists; no released intervention panel",
+      "reason": "exploit outcomes withdrawn; no valid policy measurement or intervention panel",
       "status": "not_eligible_for_intervention_supervision"
     },
     {

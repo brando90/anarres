@@ -1,0 +1,25 @@
+{
+  "allocation_regret_pp": 3.90625,
+  "artifacts": {
+    "release_gate": "sha256:64798dea118f5b152717609fe856972c1545979224633392ecc6bb76e06a8955",
+    "reproducer": "sha256:3df9aa260b1d171f25b2bbe38d04f3448ec30b372cb56222de0e4ae964f438ce",
+    "results": "sha256:5c7d4541ba879b3ecf5f35571bb820017eca15982f3471c06b3f8e15f2d6d3f0"
+  },
+  "candidate_outcomes_opened": true,
+  "claim_boundary": "The frozen choice led the equal-size Square candidates but not the all-data reference; the preregistered regression prediction reversed direction.",
+  "domain": "robotics",
+  "frozen_prediction": "failure_coverage_short_50",
+  "mean_success_rate": {
+    "all_data_reference": 0.8020833333333334,
+    "coverage_50": 0.73046875,
+    "failure_coverage_50": 0.7291666666666666,
+    "failure_coverage_short_50": 0.7630208333333334,
+    "length_50": 0.7591145833333334,
+    "random_50": 0.6653645833333334
+  },
+  "observed_best": "all_data_reference",
+  "regression_prediction_supported": false,
+  "status": "released_prospective_result",
+  "study": "prospective-square-regression-v1",
+  "study_id": "prospective_square_regression_v1"
+}

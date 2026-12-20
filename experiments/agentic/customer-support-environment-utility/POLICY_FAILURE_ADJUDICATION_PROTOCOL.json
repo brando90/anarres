@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "study_id": "customer_support_environment_utility_v1",
+  "status": "FROZEN_AFTER_BATCH_1__BEFORE_BATCH_2",
+  "question": "When a fixed-contract agent reaches its execution-round limit, should the attempt be a scientific task failure or an invalid infrastructure attempt?",
+  "timing": "The rule was written after batch 1 exposed the failure class and before batch 2. Batch 1 remains development evidence; the rule must remain unchanged for every later starting-agent and candidate run.",
+  "accepted_terminal_failure": {
+    "failure_kind": "policy_execution_limit",
+    "interpretation": "The policy did not complete the task inside the fixed interaction budget.",
+    "completion_outcome": 0,
+    "replacement_allowed": false,
+    "required_evidence": [
+      "the failure record is bound to the expected task and run",
+      "the failure-record hash matches the immutable batch ledger",
+      "at least one agent request is attributed to the attempt",
+      "request accounting is complete",
+      "the batch remains within its frozen cost cap"
+    ]
+  },
+  "invalid_attempts": [
+    "provider or authentication failure",
+    "environment startup or reset failure",
+    "tool infrastructure failure outside the policy's action",
+    "missing or malformed trajectory and failure records",
+    "scoring failure for an otherwise complete trajectory",
+    "missing request-cost accounting"
+  ],
+  "measurement_rules": {
+    "completion": "Accepted policy-execution limits enter the completion denominator as failures.",
+    "experience": "No UX, state-requirement, task-requirement, or action-sequencing score is imputed. Coverage remains explicit.",
+    "cost": "Observed request tokens and cost remain attached to the failed attempt.",
+    "batch_gate": "A batch may unlock the next batch when every planned attempt has either a complete scored trajectory or an accepted terminal policy-failure record, all other gates pass, and the adjudication is bound to the original ledger and plan.",
+    "provenance": "The original incomplete ledger is never edited. A separate adjudication sidecar records the classification."
+  },
+  "claim_boundary": [
+    "This rule repairs the staging contract; it does not turn an incomplete conversation into a scored interaction.",
+    "The batch-1 classification is retrospective development analysis because the failure class was observed before this rule was frozen.",
+    "Prospective candidate comparisons require the same execution limit and adjudication rule for every arm."
+  ],
+  "references": [
+    {
+      "title": "STATE-Bench batch evaluation contract",
+      "uri": "https://github.com/microsoft/STATE-Bench/blob/main/docs/eval/run-batch.md",
+      "relevance": "Agent evaluation is defined under a fixed execution and retry contract."
+    },
+    {
+      "title": "Establishing Best Practices for Building Rigorous Agentic Benchmarks",
+      "uri": "https://arxiv.org/abs/2507.02825",
+      "relevance": "Agent benchmarks require explicit execution contracts and failure-aware validation rather than outcome-only scoring."
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "artifact": "anarres_mochi_decision_readiness_v7",
+  "audited_on": "2026-11-30",
+  "status": "not_ready_to_freeze_prediction",
+  "current_phase": "target_and_candidate_archive_identified_repeated_starting_policy_measurement_blocked",
+  "decision": "select among fixed-budget candidate post-training environments for the next Mochi comparison",
+  "claim_boundary": "The already-observed Mochi outcomes are retrospective development evidence. The S1-to-S2 replay is accurate but its rule was written after both outcomes were public, so it cannot establish prospective validity or select the final rule alone.",
+  "public_records": [
+    {
+      "id": "marin_11191",
+      "url": "https://github.com/marin-community/marin/issues/11191",
+      "role": "first end-to-end Mochi post-training plan",
+      "observation": "the issue did not initially fix the parent checkpoint, RL task mixture, compute ceiling, or acceptance evaluations"
+    },
+    {
+      "id": "marin_11535",
+      "url": "https://github.com/marin-community/marin/issues/11535",
+      "role": "Snowball recipe ablations for Mochi",
+      "observation": "Snowball provides useful development comparisons, but several arms are single runs, differ in runtime or optimizer state, or remain incomplete"
+    },
+    {
+      "id": "marin_11723",
+      "url": "https://github.com/marin-community/marin/issues/11723",
+      "role": "Mochi starting-policy weakness and trace audit",
+      "observation": "Mochi-specific traces identify long-context, instruction-following, tool-use, and mode-dependent failures that Snowball alone cannot represent"
+    },
+    {
+      "id": "marin_12119",
+      "url": "https://github.com/marin-community/marin/issues/12119",
+      "role": "Mochi .123 train and held-out reward curves",
+      "observation": "the curriculum holdout improved during training but is not a substitute for broad held-out capability evaluation"
+    },
+    {
+      "id": "marin_12201",
+      "url": "https://github.com/marin-community/marin/issues/12201",
+      "role": "retrospective Snowball-to-Mochi transfer failure",
+      "observation": "Snowball round one improved Micro210 while Mochi .123 regressed under a different recipe and evaluation policy"
+    },
+    {
+      "id": "marin_12240",
+      "url": "https://github.com/marin-community/marin/issues/12240",
+      "role": "completed Mochi exact-loop intervention",
+      "observation": "S1 predicts S2's aggregate loop change exactly and its correctness change within one of 128 examples in a chronological reconstruction; it misses the localized math regression"
+    },
+    {
+      "id": "marin_12264",
+      "url": "https://github.com/marin-community/marin/issues/12264",
+      "role": "possible next Mochi interventions and released starting-policy measurements",
+      "observation": "the sealed 823-trial Mochi baseline and a pinned AgentTrove audit are public, but the audit also shows that empty no-op turns and real waits are currently conflated"
+    },
+    {
+      "id": "marin_logbooks_91",
+      "url": "https://github.com/marin-community/marin-logbooks/issues/91",
+      "role": "Mochi RL data-mixture campaign",
+      "observation": "the campaign identifies the V5 SFT step-2100 initializer, seven completed development mixtures, and 93 unopened candidate definitions; its three step-zero evaluations used one attempt per prompt, and no public content-addressed receipt establishes that their configured source-specific dumps remain available"
+    },
+    {
+      "id": "marin_12463",
+      "url": "https://github.com/marin-community/marin/pull/12463",
+      "role": "retained starting-policy admission evidence",
+      "observation": "the proposed trajectory schema retains loss and baseline eligibility needed to reproduce admission without inferring it from success"
+    }
+  ],
+  "retrospective_stress_test": {
+    "snowball_sft_to_rl_change_pp": {
+      "pooled": 5.03,
+      "benchmark_macro": 4.18
+    },
+    "mochi_sft_to_rl_change_pp": {
+      "pooled": -6.82,
+      "benchmark_macro": -9.49
+    },
+    "interpretation": "smaller-model direction is informative history, not a transferable forecast",
+    "required_surrogate_behavior": "abstain when the target model, environment, learning contract, evaluation policy, or support differs beyond the frozen transfer envelope"
+  },
+  "qualified_inputs_now": [
+    "Snowball candidate and transition replays",
+    "Grug mixture representation and cross-scale stress tests",
+    "Mochi starting-policy benchmark and trace audits",
+    "the observed first-run transfer failure as a protected retrospective stress test",
+    "the completed exact-loop FTPO intervention as a retrospective abstention replay",
+    "the time-ordered S1-to-S2 aggregate prediction and its localized-regression miss",
+    "the sealed 823-trial Mochi loop baseline with infrastructure outcomes kept separate",
+    "three completed 200-prompt campaign step-zero summaries whose configured one-attempt source dumps remain to be recovered and verified",
+    "an independently reproduced 10,398-trace AgentTrove loop and wait audit",
+    "independently reproduced 2,500-trace OpenHands and SWE-agent loop-rule audits",
+    "a separate deterministic 1,998-trace Nemotron loop-rule audit with its membership boundary retained",
+    "the pinned public 216-store Mochi SFT manifest and packed-sequence counts"
+  ],
+  "recommended_validation": {
+    "development_model": "Snowball",
+    "prospective_model": "Mochi",
+    "candidate_panel": "the four data environments in NEXT_MOCHI_SFT_PANEL_PROPOSAL.json",
+    "primary_forecast": "Mochi starting-policy measurements, candidate affinity to Mochi failures, and time-ordered same-Mochi intervention history",
+    "snowball_role": "develop measurements, reject unsupported candidates, and provide a gated auxiliary forecast whose incremental value is scored separately",
+    "reason": "the successful domain studies condition on the target policy and use transfer only under held-out validation; Marin also records both a Snowball-to-Mochi direction reversal and a more accurate short same-model extrapolation",
+    "minimum_prospective_test": "compare the Anarres-selected environment with the unchanged environment under one fixed Mochi contract",
+    "preferred_prospective_test": "train all four environments to score ordering and allocation regret without partial observability",
+    "required_ablation": "score the Mochi-target-conditioned and Snowball-augmented forecasts separately; Snowball cannot affect the primary choice unless its use gate was passed before Mochi outcomes"
+  },
+  "lessons_from_released_domains": [
+    "robotics supports target-policy weakness and coverage measurements for aggregate selection but rejects a failure-times-distance shortcut for localized regression",
+    "materials supports fixed directions for signal, coverage, and target relevance before flexible cross-source fitting",
+    "legal supports static task and workflow structure plus checkpoint-level prediction for non-monotonic learning",
+    "finance requires content alignment and behavioral-contract alignment to remain separate",
+    "agentic coding supports policy-relative reward information, target shift, and feedback integrity while keeping reward information alone as a strong baseline"
+  ],
+  "predictor_input_contract": {
+    "current_marin_evidence_blocks": [
+      "starting-policy reward variation and admitted usable signal",
+      "effective prompt-group coverage",
+      "target and protected-capability affinity",
+      "verifier, admission, trace, and infrastructure reliability",
+      "generated-token and accelerator cost"
+    ],
+    "domain_native_structure": "Keep every capability and regression endpoint separate through scoring. Aggregate only with target weights frozen before candidate outcomes.",
+    "metadata_role": "Source labels, mixture overlap, and static task structure are qualification inputs and transparent baselines. They cannot replace target-policy measurements or open the candidate-ranking gate.",
+    "adaptation_rule": "These are the evidence blocks justified for the current Marin decision, not a universal feature vector. Domain-native measurements, interactions, representations, and models may be added or substituted when their availability is fixed before outcomes and their incremental value is established under complete-intervention holdouts.",
+    "transfer_rule": "Snowball and historical interventions may affect Mochi only through a transfer rule that passes complete-intervention holdouts before Mochi outcomes.",
+    "abstention_rule": "Abstain when evidence required by the frozen prediction rule is missing or outside support. A different prospectively specified rule may proceed when its own inputs and validation gates are satisfied.",
+    "forbidden_shortcuts": [
+      "source identity as a candidate-quality label",
+      "static source overlap as a substitute for model-environment interaction",
+      "success alone as inferred admission state",
+      "post-update traces from the candidate run",
+      "one aggregate score in place of native regression endpoints"
+    ]
+  },
+  "missing_before_prediction_freeze": [
+    "portable access to the identified V5 SFT step-2100 checkpoint and a digest of the model weights",
+    "qualification of every source used by the unopened campaign mixtures and a frozen rule selecting four prospective candidates",
+    "recovery and integrity checks for the three configured one-attempt step-zero dump roots, if they still exist",
+    "repeated source-stratified and direct-mixture starting-policy measurements that pass the fixed coverage and composition-transfer gates",
+    "retained loss and baseline eligibility needed to reproduce admission without inference",
+    "one fixed learning operator, optimizer, sampler, rollout, verifier, and checkpoint rule",
+    "one fixed generated-token and accelerator-hour budget",
+    "one target vector with fixed regression margins and weights",
+    "replicate seeds and an infrastructure-failure policy",
+    "a content-addressed prediction receipt written before candidate outcomes"
+  ],
+  "model_ladder": [
+    {
+      "stage": 1,
+      "model": "transparent structured baselines",
+      "purpose": "measure the value of reward, coverage, cost, termination, affinity, and support without representation-learning confounds"
+    },
+    {
+      "stage": 2,
+      "model": "content-aware kernel and frozen record-conditioned comparator",
+      "purpose": "use historical environment composition and model-conditioned records while preserving complete-study holdouts"
+    },
+    {
+      "stage": 3,
+      "model": "trace-derived sequence representation",
+      "purpose": "add only reconstruction-checked starting-policy trace features and test their incremental decision value"
+    },
+    {
+      "stage": 4,
+      "model": "stronger text, code, or multimodal backbone",
+      "purpose": "run only as a matched ablation after the corresponding prediction-time modality exists"
+    }
+  ],
+  "advancement_gate": {
+    "required_improvements": [
+      "complete-study pairwise ordering",
+      "allocation regret including the option not to train",
+      "target-level regression discrimination and calibration",
+      "selective regret under abstention",
+      "total research cost"
+    ],
+    "larger_model_alone_is_not_advancement": true,
+    "execution_authorized": false
+  }
+}

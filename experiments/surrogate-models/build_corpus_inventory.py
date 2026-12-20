@@ -716,7 +716,7 @@ def add_unlabeled_programs(inventory: Inventory) -> None:
             "cyber_vulnerability_exploitation",
             "cyber",
             "experiments/cyber/README.md",
-            "starting-policy measurement evidence exists; no released intervention panel",
+            "exploit outcomes withdrawn; no valid policy measurement or intervention panel",
         ),
         (
             "legal_lab_learning_dynamics",

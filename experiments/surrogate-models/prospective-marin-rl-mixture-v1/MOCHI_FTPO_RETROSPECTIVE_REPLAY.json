@@ -1,0 +1,28 @@
+{
+  "artifact": "anarres_mochi_ftpo_retrospective_replay_v1",
+  "claim_boundary": "The abstention policy was frozen after this Mochi outcome existed. This replay tests the released rule on a public record; it is not prospective evidence or a numeric forecast of the intervention.",
+  "decision_audit": {
+    "fallback_was_best": true,
+    "lesson": "support-aware abstention avoided allocating to an intervention that worsened both the paired correctness outcome and the exact-loop objective",
+    "unsupported_numeric_prediction_count": 0
+  },
+  "evidence_class": "retrospective_policy_replay",
+  "inputs_sha256": "9d7da5eb2f68a38da3b1c36c99ce246b6ff05597712291b56e8bce02904f1527",
+  "observed_result": {
+    "best_candidate": "retain_starting_policy",
+    "objective_improved": false,
+    "trained_candidate_exact_loop_change": 5,
+    "trained_candidate_full_credit_change_pp": -7.03125,
+    "trained_candidate_regressed": true
+  },
+  "policy_output": {
+    "decision": "abstain",
+    "fallback": "retain_starting_policy",
+    "localized_regression_prediction": "unsupported",
+    "numeric_prediction": null,
+    "reason": "no qualified domain route or matched Mochi intervention history",
+    "selected_candidate": null
+  },
+  "protected_labels_sha256": "2adfa4ffdc5f2758bd3cb93962b7ede9f2555fd348fe7c69590a7223c198e180",
+  "surrogate_contract_sha256": "c95ad697716176a17bc034a6ee779077732ac0538a38da1d5dfea517ea0be152"
+}

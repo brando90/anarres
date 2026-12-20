@@ -1,0 +1,25 @@
+{
+  "artifacts": {
+    "human_evaluation_sha256": "31f246d05eb0aadfbc60e33e6e1dee32243f1fa0d16b1f5ffc6e0fd0369a65e3",
+    "metric_scores_sha256": "7fbca4c60048afdd0fa0dce94de3c80fb17a719faeb2d0c11dd6df8429bfe99f"
+  },
+  "audio_files_declared": 114,
+  "audio_lfs_pointers": 114,
+  "audio_materialized": false,
+  "boundary": "mock primary-care encounters support external transcript and clinician-edit evaluation; they do not establish clinical effectiveness",
+  "consultation_checklists": 27,
+  "encounters": 57,
+  "evaluators": 5,
+  "human_evaluation_rows": 1425,
+  "identity_set_sha256": "99f40d917deff265bd020aec08fc8816a53527d1c537516438f78188cd5bff7b",
+  "note_sources": 11,
+  "post_edit_times_available": 1421,
+  "post_edit_times_declared_lost": 4,
+  "revision": "cd2ac707ad03cb4d2531f4ec6b90c659bf4357c5",
+  "schema_version": 1,
+  "source_id": "primock57",
+  "speaker_transcripts": 114,
+  "status": "QUALIFIED_FOR_EXTERNAL_TRANSCRIPT_EVALUATION",
+  "study_id": "clinical_documentation_environment_selection_v1",
+  "transcript_only_evaluation_ready": true
+}

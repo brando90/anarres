@@ -338,7 +338,7 @@ when its study defines and validates that decision rule.
 | --- | --- | --- |
 | `init` | Connect native files to an installed adapter | Native environment directory |
 | `inspect` | Show the source format and available adapter operations | Environment directory or `anarres.toml` |
-| `qualify` | Check a native source or measured evidence | Environment source, probe run, policy-probe input, or profile input |
+| `qualify` | Check a native source or measured evidence | Environment source, probe run, policy-probe input, profile input, or behavioral-pressure input |
 | `probe` | Measure a qualified source under a pinned starting policy | Environment directory or `anarres.toml` |
 | `measure` | Normalize evidence into a content-addressed record | Probe-run directory, policy-probe input, or profile input |
 | `design` | Compare candidates and audit panel compatibility | Two or more manifests or profiles of one type |
@@ -401,6 +401,7 @@ released, what remains sealed, and which operations are supported.
 | Molecular design | `anarres molecular status --repository .`<br>`anarres molecular acquisition-results --repository .` | Qualified reaction-bank measurements and separate released antibody and protein acquisition panels |
 | Agentic finance | `anarres finance status --repository .`<br>`anarres finance decide <panel.json>` | Released evidence and a calibrated selection or abstention decision |
 | Agentic coding | `anarres coding status --repository .`<br>`anarres coding regressions --repository .`<br>`anarres coding profile --repository . --output <directory>` | Released selection evidence, task-level regression risk, and outcome-free candidate profiles |
+| Cross-domain surrogate | `anarres surrogate status --repository .`<br>`anarres surrogate mochi-replay --repository .` | Released development accuracy, support boundaries, and the retrospective Mochi abstention replay |
 | Vulnerability exploitation | `anarres vulnerability status`<br>`anarres vulnerability qualify-source --help` | Sanitized CyberGym source qualification and the current execution boundary |
 
 Use `anarres <domain> --help` to see every operation for that adapter. Commands
@@ -508,6 +509,21 @@ anarres qualify examples/environment-processing/probe.json --json
 anarres design .anarres/candidates/*.json --json
 ```
 
+### Audit behavioral pressure
+
+`qualify` also accepts a pinned behavioral-pressure input:
+
+```bash
+anarres qualify examples/behavioral-pressure/pressure-input.json
+```
+
+The report compares pooled reinforcement gaps with group-conditioned
+associations, shows detector reference-set performance, and preserves
+unresolved labels and infrastructure failures. It is diagnostic only. A gap
+does not establish that training will increase a trait. See the
+[behavioral-pressure guide](behavioral-pressure.md) for the input contract and
+interpretation boundary.
+
 Structured data is written to standard output. Errors are written to standard
 error. Successful commands exit with status 0. Invalid input, incompatible
 candidate panels, failed validation, and write failures exit nonzero. The CLI
@@ -525,6 +541,10 @@ Cross-domain profiles use:
 
 - [`environment-profile-input.v1`](https://github.com/anarres-organization/anarres/blob/main/schemas/environments/environment-profile-input.v1.schema.json)
 - [`environment-profile.v1`](https://github.com/anarres-organization/anarres/blob/main/schemas/environments/environment-profile.v1.schema.json)
+
+Behavioral-pressure audits use:
+
+- [`behavioral-pressure-input.v1`](https://github.com/anarres-organization/anarres/blob/main/schemas/evaluation/behavioral-pressure-input.v1.schema.json)
 
 Installed adapters describe their compatibility with:
 

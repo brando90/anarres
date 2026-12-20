@@ -81,10 +81,14 @@ def main() -> int:
     source_schema = load(ROOT / "schemas/environments/environment-source.v1.schema.json")
     Draft202012Validator(source_schema, registry=registry).validate(source_manifest)
 
+    pressure_input = load(ROOT / "examples/behavioral-pressure/pressure-input.json")
+    pressure_schema = load(ROOT / "schemas/evaluation/behavioral-pressure-input.v1.schema.json")
+    Draft202012Validator(pressure_schema, registry=registry).validate(pressure_input)
+
     print(
         f"validated {len(schema_paths)} schemas, the environment-processing fixtures, "
         f"{len(profile_inputs)} cross-domain profile fixtures, the source envelope, "
-        "and the adapter descriptor"
+        "the behavioral-pressure fixture, and the adapter descriptor"
     )
     return 0
 

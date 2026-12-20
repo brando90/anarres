@@ -23,6 +23,7 @@ materials-test = [
   "scipy>=1.14",
 ]
 surrogate-test = [
+    "lightgbm>=4.6,<5",
     "scikit-learn>=1.6,<2",
 ]
 
@@ -37,6 +38,8 @@ members = [
   "packages/evaluation",
   "packages/finance",
   "packages/legal",
+  "packages/robotics",
+  "packages/surrogate",
   "packages/vulnerability",
   "experiments/robotics/environment-selection/prospective-cupid-can-v141",
 ]
@@ -48,10 +51,12 @@ anarres-environments = { workspace = true }
 anarres-evaluation = { workspace = true }
 anarres-finance = { workspace = true }
 anarres-legal = { workspace = true }
+anarres-surrogate = { workspace = true }
 anarres-vulnerability = { workspace = true }
 anarres-materials = { workspace = true }
 anarres-molecular = { workspace = true }
 anarres-robotics = { workspace = true }
+anarres-robotics-cupid-can-v141 = { workspace = true }
 anarres-coding = { workspace = true }
 
 [tool.ruff]

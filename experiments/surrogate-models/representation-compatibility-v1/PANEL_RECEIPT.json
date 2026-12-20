@@ -1,0 +1,14 @@
+{
+  "artifact": "anarres_representation_panel_receipt_v1",
+  "dataset_repository": "allenai/paloma",
+  "dataset_revision": "65cd6fc59dba021b21db414fa5e8d7765ffbe5e6",
+  "examples": 3072,
+  "examples_per_source_per_partition": 64,
+  "panel_sha256": "61328e24c408fa1675c81e782b5b481791bf3a33654c0f2fd9c8a4d8f1de1ab5",
+  "raw_text_released": false,
+  "sources": 16,
+  "tokenizer_repository": "marin-community/marin-tokenizer",
+  "tokenizer_revision": "a5ca45f2feb6c959bd87b81689aa7279b5bdcaa2",
+  "tokens_per_example": 256,
+  "total_tokens": 786432
+}

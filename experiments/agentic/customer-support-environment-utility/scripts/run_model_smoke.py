@@ -36,6 +36,7 @@ def build_command(
     provider: str,
     api_key_var: str,
     runs: int,
+    judge_reasoning_effort: str | None = None,
 ) -> list[str]:
     if provider == "gateway":
         command = [
@@ -94,6 +95,8 @@ def build_command(
         )
     if reasoning_level:
         command.extend(["--agent-model-reasoning-level", reasoning_level])
+    if provider == "gateway" and judge_reasoning_effort:
+        command.extend(["--score-reasoning-effort", judge_reasoning_effort])
     return command
 
 
@@ -224,6 +227,15 @@ def main() -> None:
     task_ids = smoke_plan["task_ids"][:1] if arguments.canary else smoke_plan["task_ids"]
     runs = 1 if arguments.canary else smoke_plan["runs_per_task"]
     workers = 1 if arguments.canary else arguments.workers
+    judge_reasoning_effort = (
+        os.environ.get("ANARRES_GATEWAY_JUDGE_REASONING_EFFORT", "").strip() or None
+    )
+    if arguments.agent_provider == "gateway" and judge_reasoning_effort not in {
+        "low",
+        "medium",
+        "high",
+    }:
+        raise ValueError("ANARRES_GATEWAY_JUDGE_REASONING_EFFORT must be low, medium, or high")
     command = build_command(
         task_ids,
         output_dir,
@@ -233,6 +245,7 @@ def main() -> None:
         arguments.agent_provider,
         api_key_var,
         runs,
+        judge_reasoning_effort,
     )
     plan = {
         "status": "TRAIN_SIDE_MODEL_SMOKE_PLANNED",

@@ -1,0 +1,42 @@
+{
+  "artifact": "anarres_snowball_turn_budget_replay_v1",
+  "artifacts": {
+    "inputs": {
+      "path": "SNOWBALL_TURN_BUDGET_INPUTS.jsonl",
+      "rows": 3,
+      "sha256": "ecfc11ff880df995125ce2d36725ffb89ce866dfffda8498b65b7f4ce3923610"
+    },
+    "protected_labels": {
+      "path": "SNOWBALL_TURN_BUDGET_PROTECTED_LABELS.jsonl",
+      "rows": 3,
+      "sha256": "755c230709fb95e52f20bc3dc4534ffb4e4245d72caf20ed9bd9ebb4da0ff16b"
+    }
+  },
+  "boundaries": {
+    "independence": "one row is one trained intervention; target families and metrics remain nested",
+    "leakage": "post-update outcomes are stored separately from candidate configuration and starting-policy measurements",
+    "replication": "There is one trained intervention per candidate and only two optimizer updates.",
+    "scope": "This panel tests short-run rollout-contract utility, not a general context-length optimum or long-run training stability."
+  },
+  "source": {
+    "eval_by_domain_path": "turn-budget-sweep/publication/eval_by_domain.csv",
+    "eval_by_domain_sha256": "48142d3edc4a0978a6510f3d23c3959318c0f3798c609514861a3e82e5f7a005",
+    "path": "SNOWBALL_TURN_BUDGET_SOURCE.json",
+    "release_path": "turn-budget-sweep/RELEASE.md",
+    "release_sha256": "4936a6493c1030cdd35741a2675f3d4cc465a8dc7bde5ddd1b194eb00c44f0a5",
+    "repository": "open-athena/snowball-broad-domain-rlvr-campaign-2026",
+    "revision": "c22eef310b64971e84a759c68cff75ff6136839d",
+    "sha256": "3edafec01f504944b46a54607415fd06c332498d97ecee7f9bb2748ec585f4ac",
+    "training_batches_path": "turn-budget-sweep/publication/training_batches.csv",
+    "training_batches_sha256": "a7f64d40ea7f63f9715b967cae9b379f9fb915561ec5b0a93dd79718cbdff76e"
+  },
+  "status": "retrospective development replay; not a prospective result",
+  "summary": {
+    "metrics_per_target": 4,
+    "observed_target_metric_regressions": 22,
+    "optimizer_updates": 2,
+    "target_families": 16,
+    "target_specific_pairwise_labels": 192,
+    "trained_interventions": 3
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "artifact": "mochi_v5_sft_step_2100_identity_v1",
+  "model_uri": "s3://marin-us-east-08a/marin/users/benfeuer/mochi-long-loop/long-loop-mochi-sft-exp3-v5-bankadam-128/sft/2026.11.24.128/exports/step-2100",
+  "checkpoint_step": 2100,
+  "export_manifest_sha256": "b4b8316a9b74556543e2eb4ed433436e31dd0d9b93c1f888d3ee0cd3b2ee01b1",
+  "config_sha256": "1a05f3dbaddd2c1aa28064dc0d4140d53d80cf5c25a7c8418b0e013c91b1a43e",
+  "tokenizer_uri": "marin-community/marin-tokenizer-tools",
+  "tokenizer_revision": "3f6879acdaf3dae7874b2d48c7d11b9d8c6faf09",
+  "reference_recipe_revision": "fe4695fbcd27e365284dccab649a40d6caa9fb2b",
+  "reference_measurement_runtime_revision": "1d6114d2332272b73d8e27b39331de794888ffb0",
+  "required_runtime_change": "https://github.com/marin-community/marin/pull/12463",
+  "required_trajectory_record_schema_version": 8,
+  "source": "https://github.com/marin-community/marin/blob/1d6114d2332272b73d8e27b39331de794888ffb0/experiments/post_training/long_loop/campaign/mochi131.yaml",
+  "claim_boundary": "These values identify the released campaign initializer and runtime source. They do not show that the model artifact has been copied or evaluated outside Marin."
+}

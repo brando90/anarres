@@ -8,7 +8,11 @@ copyright: Anarres is released under the Apache License 2.0.
 
 exclude_docs: |
   first-run-evaluation.md
+  research/learned-post-training-surrogate-models.md
+  research/marin-mochi-environment-prediction/
+  research/post-training-surrogate-models.md
   standards/writing.md
+  validation/
 
 theme:
   name: material
@@ -44,9 +48,17 @@ theme:
 
 plugins:
   - search
+  - blog:
+      blog_dir: research
+      post_url_format: "{slug}"
+      post_date_format: long
+      post_excerpt: required
+      archive: false
+      categories: false
+      pagination: false
 
 extra_css:
-  - stylesheets/anarres.css?v=20261113-7
+  - stylesheets/anarres.css?v=20261207-15
 
 markdown_extensions:
   - abbr
@@ -74,6 +86,7 @@ extra:
 
 nav:
   - Home: index.md
+  - Research: research/index.md
   - Get started:
       - Overview: getting-started.md
       - CLI guide: cli.md
@@ -82,6 +95,7 @@ nav:
   - Guides:
       - Domain support: domain-support.md
       - Performance: performance.md
+      - Behavioral pressure: behavioral-pressure.md
       - Measurement conventions: conventions/README.md
   - Architecture:
       - Repository: architecture/repository.md
@@ -91,5 +105,3 @@ nav:
   - Research standards:
       - Artifacts: standards/artifacts.md
       - Reproducibility: standards/reproducibility.md
-  - Research proposals:
-      - Automated post-training surrogates: research/post-training-surrogate-models.md

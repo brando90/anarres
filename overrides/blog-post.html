@@ -1,0 +1,42 @@
+{% extends "main.html" %}
+
+{% block container %}
+  <div class="md-content md-content--post" data-md-component="content">
+    <article class="md-content__inner md-typeset anarres-research-article">
+      <header class="anarres-article-header">
+        <h1>{{ page.title }}</h1>
+        {% if page.meta.description %}
+          <p class="anarres-article-deck">{{ page.meta.description }}</p>
+        {% endif %}
+        <div class="anarres-article-meta">
+          {% if page.authors %}
+            {% for author in page.authors %}
+              <span class="md-author md-author--long anarres-article-avatar">
+                <img src="{{ author.avatar | url }}" alt="">
+              </span>
+              <span class="anarres-article-byline">
+                {% if author.url %}
+                  <a href="{{ author.url | url }}">{{ author.name }}</a>
+                {% else %}
+                  {{ author.name }}
+                {% endif %}
+              </span>
+            {% endfor %}
+          {% endif %}
+          <span class="anarres-article-details">
+            <time datetime="{{ page.config.date.created }}">{{ page.config.date.created | date }}</time>
+            {% if page.config.readtime %}
+              <span aria-hidden="true"> · </span>
+              {% if page.config.readtime == 1 %}
+                {{ lang.t("readtime.one") }}
+              {% else %}
+                {{ lang.t("readtime.other") | replace("#", page.config.readtime) }}
+              {% endif %}
+            {% endif %}
+          </span>
+        </div>
+      </header>
+      {% include "partials/content.html" %}
+    </article>
+  </div>
+{% endblock %}
