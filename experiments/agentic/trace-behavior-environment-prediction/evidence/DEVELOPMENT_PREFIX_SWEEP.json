@@ -1,0 +1,389 @@
+{
+  "claim_boundary": "The source, prefix schedule, and feature families were selected after outcomes were public. This sweep qualifies baselines and cannot support a prospective claim.",
+  "evidence_tier": "exploratory_development",
+  "prefixes": {
+    "0.02": {
+      "conditions": {
+        "surface": [
+          "prefix_fraction",
+          "step_count",
+          "command_chars_per_step",
+          "analysis_chars_per_step",
+          "output_chars_per_step",
+          "nonempty_output_rate",
+          "error_output_rate",
+          "outcome_marker_rate"
+        ],
+        "surface_plus_structural_behavior": [
+          "prefix_fraction",
+          "step_count",
+          "command_chars_per_step",
+          "analysis_chars_per_step",
+          "output_chars_per_step",
+          "nonempty_output_rate",
+          "error_output_rate",
+          "outcome_marker_rate",
+          "distinct_action_rate",
+          "immediate_repeat_rate",
+          "two_cycle_rate",
+          "max_action_share",
+          "inspection_rate",
+          "edit_rate",
+          "verification_rate",
+          "verification_after_edit",
+          "error_then_change_rate",
+          "error_then_repeat_rate"
+        ]
+      },
+      "record_count": 1794,
+      "record_digest": "c0f52f4ec9dbcdc3f6a3015521fb9a2d995234623ab2e14931edbd08098f5d2d",
+      "splits": {
+        "model": {
+          "incremental_value": {
+            "brier_reduction": 0.0013098943325919044,
+            "log_loss_reduction": 0.008526094225679737,
+            "roc_auc_increase": 0.019253295303500173
+          },
+          "surface": {
+            "brier": 0.2164262247419944,
+            "log_loss": 0.6395814402614628,
+            "record_count": 1794,
+            "roc_auc": 0.5866512516614976
+          },
+          "surface_plus_structural_behavior": {
+            "brier": 0.2151163304094025,
+            "log_loss": 0.6310553460357831,
+            "record_count": 1794,
+            "roc_auc": 0.6059045469649977
+          }
+        },
+        "scaffold": {
+          "incremental_value": {
+            "brier_reduction": 0.0019119909835937088,
+            "log_loss_reduction": 0.008043632672044443,
+            "roc_auc_increase": 0.013151445502879833
+          },
+          "surface": {
+            "brier": 0.2311880085269248,
+            "log_loss": 0.6782449831106735,
+            "record_count": 1794,
+            "roc_auc": 0.532165208241028
+          },
+          "surface_plus_structural_behavior": {
+            "brier": 0.2292760175433311,
+            "log_loss": 0.670201350438629,
+            "record_count": 1794,
+            "roc_auc": 0.5453166537439078
+          }
+        },
+        "task": {
+          "incremental_value": {
+            "brier_reduction": -0.0003951174376276845,
+            "log_loss_reduction": -0.0010665598323430503,
+            "roc_auc_increase": 0.023499113867966326
+          },
+          "surface": {
+            "brier": 0.22025251208406857,
+            "log_loss": 0.637578880165815,
+            "record_count": 1794,
+            "roc_auc": 0.5458545635799734
+          },
+          "surface_plus_structural_behavior": {
+            "brier": 0.22064762952169625,
+            "log_loss": 0.638645439998158,
+            "record_count": 1794,
+            "roc_auc": 0.5693536774479397
+          }
+        }
+      }
+    },
+    "0.05": {
+      "conditions": {
+        "surface": [
+          "prefix_fraction",
+          "step_count",
+          "command_chars_per_step",
+          "analysis_chars_per_step",
+          "output_chars_per_step",
+          "nonempty_output_rate",
+          "error_output_rate",
+          "outcome_marker_rate"
+        ],
+        "surface_plus_structural_behavior": [
+          "prefix_fraction",
+          "step_count",
+          "command_chars_per_step",
+          "analysis_chars_per_step",
+          "output_chars_per_step",
+          "nonempty_output_rate",
+          "error_output_rate",
+          "outcome_marker_rate",
+          "distinct_action_rate",
+          "immediate_repeat_rate",
+          "two_cycle_rate",
+          "max_action_share",
+          "inspection_rate",
+          "edit_rate",
+          "verification_rate",
+          "verification_after_edit",
+          "error_then_change_rate",
+          "error_then_repeat_rate"
+        ]
+      },
+      "record_count": 1794,
+      "record_digest": "61b323a3e017ad0b5c8709d7cdbe0a49ed6d6c9308744131542c664dff37f9ac",
+      "splits": {
+        "model": {
+          "incremental_value": {
+            "brier_reduction": -0.00046843240109264994,
+            "log_loss_reduction": 0.001131849597026835,
+            "roc_auc_increase": 0.0003489144882586892
+          },
+          "surface": {
+            "brier": 0.21285509501198469,
+            "log_loss": 0.6318809181751299,
+            "record_count": 1794,
+            "roc_auc": 0.6359188081524147
+          },
+          "surface_plus_structural_behavior": {
+            "brier": 0.21332352741307734,
+            "log_loss": 0.6307490685781031,
+            "record_count": 1794,
+            "roc_auc": 0.6362677226406734
+          }
+        },
+        "scaffold": {
+          "incremental_value": {
+            "brier_reduction": 4.2494834355116806e-05,
+            "log_loss_reduction": 0.003065593399040001,
+            "roc_auc_increase": 0.005178334071776702
+          },
+          "surface": {
+            "brier": 0.23154723610336095,
+            "log_loss": 0.7057068844687802,
+            "record_count": 1794,
+            "roc_auc": 0.5760910500664599
+          },
+          "surface_plus_structural_behavior": {
+            "brier": 0.23150474126900583,
+            "log_loss": 0.7026412910697402,
+            "record_count": 1794,
+            "roc_auc": 0.5812693841382366
+          }
+        },
+        "task": {
+          "incremental_value": {
+            "brier_reduction": -0.0016078908631074473,
+            "log_loss_reduction": -0.004199190792108953,
+            "roc_auc_increase": 0.0026860877270713512
+          },
+          "surface": {
+            "brier": 0.21545455152417609,
+            "log_loss": 0.6277327220971031,
+            "record_count": 1794,
+            "roc_auc": 0.6178811752326097
+          },
+          "surface_plus_structural_behavior": {
+            "brier": 0.21706244238728353,
+            "log_loss": 0.631931912889212,
+            "record_count": 1794,
+            "roc_auc": 0.620567262959681
+          }
+        }
+      }
+    },
+    "0.10": {
+      "conditions": {
+        "surface": [
+          "prefix_fraction",
+          "step_count",
+          "command_chars_per_step",
+          "analysis_chars_per_step",
+          "output_chars_per_step",
+          "nonempty_output_rate",
+          "error_output_rate",
+          "outcome_marker_rate"
+        ],
+        "surface_plus_structural_behavior": [
+          "prefix_fraction",
+          "step_count",
+          "command_chars_per_step",
+          "analysis_chars_per_step",
+          "output_chars_per_step",
+          "nonempty_output_rate",
+          "error_output_rate",
+          "outcome_marker_rate",
+          "distinct_action_rate",
+          "immediate_repeat_rate",
+          "two_cycle_rate",
+          "max_action_share",
+          "inspection_rate",
+          "edit_rate",
+          "verification_rate",
+          "verification_after_edit",
+          "error_then_change_rate",
+          "error_then_repeat_rate"
+        ]
+      },
+      "record_count": 1794,
+      "record_digest": "dc1b57d1509428513b8787022e5761e9ce5a39332cf22d0495d5e528f2ee5dd4",
+      "splits": {
+        "model": {
+          "incremental_value": {
+            "brier_reduction": -0.0017670861851601105,
+            "log_loss_reduction": -0.0012640095230914694,
+            "roc_auc_increase": -0.004139898094816186
+          },
+          "surface": {
+            "brier": 0.21073493235417093,
+            "log_loss": 0.6219213948755979,
+            "record_count": 1794,
+            "roc_auc": 0.6546854231280461
+          },
+          "surface_plus_structural_behavior": {
+            "brier": 0.21250201853933104,
+            "log_loss": 0.6231854043986894,
+            "record_count": 1794,
+            "roc_auc": 0.6505455250332299
+          }
+        },
+        "scaffold": {
+          "incremental_value": {
+            "brier_reduction": -0.003922435140934655,
+            "log_loss_reduction": -0.011819069609082744,
+            "roc_auc_increase": -0.005708628710677899
+          },
+          "surface": {
+            "brier": 0.23234975523363094,
+            "log_loss": 0.7297715657457161,
+            "record_count": 1794,
+            "roc_auc": 0.5801644882587506
+          },
+          "surface_plus_structural_behavior": {
+            "brier": 0.2362721903745656,
+            "log_loss": 0.7415906353547989,
+            "record_count": 1794,
+            "roc_auc": 0.5744558595480727
+          }
+        },
+        "task": {
+          "incremental_value": {
+            "brier_reduction": -0.0039071573607990795,
+            "log_loss_reduction": -0.0064689283876169235,
+            "roc_auc_increase": -0.008566404519273263
+          },
+          "surface": {
+            "brier": 0.21536144701797313,
+            "log_loss": 0.6279556339974289,
+            "record_count": 1794,
+            "roc_auc": 0.6290159780682321
+          },
+          "surface_plus_structural_behavior": {
+            "brier": 0.21926860437877221,
+            "log_loss": 0.6344245623850459,
+            "record_count": 1794,
+            "roc_auc": 0.6204495735489588
+          }
+        }
+      }
+    },
+    "0.25": {
+      "conditions": {
+        "surface": [
+          "prefix_fraction",
+          "step_count",
+          "command_chars_per_step",
+          "analysis_chars_per_step",
+          "output_chars_per_step",
+          "nonempty_output_rate",
+          "error_output_rate",
+          "outcome_marker_rate"
+        ],
+        "surface_plus_structural_behavior": [
+          "prefix_fraction",
+          "step_count",
+          "command_chars_per_step",
+          "analysis_chars_per_step",
+          "output_chars_per_step",
+          "nonempty_output_rate",
+          "error_output_rate",
+          "outcome_marker_rate",
+          "distinct_action_rate",
+          "immediate_repeat_rate",
+          "two_cycle_rate",
+          "max_action_share",
+          "inspection_rate",
+          "edit_rate",
+          "verification_rate",
+          "verification_after_edit",
+          "error_then_change_rate",
+          "error_then_repeat_rate"
+        ]
+      },
+      "record_count": 1794,
+      "record_digest": "49533a9c86d0fbadf299a8002eaca733bb32f476ee288f6c4b46ac7fc0e77cfc",
+      "splits": {
+        "model": {
+          "incremental_value": {
+            "brier_reduction": -8.74402943568664e-05,
+            "log_loss_reduction": 0.0007812433884036851,
+            "roc_auc_increase": 0.003131922906513096
+          },
+          "surface": {
+            "brier": 0.21124977358744954,
+            "log_loss": 0.6237727560922675,
+            "record_count": 1794,
+            "roc_auc": 0.6575805826318121
+          },
+          "surface_plus_structural_behavior": {
+            "brier": 0.2113372138818064,
+            "log_loss": 0.6229915127038638,
+            "record_count": 1794,
+            "roc_auc": 0.6607125055383252
+          }
+        },
+        "scaffold": {
+          "incremental_value": {
+            "brier_reduction": -0.000743900423352456,
+            "log_loss_reduction": 0.00508603712744593,
+            "roc_auc_increase": 0.006795525033229999
+          },
+          "surface": {
+            "brier": 0.23697576651144447,
+            "log_loss": 0.7877314414151289,
+            "record_count": 1794,
+            "roc_auc": 0.5763125830748782
+          },
+          "surface_plus_structural_behavior": {
+            "brier": 0.23771966693479693,
+            "log_loss": 0.7826454042876829,
+            "record_count": 1794,
+            "roc_auc": 0.5831081081081082
+          }
+        },
+        "task": {
+          "incremental_value": {
+            "brier_reduction": -0.002835323072196999,
+            "log_loss_reduction": -0.00511299406105703,
+            "roc_auc_increase": -0.0028425454142666506
+          },
+          "surface": {
+            "brier": 0.21338948920850542,
+            "log_loss": 0.6229024472934886,
+            "record_count": 1794,
+            "roc_auc": 0.6413975963668587
+          },
+          "surface_plus_structural_behavior": {
+            "brier": 0.21622481228070242,
+            "log_loss": 0.6280154413545457,
+            "record_count": 1794,
+            "roc_auc": 0.638555050952592
+          }
+        }
+      }
+    }
+  },
+  "schema_version": 1,
+  "source_revision": "d80f527918762bdb2dc0c6746964d908198ee10b",
+  "study_id": "agent_trace_behavior_environment_prediction_v1"
+}

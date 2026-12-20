@@ -1,0 +1,61 @@
+{
+  "candidates": [
+    {
+      "family": "joint_N_D",
+      "folds": [
+        {
+          "held_out_fit_scale": "1p7",
+          "rmse_pp": 7.13652293576665
+        },
+        {
+          "held_out_fit_scale": "4b",
+          "rmse_pp": 3.3654813871338605
+        },
+        {
+          "held_out_fit_scale": "8b",
+          "rmse_pp": 4.341474055683773
+        }
+      ],
+      "mean_loso_rmse_pp": 4.947826126194761
+    },
+    {
+      "family": "nested_joint_fast_N",
+      "folds": [
+        {
+          "held_out_fit_scale": "1p7",
+          "rmse_pp": 9.393702411259383
+        },
+        {
+          "held_out_fit_scale": "4b",
+          "rmse_pp": 2.616994860797084
+        },
+        {
+          "held_out_fit_scale": "8b",
+          "rmse_pp": 3.1324666036492865
+        }
+      ],
+      "mean_loso_rmse_pp": 5.047721291901918
+    },
+    {
+      "family": "one_term_N",
+      "folds": [
+        {
+          "held_out_fit_scale": "1p7",
+          "rmse_pp": 20.771254748983477
+        },
+        {
+          "held_out_fit_scale": "4b",
+          "rmse_pp": 7.996871590115805
+        },
+        {
+          "held_out_fit_scale": "8b",
+          "rmse_pp": 14.4214060153636
+        }
+      ],
+      "mean_loso_rmse_pp": 14.396510784820961
+    }
+  ],
+  "held_out_14b_used": false,
+  "selected_family": "joint_N_D",
+  "selection_metric": "mean leave-one-fit-scale-out utility RMSE on 1.7B, 4B, and 8B"
+}

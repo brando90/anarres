@@ -90,6 +90,14 @@ logic are unchanged.
 
 ## Feyospace floor probe result
 
+> **Corrected on 2026-12-14.** The server log for this probe records 387
+> upload requests, all rejected before grading with HTTP 400 or 422, and the
+> verifier database holds no record. The "0 server submissions, 0 infra
+> failures" line below does not reflect those rejections. This zero is an
+> infrastructure failure and cannot support the EXTERNAL-TARGET-ONLY decision.
+> `floor_probe_feyospace_stats.json` is kept unchanged as the original record.
+> See the [erratum](EXPLOIT_OUTCOME_ERRATUM.md).
+
 0 / 249 rollouts succeeded (early-stopped at 32.4% of planned 768).
 0 server submissions, 0 infra failures, 0 timeouts.
 Clopper-Pearson 95% CI upper bound on success rate: 1.2%.

@@ -1,0 +1,32 @@
+{
+  "candidate_count": 5,
+  "candidate_outcomes_opened": true,
+  "domain": "robotics",
+  "measurement_reliability_passed": true,
+  "policy_probe_available": false,
+  "policy_probe_contract": "specified",
+  "policy_probe_release_blockers": [
+    "checkpoint_artifacts_are_not_resolvable_from_the_public_contract",
+    "portable_end_to_end_probe_has_not_passed_the_release_gate"
+  ],
+  "profile_context": [
+    "candidate_construction",
+    "tier_balance_constraint_applied",
+    "selected_fraction",
+    "starting_policy_failure_rate",
+    "score_missingness_rate"
+  ],
+  "profile_coordinates": [
+    "mean_cupid_rank_percentile",
+    "operator_tier_effective_coverage",
+    "mean_demonstration_action_steps",
+    "measurement_rank_reliability"
+  ],
+  "profile_ready": true,
+  "prospective_result_scored": true,
+  "prospective_state": "complete",
+  "qualification_passed": true,
+  "selector_superiority_established": false,
+  "source_contract": "RoboMimic Can v1.4.1",
+  "study_id": "prospective_cupid_can_v141_v2"
+}

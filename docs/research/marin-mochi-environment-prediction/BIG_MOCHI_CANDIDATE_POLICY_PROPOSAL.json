@@ -1,0 +1,136 @@
+{
+  "artifact": "anarres_big_mochi_candidate_policy_proposal_v1",
+  "status": "coordination_proposal_not_frozen",
+  "decision": "allocate one fixed Big Mochi RL budget across one qualified task pool",
+  "qualified_pool": {
+    "baseline": "snowball-100k@2026.11.25.1",
+    "target": "the validated 100k-plus task release produced from the Big Mochi candidate pool",
+    "requirement": "all candidates are constructed from the same qualified task pool and source revisions"
+  },
+  "fixed_across_candidates": [
+    "starting checkpoint",
+    "eligible task pool",
+    "rollout runtime",
+    "verifiers",
+    "optimizer and learning-rate schedule",
+    "generated-token and accelerator budget",
+    "stopping rules",
+    "training seeds",
+    "checkpoint-selection rule",
+    "evaluation task identities and scoring"
+  ],
+  "candidates": [
+    {
+      "candidate_id": "marin_baseline",
+      "name": "Marin baseline",
+      "construction_rule": "project the accepted Big Mochi source and family weights onto the qualified task pool",
+      "purpose": "represent the mixture Marin would run without the Anarres selection experiment"
+    },
+    {
+      "candidate_id": "breadth_balanced",
+      "name": "Breadth balanced",
+      "construction_rule": "apply predeclared family quotas and source caps to the qualified task pool",
+      "purpose": "preserve task-family breadth when source sizes differ"
+    },
+    {
+      "candidate_id": "difficulty_balanced",
+      "name": "Difficulty balanced",
+      "construction_rule": "allocate tasks across starting-checkpoint solve-rate bands and retain a fixed quota for tasks with insufficient evidence",
+      "purpose": "test whether the starting checkpoint benefits from a controlled difficulty distribution"
+    },
+    {
+      "candidate_id": "signal_coverage",
+      "name": "Signal and coverage",
+      "construction_rule": "combine model-relative learning signal with task-family coverage under the same source caps",
+      "purpose": "test the Anarres environment-selection rule"
+    }
+  ],
+  "measurement_plan": {
+    "canary_attempts": 64,
+    "development_attempts": 6912,
+    "development_checkpoint": "Mochi V5 SFT step 2100",
+    "development_role": "fit and validate the Mochi probe model on seven completed mixtures under one campaign contract",
+    "candidate_attempts": 2048,
+    "candidate_checkpoint": "the final Big Mochi starting checkpoint",
+    "candidate_role": "measure every prospective mixture directly on the model that will be trained",
+    "optimizer_updates": 0,
+    "attempts_per_candidate": 512
+  },
+  "predictor": {
+    "name": "Mochi probe model",
+    "model_class": "compact structured predictor",
+    "inputs": [
+      "starting-policy success rate",
+      "admitted advantage mass per million generated tokens",
+      "effective prompt-group coverage",
+      "generated tokens per scientifically valid attempt",
+      "verifier and infrastructure validity",
+      "target and protected-capability coverage"
+    ],
+    "evaluation": "complete-mixture holdouts over the seven V5 development mixtures",
+    "baselines": [
+      "campaign base rate",
+      "source overlap",
+      "retain the incumbent"
+    ],
+    "advancement_gate": [
+      "pairwise ordering accuracy above 50 percent",
+      "absolute error below the campaign base-rate baseline",
+      "allocation regret below retaining the incumbent",
+      "calibrated abstention when support or measurement validity is insufficient",
+      "source-to-mixture composition transfer passes or direct mixture measurements are used",
+      "the Big Mochi candidate measurement vector remains within V5 development support"
+    ],
+    "expected_boundary": "abstention is a likely outcome because the development panel contains seven mixtures and uses an older checkpoint"
+  },
+  "forecast": [
+    "candidate ordering",
+    "expected target-level changes",
+    "regression risks",
+    "looping risks",
+    "uncertainty and abstention",
+    "measurement, training, and evaluation cost"
+  ],
+  "minimum_test": {
+    "runs": "if the predictor passes its gate, run matched short pilots for the Marin baseline and the selected mixture. Add an independent baseline seed if no comparable seed-variance estimate exists",
+    "claims": [
+      "target-level forecast error",
+      "prediction-interval coverage",
+      "target-level regression calls",
+      "loop-rate forecast error"
+    ],
+    "excluded_claims": [
+      "full candidate ordering",
+      "allocation regret across the four candidates"
+    ]
+  },
+  "preferred_test": {
+    "runs": "run matched short pilots for all four candidates",
+    "additional_claims": [
+      "full candidate ordering",
+      "allocation regret including the option not to train"
+    ]
+  },
+  "seed_variance": {
+    "requirement": "bind a variance estimate from earlier pilots with the same training and evaluation contract before interpreting candidate differences",
+    "fallback": "run an independent repeat of the Marin baseline and freeze the resulting noise floor"
+  },
+  "abstention_output": [
+    "starting-checkpoint solve-rate bands",
+    "loop rates",
+    "per-source generated-token cost",
+    "verifier and infrastructure failure rates"
+  ],
+  "launch_policy": "Marin sets the launch cutoff. If the forecast and content digest are not frozen before that cutoff, Marin proceeds on schedule and Anarres records an abstention for that round.",
+  "required_before_freeze": [
+    "publish the qualified task-pool manifest and content digest",
+    "freeze each candidate's task identities and sampling probabilities",
+    "qualify the starting checkpoint and common generation runtime",
+    "freeze the pilot training contract, seeds, targets, and regression margins",
+    "pass the 64-attempt canary",
+    "validate the Mochi probe model under complete-mixture holdouts",
+    "bind a seed-variance estimate or schedule an independent baseline repeat",
+    "pass the checkpoint-support gate or abstain"
+  ],
+  "execution_authorized": false
+}

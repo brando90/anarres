@@ -20,23 +20,37 @@ PACKAGES = (
     "packages/environments",
     "packages/finance",
     "packages/legal",
+    "packages/robotics",
+    "packages/surrogate",
     "packages/vulnerability",
     "data/formal-verification/vero",
+    "experiments/agentic/coding-environment-selection",
     "experiments/robotics/environment-selection/prospective-cupid-can-v141",
     "experiments/ai-for-science/molecular-design/reaction-environment-selection",
     "experiments/ai-for-science/materials-science/mlip-phonon-environment-selection/adapter",
 )
 ADAPTERS = (
+    "coding",
     "finance",
     "formal",
     "legal",
     "materials",
     "molecular",
     "robotics",
+    "surrogate",
     "vulnerability",
 )
-PROFILE_ADAPTERS = ("finance", "formal", "legal", "materials", "molecular", "robotics")
+PROFILE_ADAPTERS = (
+    "coding",
+    "finance",
+    "formal",
+    "legal",
+    "materials",
+    "molecular",
+    "robotics",
+)
 ADAPTER_PACKAGES = {
+    "coding": "experiments/agentic/coding-environment-selection",
     "finance": "packages/finance",
     "formal": "data/formal-verification/vero",
     "legal": "packages/legal",
@@ -45,7 +59,11 @@ ADAPTER_PACKAGES = {
         "experiments/ai-for-science/materials-science/mlip-phonon-environment-selection/adapter"
     ),
     "molecular": "experiments/ai-for-science/molecular-design/reaction-environment-selection",
-    "robotics": "experiments/robotics/environment-selection/prospective-cupid-can-v141",
+    "robotics": "packages/robotics",
+    "surrogate": "packages/surrogate",
+}
+ADAPTER_PLUGINS = {
+    "robotics": ("experiments/robotics/environment-selection/prospective-cupid-can-v141",),
 }
 
 
@@ -180,6 +198,8 @@ def main() -> int:
             str(native_source),
             "--adapter",
             "robotics",
+            "--native-format",
+            "robomimic-can-v141-hdf5",
             "--revision",
             f"sha256:{native_digest}",
             "--license",
@@ -467,6 +487,11 @@ def main() -> int:
                 "tool",
                 "install",
                 str(ROOT / package),
+                *(
+                    argument
+                    for plugin in ADAPTER_PLUGINS.get(adapter, ())
+                    for argument in ("--with", str(ROOT / plugin))
+                ),
                 cwd=ROOT,
                 env=source_environment,
             )

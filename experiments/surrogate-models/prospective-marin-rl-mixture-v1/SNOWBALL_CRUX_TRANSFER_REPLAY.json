@@ -1,0 +1,37 @@
+{
+  "artifact": "anarres_snowball_crux_transfer_replay_v1",
+  "artifacts": {
+    "inputs": {
+      "path": "SNOWBALL_CRUX_TRANSFER_INPUTS.jsonl",
+      "rows": 3,
+      "sha256": "f5a2eb6592f917014a1116fc18fe3b52e1ee93488bd83799e1b529c0f3898fbc"
+    },
+    "protected_labels": {
+      "path": "SNOWBALL_CRUX_TRANSFER_PROTECTED_LABELS.jsonl",
+      "rows": 3,
+      "sha256": "c25dba32291665bffaf7b6bda182b67e8a6d6585f874a856b46e8e5fd55ab0e4"
+    }
+  },
+  "boundaries": {
+    "generalization": "CruxEval prompts were used to construct training examples, so these scores measure transfer on seen prompts.",
+    "independence": "one row is one trained intervention; targets and evaluator passes remain nested",
+    "leakage": "selected updates, actual cost, and outcomes are stored only in protected labels",
+    "replication": "One training run exists per candidate; evaluator passes are nested observations.",
+    "scope": "the replay compares learning operators and data-selection rules, not fixed RL mixtures"
+  },
+  "source": {
+    "body_sha256": "6186237b07694c4106f62d75f2f3fd01f8cc5dd3a70a9849e2c41e9e4f41c7b5",
+    "hash_rule": "SHA-256 of the exact UTF-8 GitHub issue body without an added newline",
+    "path": "SNOWBALL_CRUX_TRANSFER_SOURCE.json",
+    "sha256": "92f0fe5a4430f5c5c61614e0d33c88ea6622f88b3f76cb31c35dbf491f9fdaed",
+    "updated_at": "2026-11-08T17:37:36Z",
+    "url": "https://github.com/marin-community/marin/issues/9920"
+  },
+  "status": "retrospective development replay; not a prospective result",
+  "summary": {
+    "nested_capability_targets": 4,
+    "observed_target_regressions_against_initializer": 0,
+    "target_specific_pairwise_labels": 12,
+    "trained_interventions": 3
+  }
+}

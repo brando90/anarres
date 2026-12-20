@@ -1,0 +1,90 @@
+{
+  "artifact": "anarres_marin_trace_modality_audit_v1",
+  "audited_on": "2026-11-28",
+  "status": "starting_policy_trace_modality_available_for_development",
+  "source": {
+    "repository": "https://huggingface.co/datasets/open-athena/Complex-Closure-RLVR-Snowball-67B-A2B-Artifacts",
+    "revision": "d62ce3939fa900b2dad9344428bb7ac16917127a",
+    "release_manifest": "release-manifest.json",
+    "example_starting_policy_trace": {
+      "path": "artifacts/data/smoke13-step0-evals/structure-closure.jsonl",
+      "bytes": 201022339,
+      "sha256": "733671afac1b552e1355124687aa0b4f9f91cb230165ef3cfa7384690d9f4222"
+    },
+    "example_independent_starting_policy_trace": {
+      "path": "artifacts/data/trial18-step0-evals/structure-closure.jsonl",
+      "bytes": 200612680,
+      "sha256": "2c81f7587a29f1c88459f8490e09ca808f3df3862d8351b5630d62643170761a"
+    }
+  },
+  "observed_row_fields": [
+    "uid",
+    "data_source",
+    "env_class",
+    "input_prompt",
+    "output_response",
+    "prompt_token_ids",
+    "response_token_ids",
+    "score",
+    "verification",
+    "env_metrics",
+    "stop_reason",
+    "server_error",
+    "exception_type",
+    "error_treatment"
+  ],
+  "eligibility": [
+    {
+      "evidence": "step-zero or initializer traces generated before an optimizer update",
+      "same_intervention_input": true,
+      "later_intervention_history": true,
+      "reason": "the trace exists at the prediction cutoff"
+    },
+    {
+      "evidence": "post-update evaluation traces",
+      "same_intervention_input": false,
+      "later_intervention_history": true,
+      "reason": "they reveal the outcome of the intervention being predicted"
+    },
+    {
+      "evidence": "online training trajectories from the candidate run",
+      "same_intervention_input": false,
+      "later_intervention_history": true,
+      "reason": "they are created during training and would leak same-run learning behavior"
+    },
+    {
+      "evidence": "evaluation prompts or traces reused as training data",
+      "same_intervention_input": false,
+      "later_intervention_history": false,
+      "reason": "the benchmark must remain held out"
+    }
+  ],
+  "first_representation": {
+    "type": "deterministic trace-derived features",
+    "features": [
+      "response-token distribution",
+      "termination and timeout state",
+      "verifier-validity and infrastructure-validity rates",
+      "failure family and repair boundary",
+      "repetition or looping indicators",
+      "content-preservation and premature-closure indicators",
+      "source and target affinity"
+    ],
+    "raw_trace_model_required": false,
+    "visual_model_required": false
+  },
+  "matched_ablation": {
+    "baseline": "structured prediction-time measurements",
+    "candidate": "the same records plus trace-derived features",
+    "split": "complete intervention or study holdout",
+    "must_report": [
+      "pairwise ordering",
+      "allocation regret",
+      "target-level regression metrics",
+      "abstention coverage and selective regret",
+      "feature extraction and inference cost"
+    ],
+    "advance_only_if_incremental_value_is_positive": true
+  },
+  "conclusion": "The next bottleneck is a qualified prediction-time trace representation, not a larger multimodal backbone. A stronger model becomes a valid experiment only after the input modality and leakage boundary are fixed."
+}

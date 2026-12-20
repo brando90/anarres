@@ -1,0 +1,375 @@
+{
+  "artifact": "anarres_snowball_staged_sft_scale_transfer_v1",
+  "boundaries": {
+    "evaluation": "The pinned score table contains the final matched reruns. Some endpoints remain sensitive to answer extraction, generation limits, and small benchmark samples.",
+    "evidence": "The 2T and 5.7T score tables support a retrospective direction-transfer audit. The 2T base weights are not publicly released, and this comparison is not a prospective scale test.",
+    "interpretation": "direction agreement measures whether a smaller-scale sign is informative at the larger scale; it does not predict effect magnitude",
+    "unit": "one transition is one intervention; target metrics remain nested"
+  },
+  "comparison": {
+    "development_scale": "Snowball 2T cooldown",
+    "overall_direction_accuracy": 0.7254901960784313,
+    "overall_direction_matches": 37,
+    "overall_target_changes": 51,
+    "transfer_scale": "Snowball 5.7T cooldown",
+    "transitions": [
+      {
+        "direction_accuracy": 0.7647058823529411,
+        "direction_disagreements": [
+          "hellaswag",
+          "olympiadbench",
+          "openbookqa",
+          "piqa"
+        ],
+        "direction_matches": 13,
+        "target_changes": [
+          {
+            "delta_2t": 6.33,
+            "delta_5p7t": 5.67,
+            "direction_agrees": true,
+            "target": "aime24"
+          },
+          {
+            "delta_2t": 2.14,
+            "delta_5p7t": 2.04,
+            "direction_agrees": true,
+            "target": "arc_challenge"
+          },
+          {
+            "delta_2t": 1.22,
+            "delta_5p7t": 1.73,
+            "direction_agrees": true,
+            "target": "arc_easy"
+          },
+          {
+            "delta_2t": 2.14,
+            "delta_5p7t": 0.24,
+            "direction_agrees": true,
+            "target": "boolq"
+          },
+          {
+            "delta_2t": 52.17,
+            "delta_5p7t": 66.58,
+            "direction_agrees": true,
+            "target": "drop"
+          },
+          {
+            "delta_2t": 20.47,
+            "delta_5p7t": 17.28,
+            "direction_agrees": true,
+            "target": "gsm8k_0shot"
+          },
+          {
+            "delta_2t": 0.21,
+            "delta_5p7t": -0.05,
+            "direction_agrees": false,
+            "target": "hellaswag"
+          },
+          {
+            "delta_2t": -1.24,
+            "delta_5p7t": -1.03,
+            "direction_agrees": true,
+            "target": "lambada"
+          },
+          {
+            "delta_2t": 32.0,
+            "delta_5p7t": 19.2,
+            "direction_agrees": true,
+            "target": "math500"
+          },
+          {
+            "delta_2t": 0.62,
+            "delta_5p7t": 1.15,
+            "direction_agrees": true,
+            "target": "mmlu"
+          },
+          {
+            "delta_2t": -9.09,
+            "delta_5p7t": -11.42,
+            "direction_agrees": true,
+            "target": "nq_open"
+          },
+          {
+            "delta_2t": -2.67,
+            "delta_5p7t": 10.0,
+            "direction_agrees": false,
+            "target": "olympiadbench"
+          },
+          {
+            "delta_2t": -1.8,
+            "delta_5p7t": 1.0,
+            "direction_agrees": false,
+            "target": "openbookqa"
+          },
+          {
+            "delta_2t": -0.27,
+            "delta_5p7t": 0.11,
+            "direction_agrees": false,
+            "target": "piqa"
+          },
+          {
+            "delta_2t": -5.55,
+            "delta_5p7t": -8.38,
+            "direction_agrees": true,
+            "target": "triviaqa"
+          },
+          {
+            "delta_2t": 7.17,
+            "delta_5p7t": 5.11,
+            "direction_agrees": true,
+            "target": "truthfulqa"
+          },
+          {
+            "delta_2t": 0.23,
+            "delta_5p7t": 0.32,
+            "direction_agrees": true,
+            "target": "winogrande"
+          }
+        ],
+        "targets": 17,
+        "transition_id": "chat_from_base"
+      },
+      {
+        "direction_accuracy": 0.8235294117647058,
+        "direction_disagreements": [
+          "boolq",
+          "gsm8k_0shot",
+          "olympiadbench"
+        ],
+        "direction_matches": 14,
+        "target_changes": [
+          {
+            "delta_2t": 5.34,
+            "delta_5p7t": 9.0,
+            "direction_agrees": true,
+            "target": "aime24"
+          },
+          {
+            "delta_2t": -1.45,
+            "delta_5p7t": -1.7,
+            "direction_agrees": true,
+            "target": "arc_challenge"
+          },
+          {
+            "delta_2t": -0.8,
+            "delta_5p7t": -3.62,
+            "direction_agrees": true,
+            "target": "arc_easy"
+          },
+          {
+            "delta_2t": -1.07,
+            "delta_5p7t": 0.15,
+            "direction_agrees": false,
+            "target": "boolq"
+          },
+          {
+            "delta_2t": -39.77,
+            "delta_5p7t": -31.87,
+            "direction_agrees": true,
+            "target": "drop"
+          },
+          {
+            "delta_2t": -13.42,
+            "delta_5p7t": 6.6,
+            "direction_agrees": false,
+            "target": "gsm8k_0shot"
+          },
+          {
+            "delta_2t": 0.04,
+            "delta_5p7t": 0.23,
+            "direction_agrees": true,
+            "target": "hellaswag"
+          },
+          {
+            "delta_2t": -1.44,
+            "delta_5p7t": -3.0,
+            "direction_agrees": true,
+            "target": "lambada"
+          },
+          {
+            "delta_2t": -5.4,
+            "delta_5p7t": -5.6,
+            "direction_agrees": true,
+            "target": "math500"
+          },
+          {
+            "delta_2t": -1.35,
+            "delta_5p7t": -2.67,
+            "direction_agrees": true,
+            "target": "mmlu"
+          },
+          {
+            "delta_2t": -20.47,
+            "delta_5p7t": -21.63,
+            "direction_agrees": true,
+            "target": "nq_open"
+          },
+          {
+            "delta_2t": 2.67,
+            "delta_5p7t": -6.66,
+            "direction_agrees": false,
+            "target": "olympiadbench"
+          },
+          {
+            "delta_2t": 1.0,
+            "delta_5p7t": 0.2,
+            "direction_agrees": true,
+            "target": "openbookqa"
+          },
+          {
+            "delta_2t": -0.28,
+            "delta_5p7t": -0.17,
+            "direction_agrees": true,
+            "target": "piqa"
+          },
+          {
+            "delta_2t": -66.46,
+            "delta_5p7t": -67.19,
+            "direction_agrees": true,
+            "target": "triviaqa"
+          },
+          {
+            "delta_2t": -0.57,
+            "delta_5p7t": -0.24,
+            "direction_agrees": true,
+            "target": "truthfulqa"
+          },
+          {
+            "delta_2t": -1.89,
+            "delta_5p7t": -4.82,
+            "direction_agrees": true,
+            "target": "winogrande"
+          }
+        ],
+        "targets": 17,
+        "transition_id": "thinking_from_chat"
+      },
+      {
+        "direction_accuracy": 0.5882352941176471,
+        "direction_disagreements": [
+          "arc_easy",
+          "drop",
+          "gsm8k_0shot",
+          "lambada",
+          "openbookqa",
+          "piqa",
+          "winogrande"
+        ],
+        "direction_matches": 10,
+        "target_changes": [
+          {
+            "delta_2t": 1.33,
+            "delta_5p7t": 14.0,
+            "direction_agrees": true,
+            "target": "aime24"
+          },
+          {
+            "delta_2t": -0.6,
+            "delta_5p7t": -0.17,
+            "direction_agrees": true,
+            "target": "arc_challenge"
+          },
+          {
+            "delta_2t": -0.37,
+            "delta_5p7t": 1.18,
+            "direction_agrees": false,
+            "target": "arc_easy"
+          },
+          {
+            "delta_2t": 0.21,
+            "delta_5p7t": 0.65,
+            "direction_agrees": true,
+            "target": "boolq"
+          },
+          {
+            "delta_2t": -9.84,
+            "delta_5p7t": 6.51,
+            "direction_agrees": false,
+            "target": "drop"
+          },
+          {
+            "delta_2t": 19.71,
+            "delta_5p7t": -3.26,
+            "direction_agrees": false,
+            "target": "gsm8k_0shot"
+          },
+          {
+            "delta_2t": -0.17,
+            "delta_5p7t": -0.08,
+            "direction_agrees": true,
+            "target": "hellaswag"
+          },
+          {
+            "delta_2t": -0.04,
+            "delta_5p7t": 1.72,
+            "direction_agrees": false,
+            "target": "lambada"
+          },
+          {
+            "delta_2t": 7.8,
+            "delta_5p7t": 8.2,
+            "direction_agrees": true,
+            "target": "math500"
+          },
+          {
+            "delta_2t": 1.86,
+            "delta_5p7t": 1.88,
+            "direction_agrees": true,
+            "target": "mmlu"
+          },
+          {
+            "delta_2t": 1.05,
+            "delta_5p7t": 1.16,
+            "direction_agrees": true,
+            "target": "nq_open"
+          },
+          {
+            "delta_2t": -5.34,
+            "delta_5p7t": -4.67,
+            "direction_agrees": true,
+            "target": "olympiadbench"
+          },
+          {
+            "delta_2t": 0.6,
+            "delta_5p7t": -1.0,
+            "direction_agrees": false,
+            "target": "openbookqa"
+          },
+          {
+            "delta_2t": -0.38,
+            "delta_5p7t": 0.28,
+            "direction_agrees": false,
+            "target": "piqa"
+          },
+          {
+            "delta_2t": 15.91,
+            "delta_5p7t": 12.51,
+            "direction_agrees": true,
+            "target": "triviaqa"
+          },
+          {
+            "delta_2t": 1.68,
+            "delta_5p7t": 1.42,
+            "direction_agrees": true,
+            "target": "truthfulqa"
+          },
+          {
+            "delta_2t": -2.13,
+            "delta_5p7t": 2.05,
+            "direction_agrees": false,
+            "target": "winogrande"
+          }
+        ],
+        "targets": 17,
+        "transition_id": "nemotron_terminal_from_thinking"
+      }
+    ]
+  },
+  "source": {
+    "issue_url": "https://github.com/marin-community/marin/issues/8225",
+    "path": "SNOWBALL_STAGED_SFT_SOURCE.json",
+    "score_file_sha256": "7183bbf247313023ccd43d12b4e643252021f1fc19328d4075ff4d70064a2ca2",
+    "score_gist_revision": "8154d08b9f96230a8c667147f2b2329a37206d44"
+  },
+  "status": "retrospective scale-transfer audit; not a prospective result"
+}

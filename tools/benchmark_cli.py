@@ -17,6 +17,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "examples" / "environment-processing" / "probe.json"
+PRESSURE_FIXTURE = ROOT / "examples" / "behavioral-pressure" / "pressure-input.json"
 ADAPTERS = (
     "finance",
     "formal",
@@ -24,6 +25,7 @@ ADAPTERS = (
     "materials",
     "molecular",
     "robotics",
+    "surrogate",
     "vulnerability",
 )
 PROFILE_ADAPTERS = ("finance", "formal", "legal", "materials", "molecular", "robotics")
@@ -108,6 +110,12 @@ def main() -> int:
     scenarios: dict[str, list[str]] = {
         "native.version": [str(binary), "--version"],
         "native.qualify": [str(binary), "qualify", str(FIXTURE), "--json"],
+        "native.qualify_behavioral_pressure": [
+            str(binary),
+            "qualify",
+            str(PRESSURE_FIXTURE),
+            "--json",
+        ],
         "adapter.list": [str(binary), "adapter", "list", "--json"],
         "adapter.doctor.materials": [
             str(binary),

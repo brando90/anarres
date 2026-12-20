@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "failure_as_a_process_cli_trajectories",
+      "name": "Failure as a Process replication package",
+      "url": "https://github.com/xz-Sean/cli_trajectory_analysis",
+      "revision": "d80f527918762bdb2dc0c6746964d908198ee10b",
+      "license": "MIT for code; CC BY 4.0 for data, results, figures, documentation, validation outputs, and released raw trajectories",
+      "role": "first public development source",
+      "artifacts": [
+        {
+          "path": "raw_trajectories/merged_trajectories_miniswe.tar.gz",
+          "sha256": "d28fb843e30ccd0d1217452f0f0d5910d36447a436bfa0c65550647833bbfc33"
+        },
+        {
+          "path": "raw_trajectories/merged_trajectories_openhands.tar.gz",
+          "sha256": "56eaaab1eea94ef4b0cfbddd763045db0a3ae26d1ff466fd06d69d8c2a2c67dc"
+        },
+        {
+          "path": "raw_trajectories/merged_trajectories_terminus2.tar.gz",
+          "sha256": "31843d9750017ecb50fbacb5d7b498e2dfbc850793da58196e01f402cb80be99"
+        },
+        {
+          "path": "data/traj_data_v2_all89tasks.json",
+          "sha256": "72e6bad24c94473b1bcefd80e9b95575cc9ca450c41f8bfd393b2537eb769b9d"
+        }
+      ]
+    },
+    {
+      "id": "earlyeval",
+      "name": "EarlyEval",
+      "url": "https://github.com/inphotoo/earlyeval",
+      "revision": "7fd1a8e5b755e1f7ab642bcae77473b53e2bf1d0",
+      "license": "MIT",
+      "role": "prefix-outcome prediction baseline"
+    },
+    {
+      "id": "precog_rm",
+      "name": "Divergent Paths: Outcome-Predictive Process Rewards for Agentic Tasks",
+      "url": "https://github.com/alexgill321/precog-rm",
+      "revision": "6dab52861df38d3f47ea490f2064e7cff9664421",
+      "license": "MIT",
+      "role": "learned trace representation and within-task support baseline"
+    },
+    {
+      "id": "early_outcome_reliability_audit",
+      "name": "Testing-Driven Reliability Audit of Trajectory-Based Early Outcome Prediction for LLM Agents",
+      "url": "https://arxiv.org/abs/2609.25647",
+      "revision": "arXiv:2609.25647",
+      "license": "public paper; code and data require separate qualification",
+      "role": "calibration-transfer and abstention audit"
+    },
+    {
+      "id": "agentic_confidence_calibration",
+      "name": "Agentic Confidence Calibration",
+      "url": "https://arxiv.org/abs/2601.15778",
+      "revision": "arXiv:2601.15778",
+      "license": "public paper; code and data require separate qualification",
+      "role": "trajectory-level calibration baseline"
+    },
+    {
+      "id": "mast",
+      "name": "Why Do Multi-Agent LLM Systems Fail?",
+      "url": "https://github.com/multi-agent-systems-failure-taxonomy/MAST",
+      "revision": "a70542e541b2104ef8fcd785778179e173fb8d70",
+      "license": "repository and linked Hugging Face data require separate qualification",
+      "role": "candidate failure-taxonomy and annotation source; not yet admitted"
+    },
+    {
+      "id": "wild_trajectory",
+      "name": "Wild-Trajectory",
+      "url": "https://huggingface.co/datasets/A-B-D/wild-trajectory",
+      "revision": "4c48e7f26b6cacf925ad2663653ed49ca3292b8b",
+      "license": "source-specific; the admitted panel uses only full-fidelity rows labeled Apache-2.0, MIT, CC-BY-4.0, or CC0-1.0",
+      "role": "qualified cross-source development panel",
+      "artifacts": [
+        {
+          "path": "data/train-00000-of-00004.parquet",
+          "sha256": "3784f87bd77ca1b39d85317d40e312d8be9c81e42e7c83cf7ea17e1f47adfa52"
+        },
+        {
+          "path": "data/train-00001-of-00004.parquet",
+          "sha256": "8932957f6fde697743251d31c504c219c02d637b8c27c73063c7a14b0bd85ffc"
+        },
+        {
+          "path": "data/train-00002-of-00004.parquet",
+          "sha256": "7b9c5a5f061211bf520ec358a60bd780c03a5cbd8c67787d3b868bf7e4bc8e23"
+        },
+        {
+          "path": "data/train-00003-of-00004.parquet",
+          "sha256": "1259bdcd2008a539cf1c4296f8a955a0b29f5a467a14fa957a63e9d4226c804a"
+        }
+      ]
+    },
+    {
+      "id": "wild_trajectory_annotations",
+      "name": "Wild-Trajectory functional behavior annotations",
+      "url": "https://huggingface.co/datasets/A-B-D/wild-trajectory-annotations",
+      "revision": "89f5888230b402f0cb4fbd1a9edb51962d960d39",
+      "license": "quoted text retains each source trajectory's license",
+      "role": "qualified paper-released behavior-feature baseline",
+      "artifacts": [
+        {
+          "path": "annotations.jsonl",
+          "sha256": "7cadecec9d2b8e54bd414e646a500cb1e930e8ff6298c8b6280328535ab91ff6"
+        },
+        {
+          "path": "turns.parquet",
+          "sha256": "bcca40b086e361bf26f48269d4a8313aec3a4a0d1e2895572de04c2323a67816"
+        }
+      ]
+    },
+    {
+      "id": "agent_behavioral_data",
+      "name": "On the Behavioral Traits of LLM Agents",
+      "url": "https://github.com/JoeZhao527/A-B-D",
+      "revision": "1dd8f77df70f6b3a044895440cf65993a381208c",
+      "license": "MIT for code; data retain source-specific licenses",
+      "role": "cross-source behavior representation and confound-control baseline"
+    },
+    {
+      "id": "observable_trajectory_monitoring",
+      "name": "Monitoring Web Agents Without Internal Signals",
+      "url": "https://arxiv.org/abs/2609.02057",
+      "revision": "arXiv:2609.02057",
+      "license": "public paper; code and data require separate qualification",
+      "role": "observable prefix-feature and transfer baseline"
+    },
+    {
+      "id": "agent_trace_automata",
+      "name": "Automata from Agent Traces",
+      "url": "https://arxiv.org/abs/2608.23670",
+      "revision": "arXiv:2608.23670v2",
+      "license": "public paper; code and data require separate qualification",
+      "role": "structural trace-representation baseline"
+    },
+    {
+      "id": "executable_prefix_values",
+      "name": "Executable Prefix Values for Locating Agent Failures",
+      "url": "https://arxiv.org/abs/2610.17633",
+      "revision": "arXiv:2610.17633",
+      "license": "public paper; code and data require separate qualification",
+      "role": "causal restart and prefix-value baseline"
+    },
+    {
+      "id": "research_world_models",
+      "name": "Language Models as AI Research World Models",
+      "url": "https://arxiv.org/abs/2610.12235",
+      "revision": "arXiv:2610.12235",
+      "license": "public paper; code and data require separate qualification",
+      "role": "intervention-outcome and experiment-selection baseline"
+    },
+    {
+      "id": "marin_snowball_turn_budget_sweep",
+      "name": "Snowball broad-domain RLVR turn-budget sweep",
+      "url": "https://huggingface.co/datasets/open-athena/snowball-broad-domain-rlvr-campaign-2026",
+      "revision": "c22eef310b64971e84a759c68cff75ff6136839d",
+      "license": "no repository-level license declared; public numeric record used for audit only and not redistributed",
+      "role": "retrospective environment-bridge qualification audit",
+      "artifacts": [
+        {
+          "path": "turn-budget-sweep/publication/eval_records.csv",
+          "sha256": "dee3ff29188c3d908009d045ae22d7769f0698fe413c11873fdbbd5c43f6a92e"
+        }
+      ]
+    },
+    {
+      "id": "atif",
+      "name": "Agent Trajectory Interchange Format",
+      "url": "https://github.com/harbor-framework/harbor/blob/main/rfcs/0001-trajectory-format.md",
+      "revision": "ATIF-v1.8",
+      "license": "Apache-2.0 repository",
+      "role": "preferred public trace interchange format"
+    }
+  ]
+}

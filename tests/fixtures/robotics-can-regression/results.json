@@ -1,0 +1,72 @@
+{
+  "abstention_correct": true,
+  "arm_regret_pp": {
+    "calibra_retain_25": 2.733333,
+    "diversity_only_retain_25": 0.0,
+    "random_full_retain_25": 3.866667
+  },
+  "artifacts": {
+    "outcomes": "sha256:0fbda0c01814d284ca2961833c84f70fc45c1eaffe9ae44301105aa972eb481d",
+    "reproducer": "sha256:e7c8f0da44ec50c5b74d287a7ddbeb28739d838ff55f3097eb524eefe6359c37",
+    "summary": "sha256:3d53e820b0ecc0e2fe376e8de49e7fd41dc3f81c1a77c4990a635fc2908e630d"
+  },
+  "candidate_outcomes_opened": true,
+  "claim_boundary": "The frozen abstention set retained the observed best arm in one PushT panel; correct abstention is not selector superiority.",
+  "contrasts": {
+    "calibra_minus_diversity": {
+      "deltas": [
+        -6.2,
+        -3.2,
+        1.2
+      ],
+      "mean": -2.733333,
+      "positive_seeds": 1,
+      "sd": 3.722007,
+      "t95": [
+        -11.97931,
+        6.512644
+      ]
+    },
+    "calibra_minus_random": {
+      "deltas": [
+        5.6,
+        -2.8,
+        0.6
+      ],
+      "mean": 1.133333,
+      "positive_seeds": 2,
+      "sd": 4.225321,
+      "t95": [
+        -9.362945,
+        11.629611
+      ]
+    },
+    "diversity_minus_random": {
+      "deltas": [
+        11.8,
+        0.4,
+        -0.6
+      ],
+      "mean": 3.866667,
+      "positive_seeds": 2,
+      "sd": 6.888638,
+      "t95": [
+        -13.245659,
+        20.978992
+      ]
+    }
+  },
+  "domain": "robotics",
+  "frozen_action": "abstain_between_diversity_and_quality_diversity",
+  "independent_training_seeds": 3,
+  "means": {
+    "calibra_retain_25": 26.0,
+    "diversity_only_retain_25": 28.733333,
+    "random_full_retain_25": 24.866667
+  },
+  "observed_best": "diversity_only_retain_25",
+  "profile_input": false,
+  "status": "released_prospective_result",
+  "study": "prospective-pusht",
+  "study_id": "prospective_pusht_environment_selection_summary_v1"
+}

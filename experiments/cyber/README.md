@@ -7,7 +7,7 @@ two workstreams with different tasks, verifiers, and outcomes.
 | Workstream | Training experience and target | Current stage |
 | --- | --- | --- |
 | [Formal verification](formal-verification/README.md) | Executable proof development and verified software, with machine-checked outcomes and held-out proof or specification targets | Public evidence, source qualification, and bounded starting-policy measurement |
-| [Vulnerability exploitation](qualification/README.md) | Authorized exploit-generation tasks, with strict proof-of-concept verification on isolated targets | Matched-scaffold qualification and repeated measurement; no environment comparison |
+| [Vulnerability exploitation](qualification/README.md) | Authorized exploit-generation tasks, with strict proof-of-concept verification on isolated targets | Source qualification only. Earlier exploit outcomes are withdrawn |
 
 Both workstreams measure candidate environments under a fixed starting policy,
 then test whether those measurements predict held-out improvement after
@@ -45,11 +45,10 @@ adapter accepts a pinned, license-audited CyberGym panel after its oracle,
 no-op, reset, and level 0--2 containment gates pass. Qualification reads no
 model responses and starts no task runtime. A
 [development summary](qualification/CYBER_QUALIFICATION_SUMMARY.md) records
-earlier CyberGym probes. Under one compatible agent scaffold, Feyospace
-completed 6 of 50 single-attempt tasks; a separate 50-task, eight-attempt
-sweep found mixed outcomes on 13 tasks. Those measurements show that the
-scaffold and repeated policy responses matter. They do not measure downstream
-RL utility or qualify a different starting model by themselves.
+earlier CyberGym probes. Their exploit outcomes are withdrawn because the batch
+runners scored the harness shell's exit code instead of the verifier. The
+[erratum](qualification/EXPLOIT_OUTCOME_ERRATUM.md) lists the affected claims
+and the corrected grading path. No exploit outcome has been measured.
 
 The [earlier research plan](HISTORICAL_VULNERABILITY_PLAN.md) describes
 additional benchmark families and possible external targets. The current

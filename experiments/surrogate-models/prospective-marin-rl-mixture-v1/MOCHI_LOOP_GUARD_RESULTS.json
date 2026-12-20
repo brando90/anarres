@@ -1,0 +1,180 @@
+{
+  "artifact": "anarres_mochi_loop_guard_results_v1",
+  "evidence_class": "retrospective_matched_intervention_audit",
+  "source": {
+    "issue": "https://github.com/marin-community/marin-logbooks/issues/86",
+    "tracking_issue": "https://github.com/marin-community/marin/issues/12264",
+    "updated_at": "2026-11-27T02:04:35Z",
+    "issue_body_sha256": "fc2c109184ce6ff6fb050ef667587ebdd39de4ceb8cd0a4a1a5e69d70b9f5da8",
+    "notebook_revision": "b84d32f6f7e5c587f4c3ed4a14e1efbcef52fc5e"
+  },
+  "starting_policy": {
+    "model": "open-athena/Marin-Mochi-535B-A23B",
+    "revision": "cfc315a0dcd12d8be5eb0023c0693c435af98998",
+    "branch": "sft-fullab-v2-step-400407",
+    "sealed_trials": 823,
+    "assessed_trials": 796,
+    "infrastructure_trials": 27,
+    "unavailable_outputs": 0,
+    "detector_precision": {
+      "genuine_stalls": 29,
+      "reviewed_fires": 30,
+      "fraction": 0.9666666667
+    },
+    "cohorts": {
+      "terminal_bench_2": {
+        "assessed": 250,
+        "trials": 267,
+        "confirmed_action_loops": 34,
+        "action_loop_upper_bound": 51,
+        "repeat_turn_share": 0.1192787795,
+        "passes": 54
+      },
+      "terminal_bench_lite": {
+        "assessed": 194,
+        "trials": 200,
+        "confirmed_action_loops": 20,
+        "action_loop_upper_bound": 26,
+        "repeat_turn_share": 0.0974277259,
+        "passes": 66
+      },
+      "swebench_verified_100": {
+        "assessed": 99,
+        "trials": 100,
+        "confirmed_action_loops": 3,
+        "action_loop_upper_bound": 4,
+        "repeat_turn_share": 0.0466101695,
+        "passes": 52,
+        "role": "baseline_only"
+      },
+      "swesmith_heldout": {
+        "assessed": 253,
+        "trials": 256,
+        "confirmed_action_loops": 13,
+        "action_loop_upper_bound": 16,
+        "repeat_turn_share": 0.1216524559,
+        "passes": 117
+      }
+    }
+  },
+  "inference_interventions": {
+    "shared_trial_count": 723,
+    "stall_stop": {
+      "verdict": "failed_registered_loop_gate",
+      "cohorts": {
+        "terminal_bench_2": {
+          "assessed": 252,
+          "trials": 267,
+          "repeat_turn_share": 0.0481669267,
+          "repeat_turn_reduction_fraction": 0.5962,
+          "action_loop_upper_bound": 45,
+          "passes": 59,
+          "loop_gate": "pass"
+        },
+        "terminal_bench_lite": {
+          "assessed": 197,
+          "trials": 200,
+          "repeat_turn_share": 0.0560357675,
+          "repeat_turn_reduction_fraction": 0.4248,
+          "action_loop_upper_bound": 16,
+          "passes": 69,
+          "loop_gate": "fail"
+        },
+        "swesmith_heldout": {
+          "assessed": 247,
+          "trials": 256,
+          "repeat_turn_share": 0.006651525,
+          "repeat_turn_reduction_fraction": 0.9453,
+          "action_loop_upper_bound": 25,
+          "passes": 101,
+          "loop_gate": "pass"
+        }
+      }
+    },
+    "repetition_penalty_1_1": {
+      "verdict": "failed_all_registered_loop_gates",
+      "cohorts": {
+        "terminal_bench_2": {
+          "assessed": 257,
+          "trials": 267,
+          "repeat_turn_share": 0.1654309546,
+          "action_loop_upper_bound": 46,
+          "registered_upper_bound_cap": 17,
+          "passes": 61,
+          "loop_gate": "fail"
+        },
+        "terminal_bench_lite": {
+          "assessed": 194,
+          "trials": 200,
+          "repeat_turn_share": 0.0680948738,
+          "action_loop_upper_bound": 16,
+          "registered_upper_bound_cap": 10,
+          "passes": 70,
+          "loop_gate": "fail"
+        },
+        "swesmith_heldout": {
+          "assessed": 250,
+          "trials": 256,
+          "repeat_turn_share": 0.174260392,
+          "action_loop_upper_bound": 24,
+          "registered_upper_bound_cap": 6.5,
+          "passes": 103,
+          "loop_gate": "fail"
+        }
+      }
+    },
+    "surrogate_use": "runtime_intervention_evidence_only"
+  },
+  "matched_rl_intervention": {
+    "updates_per_candidate": 4,
+    "shared_trial_count": 723,
+    "shared_contract": [
+      "starting checkpoint",
+      "training pool",
+      "seed",
+      "learning rate",
+      "evaluation panel"
+    ],
+    "difference": "The treatment enables a 0.02 penalty per repeated action, capped at 0.1, on otherwise-correct trajectories.",
+    "control": {
+      "assessed": 700,
+      "passes": 236,
+      "repeat_turn_share": {
+        "terminal_bench_2": 0.1501067499,
+        "terminal_bench_lite": 0.0765120233,
+        "swesmith_heldout": 0.1321535607
+      },
+      "action_loop_upper_bound": {
+        "terminal_bench_2": 39,
+        "terminal_bench_lite": 18,
+        "swesmith_heldout": 24
+      }
+    },
+    "treatment": {
+      "assessed": 693,
+      "passes": 235,
+      "repeat_turn_share": {
+        "terminal_bench_2": 0.2138755238,
+        "terminal_bench_lite": 0.0814704421,
+        "swesmith_heldout": 0.202150813
+      },
+      "action_loop_upper_bound": {
+        "terminal_bench_2": 53,
+        "terminal_bench_lite": 19,
+        "swesmith_heldout": 29
+      },
+      "antithrash_fire_fraction_by_update": [0, 0, 0, 0],
+      "mean_penalty_by_update": [0, 0, 0, 0]
+    },
+    "verdict": "failed_and_underpowered",
+    "interpretation": "The treatment did not improve the registered loop outcome, but zero measured penalty exposure means the pair does not identify the effect of an actively applied antithrash penalty.",
+    "surrogate_use": "negative_control_for_intervention_exposure"
+  },
+  "surrogate_lessons": [
+    "A candidate mechanism must have measured exposure before its outcome can train a mechanism-specific surrogate.",
+    "Inference-time guards and training-environment changes are separate intervention classes and must not share one candidate label.",
+    "Aggregate correctness can remain nearly unchanged while loop behavior changes substantially by cohort.",
+    "Infrastructure outcomes remain separate from task failures in both the starting-policy and intervention records."
+  ],
+  "claim_boundary": "This artifact reconstructs public retrospective evidence. It does not show that Anarres predicted these outcomes, that antithrash worsens loops when active, or that any tested guard is a qualified training environment."
+}

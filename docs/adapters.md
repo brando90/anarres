@@ -1,10 +1,9 @@
 # Install and use domain adapters
 
 The native `anarres` binary validates and compares versioned environment
-records. Domain adapters are separate tools that translate released robotics,
-legal, materials, molecular, finance, formal-verification, or vulnerability
-sources and measurements into those records without changing their scientific
-meaning.
+records. Adapters are separate tools that translate released domain evidence
+or cross-domain surrogate results into those records without changing their
+scientific meaning.
 
 Homebrew and the standalone installer provide the native binary. They do not
 install every domain runtime. Install only the adapters needed for the studies
@@ -33,14 +32,19 @@ The install source for each maintained adapter is:
 | Adapter | Tagged source subdirectory |
 | --- | --- |
 | `formal` | `data/formal-verification/vero` |
-| `robotics` | `experiments/robotics/environment-selection/prospective-cupid-can-v141` |
+| `robotics` | `packages/robotics`, plus `experiments/robotics/environment-selection/prospective-cupid-can-v141` for the released studies |
 | `legal` | `packages/legal` |
 | `materials` | `experiments/ai-for-science/materials-science/mlip-phonon-environment-selection/adapter` |
 | `molecular` | `experiments/ai-for-science/molecular-design/reaction-environment-selection` |
 | `finance` | `packages/finance` |
+| `coding` | `experiments/agentic/coding-environment-selection` |
+| `surrogate` | `packages/surrogate` |
 | `vulnerability` | `packages/vulnerability` |
 
-Replace `packages/legal` in the example with the required subdirectory. Keep
+Replace `packages/legal` in the example with the required subdirectory. The robotics
+adapter loads the released Can, PushT, and Square study commands from a separate
+study package. Add it with a second `--with` source, for example
+`--with 'git+https://github.com/anarres-organization/anarres.git@<tag>#subdirectory=experiments/robotics/environment-selection/prospective-cupid-can-v141'`. Keep
 the release tag in the URL so the adapter source remains reproducible. Run
 `uv tool update-shell` and restart the shell if `uv` reports that its executable
 directory is not on `PATH`.
@@ -80,12 +84,16 @@ the domain's measurements have predicted a new training outcome.
 | Materials science | `anarres materials status --repository .` | `anarres materials results --repository .` | Native OMat24 bank qualification, MLIP candidate measurements, and the scored prospective result |
 | Molecular design | `anarres molecular status --repository .` | `anarres molecular acquisition-results --repository .` | Qualified Q07820 reaction-bank measurements and separate released acquisition-panel results |
 | Agentic finance | `anarres finance status --repository .` | `anarres finance decide <panel.json>` | Starting-policy qualification and released retrospective checks |
+| Agentic coding | `anarres coding status --repository .` | `anarres coding regressions --repository .`<br>`anarres coding profile --repository . --output <directory>` | Released selection evidence, task-level regression risk, outcome-free profile export, and a Marin fixed-validation evidence audit |
+| Cross-domain surrogate | `anarres surrogate status --repository .` | `anarres surrogate mochi-replay --repository .` | Released development accuracy, support boundaries, and the retrospective Mochi abstention replay |
 | Vulnerability exploitation | `anarres vulnerability status` | [`anarres qualify <source>`](https://github.com/anarres-organization/anarres/tree/main/packages/vulnerability) | Sanitized CyberGym source qualification. Task execution and policy probing remain gated. |
 
-All maintained adapters declare a native source format. After installing one,
-use `anarres adapter doctor <name>` to inspect its exact contract, then run
-`anarres init`, `anarres inspect`, and `anarres qualify`. These commands route
-the native files without flattening their domain-specific structure.
+Adapters that accept raw environments declare a native source format. After
+installing one, use `anarres adapter doctor <name>` to inspect its exact
+contract, then run `anarres init`, `anarres inspect`, and `anarres qualify`.
+Evidence adapters such as `coding` expose profile and audit commands without
+claiming a native runtime. These commands preserve the domain's source
+structure and scientific boundary.
 
 For example, qualify an unchanged Harvey LAB checkout with the legal adapter:
 

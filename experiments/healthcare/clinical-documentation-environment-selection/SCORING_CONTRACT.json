@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "study_id": "clinical_documentation_environment_selection_v1",
+  "status": "DRAFT__EVALUATOR_CALIBRATION_PENDING",
+  "required_task_fields": [
+    "candidate_id",
+    "seed",
+    "task_id",
+    "source",
+    "infrastructure_valid",
+    "all_pass",
+    "benchmark_metrics",
+    "supported_fact_precision",
+    "critical_fact_recall",
+    "unsupported_fact_rate",
+    "critical_omission_rate",
+    "holistic_note_quality",
+    "normalized_edit_burden",
+    "cohorts"
+  ],
+  "primary_comparison": {
+    "outcome": "all_pass",
+    "aggregation": "mean within seed, then mean across training seeds",
+    "uncertainty": "whole-training-seed bootstrap",
+    "selection_cost": "starting measurement, training, and evaluation cost reported separately"
+  },
+  "benchmark_reporting": {
+    "aggregation": "within source and named metric only",
+    "prohibition": "do not pool different source-native metrics into one cross-source benchmark score"
+  },
+  "regression_definition": {
+    "reference": "same starting model on the identical task",
+    "aggregate": "candidate minus starting-model all-pass rate",
+    "task": "candidate loses all-pass when the starting model passes",
+    "critical_fact": "candidate increases critical omission or unsupported critical fact by more than the frozen margin relative to the starting model",
+    "critical_fact_margin": 0.05
+  },
+  "overall_quality": {
+    "measure": "blinded holistic_note_quality",
+    "scale": "frozen reviewer rubric required before candidate outcomes open",
+    "relationship_to_benchmark": "reported separately"
+  },
+  "integrity_gate": [
+    "all candidate and seed combinations present",
+    "identical held-out task identities across candidates",
+    "starting-model reference present for every held-out task",
+    "model, prompt, evaluator, tokenizer, and artifact hashes match the freeze",
+    "infrastructure failures reported separately",
+    "no prospective task appears in a training membership"
+  ]
+}

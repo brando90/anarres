@@ -1,0 +1,51 @@
+{
+  "artifact": "anarres_snowball_one_hour_sft_replay_v1",
+  "artifacts": {
+    "inputs": {
+      "path": "SNOWBALL_ONE_HOUR_SFT_INPUTS.jsonl",
+      "rows": 2,
+      "sha256": "0929daaa8f8c44aef4dc271861706786a8d296eb434b5ef5ce0065be0749696a"
+    },
+    "protected_labels": {
+      "path": "SNOWBALL_ONE_HOUR_SFT_PROTECTED_LABELS.jsonl",
+      "rows": 2,
+      "sha256": "2ee8e984364a3cb6e70050ed12dd7724abf29c1bdca5b022c8e03ff517d881b8"
+    }
+  },
+  "boundaries": {
+    "evaluation": "Micro210 values are two evaluation repeats of one export per candidate, not training replicates.",
+    "independence": "one row is one trained intervention; targets and evaluation repeats remain nested",
+    "intervention": "The treatment combines E12-B edit-call examples and TMax traces, so their individual effects are not identified.",
+    "leakage": "candidate outcomes and realized costs are stored only in protected labels",
+    "overlap": "The added rows share no task identifiers with the eleven edit-call evaluation tasks; file-level and inherited exposure remain unverified.",
+    "starting_policy": "The starting-policy edit-call and Micro210 values came from earlier serves; parity with the candidate serves was not rechecked.",
+    "tokens": "The treatment used 1.39 percent fewer supervised target tokens than the control."
+  },
+  "source": {
+    "edit_call_comment": {
+      "body_sha256": "a324df31ea2b279bd372c6f2098b1dfffad48e0250a708d13b480f6b179ab17d",
+      "comment_id": 6996439113,
+      "url": "https://github.com/marin-community/marin/issues/11687#issuecomment-6996439113"
+    },
+    "issue_url": "https://github.com/marin-community/marin/issues/11687",
+    "path": "SNOWBALL_ONE_HOUR_SFT_SOURCE.json",
+    "sha256": "c9c157b51854509c3bc1a45bd46400246a307bacb14abb22550d49b3b17421c5",
+    "summary_comment": {
+      "body_sha256": "0d0cabc4262edc18263ea96f69d65cbb4a231d75ee9acfccfa65873472868b51",
+      "comment_id": 7000153313,
+      "url": "https://github.com/marin-community/marin/issues/11687#issuecomment-7000153313"
+    }
+  },
+  "status": "retrospective development replay; not a prospective result",
+  "summary": {
+    "nested_targets": 4,
+    "target_specific_pairwise_labels": 4,
+    "trained_interventions": 2,
+    "training_replicates_per_candidate": 1,
+    "treatment_change_pp": {
+      "edit_call_exact": 13.216374269,
+      "micro210_agent": -4.635,
+      "micro210_suite": -1.71
+    }
+  }
+}

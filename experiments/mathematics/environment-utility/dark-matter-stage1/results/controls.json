@@ -1,0 +1,412 @@
+{
+  "calibration": {
+    "B": 39,
+    "additive_null_p_values": [
+      0.525,
+      1.0,
+      0.375,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.3,
+      0.1,
+      0.275,
+      1.0,
+      1.0,
+      0.6,
+      0.475,
+      0.5,
+      1.0,
+      0.475,
+      0.475,
+      1.0,
+      0.45,
+      1.0,
+      0.125,
+      0.25,
+      1.0
+    ],
+    "additive_null_rejection_rate": 0.0,
+    "ar1_null_p_values": [
+      0.75,
+      1.0,
+      0.35,
+      1.0,
+      0.25,
+      0.25,
+      0.85,
+      1.0,
+      1.0,
+      1.0,
+      0.9,
+      1.0,
+      1.0,
+      1.0,
+      0.275,
+      1.0,
+      0.1,
+      0.05,
+      1.0,
+      0.7,
+      0.175,
+      0.175,
+      1.0,
+      0.25
+    ],
+    "ar1_null_rejection_rate": 0.041666666666666664,
+    "design_distinct_x": 12,
+    "design_n_points": 12,
+    "n_null": 24,
+    "n_power": 16,
+    "power_detection_rate": 0.0,
+    "power_p_values": [
+      0.225,
+      1.0,
+      1.0,
+      0.45,
+      1.0,
+      0.625,
+      1.0,
+      0.625,
+      0.55,
+      0.225,
+      1.0,
+      0.525,
+      0.175,
+      1.0,
+      0.525,
+      0.225
+    ],
+    "sigma": 0.02246343156237849
+  },
+  "gates": {
+    "additive_null_pass": true,
+    "ar1_null_pass": true,
+    "ar1_null_reported": true,
+    "controls_first_pass": false,
+    "null_gate_max_rejection": 0.1,
+    "power_gate_min_detection": 0.8,
+    "power_pass": false
+  },
+  "interpret_two_term": false,
+  "n_only_two_term_lrt": {
+    "distinct_N": 3,
+    "reason": "The fit partition has three model scales, so an N-only two-term ladder has three distinct sizes and cannot support a five-parameter test.",
+    "testable": false
+  },
+  "real_nested_lrt_by_cell": {
+    "HH": {
+      "B": 19,
+      "T": 0.028257766293709873,
+      "detect": false,
+      "family": "nested_joint_fast_N",
+      "k_exceed": 5,
+      "level": 0.05,
+      "n_points": 36,
+      "one_term": {
+        "E": 0.34885795569433964,
+        "family": "joint_N_D",
+        "n_points": 36,
+        "params": {
+          "A": 0.6014237714031669,
+          "B": 0.07285387891958406,
+          "alpha": 0.6,
+          "beta": 0.9
+        },
+        "rss": 0.009598619818124944
+      },
+      "p_value": 0.3,
+      "reason": "ok",
+      "sigma_hat": 0.01759638875902863,
+      "testable": true,
+      "two_term": {
+        "E": 0.12019769455450878,
+        "family": "nested_joint_fast_N",
+        "n_points": 36,
+        "params": {
+          "A": 0.6579656263792028,
+          "B": 0.07043063787619717,
+          "C": 0.19469749294028588,
+          "alpha": 0.25,
+          "beta": 0.85,
+          "gamma": 1.4760000000000002
+        },
+        "rss": 0.009591088453350802
+      }
+    },
+    "HL": {
+      "B": 19,
+      "T": 0.011075705514451438,
+      "detect": false,
+      "family": "nested_joint_fast_N",
+      "k_exceed": 6,
+      "level": 0.05,
+      "n_points": 36,
+      "one_term": {
+        "E": 0.16411699611034394,
+        "family": "joint_N_D",
+        "n_points": 36,
+        "params": {
+          "A": 0.6499569353848854,
+          "B": 0.3831208337376211,
+          "alpha": 1.5,
+          "beta": 0.05
+        },
+        "rss": 0.008157707721435798
+      },
+      "p_value": 0.35,
+      "reason": "ok",
+      "sigma_hat": 0.016221956170012295,
+      "testable": true,
+      "two_term": {
+        "E": 0.16212918164530182,
+        "family": "nested_joint_fast_N",
+        "n_points": 36,
+        "params": {
+          "A": 0.6190818504890776,
+          "B": 0.38310711503286976,
+          "C": 0.04037471721890072,
+          "alpha": 1.45,
+          "beta": 0.05,
+          "gamma": 2.9699999999999998
+        },
+        "rss": 0.00815519831946401
+      }
+    },
+    "LH": {
+      "B": 19,
+      "T": 0.005140444944456909,
+      "detect": false,
+      "family": "nested_joint_fast_N",
+      "k_exceed": 5,
+      "level": 0.05,
+      "n_points": 36,
+      "one_term": {
+        "E": 0.4527238761580093,
+        "family": "joint_N_D",
+        "n_points": 36,
+        "params": {
+          "A": 0.5591084955523133,
+          "B": 0.0,
+          "alpha": 0.7999999999999999,
+          "beta": 0.05
+        },
+        "rss": 0.03240020943339977
+      },
+      "p_value": 0.3,
+      "reason": "ok",
+      "sigma_hat": 0.03232905885173124,
+      "testable": true,
+      "two_term": {
+        "E": 0.3078886652272415,
+        "family": "nested_joint_fast_N",
+        "n_points": 36,
+        "params": {
+          "A": 0.38139202782427506,
+          "B": 0.0,
+          "C": 0.34847662552025094,
+          "alpha": 0.25,
+          "beta": 0.05,
+          "gamma": 1.28
+        },
+        "rss": 0.032395583333333325
+      }
+    },
+    "LL": {
+      "B": 19,
+      "T": 0.00025731326232664923,
+      "detect": false,
+      "family": "nested_joint_fast_N",
+      "k_exceed": 17,
+      "level": 0.05,
+      "n_points": 36,
+      "one_term": {
+        "E": 0.25040514825667,
+        "family": "joint_N_D",
+        "n_points": 36,
+        "params": {
+          "A": 0.6332095245380586,
+          "B": 0.2782370378115807,
+          "alpha": 1.3499999999999999,
+          "beta": 0.05
+        },
+        "rss": 0.007544217187445902
+      },
+      "p_value": 0.9,
+      "reason": "ok",
+      "sigma_hat": 0.01560005912669306,
+      "testable": true,
+      "two_term": {
+        "E": 0.0967039085019032,
+        "family": "nested_joint_fast_N",
+        "n_points": 36,
+        "params": {
+          "A": 0.35181063449957284,
+          "B": 0.2782322052352466,
+          "C": 0.6161633585785606,
+          "alpha": 0.3,
+          "beta": 0.05,
+          "gamma": 2.506
+        },
+        "rss": 0.007544163264662606
+      }
+    }
+  },
+  "real_token_lrt_by_cell": {
+    "HH": {
+      "B": 39,
+      "T": 7.993605777301126e-15,
+      "detect": false,
+      "family": "D",
+      "k_exceed": 39,
+      "level": 0.05,
+      "n_points": 36,
+      "one_term": {
+        "E": 0.28530902320037743,
+        "family": "one_term_D",
+        "n_points": 36,
+        "params": {
+          "A": 0.4108139666722048,
+          "alpha": 0.05,
+          "xref": 1000000.0
+        },
+        "rss": 0.4432305828926367
+      },
+      "p_value": 1.0,
+      "reason": "ok",
+      "sigma_hat": 0.11589318264947837,
+      "testable": true,
+      "two_term": {
+        "E": 0.28530902320037715,
+        "family": "two_term_D",
+        "n_points": 36,
+        "params": {
+          "A": 0.0,
+          "B": 0.41081396667220516,
+          "alpha": 1.08,
+          "beta": 0.05,
+          "xref": 1000000.0
+        },
+        "rss": 0.44323058289263667
+      }
+    },
+    "HL": {
+      "B": 39,
+      "T": 0.0,
+      "detect": false,
+      "family": "D",
+      "k_exceed": 39,
+      "level": 0.05,
+      "n_points": 36,
+      "one_term": {
+        "E": 0.4322820706311128,
+        "family": "one_term_D",
+        "n_points": 36,
+        "params": {
+          "A": 0.2303995430825687,
+          "alpha": 0.05,
+          "xref": 1000000.0
+        },
+        "rss": 0.4781051374802089
+      },
+      "p_value": 1.0,
+      "reason": "ok",
+      "sigma_hat": 0.12036625137096045,
+      "testable": true,
+      "two_term": {
+        "E": 0.4322820706311128,
+        "family": "two_term_D",
+        "n_points": 36,
+        "params": {
+          "A": 0.0,
+          "B": 0.2303995430825687,
+          "alpha": 1.1780000000000002,
+          "beta": 0.05,
+          "xref": 1000000.0
+        },
+        "rss": 0.47810513748020894
+      }
+    },
+    "LH": {
+      "B": 39,
+      "T": 0.0,
+      "detect": false,
+      "family": "D",
+      "k_exceed": 39,
+      "level": 0.05,
+      "n_points": 36,
+      "one_term": {
+        "E": 0.6714166666666669,
+        "family": "one_term_D",
+        "n_points": 36,
+        "params": {
+          "A": 0.0,
+          "alpha": 0.05,
+          "xref": 1000000.0
+        },
+        "rss": 0.45843275000000006
+      },
+      "p_value": 1.0,
+      "reason": "ok",
+      "sigma_hat": 0.1178639109954846,
+      "testable": true,
+      "two_term": {
+        "E": 0.6714166666666669,
+        "family": "two_term_D",
+        "n_points": 36,
+        "params": {
+          "A": 0.0,
+          "B": 0.0,
+          "alpha": 0.1,
+          "beta": 0.05,
+          "xref": 1000000.0
+        },
+        "rss": 0.45843275000000006
+      }
+    },
+    "LL": {
+      "B": 39,
+      "T": 0.0,
+      "detect": false,
+      "family": "D",
+      "k_exceed": 39,
+      "level": 0.05,
+      "n_points": 36,
+      "one_term": {
+        "E": 0.6419722222222223,
+        "family": "one_term_D",
+        "n_points": 36,
+        "params": {
+          "A": 0.0,
+          "alpha": 0.05,
+          "xref": 1000000.0
+        },
+        "rss": 0.49127897222222244
+      },
+      "p_value": 1.0,
+      "reason": "ok",
+      "sigma_hat": 0.12201328445088096,
+      "testable": true,
+      "two_term": {
+        "E": 0.6419722222222223,
+        "family": "two_term_D",
+        "n_points": 36,
+        "params": {
+          "A": 0.0,
+          "B": 0.0,
+          "alpha": 0.1,
+          "beta": 0.05,
+          "xref": 1000000.0
+        },
+        "rss": 0.49127897222222244
+      }
+    }
+  },
+  "token_design": {
+    "cell": "HH",
+    "n_points": 12,
+    "scale": "8b",
+    "sigma_hat": 0.02246343156237849
+  }
+}

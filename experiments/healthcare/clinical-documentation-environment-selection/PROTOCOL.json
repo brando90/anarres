@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "study_id": "clinical_documentation_environment_selection_v1",
+  "status": "SOURCE_QUALIFICATION_IMPLEMENTED__PROSPECTIVE_FREEZE_PENDING",
+  "question": "Can starting-model measurements predict which clinical-documentation environment produces the greatest held-out improvement at fixed training compute and where performance will regress?",
+  "unit_of_selection": "candidate training environment",
+  "independent_training_unit": "candidate by training seed",
+  "starting_measurement_unit": "encounter or section-level dialogue-note task",
+  "partitions": {
+    "candidate": ["MTS-Dialog train", "ACI-Bench train"],
+    "development": ["MTS-Dialog validation", "ACI-Bench validation"],
+    "prospective": ["MTS-Dialog test 1", "MTS-Dialog test 2", "ACI-Bench test 1", "ACI-Bench test 2", "ACI-Bench test 3"],
+    "external_validity": ["PriMock57 after local layout qualification"]
+  },
+  "candidate_rules": [
+    "mts_uniform",
+    "mts_section_balanced",
+    "aci_full_note",
+    "mixed_uniform",
+    "starting_error_weighted"
+  ],
+  "starting_measurements": [
+    "valid_execution_rate",
+    "all_pass_rate",
+    "supported_fact_precision",
+    "critical_fact_recall",
+    "section_completeness",
+    "unsupported_fact_rate",
+    "critical_omission_rate",
+    "holistic_note_quality",
+    "normalized_edit_burden",
+    "predictive_uncertainty",
+    "generated_tokens",
+    "latency_seconds"
+  ],
+  "primary_outcome": "held_out_all_pass_rate",
+  "secondary_outcomes": [
+    "source_native_benchmark_score",
+    "holistic_note_quality",
+    "normalized_edit_burden",
+    "supported_fact_precision",
+    "critical_fact_recall"
+  ],
+  "regression_groups": [
+    "source",
+    "note_section",
+    "encounter_length_quartile",
+    "transcript_condition",
+    "medication_or_dose",
+    "allergy",
+    "diagnosis",
+    "assessment_and_plan"
+  ],
+  "decision_outputs": [
+    "candidate_ordering",
+    "allocation_regret",
+    "pairwise_ordering_accuracy",
+    "prediction_interval_coverage",
+    "regression_risk_calibration",
+    "top_risk_recall",
+    "abstention_rate",
+    "measurement_and_training_cost"
+  ],
+  "freeze_requirements": [
+    "source revisions and content audit",
+    "starting model and inference contract",
+    "tokenizer and exact training renderer",
+    "candidate memberships and exact token counts",
+    "training algorithm, optimizer, budget, and seeds",
+    "automatic evaluator versions",
+    "blinded reviewer protocol and adjudication rule",
+    "prediction intervals, regression threshold, and abstention rule",
+    "complete run matrix and release gate"
+  ],
+  "prohibitions": [
+    "reading candidate-model outcomes during construction or prediction",
+    "using prospective targets as training examples",
+    "changing a candidate membership after training starts",
+    "replacing a seed because of its scientific outcome",
+    "converting infrastructure failures into note-quality failures",
+    "letting aggregate quality erase a critical-fact regression",
+    "claiming clinical effectiveness from synthetic or mock encounters"
+  ],
+  "unresolved_before_freeze": [
+    "starting model",
+    "training implementation",
+    "exact token budget",
+    "training seeds",
+    "clinician review sample and protocol",
+    "automatic evaluator calibration",
+    "development-fitted prediction rule",
+    "abstention threshold"
+  ]
+}

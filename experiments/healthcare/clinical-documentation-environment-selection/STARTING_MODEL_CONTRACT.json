@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "study_id": "clinical_documentation_environment_selection_v1",
+  "status": "PROPOSED__FRONTIER_PREFLIGHT_AND_CONTAMINATION_CHECK_PENDING",
+  "role": "model qualification contract for a frontier-facing prospective environment-selection study",
+  "claim_bearing_model": {
+    "repository": "Qwen/Qwen3.8-27B",
+    "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+    "license": "Apache-2.0",
+    "parameter_count": "27B",
+    "mode": "non-thinking",
+    "role": "prospective starting policy if every qualification gate passes"
+  },
+  "claim_bearing_tokenizer": {
+    "repository": "Qwen/Qwen3.8-27B",
+    "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+    "chat_template": "upstream tokenizer template with enable_thinking=false"
+  },
+  "development_model": {
+    "repository": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "license": "Apache-2.0",
+    "parameter_count": "4B",
+    "mode": "non-thinking",
+    "role": "renderer, evaluator, and execution smoke tests only; never claim-bearing"
+  },
+  "generation": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "maximum_new_tokens": 4096,
+    "valid_runs_per_task": 3
+  },
+  "rationale": [
+    "the claim-bearing model is a current open-weight model with a permissive license and a reproducible immutable revision",
+    "27B matched post-training is feasible with parameter-efficient training while remaining materially closer to current deployed capability than a 4B development model",
+    "the official non-thinking sampling contract is suitable for direct note generation",
+    "the same immutable revision can supply generation and exact tokenization",
+    "the 4B model remains useful for inexpensive engineering checks but cannot establish the frontier-facing claim"
+  ],
+  "required_before_freeze": [
+    "verify that the 27B starting policy is neither saturated nor degenerate on every development endpoint",
+    "require enough task-level passes and failures to measure candidate-specific signal without selecting the model on prospective outcomes",
+    "verify the full development prompt and output length distribution",
+    "confirm no truncation at 4096 output tokens",
+    "run source-ablated contamination controls",
+    "qualify the chosen inference, parameter-efficient training, and checkpoint-reload framework revisions",
+    "complete a one-candidate training smoke test without reading held-out prospective outcomes",
+    "calibrate automatic fact evaluation against the 400 MTS human-scored summaries"
+  ],
+  "fallback_rule": "If Qwen3.8-27B fails feasibility, contamination, non-degeneracy, or evaluator-validity gates, stop and qualify another current open-weight model. Do not silently promote the 4B development model into the claim-bearing study.",
+  "boundary": "One frontier-facing open model does not establish transfer to proprietary systems, other model families, or future releases."
+}

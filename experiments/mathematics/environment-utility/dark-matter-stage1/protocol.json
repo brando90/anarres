@@ -1,0 +1,60 @@
+{
+  "schema": "anarres-dark-matter-stage1-protocol-v1",
+  "issue": "https://github.com/anarres-organization/anarres/issues/122",
+  "status": "FROZEN_BEFORE_HELD_OUT_14B_SCORING",
+  "evidence_tier": "retrospective_exploratory",
+  "compute": "cpu_only",
+  "outcome": {
+    "fit_scale": "one_minus_pass_at_1",
+    "comparison_scale": "held_out_pass_at_1_utility_percentage_points",
+    "utility_definition": "100 * (pass_at_1 - scale_matched_starting_policy_pass_at_1)"
+  },
+  "partition": {
+    "fit_scales": ["1p7", "4b", "8b"],
+    "held_out_scales": ["14b"],
+    "held_out_runs": ["14b_uniform_mixture"],
+    "held_out_rule": "14B trajectories and the frozen uniform-mixture run are excluded from fitting, hyperparameter search, and model selection"
+  },
+  "models": [
+    "one_term_N",
+    "two_term_N",
+    "one_term_D",
+    "two_term_D",
+    "joint_N_D",
+    "nested_joint_fast_N"
+  ],
+  "two_term_convention": "L = E + A x^(-alpha) + B x^(-beta) with alpha the fast exponent and beta < alpha",
+  "model_selection": {
+    "method": "leave_one_fit_scale_out_rmse_on_1p7_4b_8b",
+    "held_out_14b_used": false
+  },
+  "evaluation_grid_generated_action_tokens": [8000000, 16000000, 24000000],
+  "controls_first": {
+    "lrt": "parametric_bootstrap_likelihood_ratio",
+    "statistic": "n * ln(RSS_one_term / RSS_two_term)",
+    "level": 0.05,
+    "null_ladders": ["additive_iid", "ar1_trajectory_correlated"],
+    "null_gate_max_rejection": 0.10,
+    "power_gate_min_detection": 0.80,
+    "interpret_two_term_only_if_gates_pass": true
+  },
+  "baselines": [
+    "rho_H_joint_signal_density_coverage_2.29_rmse",
+    "eight_b_utility_persistence",
+    "fit_scale_mean_utility",
+    "released_uniform_mixture_predictor_family"
+  ],
+  "stage2_rfc_gate": {
+    "requires_null_calibration": true,
+    "requires_power_gates": true,
+    "requires_match_or_improve_14b_rmse_or_mixture_transfer": true,
+    "baseline_14b_rmse_pp": 2.29,
+    "baseline_uniform_status": "composition-transfer-failed"
+  },
+  "seeds": {
+    "fit": 20261220,
+    "bootstrap": 20261221,
+    "null_calibration": 20261222,
+    "power": 20261223
+  }
+}

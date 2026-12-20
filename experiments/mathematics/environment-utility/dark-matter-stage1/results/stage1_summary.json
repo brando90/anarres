@@ -1,0 +1,21 @@
+{
+  "controls_first_pass": false,
+  "held_out_14b_rmse_pp": 9.411408049238606,
+  "protocol": "anarres-dark-matter-stage1-protocol-v1",
+  "rho_H_14b_rmse_pp": 2.291916141277437,
+  "selected_family": "joint_N_D",
+  "stage2": {
+    "controls_first_pass": false,
+    "decision": "DO_NOT_OPEN_STAGE_2_RFC",
+    "match_or_improve_14b_rmse": false,
+    "match_or_improve_mixture_transfer": false,
+    "power_law_uniform_rmse_pp": 11.52595187146884,
+    "promote_to_stage2_rfc": false,
+    "reason": "Controls-first gates failed, so a two-term improvement is not interpretable and Stage 2 promotion is closed.",
+    "rho_H_14b_rmse_pp": 2.291916141277437,
+    "rho_H_uniform_rmse_pp": 5.582162949226525,
+    "selected_14b_rmse_pp": 9.411408049238606
+  },
+  "uniform_power_law_rmse_pp": 11.52595187146884,
+  "uniform_rho_H_rmse_pp": 5.582162949226525
+}
