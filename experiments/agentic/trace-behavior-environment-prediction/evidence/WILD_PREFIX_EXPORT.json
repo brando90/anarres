@@ -1,0 +1,17 @@
+{
+  "accounting": {
+    "ended_before_landmark": 1041,
+    "excluded_license_not_admitted": 7445,
+    "excluded_lossy_trace": 10361,
+    "excluded_missing_or_invalid_outcome": 1422,
+    "exported_binary": 6584,
+    "exported_continuous": 950
+  },
+  "claim_boundary": "This receipt establishes deterministic fixed-landmark extraction. It does not establish outcome transfer or post-training effect prediction.",
+  "evidence_tier": "cross_source_prefix_export",
+  "landmark_step": 8,
+  "record_count": 7534,
+  "record_digest": "6544cefa4ae80f77cd80aad460cc05c04b5a6a667d7db203811d80f4ea6f4679",
+  "schema_version": 1,
+  "study_id": "agent_trace_behavior_environment_prediction_v1"
+}

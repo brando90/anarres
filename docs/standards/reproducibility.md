@@ -26,6 +26,12 @@ Forecasts and candidate identities are frozen before prospective outcomes are in
 
 Infrastructure failures, verifier failures, context-limit events, scientific reward zero, and excluded observations are distinct outcomes. Aggregation must not silently convert between them.
 
+## Inspectable evidence releases
+
+A mature study may provide a compact evidence index that maps each scoped claim and boundary to its supporting artifacts. The index should identify the evidence tier, independent experimental unit, reproduction command, and measurement-cost scope. It remains a navigational layer over the originating forecasts, outcomes, and analyses rather than a new source of scientific truth.
+
+Study-local evidence indexes do not create a universal predictive schema. Shared forecast and score records should be introduced only after multiple native study lifecycles establish a stable common contract, as described in [RFC 0004](../rfcs/0004-predictive-decision-records.md). The [mathematics environment-utility release](https://github.com/anarres-organization/anarres/tree/main/experiments/mathematics/environment-utility#inspect-the-study) provides the reference implementation.
+
 ## Repository checks
 
 Software conformance and scientific reproduction remain separate:

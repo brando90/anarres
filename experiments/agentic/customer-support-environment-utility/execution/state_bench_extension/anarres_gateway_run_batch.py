@@ -2,22 +2,44 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
+import os
+import sys
 from pathlib import Path
 
-from clients.anarres_gateway_client import (
-    AnarresChatCompletionsClient,
-    reset_job_context,
-    set_job_context,
-)
-from state_bench.scripts import run_batch
+CHECKOUT_ROOT = Path(__file__).resolve().parents[1]
+if str(CHECKOUT_ROOT) not in sys.path:
+    sys.path.insert(0, str(CHECKOUT_ROOT))
+
+from clients.anarres_gateway_client import AnarresChatCompletionsClient  # noqa: E402
+from clients.anarres_gateway_context import reset_job_context, set_job_context  # noqa: E402
+from state_bench.scripts import run_batch  # noqa: E402
 
 
 def _evaluator_client() -> AnarresChatCompletionsClient:
     return AnarresChatCompletionsClient.evaluator_from_env()
 
 
+def _simulator_client() -> AnarresChatCompletionsClient:
+    return AnarresChatCompletionsClient.simulator_from_env()
+
+
 _ORIGINAL_RUN_SINGLE = run_batch._run_single
+
+
+def _development_provenance() -> dict[str, object]:
+    guardrails_path = Path(os.environ["ANARRES_GATEWAY_SIMULATOR_GUARDRAILS_FILE"])
+    guardrails = guardrails_path.read_text(encoding="utf-8").strip().encode("utf-8")
+    return {
+        "evaluation_protocol_id": "anarres_development_simulator_v1",
+        "simulator_model": os.environ["ANARRES_GATEWAY_SIMULATOR_MODEL"],
+        "simulator_control_sha256": hashlib.sha256(guardrails).hexdigest(),
+        "scoring_protocol_id": "anarres_development_judge_v1",
+        "judge_model": os.environ["ANARRES_GATEWAY_EVALUATOR_MODEL"],
+        "judge_reasoning_effort": os.environ.get("ANARRES_GATEWAY_JUDGE_REASONING_EFFORT"),
+        "official_state_bench_compatible": False,
+    }
 
 
 def _run_single_with_attribution(*args, **kwargs):
@@ -30,6 +52,14 @@ def _run_single_with_attribution(*args, **kwargs):
     token = set_job_context(task_id=task_file.stem, run_index=run_index)
     try:
         result = _ORIGINAL_RUN_SINGLE(*args, **kwargs)
+        if result.get("status") == "OK":
+            trajectory_path = output_dir / f"{task_file.stem}.json"
+            trajectory = json.loads(trajectory_path.read_text(encoding="utf-8"))
+            trajectory.update(_development_provenance())
+            trajectory_path.write_text(
+                json.dumps(trajectory, indent=2, ensure_ascii=False) + "\n",
+                encoding="utf-8",
+            )
         if result.get("status") == "ERR":
             failure_kind = (
                 "policy_execution_limit"
@@ -53,7 +83,7 @@ def _run_single_with_attribution(*args, **kwargs):
 
 
 def main() -> None:
-    run_batch.build_user_sim_client = _evaluator_client
+    run_batch.build_user_sim_client = _simulator_client
     run_batch.build_locked_judge_client = _evaluator_client
     run_batch._run_single = _run_single_with_attribution
     run_batch.main()

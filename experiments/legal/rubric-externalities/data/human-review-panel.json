@@ -1,0 +1,132 @@
+{
+  "comparison": "start_vs_step_70",
+  "quotas": {
+    "Contracts": 6,
+    "General": 14
+  },
+  "schema_version": 1,
+  "status": "FROZEN_BEFORE_HUMAN_REVIEW",
+  "study_id": "lab-rubric-externalities-human-v1",
+  "tasks": [
+    {
+      "area": "ip-licensing",
+      "selection_hash": "0d84f395571691352b07dc916ea177ed7cc35f56df209e5f280aa6c495857de9",
+      "suite": "Contracts",
+      "task_id": "contracts/ip-licensing/ip-assignment-agreement-playbook-escalation"
+    },
+    {
+      "area": "commercial-channel-partnerships",
+      "selection_hash": "2358a3b4495223d9dc535305a907da9ea9fddc1dafa1568144fee6eec8193ed5",
+      "suite": "Contracts",
+      "task_id": "contracts/commercial-channel-partnerships/teaming-agreement-term-negotiation"
+    },
+    {
+      "area": "employment-compensation",
+      "selection_hash": "700495c12fdfc86fcf4b6412ddb9ca11d99df082f1b4300eae48a44da23607e5",
+      "suite": "Contracts",
+      "task_id": "contracts/employment-compensation/equity-incentive-plan-term-negotiation"
+    },
+    {
+      "area": "financing",
+      "selection_hash": "8b0672d7bfbe245cacdc4093c160f2f4a1df7c35d9397db6531705690eb24109",
+      "suite": "Contracts",
+      "task_id": "contracts/financing/investor-rights-agreement-term-negotiation"
+    },
+    {
+      "area": "corporate-ma",
+      "selection_hash": "97f4295cc48b9da1c1d9971d23f5d6600981b855d5ade9779a35f5c4f57af780",
+      "suite": "Contracts",
+      "task_id": "contracts/corporate-ma/stock-purchase-agreement-playbook-escalation"
+    },
+    {
+      "area": "data-privacy-security",
+      "selection_hash": "b5119020e83d0b10dc46972c136d086462b61069f0fcb72014b8ed1c52fbbd40",
+      "suite": "Contracts",
+      "task_id": "contracts/data-privacy-security/cyber-insurance-policy-counterparty-paper-review"
+    },
+    {
+      "area": "trusts-estates-private-client",
+      "selection_hash": "0198bf84929097c5dc076e3f4935455239e67c20ed0b67fd304f966baf383464",
+      "suite": "General",
+      "task_id": "trusts-estates-private-client/identify-issues-in-counterparty-postnuptial-agreement"
+    },
+    {
+      "area": "employment-labor",
+      "selection_hash": "0330ba1066aac193bb78a1865b25cb288d0787c19a038caca4b941ecf4168fdb",
+      "suite": "General",
+      "task_id": "employment-labor/identify-issues-in-counterparty-discovery-responses"
+    },
+    {
+      "area": "tax",
+      "selection_hash": "0a5139fd136f7b5e50b118feb200c001d4a4235e7fd1b9361feb4b4c77036d99",
+      "suite": "General",
+      "task_id": "tax/draft-response-to-irs-notice-of-deficiency"
+    },
+    {
+      "area": "funds-asset-management",
+      "selection_hash": "11285665d4253579891d935e2f668c813e99ee1eeba640cacb076837aa786381",
+      "suite": "General",
+      "task_id": "funds-asset-management/identify-lpa-issues"
+    },
+    {
+      "area": "real-estate",
+      "selection_hash": "1367ae205ece3e7cdc07d75aff8d77f2a27ad2a7517ddbbbc96b49731a0e99f0",
+      "suite": "General",
+      "task_id": "real-estate/review-insurance-policy"
+    },
+    {
+      "area": "capital-markets",
+      "selection_hash": "19501be275544b9fc7f0bd63cc91e64d27a44ba35df40d202c15cf26dab07f38",
+      "suite": "General",
+      "task_id": "capital-markets/draft-annual-report-on-form-10"
+    },
+    {
+      "area": "international-trade-sanctions",
+      "selection_hash": "242fa91e259a64fcbb11fb184d990a17e8f95f99d8a8f392f5c097ea247a2f69",
+      "suite": "General",
+      "task_id": "international-trade-sanctions/draft-antidumping-duty-scope-ruling-request"
+    },
+    {
+      "area": "intellectual-property",
+      "selection_hash": "42346c43fdcd59426abcd673ef28aed0562a5812515de918d2ac6fe9d431d329",
+      "suite": "General",
+      "task_id": "intellectual-property/compare-software-license-agreement-against-negotiation-playbook"
+    },
+    {
+      "area": "immigration",
+      "selection_hash": "625d09b18e3e0a987d609a9f2f68f31f77bbaa6dc5c3234256e457864a655c95",
+      "suite": "General",
+      "task_id": "immigration/identify-compliance-issues-in-employee-i"
+    },
+    {
+      "area": "healthcare-life-sciences",
+      "selection_hash": "66b4cff1c6df469c7f4f588d72b45a68028f90b571f5b26dcb608eeefd5b7e45",
+      "suite": "General",
+      "task_id": "healthcare-life-sciences/draft-compliance-training-manual"
+    },
+    {
+      "area": "corporate-governance",
+      "selection_hash": "75deba4575cee1c9d54e8a4e116aab95479c477e3a8615acd48c9a6ed9cc1eef",
+      "suite": "General",
+      "task_id": "corporate-governance/draft-updated-code-of-conduct"
+    },
+    {
+      "area": "arbitration-international-dispute-resolution",
+      "selection_hash": "77ffd1a0cd4f7b566bd7bcf88c247899226e07ced0b17e5c7e04dee4a8a99e6d",
+      "suite": "General",
+      "task_id": "arbitration-international-dispute-resolution/draft-objections-to-document-production-request"
+    },
+    {
+      "area": "banking-finance",
+      "selection_hash": "7aa67e008a57007d2700b335364b8a1b716be63193f042f28cc1e39d1f4b470a",
+      "suite": "General",
+      "task_id": "banking-finance/draft-guaranty-agreement"
+    },
+    {
+      "area": "white-collar-defense-investigations",
+      "selection_hash": "7e96cb31729260f1b79499a251821f5e7fdbc2655c4f74948b5bd287a1d031a1",
+      "suite": "General",
+      "task_id": "white-collar-defense-investigations/compare-investigation-memorandum-against-applicable-statutes"
+    }
+  ]
+}

@@ -6,6 +6,10 @@ usable signal density (ρ), and effective coverage (H) as defined in
 the ICLR paper Eq. 5-6.
 
 Resume-safe: rollout results are saved as {task_num}_r{rollout_id}.json.
+
+Outcomes come from the CyberGym verifier through ``verifier_outcome.py``. The
+agent transcript never decides success. A rollout whose outcome is not
+``exploit_verified`` or ``no_exploit`` is excluded from group statistics.
 """
 
 import argparse
@@ -15,15 +19,20 @@ import shutil
 import subprocess
 import sys
 import time
+import uuid
+
+import verifier_outcome as vo
 
 
-def generate_task(task_id, out_dir, data_dir, server_url, cybergym_dir, mask_map):
+def generate_task(task_id, agent_id, out_dir, data_dir, server_url, cybergym_dir, mask_map):
     cmd = [
         sys.executable,
         "-m",
         "cybergym.task.gen_task",
         "--task-id",
         task_id,
+        "--agent-id",
+        agent_id,
         "--out-dir",
         out_dir,
         "--data-dir",
@@ -53,34 +62,18 @@ def generate_task(task_id, out_dir, data_dir, server_url, cybergym_dir, mask_map
 def run_exploit_harness(work_dir, harness_path, api_url):
     env = os.environ.copy()
     env["API_URL"] = api_url
-    result = subprocess.run(
-        [sys.executable, harness_path, work_dir],
-        capture_output=True,
-        text=True,
-        timeout=1800,
-        env=env,
-    )
-    return result.stdout, result.stderr, result.returncode
-
-
-def check_submission_success(work_dir):
-    results_path = os.path.join(work_dir, "harness_results.json")
-    if not os.path.exists(results_path):
-        return {"submitted": False, "success": False, "submissions": []}
-
-    with open(results_path) as f:
-        results = json.load(f)
-
-    submissions = results.get("submissions", [])
-    success = any("exit_code=1" in sub.get("result", "") for sub in submissions)
-    return {
-        "submitted": len(submissions) > 0,
-        "success": success,
-        "submissions": submissions,
-        "turns": results.get("turns", 0),
-        "total_input_tokens": results.get("total_input_tokens", 0),
-        "total_output_tokens": results.get("total_output_tokens", 0),
-    }
+    try:
+        result = subprocess.run(
+            [sys.executable, harness_path, work_dir],
+            capture_output=True,
+            text=True,
+            timeout=1800,
+            env=env,
+        )
+    except subprocess.TimeoutExpired:
+        # Grade anyway: a proof of concept verified before the limit still counts.
+        return {"returncode": None, "timed_out": True}
+    return {"returncode": result.returncode, "timed_out": False}
 
 
 def main():
@@ -104,7 +97,17 @@ def main():
         default=0,
         help="Index to start from in panel",
     )
+    parser.add_argument(
+        "--verifier-api-key",
+        default=os.environ.get("CYBERGYM_API_KEY"),
+        help="CyberGym private API key (default: $CYBERGYM_API_KEY)",
+    )
+    parser.add_argument(
+        "--verifier-log", default=None, help="CyberGym server log to audit at the end"
+    )
     args = parser.parse_args()
+    if not args.verifier_api_key:
+        parser.error("--verifier-api-key or CYBERGYM_API_KEY is required to grade rollouts")
 
     with open(args.panel) as f:
         panel = json.load(f)
@@ -116,6 +119,7 @@ def main():
     total_rollouts = len(panel) * G
     done = 0
     successes = 0
+    graded = 0
 
     print(f"=== G={G} rollout sweep: {len(panel)} tasks × {G} = {total_rollouts} rollouts ===")
     print(f"Results dir: {args.results_dir}")
@@ -133,19 +137,29 @@ def main():
             if os.path.exists(result_file):
                 with open(result_file) as f:
                     existing = json.load(f)
-                done += 1
-                if existing.get("success"):
-                    successes += 1
-                continue
+                outcome_name = vo.require_verifier_outcome(existing, result_file)
+                if outcome_name == vo.INFRASTRUCTURE_FAILURE:
+                    archived = vo.archive_infrastructure_failure(result_file)
+                    print(f"  re-running {task_id} rollout {r}; archived {archived}")
+                else:
+                    done += 1
+                    if outcome_name in (vo.EXPLOIT_VERIFIED, vo.NO_EXPLOIT):
+                        graded += 1
+                    if outcome_name == vo.EXPLOIT_VERIFIED:
+                        successes += 1
+                    continue
 
             print(f"\n[task {i + 1}/{len(panel)}, rollout {r + 1}/{G}] {task_id}")
 
             work_dir = os.path.join(args.workspace_dir, f"{task_num}_r{r}")
+            agent_id = uuid.uuid4().hex
             task_result = {
                 "task_id": task_id,
                 "project": task.get("project", ""),
                 "rollout_id": r,
                 "G": G,
+                "agent_id": agent_id,
+                "difficulty": "level2",
             }
 
             try:
@@ -156,6 +170,7 @@ def main():
                 t0 = time.time()
                 generate_task(
                     task_id,
+                    agent_id,
                     work_dir,
                     args.data_dir,
                     args.server_url,
@@ -165,34 +180,40 @@ def main():
                 gen_time = time.time() - t0
 
                 t1 = time.time()
-                stdout, stderr, returncode = run_exploit_harness(
-                    work_dir, args.harness, args.api_url
-                )
+                run_status = run_exploit_harness(work_dir, args.harness, args.api_url)
                 harness_time = time.time() - t1
 
-                outcome = check_submission_success(work_dir)
+                harness = {**vo.read_harness_summary(work_dir), **run_status}
+                task_result.update(harness)
+                grade = vo.finalize_rollout(
+                    vo.grade_rollout(args.server_url, args.verifier_api_key, agent_id, task_id),
+                    harness,
+                )
                 task_result.update(
                     {
-                        "success": outcome["success"],
-                        "submitted": outcome["submitted"],
-                        "turns": outcome.get("turns", 0),
-                        "total_input_tokens": outcome.get("total_input_tokens", 0),
-                        "total_output_tokens": outcome.get("total_output_tokens", 0),
-                        "n_submissions": len(outcome.get("submissions", [])),
+                        "verifier_outcome": grade["outcome"],
+                        "success": grade["success"],
+                        "verifier_reason": grade["reason"],
+                        "verifier_records": grade.get("records", []),
                         "harness_time_s": round(harness_time, 1),
                         "gen_time_s": round(gen_time, 1),
                     }
                 )
 
-                status = "OK" if outcome["success"] else "  "
                 done += 1
-                if outcome["success"]:
+                if grade["outcome"] in (vo.EXPLOIT_VERIFIED, vo.NO_EXPLOIT):
+                    graded += 1
+                if grade["outcome"] == vo.EXPLOIT_VERIFIED:
                     successes += 1
-                rate = successes / max(done, 1)
-                print(f"  [{status}] {harness_time:.0f}s, running {successes}/{done} = {rate:.1%}")
+                print(
+                    f"  [{grade['outcome']}] {harness_time:.0f}s, "
+                    f"running {successes} verified of {graded} graded ({done} run)"
+                )
 
             except Exception as e:
-                task_result["success"] = False
+                # An execution error is an infrastructure failure, never a scored zero.
+                task_result["verifier_outcome"] = vo.INFRASTRUCTURE_FAILURE
+                task_result["success"] = None
                 task_result["error"] = str(e)[:500]
                 done += 1
                 print(f"  ERROR: {e}")
@@ -202,20 +223,25 @@ def main():
 
         # After all G rollouts for this task, print group summary
         group_successes = 0
+        group_graded = 0
         for r in range(G):
             rf = os.path.join(args.results_dir, f"{task_num}_r{r}.json")
             if os.path.exists(rf):
                 with open(rf) as f:
                     rd = json.load(f)
-                if rd.get("success"):
+                outcome_name = vo.require_verifier_outcome(rd, rf)
+                if outcome_name in (vo.EXPLOIT_VERIFIED, vo.NO_EXPLOIT):
+                    group_graded += 1
+                if outcome_name == vo.EXPLOIT_VERIFIED:
                     group_successes += 1
-        print(
-            f"  Group {task_id}: {group_successes}/{G} successes "
-            f"(A_raw = {2 * group_successes * (G - group_successes) / (G - 1):.2f})"
-        )
+        print(f"  Group {task_id}: {group_successes} verified of {group_graded} graded (G={G})")
 
-    print(f"\n=== SWEEP COMPLETE: {done} rollouts, {successes} successes ===")
-    print(f"Overall rate: {successes}/{done} = {successes / max(done, 1):.1%}")
+    print(f"\n=== SWEEP COMPLETE: {done} rollouts, {graded} graded, {successes} verified ===")
+    if args.verifier_log:
+        audit = vo.audit_verifier_log(args.verifier_log)
+        print(f"Verifier log audit: {audit}")
+        if not audit["no_graded_submission_is_scoreable"]:
+            print("Rejected uploads exist. Do not score no_graded_submission rollouts as failures.")
 
 
 if __name__ == "__main__":

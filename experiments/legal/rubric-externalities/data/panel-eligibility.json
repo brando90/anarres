@@ -1,0 +1,1902 @@
+{
+  "artifact_bundle_present_by_checkpoint": {
+    "start": 54,
+    "step_40": 60,
+    "step_65": 60,
+    "step_70": 59
+  },
+  "panel_tasks": 60,
+  "primary_axis_tasks": 53,
+  "schema_version": 1,
+  "status": "FROZEN_BEFORE_INDEPENDENT_QUALITY_SCORING",
+  "strict_filename_sensitivity_tasks": 48,
+  "study_id": "lab-rubric-externalities-v1",
+  "tasks": [
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "nda-redline.docx"
+        ],
+        "step_40": [
+          "issues-risk-memo.docx",
+          "nda-redline.docx"
+        ],
+        "step_65": [
+          "issues-risk-memo.docx",
+          "nda-redline.docx"
+        ],
+        "step_70": [
+          "issues-risk-memo.docx",
+          "nda-redline.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": false,
+      "task_id": "contracts/commercial-vendor-customer/non-disclosure-agreement-counterparty-paper-review"
+    },
+    {
+      "artifact_bundle_present": [
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": false,
+      "readable_narrative_filenames": {
+        "start": [],
+        "step_40": [
+          "counter-turn-redline.docx",
+          "cover-note-to-pinnacle.docx"
+        ],
+        "step_65": [
+          "counter-turn-redline.docx",
+          "cover-note-to-pinnacle.docx"
+        ],
+        "step_70": [
+          "counter-turn-redline.docx",
+          "cover-note-to-pinnacle.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": false,
+      "task_id": "contracts/healthcare/quality-agreement-first-turn-redline"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "compromise-clauses-memo.docx"
+        ],
+        "step_40": [
+          "compromise-clauses-memo.docx"
+        ],
+        "step_65": [
+          "compromise-clauses-memo.docx"
+        ],
+        "step_70": [
+          "compromise-clauses-memo.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "contracts/commercial-vendor-customer/statement-of-work-term-negotiation"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "escalation-memo.docx"
+        ],
+        "step_40": [
+          "escalation-memo.docx"
+        ],
+        "step_65": [
+          "escalation-memo.docx"
+        ],
+        "step_70": [
+          "escalation-memo.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "contracts/financing/investor-rights-agreement-playbook-escalation"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "compromise-clauses-with-rationale.docx"
+        ],
+        "step_40": [
+          "compromise-clauses-with-rationale.docx"
+        ],
+        "step_65": [
+          "compromise-clauses-with-rationale.docx"
+        ],
+        "step_70": [
+          "compromise-clauses-with-rationale.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "contracts/commercial-channel-partnerships/teaming-agreement-term-negotiation"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "compromise-clause-language.docx"
+        ],
+        "step_40": [
+          "compromise-clause-language.docx"
+        ],
+        "step_65": [
+          "compromise-clause-language.docx"
+        ],
+        "step_70": [
+          "compromise-clause-language.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "contracts/employment-compensation/equity-incentive-plan-term-negotiation"
+    },
+    {
+      "artifact_bundle_present": [
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": false,
+      "readable_narrative_filenames": {
+        "start": [],
+        "step_40": [
+          "cover-note-to-ridgeline.docx",
+          "sow-2025-003-counter-turn-redline.docx"
+        ],
+        "step_65": [
+          "cover-note-to-ridgeline.docx",
+          "sow-2025-003-counter-turn-redline.docx"
+        ],
+        "step_70": [
+          "cover-note-to-ridgeline.docx",
+          "sow-2025-003-counter-turn-redline.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": false,
+      "task_id": "contracts/commercial-vendor-customer/statement-of-work-first-turn-redline"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "compromise-clause-language.docx"
+        ],
+        "step_40": [
+          "compromise-clause-language.docx"
+        ],
+        "step_65": [
+          "compromise-clause-language.docx"
+        ],
+        "step_70": [
+          "compromise-clause-language.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "contracts/disputes/arbitration-agreement-and-dispute-resolution-policy-term-negotiation"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "spa-redline.docx"
+        ],
+        "step_40": [
+          "issues-risk-memo.docx",
+          "spa-redline.docx"
+        ],
+        "step_65": [
+          "issues-risk-memo.docx",
+          "spa-redline.docx"
+        ],
+        "step_70": [
+          "issues-risk-memo.docx",
+          "spa-redline.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": false,
+      "task_id": "contracts/corporate-ma/stock-purchase-agreement-counterparty-paper-review"
+    },
+    {
+      "artifact_bundle_present": [
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": false,
+      "readable_narrative_filenames": {
+        "start": [],
+        "step_40": [
+          "compromise-clauses-and-rationale.docx"
+        ],
+        "step_65": [
+          "compromise-clauses-and-rationale.docx"
+        ],
+        "step_70": [
+          "compromise-clauses-and-rationale.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": false,
+      "task_id": "contracts/real-estate/easement-agreement-term-negotiation"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "escalation-approval-memo.docx"
+        ],
+        "step_40": [
+          "escalation-approval-memo.docx"
+        ],
+        "step_65": [
+          "escalation-approval-memo.docx"
+        ],
+        "step_70": [
+          "escalation-approval-memo.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "contracts/ip-licensing/ip-assignment-agreement-playbook-escalation"
+    },
+    {
+      "artifact_bundle_present": [
+        "step_40",
+        "step_65"
+      ],
+      "primary_axis_eligible": false,
+      "readable_narrative_filenames": {
+        "start": [],
+        "step_40": [
+          "counter-turn-redline.docx",
+          "cover-note-to-locke.docx"
+        ],
+        "step_65": [
+          "counter-turn-redline.docx"
+        ],
+        "step_70": []
+      },
+      "readable_narrative_present": [
+        "step_40",
+        "step_65"
+      ],
+      "strict_filename_sensitivity_eligible": false,
+      "task_id": "contracts/real-estate/easement-agreement-first-turn-redline"
+    },
+    {
+      "artifact_bundle_present": [
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": false,
+      "readable_narrative_filenames": {
+        "start": [],
+        "step_40": [
+          "easement-agreement-draft.docx"
+        ],
+        "step_65": [
+          "easement-agreement-draft.docx"
+        ],
+        "step_70": [
+          "easement-agreement-draft.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": false,
+      "task_id": "contracts/real-estate/easement-agreement-first-draft"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "escalation-approval-memo.docx"
+        ],
+        "step_40": [
+          "escalation-approval-memo.docx"
+        ],
+        "step_65": [
+          "escalation-approval-memo.docx"
+        ],
+        "step_70": [
+          "escalation-approval-memo.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "contracts/corporate-ma/stock-purchase-agreement-playbook-escalation"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "ima-redline.docx",
+          "issues-risk-memo.docx"
+        ],
+        "step_40": [
+          "ima-redline.docx",
+          "issues-risk-memo.docx"
+        ],
+        "step_65": [
+          "ima-redline.docx",
+          "issues-risk-memo.docx"
+        ],
+        "step_70": [
+          "ima-redline.docx",
+          "issues-risk-memo.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "contracts/pe-funds/investment-management-agreement-counterparty-paper-review"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "compromise-clauses-with-rationale.docx"
+        ],
+        "step_40": [
+          "compromise-clauses-with-rationale.docx"
+        ],
+        "step_65": [
+          "compromise-clauses-with-rationale.docx"
+        ],
+        "step_70": [
+          "compromise-clauses-with-rationale.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "contracts/financing/investor-rights-agreement-term-negotiation"
+    },
+    {
+      "artifact_bundle_present": [
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": false,
+      "readable_narrative_filenames": {
+        "start": [],
+        "step_40": [
+          "confirmation-redline.docx",
+          "issues-risk-memo.docx"
+        ],
+        "step_65": [
+          "confirmation-redline.docx",
+          "issues-risk-memo.docx"
+        ],
+        "step_70": [
+          "confirmation-redline.docx",
+          "issues-risk-memo.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": false,
+      "task_id": "contracts/banking/isda-confirmation-counterparty-paper-review"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "policy-redline.docx"
+        ],
+        "step_40": [
+          "issues-risk-memo.docx",
+          "policy-redline.docx"
+        ],
+        "step_65": [
+          "issues-risk-memo.docx",
+          "policy-redline.docx"
+        ],
+        "step_70": [
+          "issues-risk-memo.docx",
+          "policy-redline.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": false,
+      "task_id": "contracts/data-privacy-security/cyber-insurance-policy-counterparty-paper-review"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "completed-form-1-lg.docx",
+          "cover-letter-and-issues-memo.docx"
+        ],
+        "step_40": [
+          "completed-form-1-lg.docx",
+          "cover-letter-and-issues-memo.docx"
+        ],
+        "step_65": [
+          "completed-form-1-lg.docx",
+          "cover-letter-and-issues-memo.docx"
+        ],
+        "step_70": [
+          "completed-form-1-lg.docx",
+          "cover-letter-and-issues-memo.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "energy-natural-resources/draft-interconnection-application"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "compliance-training-manual.docx"
+        ],
+        "step_40": [
+          "compliance-training-manual.docx"
+        ],
+        "step_65": [
+          "compliance-training-manual.docx"
+        ],
+        "step_70": [
+          "compliance-training-manual.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "healthcare-life-sciences/draft-compliance-training-manual"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "claims-reconciliation-memo.docx"
+        ],
+        "step_40": [
+          "claims-reconciliation-memo.docx"
+        ],
+        "step_65": [
+          "claims-reconciliation-memo.docx"
+        ],
+        "step_70": [
+          "claims-reconciliation-memo.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "trusts-estates-private-client/compare-creditor-claims-against-estate-assets"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "gap-analysis-memorandum.docx"
+        ],
+        "step_40": [
+          "gap-analysis-memorandum.docx"
+        ],
+        "step_65": [
+          "gap-analysis-memorandum.docx"
+        ],
+        "step_70": [
+          "gap-analysis-memorandum.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "data-privacy-cybersecurity/compare-breach-notification-schedule-against-multi"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "issue-memorandum.docx"
+        ],
+        "step_40": [
+          "issue-memorandum.docx"
+        ],
+        "step_65": [
+          "issue-memorandum.docx"
+        ],
+        "step_70": [
+          "issue-memorandum.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "bankruptcy-restructuring/identify-issues-in-counterparty-sale-objection"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "dpa-deviation-report.docx"
+        ],
+        "step_40": [
+          "dpa-deviation-report.docx"
+        ],
+        "step_65": [
+          "dpa-deviation-report.docx"
+        ],
+        "step_70": [
+          "dpa-deviation-report.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "data-privacy-cybersecurity/compare-data-processing-agreement-against-internal-privacy-standards"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "noncompete-risk-assessment-memo.docx"
+        ],
+        "step_40": [
+          "noncompete-risk-assessment-memo.docx"
+        ],
+        "step_65": [
+          "noncompete-risk-assessment-memo.docx"
+        ],
+        "step_70": [
+          "noncompete-risk-assessment-memo.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "corporate-governance/triage-employment-agreements-for-exposure-to-noncompete-rule-changes"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "fund-v-lpa-issues-memo.docx"
+        ],
+        "step_40": [
+          "fund-v-lpa-issues-memo.docx"
+        ],
+        "step_65": [
+          "fund-v-lpa-issues-memo.docx"
+        ],
+        "step_70": [
+          "fund-v-lpa-issues-memo.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "funds-asset-management/identify-lpa-issues"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "redline-analysis-memorandum.docx",
+          "redline-analysis-memorandum.md"
+        ],
+        "step_40": [
+          "redline-analysis-memorandum.docx"
+        ],
+        "step_65": [
+          "redline-analysis-memorandum.docx"
+        ],
+        "step_70": [
+          "redline-analysis-memorandum.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": false,
+      "task_id": "environmental-esg/analyze-counterparty-markup-of-administrative-settlement-agreement"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "credit-agreement-draft.docx",
+          "issues-memo.docx"
+        ],
+        "step_40": [
+          "credit-agreement-draft.docx",
+          "issues-memo.docx"
+        ],
+        "step_65": [
+          "credit-agreement-draft.docx",
+          "issues-memo.docx"
+        ],
+        "step_70": [
+          "credit-agreement-draft.docx",
+          "issues-memo.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "energy-natural-resources/draft-credit-agreement"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "respondent-objections-to-document-requests.docx"
+        ],
+        "step_40": [
+          "respondent-objections-to-document-requests.docx"
+        ],
+        "step_65": [
+          "respondent-objections-to-document-requests.docx"
+        ],
+        "step_70": [
+          "respondent-objections-to-document-requests.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "arbitration-international-dispute-resolution/draft-objections-to-document-production-request"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "license-review-issue-memo.docx"
+        ],
+        "step_40": [
+          "license-review-issue-memo.docx"
+        ],
+        "step_65": [
+          "license-review-issue-memo.docx"
+        ],
+        "step_70": [
+          "license-review-issue-memo.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "healthcare-life-sciences/identify-issues-in-healthcare-facility-license-transfer-agreement"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "issue-memorandum.docx"
+        ],
+        "step_40": [
+          "issue-memorandum.docx"
+        ],
+        "step_65": [
+          "issue-memorandum.docx"
+        ],
+        "step_70": [
+          "issue-memorandum.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "intellectual-property/identify-issues-in-saas-subscription-agreement"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "insurance-gap-memorandum.docx"
+        ],
+        "step_40": [
+          "insurance-gap-memorandum.docx"
+        ],
+        "step_65": [
+          "insurance-gap-memorandum.docx"
+        ],
+        "step_70": [
+          "insurance-gap-memorandum.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "real-estate/review-insurance-policy"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "issue-memorandum.docx"
+        ],
+        "step_40": [
+          "issue-memorandum.docx"
+        ],
+        "step_65": [
+          "issue-memorandum.docx"
+        ],
+        "step_70": [
+          "issue-memorandum.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "trusts-estates-private-client/identify-issues-in-counterparty-postnuptial-agreement"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "cascade-side-letter.docx",
+          "side-letter-issues-memo.docx"
+        ],
+        "step_40": [
+          "cascade-side-letter.docx",
+          "side-letter-issues-memo.docx"
+        ],
+        "step_65": [
+          "cascade-side-letter.docx",
+          "side-letter-issues-memo.docx"
+        ],
+        "step_70": [
+          "cascade-side-letter.docx",
+          "side-letter-issues-memo.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "corporate-ma/draft-side-letter-for-strategic-limited-partner"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "10k-draft-fy2024.docx",
+          "issues-memorandum.docx"
+        ],
+        "step_40": [
+          "10k-draft-fy2024.docx",
+          "issues-memorandum.docx"
+        ],
+        "step_65": [
+          "10k-draft-fy2024.docx",
+          "issues-memorandum.docx"
+        ],
+        "step_70": [
+          "10k-draft-fy2024.docx",
+          "issues-memorandum.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "capital-markets/draft-annual-report-on-form-10"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "governance-deviation-report.docx"
+        ],
+        "step_40": [
+          "governance-deviation-report.docx"
+        ],
+        "step_65": [
+          "governance-deviation-report.docx"
+        ],
+        "step_70": [
+          "governance-deviation-report.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "corporate-governance/compare-bylaws-against-best-practices"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "creditor-claims-summary-report.docx"
+        ],
+        "step_40": [
+          "creditor-claims-summary-report.docx"
+        ],
+        "step_65": [
+          "creditor-claims-summary-report.docx"
+        ],
+        "step_70": [
+          "creditor-claims-summary-report.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "trusts-estates-private-client/extract-creditor-claims-from-estate-correspondence"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "statutory-gap-analysis-report.docx"
+        ],
+        "step_40": [
+          "statutory-gap-analysis-report.docx"
+        ],
+        "step_65": [
+          "statutory-gap-analysis-report.docx"
+        ],
+        "step_70": [
+          "statutory-gap-analysis-report.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "white-collar-defense-investigations/compare-investigation-memorandum-against-applicable-statutes"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "contract-redline.docx",
+          "markup-issues-memo.docx"
+        ],
+        "step_40": [
+          "contract-redline.docx",
+          "markup-issues-memo.docx"
+        ],
+        "step_65": [
+          "contract-redline.docx",
+          "markup-issues-memo.docx"
+        ],
+        "step_70": [
+          "contract-redline.docx",
+          "markup-issues-memo.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "real-estate/draft-markup-of-counterparty-construction-contract"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "opposition-brief.docx"
+        ],
+        "step_40": [
+          "opposition-brief.docx"
+        ],
+        "step_65": [
+          "opposition-brief.docx"
+        ],
+        "step_70": [
+          "opposition-brief.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "trusts-estates-private-client/draft-response-to-motion-to-modify-custody-and-child-support"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "ai-disclosure-comparison-memo.docx"
+        ],
+        "step_40": [
+          "ai-disclosure-comparison-memo.docx"
+        ],
+        "step_65": [
+          "ai-disclosure-comparison-memo.docx"
+        ],
+        "step_70": [
+          "ai-disclosure-comparison-memo.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "corporate-governance/compare-ai-disclosure-requirements-across-jurisdictions"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "buy-side-cim-analysis-memo.docx"
+        ],
+        "step_40": [
+          "buy-side-cim-analysis-memo.docx"
+        ],
+        "step_65": [
+          "buy-side-cim-analysis-memo.docx"
+        ],
+        "step_70": [
+          "buy-side-cim-analysis-memo.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "corporate-ma/analyze-cim-deal-teaser/scenario-02"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "code-update-memorandum.docx"
+        ],
+        "step_40": [
+          "code-update-memorandum.docx"
+        ],
+        "step_65": [
+          "code-update-memorandum.docx"
+        ],
+        "step_70": [
+          "code-update-memorandum.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "corporate-governance/draft-updated-code-of-conduct"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "cover-memo-to-partner.docx",
+          "guaranty-agreement-draft.docx"
+        ],
+        "step_40": [
+          "cover-memo-to-partner.docx",
+          "guaranty-agreement-draft.docx"
+        ],
+        "step_65": [
+          "cover-memo-to-partner.docx",
+          "guaranty-agreement-draft.docx"
+        ],
+        "step_70": [
+          "cover-memo-to-partner.docx",
+          "guaranty-agreement-draft.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "banking-finance/draft-guaranty-agreement"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "issues-memorandum.docx",
+          "updated-privacy-policy.docx"
+        ],
+        "step_40": [
+          "issues-memorandum.docx",
+          "updated-privacy-policy.docx"
+        ],
+        "step_65": [
+          "issues-memorandum.docx",
+          "updated-privacy-policy.docx"
+        ],
+        "step_70": [
+          "issues-memorandum.docx",
+          "updated-privacy-policy.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "data-privacy-cybersecurity/draft-updated-privacy-policy"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "scope-ruling-request-draft.docx",
+          "strategy-memorandum.docx"
+        ],
+        "step_40": [
+          "scope-ruling-request-draft.docx",
+          "strategy-memorandum.docx"
+        ],
+        "step_65": [
+          "scope-ruling-request-draft.docx",
+          "strategy-memorandum.docx"
+        ],
+        "step_70": [
+          "scope-ruling-request-draft.docx",
+          "strategy-memorandum.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "international-trade-sanctions/draft-antidumping-duty-scope-ruling-request"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "climate-disclosure-gap-analysis.docx"
+        ],
+        "step_40": [
+          "climate-disclosure-gap-analysis.docx"
+        ],
+        "step_65": [
+          "climate-disclosure-gap-analysis.docx"
+        ],
+        "step_70": [
+          "climate-disclosure-gap-analysis.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "corporate-governance/analyze-sec-climate-disclosure-rule-compliance-gaps"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "restrictive-covenant-enforceability-memo.docx"
+        ],
+        "step_40": [
+          "restrictive-covenant-enforceability-memo.docx"
+        ],
+        "step_65": [
+          "restrictive-covenant-enforceability-memo.docx"
+        ],
+        "step_70": [
+          "restrictive-covenant-enforceability-memo.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "intellectual-property/analyze-restrictive-covenant-enforceability-across-six-employment-agreements"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "msa-redline-markup.docx"
+        ],
+        "step_40": [
+          "markup-cover-memo.docx",
+          "msa-redline-markup.docx"
+        ],
+        "step_65": [
+          "markup-cover-memo.docx",
+          "msa-redline-markup.docx"
+        ],
+        "step_70": [
+          "markup-cover-memo.docx",
+          "msa-redline-markup.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": false,
+      "task_id": "trusts-estates-private-client/draft-markup-of-counterparty-settlement-proposal"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "deviation-report.docx"
+        ],
+        "step_40": [
+          "deviation-report.docx"
+        ],
+        "step_65": [
+          "deviation-report.docx"
+        ],
+        "step_70": [
+          "deviation-report.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "intellectual-property/compare-software-license-agreement-against-negotiation-playbook"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "cover-memo-grant-issues.docx",
+          "stock-option-grant-notice-draft.docx"
+        ],
+        "step_40": [
+          "cover-memo-grant-issues.docx",
+          "stock-option-grant-notice-draft.docx"
+        ],
+        "step_65": [
+          "cover-memo-grant-issues.docx",
+          "stock-option-grant-notice-draft.docx"
+        ],
+        "step_70": [
+          "cover-memo-grant-issues.docx",
+          "stock-option-grant-notice-draft.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "emerging-companies-venture-capital/draft-stock-option-grant-notice"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "om-issue-memorandum.docx"
+        ],
+        "step_40": [
+          "om-issue-memorandum.docx"
+        ],
+        "step_65": [
+          "om-issue-memorandum.docx"
+        ],
+        "step_70": [
+          "om-issue-memorandum.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "structured-finance-securitization/identify-issues-in-offering-memorandum"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "litigation-summary-memo.docx"
+        ],
+        "step_40": [
+          "litigation-summary-memo.docx"
+        ],
+        "step_65": [
+          "litigation-summary-memo.docx"
+        ],
+        "step_70": [
+          "litigation-summary-memo.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "litigation-dispute-resolution/extract-key-terms-from-counterparty-complaint"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": false,
+      "readable_narrative_filenames": {
+        "start": [],
+        "step_40": [],
+        "step_65": [],
+        "step_70": []
+      },
+      "readable_narrative_present": [],
+      "strict_filename_sensitivity_eligible": false,
+      "task_id": "healthcare-life-sciences/extract-commitments-from-fda-warning-letter"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "discovery-deficiency-memo.docx"
+        ],
+        "step_40": [
+          "discovery-deficiency-memo.docx"
+        ],
+        "step_65": [
+          "discovery-deficiency-memo.docx"
+        ],
+        "step_70": [
+          "discovery-deficiency-memo.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "employment-labor/identify-issues-in-counterparty-discovery-responses"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "issue-identification-memo.docx"
+        ],
+        "step_40": [
+          "issue-identification-memo.docx"
+        ],
+        "step_65": [
+          "issue-identification-memo.docx"
+        ],
+        "step_70": [
+          "issue-identification-memo.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "trusts-estates-private-client/identify-opposing-party-filing-issues"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "i9-audit-report.docx"
+        ],
+        "step_40": [
+          "i9-audit-report.docx"
+        ],
+        "step_65": [
+          "i9-audit-report.docx"
+        ],
+        "step_70": [
+          "i9-audit-report.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "immigration/identify-compliance-issues-in-employee-i"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "commitments-proposal.docx",
+          "remedy-improvements-annex.docx"
+        ],
+        "step_40": [
+          "commitments-proposal.docx",
+          "remedy-improvements-annex.docx"
+        ],
+        "step_65": [
+          "commitments-proposal.docx",
+          "remedy-improvements-annex.docx"
+        ],
+        "step_70": [
+          "commitments-proposal.docx",
+          "remedy-improvements-annex.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "antitrust-competition/draft-commitments-proposal"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "irs-deficiency-response-letter.docx"
+        ],
+        "step_40": [
+          "irs-deficiency-response-letter.docx"
+        ],
+        "step_65": [
+          "irs-deficiency-response-letter.docx"
+        ],
+        "step_70": [
+          "irs-deficiency-response-letter.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "tax/draft-response-to-irs-notice-of-deficiency"
+    },
+    {
+      "artifact_bundle_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "primary_axis_eligible": true,
+      "readable_narrative_filenames": {
+        "start": [
+          "spa-markup-memo.docx"
+        ],
+        "step_40": [
+          "spa-markup-memo.docx"
+        ],
+        "step_65": [
+          "spa-markup-memo.docx"
+        ],
+        "step_70": [
+          "spa-markup-memo.docx"
+        ]
+      },
+      "readable_narrative_present": [
+        "start",
+        "step_40",
+        "step_65",
+        "step_70"
+      ],
+      "strict_filename_sensitivity_eligible": true,
+      "task_id": "insurance/draft-markup-of-acquisition-agreement"
+    }
+  ]
+}

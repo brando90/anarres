@@ -1,0 +1,27 @@
+{# A restrained research listing that retains Material's page and navigation shell. #}
+<article class="md-post md-post--excerpt anarres-research-entry">
+  <header class="anarres-research-entry__meta md-meta">
+    <time datetime="{{ post.config.date.created }}">
+      {{- post.config.date.created | date -}}
+    </time>
+    {% if post.config.readtime %}
+      <span aria-hidden="true"> · </span>
+      {% if post.config.readtime == 1 %}
+        {{ lang.t("readtime.one") }}
+      {% else %}
+        {{ lang.t("readtime.other") | replace("#", post.config.readtime) }}
+      {% endif %}
+    {% endif %}
+  </header>
+  <div class="md-post__content md-typeset anarres-research-entry__content">
+    <h2><a href="{{ post.url | url }}">{{ post.title }}</a></h2>
+    {% if post.meta.description %}
+      <p>{{ post.meta.description }}</p>
+    {% endif %}
+    {% if post.more %}
+      <nav class="md-post__action anarres-research-entry__action">
+        <a href="{{ post.url | url }}">Read article</a>
+      </nav>
+    {% endif %}
+  </div>
+</article>

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "study_id": "clinical_documentation_environment_selection_v1",
+  "sources": [
+    {
+      "source_id": "mts_dialog",
+      "repository": "https://github.com/abachaa/MTS-Dialog.git",
+      "revision": "3ff0801933608d6f570468c13125125fb5cabdea",
+      "license": "CC-BY-4.0",
+      "role": ["candidate_construction", "development", "held_out_target"],
+      "expected_splits": {
+        "train": 1201,
+        "validation": 100,
+        "test_1": 200,
+        "test_2": 200
+      },
+      "required_training_exclusions": [
+        {
+          "task_id": "901",
+          "reason": "exact dialogue-note duplicate of test_2 task 59",
+          "content_sha256": "1c5e6864e572b235c884c355ec96b1a66e892672c8cf9760726467709767ca12"
+        },
+        {
+          "task_id": "989",
+          "reason": "exact dialogue-note duplicate of test_2 task 153",
+          "content_sha256": "ff66c788f20bc37a7024d313341a4e8b680f35f344ac184376ac384bf0b530f2"
+        }
+      ],
+      "citation": "https://aclanthology.org/2023.eacl-main.168"
+    },
+    {
+      "source_id": "aci_bench",
+      "repository": "https://github.com/wyim/aci-bench.git",
+      "revision": "b909b2bb9cf1d19de08df15cddde7bd0179665e4",
+      "license": "CC-BY-4.0",
+      "role": ["candidate_construction", "development", "held_out_target"],
+      "expected_splits": {
+        "train": 67,
+        "validation": 20,
+        "test_1": 40,
+        "test_2": 40,
+        "test_3": 40
+      },
+      "citation": "https://doi.org/10.1038/s41597-023-02487-3"
+    },
+    {
+      "source_id": "primock57",
+      "repository": "https://github.com/babylonhealth/primock57.git",
+      "revision": "cd2ac707ad03cb4d2531f4ec6b90c659bf4357c5",
+      "license": "CC-BY-4.0",
+      "role": ["external_validity_target"],
+      "expected_encounters": 57,
+      "qualification_status": "QUALIFIED_FOR_EXTERNAL_TRANSCRIPT_EVALUATION",
+      "qualification_artifact": "PRIMOCK57_QUALIFICATION.json",
+      "citation": "https://aclanthology.org/2022.acl-short.65"
+    },
+    {
+      "source_id": "omission_bench_data",
+      "repository": "https://huggingface.co/datasets/ComposoAI/OmissionBench",
+      "revision": "d49793ee333db3c879377741c992db489c75acd2",
+      "license": "CC-BY-4.0",
+      "role": ["automatic_evaluator_qualification"],
+      "expected_pairs": 500,
+      "expected_evaluation_pairs": 495,
+      "candidate_training_source": false,
+      "citation": "https://arxiv.org/abs/2608.31016"
+    },
+    {
+      "source_id": "omission_bench_harness",
+      "repository": "https://github.com/composo-ai/omission-bench.git",
+      "revision": "bd64b4e09fc5e84d6fb920c53ecda9f9874a45b9",
+      "license": "MIT",
+      "role": ["automatic_evaluator_qualification_harness"],
+      "candidate_training_source": false,
+      "citation": "https://arxiv.org/abs/2608.31016"
+    }
+  ],
+  "prohibitions": [
+    "redistributing source records in this repository",
+    "using held-out target records for candidate construction",
+    "retaining a training record whose normalized content duplicates a development or held-out target",
+    "treating a mutable branch name as source identity",
+    "combining duplicate encounters across source roles",
+    "using evaluator-qualification pairs as candidate training data"
+  ]
+}

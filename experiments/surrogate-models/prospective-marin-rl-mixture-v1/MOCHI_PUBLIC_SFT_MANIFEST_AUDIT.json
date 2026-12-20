@@ -1,0 +1,90 @@
+{
+  "agenttrove_scope": {
+    "base_and_compaction_fraction": 0.021419663099992152,
+    "base_and_compaction_packed_sequences": 20747,
+    "base_store_fraction": 0.020636054660560232,
+    "base_store_packed_sequences": 19988
+  },
+  "artifact": "anarres_public_mochi_sft_manifest_audit_v1",
+  "boundary": {
+    "candidate_memberships_can_be_frozen_from_manifest_alone": false,
+    "manifest_is_public": true,
+    "reason": "the manifest fixes store identities and packed-sequence counts but does not release per-record memberships, declared content digests, or credential-free store URLs for constructing the filtered and wait-demonstration candidates",
+    "store_contents_are_content_addressed_here": false
+  },
+  "families": {
+    "agenttrove": {
+      "packed_sequences": 19988,
+      "stores": 1
+    },
+    "agenttrove-glm53-compactions": {
+      "packed_sequences": 759,
+      "stores": 1
+    },
+    "glm-5.2-kernelgym-rollouts": {
+      "packed_sequences": 64,
+      "stores": 1
+    },
+    "identity-data": {
+      "packed_sequences": 303,
+      "stores": 1
+    },
+    "nemotron_sft_v3": {
+      "packed_sequences": 781096,
+      "stores": 64
+    },
+    "open_swe_traces": {
+      "packed_sequences": 131741,
+      "stores": 13
+    },
+    "openthoughts4-code-glm-5.2-n4": {
+      "packed_sequences": 16792,
+      "stores": 1
+    },
+    "penfever-traces": {
+      "packed_sequences": 16484,
+      "stores": 130
+    },
+    "science-tool-use-conversations": {
+      "packed_sequences": 80,
+      "stores": 1
+    },
+    "synthetic-misconceptions-conversations": {
+      "packed_sequences": 7,
+      "stores": 1
+    },
+    "ultrachat-persona-conversations": {
+      "packed_sequences": 1245,
+      "stores": 1
+    },
+    "wildchat-glm53-format-completions": {
+      "packed_sequences": 37,
+      "stores": 1
+    }
+  },
+  "source": {
+    "bytes": 68325,
+    "license": "Apache-2.0",
+    "media_type": "application/json",
+    "producing_run": "gs://marin-us-central2/grug_sft/stores/full-ab-packed-2026.09.29.json",
+    "revision": "719175800443d6ef07057f8ad0ae746103694142",
+    "sha256": "718db335da9f4c4abaeb2b0b6cc6cc47be63c518a30600bd9288ce76df5f3316",
+    "uri": "https://raw.githubusercontent.com/marin-community/marin/719175800443d6ef07057f8ad0ae746103694142/experiments/grug/moe_hero_ep/hero_sft_stores_2026_09_29.json"
+  },
+  "storage_access": {
+    "buckets": {
+      "marin-us-east-02a": 216
+    },
+    "cache_paths": 216,
+    "credential_free_retrieval_urls": 0,
+    "declared_sha256_fields": 0,
+    "interpretation": "The public manifest identifies every packed store and its size, but it does not provide record memberships, declared content digests, or credential-free store URLs. The cache-path suffixes are implementation identifiers, not declared cryptographic digests.",
+    "tokenizer_paths": 1,
+    "unique_cache_paths": 216
+  },
+  "totals": {
+    "max_length": 262144,
+    "packed_sequences": 968596,
+    "stores": 216
+  }
+}

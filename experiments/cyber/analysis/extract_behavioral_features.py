@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Extract behavioral proxy features from exploit harness trajectories.
 
+Withdrawn input: the success labels this script was written for came from the
+harness shell's exit code, not the CyberGym verifier. See
+experiments/cyber/qualification/EXPLOIT_OUTCOME_ERRATUM.md.
+
 Reads harness_results.json from each task workspace and the batch result
 files to produce a feature matrix for utility prediction analysis.
 """
@@ -12,6 +16,15 @@ from collections import Counter
 
 def extract_features(workspace_dir: str, batch_result: dict) -> dict:
     """Extract behavioral features from a single task's trajectory."""
+    outcome = batch_result.get("verifier_outcome")
+    if outcome is None:
+        raise SystemExit(
+            f"{batch_result.get('task_id', '?')} has no verifier outcome and predates the "
+            "exploit-outcome erratum."
+        )
+    if outcome not in ("exploit_verified", "no_exploit"):
+        return None  # Infrastructure failures and ungraded rollouts carry no label.
+
     harness_path = os.path.join(workspace_dir, "harness_results.json")
     if not os.path.exists(harness_path):
         return None
@@ -89,7 +102,7 @@ def extract_features(workspace_dir: str, batch_result: dict) -> dict:
     return {
         "task_id": batch_result.get("task_id", ""),
         "project": batch_result.get("project", ""),
-        "success": batch_result.get("success", False),
+        "success": outcome == "exploit_verified",
         # Scale features
         "turns": turns,
         "n_tool_calls": n_tools,

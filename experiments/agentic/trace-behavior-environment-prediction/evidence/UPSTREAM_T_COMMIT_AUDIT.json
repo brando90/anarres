@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "study_id": "agent_trace_behavior_environment_prediction_v1",
+  "evidence_tier": "upstream_partial_reproduction",
+  "source_id": "failure_as_a_process_cli_trajectories",
+  "source_revision": "d80f527918762bdb2dc0c6746964d908198ee10b",
+  "target": "released descriptive t_commit prefix monitor",
+  "reproduced": {
+    "selected_failed_trajectories": 300,
+    "selected_passing_trajectories": 300,
+    "silent_failures_in_failed_sample": 84,
+    "agent_model_cells_covered": 21,
+    "prefix_count": 2659,
+    "labels": {
+      "negative": 1182,
+      "not_yet": 900,
+      "positive": 577
+    },
+    "calibrated_spec_request_count": 2659,
+    "calibrated_spec_estimated_input_tokens": 16440000,
+    "calibrated_spec_estimated_batch_cost_usd": 28.85
+  },
+  "reconstructed_artifact_sha256": {
+    "oracle_sample_jsonl": "ad7f88110d3946646d5f49a7760c897bafcaf582839a6301918b8c8eb1062bd6",
+    "calibrated_spec_requests_jsonl": "d39d4bb039ee81460c225e067bbe9a22dfc819509bd9a0c243a8cffd70922bc1",
+    "calibrated_spec_request_map_json": "1bb0547f53293c161263b69bf2a3cab3b3c1a658cba08cf967216aa92d608bf1"
+  },
+  "upstream_input_sha256": {
+    "annotations": "72e6bad24c94473b1bcefd80e9b95575cc9ca450c41f8bfd393b2537eb769b9d",
+    "task_requirements": "5c77871f6814965a99bb1876b362b45e2713cf9391e259b89e48a3952de53b9f",
+    "sample_script": "e3fa788c924033cf7df88cec5823480b9a252c5f122241d74ce33bcbac816e66",
+    "request_builder": "2646c36130dbf1de3fde8fb05a3446f26494c1a0cb4d3898f9dd36e11bb0091a",
+    "scorer": "03131a630ab88d11171c2941d7c2c654ef9cd937f1bbf24be9df5dbe7a98a915"
+  },
+  "released_aggregate_results": {
+    "conservative": {
+      "sha256": "862e1bdce6b6b76bed06af84ea5a3421a65a373825bb63e1c8405582e50ec893",
+      "precision": 0.883,
+      "recall": 0.1438,
+      "within_two_steps_of_t_commit": 0.8681318681318682
+    },
+    "calibrated": {
+      "sha256": "feae184d3ad428d498ec1842f2363e374ce0f13992c117b5f7cc6bcb7d0780c2",
+      "precision": 0.8203,
+      "recall": 0.182,
+      "within_two_steps_of_t_commit": 0.8796296296296297
+    },
+    "calibrated_with_task_requirements": {
+      "sha256": "5af08f985e00270f23c21109adbb158138c48bad062d68a70974a6e99117d1d1",
+      "threshold": 0.66,
+      "precision": 0.7186,
+      "recall": 0.2877,
+      "within_two_steps_of_t_commit": 0.861271676300578
+    }
+  },
+  "missing_release_artifacts": [
+    "oracle_sample.jsonl",
+    "oracle_calls.jsonl",
+    "oracle_calls_calibrated.jsonl",
+    "oracle_calls_calibrated_spec.jsonl"
+  ],
+  "status": "PARTIAL_REPRODUCTION__SAMPLE_AND_REQUESTS_RECONSTRUCTED__RAW_MODEL_RESPONSES_UNAVAILABLE",
+  "claim_boundary": "The sample and request construction reproduce from released code and data. The released aggregate monitor scores were verified only as recorded artifacts because the raw model responses needed to rerun the scorer are absent. t_commit remains a descriptive label based on the observed continuation."
+}

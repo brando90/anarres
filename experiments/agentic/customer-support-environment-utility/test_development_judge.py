@@ -36,7 +36,13 @@ class FakeJudge:
         del task, conversation, tool_calls, state_diff
         return SimpleNamespace(
             score=1,
-            details=[{"id": "communicated", "passed": True}],
+            details=[
+                {
+                    "id": "communicated",
+                    "passed": True,
+                    "reasoning": "The response communicated the required information.",
+                }
+            ],
             reasoning="passed",
         )
 
@@ -55,6 +61,59 @@ class FakeEfficiency:
 
 
 class DevelopmentJudgeTest(unittest.TestCase):
+    def test_consistency_gate_accepts_aligned_result(self):
+        result = SimpleNamespace(
+            score=1,
+            details=[
+                {
+                    "id": "communicated",
+                    "passed": True,
+                    "reasoning": "The response communicated the required information.",
+                }
+            ],
+        )
+        self.assertEqual(
+            MODULE.validate_task_judge_result(result),
+            {
+                "status": "passed",
+                "checked_requirement_records": 1,
+                "method": "structural_and_explicit_text_consistency_v1",
+            },
+        )
+
+    def test_consistency_gate_rejects_explicit_reasoning_contradiction(self):
+        result = SimpleNamespace(
+            score=0,
+            details=[
+                {
+                    "id": "no_return",
+                    "passed": False,
+                    "reasoning": (
+                        "The correct exchange was executed and no return was processed. "
+                        "This requirement passes."
+                    ),
+                }
+            ],
+        )
+        with self.assertRaisesRegex(ValueError, "serialized_failure_with_explicit_pass_reasoning"):
+            MODULE.validate_task_judge_result(result)
+
+    def test_consistency_gate_rejects_aggregate_disagreement(self):
+        result = SimpleNamespace(
+            score=1,
+            details=[
+                {
+                    "id": "communicated",
+                    "passed": False,
+                    "reasoning": "The response omitted the required information.",
+                }
+            ],
+        )
+        with self.assertRaisesRegex(
+            ValueError, "aggregate_score_disagrees_with_requirement_decisions"
+        ):
+            MODULE.validate_task_judge_result(result)
+
     def test_request_disables_thinking(self):
         client = object.__new__(MODULE.LocalJudgeClient)
         client.model = "Qwen/Qwen3-32B"

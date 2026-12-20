@@ -107,6 +107,33 @@ def validate_measurement(measurement: dict, protocol: dict) -> list[dict]:
 
 def candidate_summary(task_ids: list[str], by_id: dict[str, dict]) -> dict:
     records = [by_id[task_id] for task_id in task_ids]
+    quality_fields = (
+        "mean_ux_score",
+        "mean_ux_user_control",
+        "mean_ux_user_effort",
+        "mean_ux_response_density",
+        "successful_attempts_below_good_ux",
+    )
+    quality_complete = all(
+        record.get(field) is not None for record in records for field in quality_fields
+    )
+    sequence_fields = (
+        "confirmed_actions",
+        "confirmed_actions_with_preview_and_intervening_user_turn",
+    )
+    sequence_complete = all(
+        record.get(field) is not None for record in records for field in sequence_fields
+    )
+    confirmed_actions = (
+        sum(record["confirmed_actions"] for record in records) if sequence_complete else None
+    )
+    correctly_sequenced_actions = (
+        sum(
+            record["confirmed_actions_with_preview_and_intervening_user_turn"] for record in records
+        )
+        if sequence_complete
+        else None
+    )
     total_mass = sum(record["completion_advantage_mass"] for record in records)
     total_tokens = sum(record["output_tokens"] for record in records)
     squared_mass = sum(record["completion_advantage_mass"] ** 2 for record in records)
@@ -126,6 +153,39 @@ def candidate_summary(task_ids: list[str], by_id: dict[str, dict]) -> dict:
             1_000_000.0 * total_mass / total_tokens
         ),
         "completion_signal_effective_task_coverage": coverage,
+        "starting_agent_experience_quality_complete": quality_complete,
+        "starting_agent_mean_ux_score": (
+            sum(record["mean_ux_score"] for record in records) / len(records)
+            if quality_complete
+            else None
+        ),
+        "starting_agent_mean_ux_user_control": (
+            sum(record["mean_ux_user_control"] for record in records) / len(records)
+            if quality_complete
+            else None
+        ),
+        "starting_agent_mean_ux_user_effort": (
+            sum(record["mean_ux_user_effort"] for record in records) / len(records)
+            if quality_complete
+            else None
+        ),
+        "starting_agent_mean_ux_response_density": (
+            sum(record["mean_ux_response_density"] for record in records) / len(records)
+            if quality_complete
+            else None
+        ),
+        "starting_agent_successful_attempts_below_good_ux": (
+            sum(record["successful_attempts_below_good_ux"] for record in records)
+            if quality_complete
+            else None
+        ),
+        "starting_agent_action_sequence_complete": sequence_complete,
+        "starting_agent_confirmed_actions": confirmed_actions,
+        "starting_agent_preview_user_turn_confirmation_rate": (
+            correctly_sequenced_actions / confirmed_actions
+            if confirmed_actions is not None and confirmed_actions > 0
+            else None
+        ),
     }
 
 

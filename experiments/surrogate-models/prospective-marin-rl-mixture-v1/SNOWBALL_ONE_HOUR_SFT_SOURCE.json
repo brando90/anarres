@@ -1,0 +1,99 @@
+{
+  "artifact": "anarres_snowball_one_hour_sft_source_v1",
+  "source": {
+    "issue_url": "https://github.com/marin-community/marin/issues/11687",
+    "edit_call_comment": {
+      "body_sha256": "a324df31ea2b279bd372c6f2098b1dfffad48e0250a708d13b480f6b179ab17d",
+      "comment_id": 6996439113,
+      "url": "https://github.com/marin-community/marin/issues/11687#issuecomment-6996439113"
+    },
+    "summary_comment": {
+      "body_sha256": "0d0cabc4262edc18263ea96f69d65cbb4a231d75ee9acfccfa65873472868b51",
+      "comment_id": 7000153313,
+      "url": "https://github.com/marin-community/marin/issues/11687#issuecomment-7000153313"
+    }
+  },
+  "shared_contract": {
+    "accelerator": "NVIDIA H100",
+    "accelerators": 64,
+    "batch_packs": 32,
+    "compute_dtype": "bfloat16",
+    "independent_unit": "trained intervention",
+    "learning_rate": 0.00002,
+    "model": "Snowball",
+    "optimizer_state": "fresh",
+    "parameter_dtype": "float32",
+    "sequence_length": 262144,
+    "served_parameter_dtype": "bfloat16",
+    "starting_checkpoint": "open-athena/Grug-67B-A2B-Datakit-SFT-262K-2026.10.05",
+    "updates": 60
+  },
+  "starting_policy_measurements_pp": {
+    "edit_call_exact": 26.1988304094,
+    "micro210_agent": 19.63,
+    "micro210_suite": 41.175
+  },
+  "candidates": [
+    {
+      "candidate_id": "general_only_control",
+      "prediction_time": {
+        "edit_call_packs": 0,
+        "edit_call_supervised_tokens": 0,
+        "general_packs": 1920,
+        "general_supervised_tokens": 472066172,
+        "planned_training_flops": 3.61e19,
+        "supervised_target_tokens": 472066172,
+        "tmax_trace_packs": 0,
+        "tmax_trace_supervised_tokens": 0,
+        "total_packs": 1920
+      },
+      "protected_outcomes": {
+        "edit_call_exact_count": 222,
+        "edit_call_total": 855,
+        "heldout_loss_final": 0.49482,
+        "micro210_agent_repeats_pp": [
+          23.16,
+          16.84
+        ],
+        "micro210_suite_repeats_pp": [
+          43.12,
+          40.06
+        ]
+      }
+    },
+    {
+      "candidate_id": "edit_call_and_tmax_treatment",
+      "prediction_time": {
+        "edit_call_packs": 41,
+        "edit_call_supervised_tokens": 2176018,
+        "general_packs": 1756,
+        "general_supervised_tokens": 431724469,
+        "planned_training_flops": 3.61e19,
+        "supervised_target_tokens": 465505869,
+        "tmax_trace_packs": 123,
+        "tmax_trace_supervised_tokens": 31605382,
+        "total_packs": 1920
+      },
+      "protected_outcomes": {
+        "edit_call_exact_count": 337,
+        "edit_call_total": 855,
+        "heldout_loss_final": 0.495328,
+        "micro210_agent_repeats_pp": [
+          15.57,
+          14.42
+        ],
+        "micro210_suite_repeats_pp": [
+          38.79,
+          40.14
+        ]
+      }
+    }
+  ],
+  "boundaries": {
+    "evaluation": "Micro210 values are two evaluation repeats of one export per candidate, not training replicates.",
+    "intervention": "The treatment combines E12-B edit-call examples and TMax traces, so their individual effects are not identified.",
+    "overlap": "The added rows share no task identifiers with the eleven edit-call evaluation tasks; file-level and inherited exposure remain unverified.",
+    "starting_policy": "The starting-policy edit-call and Micro210 values came from earlier serves; parity with the candidate serves was not rechecked.",
+    "tokens": "The treatment used 1.39 percent fewer supervised target tokens than the control."
+  }
+}

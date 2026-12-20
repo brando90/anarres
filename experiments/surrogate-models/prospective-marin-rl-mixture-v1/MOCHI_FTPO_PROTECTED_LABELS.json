@@ -1,0 +1,29 @@
+{
+  "artifact": "anarres_mochi_ftpo_protected_labels_v1",
+  "opened_after": "2026-11-25T17:10:59-05:00",
+  "candidate_outcomes": [
+    {
+      "candidate_id": "retain_starting_policy",
+      "paired_pilot": {
+        "prompts": 128,
+        "confirmed_exact_loops": 6,
+        "full_credit_passes": 75
+      },
+      "training_cost": 0
+    },
+    {
+      "candidate_id": "exact_loop_ftpo",
+      "paired_pilot": {
+        "prompts": 128,
+        "confirmed_exact_loops": 11,
+        "full_credit_passes": 66
+      },
+      "applied_optimizer_updates": 2,
+      "training_cost": 1
+    }
+  ],
+  "source": {
+    "url": "https://github.com/marin-community/marin/issues/12240",
+    "role": "public paired-pilot outcome"
+  }
+}

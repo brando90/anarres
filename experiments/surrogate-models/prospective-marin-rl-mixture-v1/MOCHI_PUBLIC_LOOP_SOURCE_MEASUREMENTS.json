@@ -1,0 +1,143 @@
+{
+  "artifact": "anarres_public_agenttrove_loop_measurements_v1",
+  "by_source": {
+    "StackExchange Overflow": {
+      "explicit_wait_after_unchanged": 2,
+      "kept": 1988,
+      "noop_after_unchanged": 856,
+      "noop_run_8": 100,
+      "noop_run_8_flagged": 18,
+      "wait_run_8": 0
+    },
+    "codeforces": {
+      "explicit_wait_after_unchanged": 2,
+      "kept": 969,
+      "noop_after_unchanged": 58,
+      "noop_run_8": 0,
+      "wait_run_8": 0
+    },
+    "exp_tas": {
+      "explicit_wait_after_unchanged": 99,
+      "kept": 3424,
+      "noop_after_unchanged": 417,
+      "noop_run_8": 19,
+      "noop_run_8_flagged": 10,
+      "wait_run_8": 11
+    },
+    "nl2bash": {
+      "explicit_wait_after_unchanged": 0,
+      "kept": 987,
+      "noop_after_unchanged": 0,
+      "noop_run_8": 0,
+      "wait_run_8": 0
+    },
+    "r2egym": {
+      "explicit_wait_after_unchanged": 4,
+      "kept": 1158,
+      "noop_after_unchanged": 26,
+      "noop_run_8": 1,
+      "wait_run_8": 0
+    },
+    "stack_exchange": {
+      "explicit_wait_after_unchanged": 0,
+      "kept": 14,
+      "noop_after_unchanged": 0,
+      "noop_run_8": 0,
+      "wait_run_8": 0
+    },
+    "swesmith": {
+      "explicit_wait_after_unchanged": 1,
+      "kept": 1858,
+      "noop_after_unchanged": 333,
+      "noop_run_8": 2,
+      "noop_run_8_flagged": 2,
+      "wait_run_8": 0
+    }
+  },
+  "measurement_contract": {
+    "empty_list": "a parsed Terminus turn whose commands array is empty",
+    "explicit_wait": "a parsed Terminus turn with at least one command and only empty keystrokes",
+    "run_threshold": 8,
+    "scope": "the fixed public row-group sample, not the complete Mochi SFT mixture"
+  },
+  "source": {
+    "dataset": "open-thoughts/AgentTrove",
+    "license": "Apache-2.0",
+    "marin_measurement_revision": "7191758004",
+    "media_type": "application/vnd.apache.parquet",
+    "producing_run": "https://github.com/marin-community/marin/issues/12264#issuecomment-7225997338",
+    "reported_total_size": "19.6 GB",
+    "revision": "b395a4307a2bc9950a90dc899438f149e115fc60",
+    "row_groups": [
+      [
+        10,
+        32
+      ],
+      [
+        18,
+        68
+      ],
+      [
+        30,
+        21
+      ],
+      [
+        10,
+        21
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        28,
+        4
+      ],
+      [
+        33,
+        80
+      ],
+      [
+        27,
+        36
+      ],
+      [
+        29,
+        35
+      ],
+      [
+        34,
+        10
+      ],
+      [
+        34,
+        2
+      ],
+      [
+        21,
+        17
+      ],
+      [
+        5,
+        30
+      ],
+      [
+        31,
+        14
+      ],
+      [
+        33,
+        85
+      ]
+    ],
+    "uri": "https://huggingface.co/datasets/open-thoughts/AgentTrove/tree/b395a4307a2bc9950a90dc899438f149e115fc60"
+  },
+  "totals": {
+    "explicit_wait_after_unchanged": 108,
+    "kept": 10398,
+    "noop_after_unchanged": 1690,
+    "noop_run_8": 122,
+    "noop_run_8_flagged": 30,
+    "wait_run_8": 11
+  }
+}

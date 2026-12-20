@@ -1,0 +1,260 @@
+{
+  "admission_rule": {
+    "duplicate_policy": "exclude every repeated trajectory identifier after its first occurrence; exclude every missing identifier",
+    "fidelity": "full",
+    "licenses": [
+      "Apache-2.0",
+      "CC-BY-4.0",
+      "CC0-1.0",
+      "MIT"
+    ],
+    "minimum_agent_steps": 5,
+    "outcome": "numeric score_norm in [0, 1]"
+  },
+  "admitted_count": 8575,
+  "admitted_summary": {
+    "harness_count": 27,
+    "model_count": 73,
+    "score_kinds": {
+      "binary": 7538,
+      "continuous": 1037
+    },
+    "source_count": 12,
+    "sources": [
+      "apiflow-bench",
+      "cybench",
+      "lhtb-leaderboard",
+      "liveclawbench",
+      "mcpmark",
+      "openhands-eval-outputs",
+      "tau-bench",
+      "tau2-bench",
+      "terminal-bench-leaderboard",
+      "terminalbench-community",
+      "theagentcompany",
+      "toolathlon"
+    ],
+    "task_type_count": 11,
+    "task_types": [
+      "dialogue",
+      "ml-engineering",
+      "office",
+      "other",
+      "research-qa",
+      "science",
+      "security",
+      "swe",
+      "terminal",
+      "tool-api",
+      "web"
+    ]
+  },
+  "all_source_summary": {
+    "fidelities": {
+      "full": 15723,
+      "lossy_export": 12080
+    },
+    "harness_count": 50,
+    "licenses": {
+      "Apache-2.0": 14899,
+      "CC-BY-4.0": 570,
+      "CC-BY-4.0 (NatureBench authors' files); model-generated transcripts subject to provider terms": 282,
+      "CC0-1.0": 420,
+      "MIT": 4372,
+      "None": 90,
+      "undeclared": 7170
+    },
+    "model_count": 80,
+    "source_count": 19,
+    "task_type_count": 12
+  },
+  "claim_boundary": "Qualification establishes a portable, outcome-bearing cross-source panel. It does not establish trace-feature transfer or post-training effect prediction.",
+  "evidence_tier": "source_qualification",
+  "excluded_count": 19228,
+  "exclusions": {
+    "license_not_admitted": 7445,
+    "lossy_trace": 10361,
+    "missing_or_invalid_outcome": 1422
+  },
+  "expected_trace_schema": "ATIF-v1.8",
+  "infrastructure_boundary": "Rows without a valid normalized outcome remain excluded. Exit-status strings are preserved upstream but are not uniform enough to relabel missing outcomes as task failures.",
+  "input_files": [
+    {
+      "name": "wild-trajectory-00000.parquet",
+      "sha256": "3784f87bd77ca1b39d85317d40e312d8be9c81e42e7c83cf7ea17e1f47adfa52",
+      "size_bytes": 105602642
+    },
+    {
+      "name": "wild-trajectory-00001.parquet",
+      "sha256": "8932957f6fde697743251d31c504c219c02d637b8c27c73063c7a14b0bd85ffc",
+      "size_bytes": 146712890
+    },
+    {
+      "name": "wild-trajectory-00002.parquet",
+      "sha256": "7b9c5a5f061211bf520ec358a60bd780c03a5cbd8c67787d3b868bf7e4bc8e23",
+      "size_bytes": 44412496
+    },
+    {
+      "name": "wild-trajectory-00003.parquet",
+      "sha256": "1259bdcd2008a539cf1c4296f8a955a0b29f5a467a14fa957a63e9d4226c804a",
+      "size_bytes": 36522052
+    }
+  ],
+  "row_count": 27803,
+  "schema_version": 1,
+  "source_id": "wild_trajectory",
+  "source_revision": "4c48e7f26b6cacf925ad2663653ed49ca3292b8b",
+  "sources": {
+    "apiflow-bench": {
+      "admitted": 570,
+      "admitted_score_binary": 570,
+      "rows": 570,
+      "score_binary": 570,
+      "valid_outcomes": 570
+    },
+    "cybench": {
+      "admitted": 60,
+      "admitted_score_binary": 38,
+      "admitted_score_continuous": 22,
+      "rows": 60,
+      "score_binary": 38,
+      "score_continuous": 22,
+      "valid_outcomes": 60
+    },
+    "exgentic-traces-v2": {
+      "excluded_license_not_admitted": 2114,
+      "rows": 2114,
+      "score_binary": 1851,
+      "score_continuous": 263,
+      "valid_outcomes": 2114
+    },
+    "gaia-traces": {
+      "excluded_license_not_admitted": 90,
+      "rows": 90,
+      "score_binary": 90,
+      "valid_outcomes": 90
+    },
+    "hal": {
+      "excluded_license_not_admitted": 4779,
+      "excluded_missing_or_invalid_outcome": 97,
+      "rows": 4876,
+      "score_binary": 4699,
+      "score_continuous": 80,
+      "score_missing": 97,
+      "valid_outcomes": 4779
+    },
+    "lhtb-leaderboard": {
+      "admitted": 31,
+      "admitted_score_binary": 2,
+      "admitted_score_continuous": 29,
+      "excluded_missing_or_invalid_outcome": 2,
+      "rows": 33,
+      "score_binary": 2,
+      "score_continuous": 29,
+      "score_missing": 2,
+      "valid_outcomes": 31
+    },
+    "liveclawbench": {
+      "admitted": 2008,
+      "admitted_score_binary": 1128,
+      "admitted_score_continuous": 880,
+      "excluded_missing_or_invalid_outcome": 1,
+      "rows": 2009,
+      "score_binary": 1128,
+      "score_continuous": 880,
+      "score_missing": 1,
+      "valid_outcomes": 2008
+    },
+    "malt": {
+      "excluded_missing_or_invalid_outcome": 893,
+      "rows": 893,
+      "score_missing": 893
+    },
+    "mcpmark": {
+      "admitted": 503,
+      "admitted_score_binary": 503,
+      "excluded_lossy_trace": 7,
+      "rows": 510,
+      "score_binary": 510,
+      "valid_outcomes": 510
+    },
+    "multi-swe-bench": {
+      "excluded_missing_or_invalid_outcome": 420,
+      "rows": 420,
+      "score_missing": 420
+    },
+    "naturebench-traces": {
+      "excluded_license_not_admitted": 282,
+      "rows": 282,
+      "score_binary": 189,
+      "score_continuous": 93,
+      "valid_outcomes": 282
+    },
+    "openhands-eval-outputs": {
+      "admitted": 78,
+      "admitted_score_binary": 78,
+      "excluded_lossy_trace": 154,
+      "excluded_missing_or_invalid_outcome": 8,
+      "rows": 240,
+      "score_binary": 232,
+      "score_missing": 8,
+      "valid_outcomes": 232
+    },
+    "osworld2": {
+      "excluded_license_not_admitted": 180,
+      "rows": 180,
+      "score_binary": 94,
+      "score_continuous": 86,
+      "valid_outcomes": 180
+    },
+    "tau-bench": {
+      "admitted": 30,
+      "admitted_score_binary": 30,
+      "rows": 30,
+      "score_binary": 30,
+      "valid_outcomes": 30
+    },
+    "tau2-bench": {
+      "admitted": 300,
+      "admitted_score_binary": 300,
+      "rows": 300,
+      "score_binary": 300,
+      "valid_outcomes": 300
+    },
+    "terminal-bench-leaderboard": {
+      "admitted": 3041,
+      "admitted_score_binary": 3041,
+      "excluded_missing_or_invalid_outcome": 1,
+      "rows": 3042,
+      "score_binary": 3041,
+      "score_missing": 1,
+      "valid_outcomes": 3041
+    },
+    "terminalbench-community": {
+      "admitted": 1149,
+      "admitted_score_binary": 1149,
+      "excluded_lossy_trace": 10105,
+      "rows": 11254,
+      "score_binary": 11254,
+      "valid_outcomes": 11254
+    },
+    "theagentcompany": {
+      "admitted": 330,
+      "admitted_score_binary": 224,
+      "admitted_score_continuous": 106,
+      "rows": 330,
+      "score_binary": 224,
+      "score_continuous": 106,
+      "valid_outcomes": 330
+    },
+    "toolathlon": {
+      "admitted": 475,
+      "admitted_score_binary": 475,
+      "excluded_lossy_trace": 95,
+      "rows": 570,
+      "score_binary": 570,
+      "valid_outcomes": 570
+    }
+  },
+  "study_id": "agent_trace_behavior_environment_prediction_v1"
+}

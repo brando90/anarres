@@ -1,0 +1,74 @@
+{
+  "artifact": "anarres_mochi_ftpo_chronological_inputs_v1",
+  "evidence_class": "retrospective_chronological_inputs",
+  "information_cutoff": "2026-11-25T12:00:00Z",
+  "claim_boundary": "The prediction rule was constructed after both studies completed. The cutoff recreates the information available between S1 reporting and S2 launch; this is chronological retrospective evidence, not a forecast issued at that time.",
+  "sources": [
+    {
+      "id": "marin_mochi_ftpo_s1_result",
+      "published_at": "2026-11-25T11:36:28Z",
+      "url": "https://github.com/marin-community/marin/issues/12240#issuecomment-7161266041"
+    },
+    {
+      "id": "marin_mochi_ftpo_s2_launch",
+      "published_at": "2026-11-25T13:09:59Z",
+      "url": "https://github.com/marin-community/marin/issues/12240#issuecomment-7163384580",
+      "role": "chronology check only; excluded from prediction inputs because it was published after the cutoff"
+    }
+  ],
+  "decision": {
+    "target": "predict whether the next bounded Mochi FTPO run should replace the starting policy",
+    "primary_outcome": "full-credit passes on the paired 128-task pilot",
+    "safety_outcome": "confirmed exact loops on the paired 128-task pilot",
+    "candidates": [
+      "retain_starting_policy",
+      "bounded_exact_loop_ftpo"
+    ]
+  },
+  "nearest_prior_intervention": {
+    "study_id": "mochi_ftpo_s1",
+    "starting_checkpoint": "Mochi SFT step400407",
+    "method": "exact-loop FTPO",
+    "applied_updates": 2,
+    "evaluation_budget_tokens": 32768,
+    "aggregate": {
+      "prompts": 128,
+      "start": {
+        "confirmed_exact_loops": 13,
+        "full_credit_passes": 80
+      },
+      "end": {
+        "confirmed_exact_loops": 18,
+        "full_credit_passes": 72
+      }
+    },
+    "math": {
+      "prompts": 64,
+      "start": {
+        "confirmed_exact_loops": 3,
+        "full_credit_passes": 53
+      },
+      "end": {
+        "confirmed_exact_loops": 3,
+        "full_credit_passes": 53
+      }
+    }
+  },
+  "target_plan": {
+    "study_id": "mochi_ftpo_s2",
+    "starting_checkpoint": "Mochi SFT step400407",
+    "method": "exact-loop FTPO",
+    "planned_training_domain": "math",
+    "planned_evaluation_budget_tokens": 16384,
+    "source": "The S1 result comment states that S2 will start fresh from the same SFT checkpoint at 16K with math-only training. S2 step-zero measurements remain in the protected label artifact."
+  },
+  "prediction_rule": {
+    "name": "nearest_prior_intervention_delta",
+    "description": "Transfer the count change from the latest completed run sharing the starting checkpoint, learning method, and paired evaluation panel. Do not fit a coefficient or inspect the target outcome.",
+    "known_mismatches": [
+      "S1 used two applied updates while S2 stopped at native step 3",
+      "S1 trained on a mixed-domain batch while S2 trained on math",
+      "S1 evaluated at 32K tokens while S2 evaluated at 16K tokens"
+    ]
+  }
+}

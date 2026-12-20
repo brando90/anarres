@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "study_id": "clinical_documentation_environment_selection_v1",
+  "status": "FROZEN_BEFORE_AUTOMATIC_EVALUATOR_SELECTION",
+  "sampling": {
+    "unit": "encounter-note pair",
+    "strata": [
+      "source",
+      "note section",
+      "encounter length",
+      "clinically important fact type"
+    ],
+    "clinician_reviewers_per_record": 2,
+    "third_reviewer_for_disagreement": true,
+    "candidate_identity_hidden": true,
+    "training_identity_hidden": true
+  },
+  "required_fields": [
+    "all_pass",
+    "critical_omission",
+    "critical_commission",
+    "factual_support",
+    "important_completeness",
+    "clinical_consistency",
+    "organization",
+    "concision"
+  ],
+  "gates": {
+    "critical_omission_sensitivity_lower_95": 0.8,
+    "critical_commission_sensitivity_lower_95": 0.8,
+    "clean_note_specificity_lower_95": 0.8,
+    "all_pass_balanced_accuracy_lower_95": 0.75
+  },
+  "diagnostics_not_gates": [
+    "all-pass Cohen kappa",
+    "per-dimension Spearman correlation",
+    "per-dimension mean absolute error",
+    "correlation with clinician correction time"
+  ],
+  "bootstrap": {
+    "samples": 2000,
+    "seed": 0,
+    "cluster": "encounter_id"
+  },
+  "boundary": "these thresholds are frozen study safeguards, not established clinical acceptance criteria"
+}

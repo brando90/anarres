@@ -1,0 +1,86 @@
+{
+  "artifact": "anarres_mochi_measurement_recovery_audit_v1",
+  "audited_on": "2026-11-30",
+  "status": "partial_recovery_path_requires_artifact_verification",
+  "claim_boundary": "The launch configuration requested source-specific evaluation dumps, but the public campaign record does not provide a content-addressed receipt for the three step-zero dump roots. This audit establishes what could be recovered if those objects exist; it does not claim that they were retrieved.",
+  "campaign_revision": "976ff9395d7d9f5c779b2990732ca39437909853",
+  "step_zero_evaluations": [
+    {
+      "candidate": "v3-mix-048",
+      "version": "2026.11.26.532",
+      "attempted": 200,
+      "scored": 155,
+      "infrastructure_errors": 20,
+      "unavailable": 25
+    },
+    {
+      "candidate": "v3-mix-007",
+      "version": "2026.11.26.533",
+      "attempted": 200,
+      "scored": 100,
+      "infrastructure_errors": 49,
+      "unavailable": 51
+    },
+    {
+      "candidate": "v2-mix-043",
+      "version": "2026.11.26.534",
+      "attempted": 200,
+      "scored": 152,
+      "infrastructure_errors": 23,
+      "unavailable": 25
+    }
+  ],
+  "launch_contract": {
+    "eval_before_train": true,
+    "eval_batch_size": 200,
+    "eval_num_prompts": null,
+    "eval_n_samples_per_prompt": 1,
+    "dump_eval_results": true,
+    "dump_path_pattern": "<export_path>/dumped_evals/<attempt_id>/global_step_0_evals",
+    "source": "https://github.com/marin-community/marin/blob/976ff9395d7d9f5c779b2990732ca39437909853/experiments/post_training/long_loop/campaign/mochi131.yaml",
+    "default_source": "https://github.com/marin-community/marin/blob/976ff9395d7d9f5c779b2990732ca39437909853/vendor/skyrl/skyrl-train/skyrl_train/config/ppo_base_config.yaml#L469"
+  },
+  "configured_dump_fields": [
+    "source identity",
+    "task identity",
+    "prompt and response token ids",
+    "decoded prompt and response",
+    "score",
+    "stop reason",
+    "exception and error treatment",
+    "environment metrics",
+    "verification status and diagnostics"
+  ],
+  "recoverable_if_dumps_exist": [
+    "one-attempt source-level success and scored coverage",
+    "generated-token cost from response token ids",
+    "source-level verifier and infrastructure failure diagnostics",
+    "candidate affinity to the observed one-sample task panel"
+  ],
+  "not_recoverable_from_step_zero_dumps": [
+    "within-prompt outcome variation because each prompt has one attempt",
+    "mixed-outcome prompt-group rate",
+    "effective prompt-group coverage",
+    "admitted advantage mass per generated token",
+    "exact admission replay because loss and baseline eligibility are absent"
+  ],
+  "training_telemetry_boundary": {
+    "retained_trajectory_fraction": 0.1077,
+    "complete_rejected_groups_available": false,
+    "source_identity_in_final_training_dumps": false,
+    "baseline_eligibility_available": false,
+    "conclusion": "The complete rejected training population cannot be reconstructed from the retained campaign telemetry."
+  },
+  "next_actions": [
+    "locate the three configured step-zero dump roots and publish immutable hashes and row counts",
+    "use recovered one-sample records only as diagnostics and transparent baselines",
+    "run the frozen repeated probe plan for reward variation, coverage, admitted signal, and exact admission state"
+  ],
+  "sources": [
+    "https://github.com/marin-community/marin-logbooks/issues/91#issuecomment-7204071616",
+    "https://github.com/marin-community/marin-logbooks/issues/91#issuecomment-7246490961",
+    "https://github.com/marin-community/marin-logbooks/issues/91#issuecomment-7200478229",
+    "https://github.com/marin-community/marin/blob/976ff9395d7d9f5c779b2990732ca39437909853/vendor/skyrl/skyrl-train/skyrl_train/evaluate.py#L82-L85",
+    "https://github.com/marin-community/marin/blob/976ff9395d7d9f5c779b2990732ca39437909853/vendor/skyrl/skyrl-train/skyrl_train/utils/trainer_utils.py#L288-L368"
+  ]
+}

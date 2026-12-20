@@ -26,10 +26,15 @@ The workstream has eight completed foundations:
    across 2,776 specification trials, giving zero usable signal density and
    zero effective coverage in both proof modes. The preregistered support gate
    failed, so the result does not rank environments or authorize training.
-4. The development-only budget ladder tested the same Leanstral policy at
-   200,000 and 1 million exported tokens. The larger budget increased tool use
-   and proof drafting but produced no valid scored slot. Leanstral is rejected
-   for this Vero contract, and the unopened partitions remain protected.
+4. The development-only budget ladder gave the same Leanstral policy one
+   PrimePy attempt at each of three budgets: two at 200,000 exported tokens
+   and one at 1 million. The larger budget increased tool use and proof
+   drafting but produced no valid scored slot. Leanstral is rejected for this
+   Vero contract, and the unopened partitions remain protected. The rejection
+   covers the measured interaction budget and tool set, not Leanstral under a
+   budget matched to the later GPT-5.6 Sol measurement. The
+   [probe record](STARTING_POLICY_PROBE.md#scope-of-the-negative-result)
+   states what the result does not show.
 5. GPT-5.6 Sol with Codex 0.154.0 passed all nine PrimePy proof specifications
    in one excluded development attempt. Vero rebuilt only the editable slots
    in a fresh grader, with no failed, unfilled, tainted, or unapproved-axiom

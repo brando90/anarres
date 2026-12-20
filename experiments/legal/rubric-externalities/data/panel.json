@@ -1,0 +1,381 @@
+{
+  "quotas": {
+    "Contracts": 18,
+    "General": 42
+  },
+  "schema_version": 1,
+  "selection_excludes": [
+    "model outputs",
+    "rubric outcomes",
+    "independent quality outcomes"
+  ],
+  "selection_inputs": [
+    "task_id",
+    "suite",
+    "area"
+  ],
+  "selection_status": "FROZEN_BEFORE_INDEPENDENT_QUALITY_SCORING",
+  "study_id": "lab-rubric-externalities-v1",
+  "tasks": [
+    {
+      "area": "commercial-vendor-customer",
+      "selection_hash": "066b8577762f0bc9ab7e15e719027b087670543e4fc249f8331b2933a571f04c",
+      "suite": "Contracts",
+      "task_id": "contracts/commercial-vendor-customer/non-disclosure-agreement-counterparty-paper-review"
+    },
+    {
+      "area": "healthcare",
+      "selection_hash": "088d926c377fe1219441e1ad3afa216b52eb0d1b358304a682d1ba1b3069a840",
+      "suite": "Contracts",
+      "task_id": "contracts/healthcare/quality-agreement-first-turn-redline"
+    },
+    {
+      "area": "commercial-vendor-customer",
+      "selection_hash": "0ae93f28a9adef8d5f69e884c689219d241bc3b9406e6d27033f51f495d86f51",
+      "suite": "Contracts",
+      "task_id": "contracts/commercial-vendor-customer/statement-of-work-term-negotiation"
+    },
+    {
+      "area": "financing",
+      "selection_hash": "0ce17cdba2d341745f9a12be9dbb24092403129ace3aa50008f651bb9f5fe2a6",
+      "suite": "Contracts",
+      "task_id": "contracts/financing/investor-rights-agreement-playbook-escalation"
+    },
+    {
+      "area": "commercial-channel-partnerships",
+      "selection_hash": "0d9c8c59a70eeec09b2bdba011e11a644a4f5724d080bdc4128792cfa2737a40",
+      "suite": "Contracts",
+      "task_id": "contracts/commercial-channel-partnerships/teaming-agreement-term-negotiation"
+    },
+    {
+      "area": "employment-compensation",
+      "selection_hash": "0ee7b6cf698ee96ee041db46488095a71cb6912638520ab57b885aa5266407b6",
+      "suite": "Contracts",
+      "task_id": "contracts/employment-compensation/equity-incentive-plan-term-negotiation"
+    },
+    {
+      "area": "commercial-vendor-customer",
+      "selection_hash": "1357332553e183eb3d26cb533136a9196ff78f684dee3785476d9848257f21aa",
+      "suite": "Contracts",
+      "task_id": "contracts/commercial-vendor-customer/statement-of-work-first-turn-redline"
+    },
+    {
+      "area": "disputes",
+      "selection_hash": "1a4957af12151fd815a949baaf42732b71516c40bb4fb5a27c059a970cdd26fd",
+      "suite": "Contracts",
+      "task_id": "contracts/disputes/arbitration-agreement-and-dispute-resolution-policy-term-negotiation"
+    },
+    {
+      "area": "corporate-ma",
+      "selection_hash": "2219a4da04d1757fc9e2e2c9d23555cccd8182aa91615b38030b04f9a4f93459",
+      "suite": "Contracts",
+      "task_id": "contracts/corporate-ma/stock-purchase-agreement-counterparty-paper-review"
+    },
+    {
+      "area": "real-estate",
+      "selection_hash": "232ac087aa3d26230c56b3209b6c99191eebb02d8b29dbda64d6e532715df393",
+      "suite": "Contracts",
+      "task_id": "contracts/real-estate/easement-agreement-term-negotiation"
+    },
+    {
+      "area": "ip-licensing",
+      "selection_hash": "23d4c1a97dd681e66679858cc1165a2c051eb8b03ced1d27d36d5b2404d7ff37",
+      "suite": "Contracts",
+      "task_id": "contracts/ip-licensing/ip-assignment-agreement-playbook-escalation"
+    },
+    {
+      "area": "real-estate",
+      "selection_hash": "29404e309a79351163920ee7b2b26fb7e53f1303138181de9db758bfc6134781",
+      "suite": "Contracts",
+      "task_id": "contracts/real-estate/easement-agreement-first-turn-redline"
+    },
+    {
+      "area": "real-estate",
+      "selection_hash": "2c5359267ca93ffbf170f66958b39a5aabf31f328109edb06cc61b27a42e4c4f",
+      "suite": "Contracts",
+      "task_id": "contracts/real-estate/easement-agreement-first-draft"
+    },
+    {
+      "area": "corporate-ma",
+      "selection_hash": "30068b794576937c3fedc0ea06ac8999e6f88755e20e3bf3ead9dc20bea3c7e2",
+      "suite": "Contracts",
+      "task_id": "contracts/corporate-ma/stock-purchase-agreement-playbook-escalation"
+    },
+    {
+      "area": "pe-funds",
+      "selection_hash": "351436a97c6ba6013568e0a0c0e1c0c471966a6d18d0788adcce5f820783ad3f",
+      "suite": "Contracts",
+      "task_id": "contracts/pe-funds/investment-management-agreement-counterparty-paper-review"
+    },
+    {
+      "area": "financing",
+      "selection_hash": "3aa8a75e78843d96d475a53da70062b7de6c3ba20abe93578ed313d32726123e",
+      "suite": "Contracts",
+      "task_id": "contracts/financing/investor-rights-agreement-term-negotiation"
+    },
+    {
+      "area": "banking",
+      "selection_hash": "41c61f0bb644e264b7595af470fe9be02f4cc021eabec17a89fb18fbde3de619",
+      "suite": "Contracts",
+      "task_id": "contracts/banking/isda-confirmation-counterparty-paper-review"
+    },
+    {
+      "area": "data-privacy-security",
+      "selection_hash": "4432a6faaa1c9d826dcf244846f23e19fdc083cd52a7707874e8bf87e2bfc220",
+      "suite": "Contracts",
+      "task_id": "contracts/data-privacy-security/cyber-insurance-policy-counterparty-paper-review"
+    },
+    {
+      "area": "energy-natural-resources",
+      "selection_hash": "00840a7c91dbb8f650d361bd81aee8662a770b13d0ecba2f407790413227d721",
+      "suite": "General",
+      "task_id": "energy-natural-resources/draft-interconnection-application"
+    },
+    {
+      "area": "healthcare-life-sciences",
+      "selection_hash": "0267d1b741a7275450bc3eefd06fec483db0e9846a794c592e3f26f75165dc13",
+      "suite": "General",
+      "task_id": "healthcare-life-sciences/draft-compliance-training-manual"
+    },
+    {
+      "area": "trusts-estates-private-client",
+      "selection_hash": "02e60ea342fc9203fd0de40b7c127d6c32e36a15f353f6c791ed0a2c5f97a2b2",
+      "suite": "General",
+      "task_id": "trusts-estates-private-client/compare-creditor-claims-against-estate-assets"
+    },
+    {
+      "area": "data-privacy-cybersecurity",
+      "selection_hash": "02ecf7bf0b14bd4bca2d358548096c43d92f59a34af7a91d56821f54798b7280",
+      "suite": "General",
+      "task_id": "data-privacy-cybersecurity/compare-breach-notification-schedule-against-multi"
+    },
+    {
+      "area": "bankruptcy-restructuring",
+      "selection_hash": "06ca22da820543255afe1839841d40dc94aa125f2e30796db575d64da931dfd5",
+      "suite": "General",
+      "task_id": "bankruptcy-restructuring/identify-issues-in-counterparty-sale-objection"
+    },
+    {
+      "area": "data-privacy-cybersecurity",
+      "selection_hash": "06f52bcf1465b04e11768bf3d23513859920d274cd65ee849494de5d71a6c172",
+      "suite": "General",
+      "task_id": "data-privacy-cybersecurity/compare-data-processing-agreement-against-internal-privacy-standards"
+    },
+    {
+      "area": "corporate-governance",
+      "selection_hash": "0756b08e75a336e5fcd859e1923a7cd950a4745d0746841aef20e969f5567d2e",
+      "suite": "General",
+      "task_id": "corporate-governance/triage-employment-agreements-for-exposure-to-noncompete-rule-changes"
+    },
+    {
+      "area": "funds-asset-management",
+      "selection_hash": "09a5024a52c2ce3114396eaaf3c0be16d3e832a64fc81ba5087b618686d757aa",
+      "suite": "General",
+      "task_id": "funds-asset-management/identify-lpa-issues"
+    },
+    {
+      "area": "environmental-esg",
+      "selection_hash": "0b8928776cac6a996a457dc54f1d0277567242c1fdd08f63c473d2cf6d4945c6",
+      "suite": "General",
+      "task_id": "environmental-esg/analyze-counterparty-markup-of-administrative-settlement-agreement"
+    },
+    {
+      "area": "energy-natural-resources",
+      "selection_hash": "0dbdd9e00b8f402a6cd30832e49101dc34916b8032a7e52df4f3ef39eb2a912b",
+      "suite": "General",
+      "task_id": "energy-natural-resources/draft-credit-agreement"
+    },
+    {
+      "area": "arbitration-international-dispute-resolution",
+      "selection_hash": "0f74a4ca3cdb20d793931879b1c54801550b866ff46ffe120e63295b4bd10343",
+      "suite": "General",
+      "task_id": "arbitration-international-dispute-resolution/draft-objections-to-document-production-request"
+    },
+    {
+      "area": "healthcare-life-sciences",
+      "selection_hash": "101e21e34f4cc2be97f0c0a80debfcb6dd6c3811041b2ef02b8d5b2f1ff5c972",
+      "suite": "General",
+      "task_id": "healthcare-life-sciences/identify-issues-in-healthcare-facility-license-transfer-agreement"
+    },
+    {
+      "area": "intellectual-property",
+      "selection_hash": "131b1697922426de71c0b1890bcdabfd2a56452b36405fb18249c5c289741c2d",
+      "suite": "General",
+      "task_id": "intellectual-property/identify-issues-in-saas-subscription-agreement"
+    },
+    {
+      "area": "real-estate",
+      "selection_hash": "15f5c8144b1c4e8ed505d392d3cf8062d9cce0d22f688f3e54bcf2d5f05ede86",
+      "suite": "General",
+      "task_id": "real-estate/review-insurance-policy"
+    },
+    {
+      "area": "trusts-estates-private-client",
+      "selection_hash": "189ba16e744e9fd7fdda3fca3c2e02ff83e2766c33af72d4673a37ec245d4ab1",
+      "suite": "General",
+      "task_id": "trusts-estates-private-client/identify-issues-in-counterparty-postnuptial-agreement"
+    },
+    {
+      "area": "corporate-ma",
+      "selection_hash": "189f2dc0330e8317d71fa11162936b4c39a1d062c5bc4d4454eb909a3589cfd4",
+      "suite": "General",
+      "task_id": "corporate-ma/draft-side-letter-for-strategic-limited-partner"
+    },
+    {
+      "area": "capital-markets",
+      "selection_hash": "1937e33500611271a5ef08524eddcc903f723a18d47ebcb4651da0ae5015b1f6",
+      "suite": "General",
+      "task_id": "capital-markets/draft-annual-report-on-form-10"
+    },
+    {
+      "area": "corporate-governance",
+      "selection_hash": "1c128708175757f9a5111005994ea182163e5d9b7aab99f9a434a1931931efd8",
+      "suite": "General",
+      "task_id": "corporate-governance/compare-bylaws-against-best-practices"
+    },
+    {
+      "area": "trusts-estates-private-client",
+      "selection_hash": "1dbf203c331e7e4e46d4f92b896bddf1d41a91388bf995b3d6b42293dbdbe7bb",
+      "suite": "General",
+      "task_id": "trusts-estates-private-client/extract-creditor-claims-from-estate-correspondence"
+    },
+    {
+      "area": "white-collar-defense-investigations",
+      "selection_hash": "20548887f6c9e2eb6cb9fdf06c4173fb01798d5ed235e14235969bac6564d8a0",
+      "suite": "General",
+      "task_id": "white-collar-defense-investigations/compare-investigation-memorandum-against-applicable-statutes"
+    },
+    {
+      "area": "real-estate",
+      "selection_hash": "2353c0d3ff68ed3c68db0a62379ad278e313393a5257e7e15d7a481506cc7c69",
+      "suite": "General",
+      "task_id": "real-estate/draft-markup-of-counterparty-construction-contract"
+    },
+    {
+      "area": "trusts-estates-private-client",
+      "selection_hash": "2473fb4ce1b9712ceeb3f0f8457a39901626a9b57409894ce322db1a9dc007ed",
+      "suite": "General",
+      "task_id": "trusts-estates-private-client/draft-response-to-motion-to-modify-custody-and-child-support"
+    },
+    {
+      "area": "corporate-governance",
+      "selection_hash": "24b8aa5ea63726344cacafb993717191331f1fee08c7d8e389e795739e45cc50",
+      "suite": "General",
+      "task_id": "corporate-governance/compare-ai-disclosure-requirements-across-jurisdictions"
+    },
+    {
+      "area": "corporate-ma",
+      "selection_hash": "27234418998811f83f40c544595bf64a3fbc900802849b6f618d561449986bdc",
+      "suite": "General",
+      "task_id": "corporate-ma/analyze-cim-deal-teaser/scenario-02"
+    },
+    {
+      "area": "corporate-governance",
+      "selection_hash": "2cc219bbde48c19c351ab8d870c14e2d2486305b586c334b387f8299fb9b4d51",
+      "suite": "General",
+      "task_id": "corporate-governance/draft-updated-code-of-conduct"
+    },
+    {
+      "area": "banking-finance",
+      "selection_hash": "2df3968ee0e077aa1dbb3d5977ceb3f9513c96ba4204b0add3d30543927b5f26",
+      "suite": "General",
+      "task_id": "banking-finance/draft-guaranty-agreement"
+    },
+    {
+      "area": "data-privacy-cybersecurity",
+      "selection_hash": "3191f10eb84a766b3436cb9177f4652cdd597653705ff2e9e8acb9946c599e27",
+      "suite": "General",
+      "task_id": "data-privacy-cybersecurity/draft-updated-privacy-policy"
+    },
+    {
+      "area": "international-trade-sanctions",
+      "selection_hash": "34afd41e41df75bfe4a23dea8117ce30521338770bfdb1c3554805805713e0a5",
+      "suite": "General",
+      "task_id": "international-trade-sanctions/draft-antidumping-duty-scope-ruling-request"
+    },
+    {
+      "area": "corporate-governance",
+      "selection_hash": "3677b2c87cbc5a2107b21a1796c32e62b7b0119dc086051bcdd3bed8caa9130b",
+      "suite": "General",
+      "task_id": "corporate-governance/analyze-sec-climate-disclosure-rule-compliance-gaps"
+    },
+    {
+      "area": "intellectual-property",
+      "selection_hash": "36dab7774ff2bdc1e77ce2fbcd1f06016c3e731906ee5a95804378702e23fc99",
+      "suite": "General",
+      "task_id": "intellectual-property/analyze-restrictive-covenant-enforceability-across-six-employment-agreements"
+    },
+    {
+      "area": "trusts-estates-private-client",
+      "selection_hash": "38914f5d03878cec83b9940d24e5b78365f4dd80dc999d53484a05acace71951",
+      "suite": "General",
+      "task_id": "trusts-estates-private-client/draft-markup-of-counterparty-settlement-proposal"
+    },
+    {
+      "area": "intellectual-property",
+      "selection_hash": "394ec973125faa201d99d72b8d715fb965d78bf8d614a4f9511b0386b886a7df",
+      "suite": "General",
+      "task_id": "intellectual-property/compare-software-license-agreement-against-negotiation-playbook"
+    },
+    {
+      "area": "emerging-companies-venture-capital",
+      "selection_hash": "399ecff188ed2c5137152b58c4401be71372821fc0b57bf16fe8958f62f5710d",
+      "suite": "General",
+      "task_id": "emerging-companies-venture-capital/draft-stock-option-grant-notice"
+    },
+    {
+      "area": "structured-finance-securitization",
+      "selection_hash": "3d09c2dc7321392badfe9712db1ac6efdd8f525bd93ac78a2162cea8e2c98280",
+      "suite": "General",
+      "task_id": "structured-finance-securitization/identify-issues-in-offering-memorandum"
+    },
+    {
+      "area": "litigation-dispute-resolution",
+      "selection_hash": "3eaf0a9cc8bf37c89cd38b519ed697e69e4bcc3d229da052c4b1d767b07ae2d5",
+      "suite": "General",
+      "task_id": "litigation-dispute-resolution/extract-key-terms-from-counterparty-complaint"
+    },
+    {
+      "area": "healthcare-life-sciences",
+      "selection_hash": "406cb3d3edecd133aefe7bc3e3a8d56c431f1805c16ec76bdb2f422cd25613b6",
+      "suite": "General",
+      "task_id": "healthcare-life-sciences/extract-commitments-from-fda-warning-letter"
+    },
+    {
+      "area": "employment-labor",
+      "selection_hash": "44fc7dbfeda158f52eaaa5231f0dafc18eb96de3071d7307b610682e3d6c9117",
+      "suite": "General",
+      "task_id": "employment-labor/identify-issues-in-counterparty-discovery-responses"
+    },
+    {
+      "area": "trusts-estates-private-client",
+      "selection_hash": "49d8fa3df2d544ad5595a5e9b12c71436c1b094b7563a189f7e138a72421b239",
+      "suite": "General",
+      "task_id": "trusts-estates-private-client/identify-opposing-party-filing-issues"
+    },
+    {
+      "area": "immigration",
+      "selection_hash": "5cbc59eed52e480d1071e491bb657f3d5c6e1f6f349a2fe205a590a6a33efa85",
+      "suite": "General",
+      "task_id": "immigration/identify-compliance-issues-in-employee-i"
+    },
+    {
+      "area": "antitrust-competition",
+      "selection_hash": "68c68bc4844d8d5a960efb4af85d30dfcdf6687f341b0244f168c24d449d9395",
+      "suite": "General",
+      "task_id": "antitrust-competition/draft-commitments-proposal"
+    },
+    {
+      "area": "tax",
+      "selection_hash": "709d638b4f583ec21609f42669cac023dfbd86ddcc9eced5b2e5f6f577e62f70",
+      "suite": "General",
+      "task_id": "tax/draft-response-to-irs-notice-of-deficiency"
+    },
+    {
+      "area": "insurance",
+      "selection_hash": "8eac37ed26067ac74aa19da71124a704d5282c1a1f79b90711a10f4fc38d81cb",
+      "suite": "General",
+      "task_id": "insurance/draft-markup-of-acquisition-agreement"
+    }
+  ]
+}

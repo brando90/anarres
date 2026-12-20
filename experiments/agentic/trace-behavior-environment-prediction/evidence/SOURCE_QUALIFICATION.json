@@ -1,0 +1,44 @@
+{
+  "claim_boundary": "This receipt qualifies a public development source and deterministic prefix representation. It is not a trace-prediction or environment-selection result.",
+  "ended_before_landmark_count": 225,
+  "evidence_tier": "source_qualification",
+  "failed_runs": 1067,
+  "full_step_count": 62234,
+  "landmark_step": 8,
+  "models": [
+    "claude",
+    "deepseek-v3.2",
+    "devstral",
+    "gemini",
+    "gpt5",
+    "kimi",
+    "qwen"
+  ],
+  "prefix_step_count": 12552,
+  "record_set_digest": "7c36d1fcc5804052a335972f15b3741a5a8905f954010ded262ec9021ac30598",
+  "sampling_rule": "fixed_observed_step",
+  "scaffolds": [
+    "miniswe",
+    "openhands",
+    "terminus2"
+  ],
+  "schema_version": 1,
+  "scored_run_count": 1569,
+  "source_accounting": {
+    "accounting_matches_release": true,
+    "analyzed_count": 1794,
+    "analyzed_native_outcome_missing_count": 6,
+    "declared_grid_count": 1869,
+    "excluded_without_outcome_count": 66,
+    "infrastructure_failure_status": "not_identifiable_from_released_summaries; excluded records have missing outcomes but no uniform abnormal-termination field",
+    "missing_count": 9,
+    "present_count": 1860
+  },
+  "source_id": "failure_as_a_process_cli_trajectories",
+  "source_revision": "d80f527918762bdb2dc0c6746964d908198ee10b",
+  "source_run_count": 1794,
+  "study_id": "agent_trace_behavior_environment_prediction_v1",
+  "successful_runs": 502,
+  "task_count": 88,
+  "unscored_run_count": 0
+}

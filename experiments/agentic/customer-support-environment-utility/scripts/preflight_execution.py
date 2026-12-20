@@ -38,6 +38,28 @@ def positive_number_configured(name: str) -> bool:
         return False
 
 
+def existing_file_configured(name: str) -> bool:
+    value = os.environ.get(name, "").strip()
+    return bool(value) and Path(value).is_file()
+
+
+def reasoning_effort_configured(name: str) -> bool:
+    return os.environ.get(name, "").strip() in {"low", "medium", "high"}
+
+
+def zero_cost_models_configured(name: str, agent_model_name: str | None) -> bool:
+    try:
+        models = json.loads(os.environ.get(name, ""))
+    except json.JSONDecodeError:
+        return False
+    return (
+        isinstance(models, list)
+        and all(isinstance(model, str) and model.strip() for model in models)
+        and bool(agent_model_name)
+        and agent_model_name in models
+    )
+
+
 def preflight(
     checkout: Path,
     provider: str | None = None,
@@ -52,7 +74,11 @@ def preflight(
     if provider == "gateway":
         extension_files = {
             "agents": ("anarres_learning_operator.py", "anarres_gateway_agent.py"),
-            "clients": ("anarres_gateway_client.py", "anarres_gateway_messages.py"),
+            "clients": (
+                "anarres_gateway_client.py",
+                "anarres_gateway_context.py",
+                "anarres_gateway_messages.py",
+            ),
             "scripts": ("anarres_gateway_run_batch.py",),
         }
     for directory, names in extension_files.items():
@@ -67,7 +93,20 @@ def preflight(
             "ANARRES_GATEWAY_BASE_URL": configured("ANARRES_GATEWAY_BASE_URL"),
             "ANARRES_GATEWAY_API_KEY": configured("ANARRES_GATEWAY_API_KEY"),
             "ANARRES_GATEWAY_AGENT_MODEL": configured("ANARRES_GATEWAY_AGENT_MODEL"),
+            "ANARRES_GATEWAY_ZERO_COST_MODELS_JSON": zero_cost_models_configured(
+                "ANARRES_GATEWAY_ZERO_COST_MODELS_JSON", agent_model_name
+            ),
+            "ANARRES_GATEWAY_SIMULATOR_MODEL": configured("ANARRES_GATEWAY_SIMULATOR_MODEL"),
+            "ANARRES_GATEWAY_SIMULATOR_GUARDRAILS_FILE": existing_file_configured(
+                "ANARRES_GATEWAY_SIMULATOR_GUARDRAILS_FILE"
+            ),
             "ANARRES_GATEWAY_EVALUATOR_MODEL": configured("ANARRES_GATEWAY_EVALUATOR_MODEL"),
+            "ANARRES_GATEWAY_JUDGE_REASONING_EFFORT": reasoning_effort_configured(
+                "ANARRES_GATEWAY_JUDGE_REASONING_EFFORT"
+            ),
+            "ANARRES_GATEWAY_INCREMENTAL_COST_CAP_USD": positive_number_configured(
+                "ANARRES_GATEWAY_INCREMENTAL_COST_CAP_USD"
+            ),
             "ANARRES_GATEWAY_SOFT_STOP_USD": positive_number_configured(
                 "ANARRES_GATEWAY_SOFT_STOP_USD"
             ),

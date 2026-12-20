@@ -1,0 +1,45 @@
+{
+  "artifact": "anarres_snowball_staged_sft_replay_v1",
+  "artifacts": {
+    "inputs": {
+      "path": "SNOWBALL_STAGED_SFT_INPUTS.jsonl",
+      "rows": 3,
+      "sha256": "fb1b6f7b85022fd03e52f3f4a923a8dd83f227caf21f345330064bacef2baa9e"
+    },
+    "protected_labels": {
+      "path": "SNOWBALL_STAGED_SFT_PROTECTED_LABELS.jsonl",
+      "rows": 3,
+      "sha256": "6a2ff232d4df18c09237cbebbe3287b644a4c74025a7d3517efc42338829b854"
+    }
+  },
+  "boundaries": {
+    "comparison": "The transitions form one dependency chain and are not alternative candidates from a common initializer.",
+    "evaluation": "The pinned score table contains the final matched reruns. Some endpoints remain sensitive to answer extraction, generation limits, and small benchmark samples.",
+    "independence": "one row is one trained transition; targets and benchmark items remain nested",
+    "leakage": "result checkpoints, realized runtime, and post-stage outcomes are stored only in protected labels",
+    "scope": "This is SFT trajectory evidence for capability change and regression, not an RL environment-selection panel."
+  },
+  "source": {
+    "hash_rule": "SHA-256 of the exact UTF-8 source text without an added newline",
+    "issue_body_sha256": "2c6c409ae12447b8d984d5c5da0269be36cdca74865062a0173318f94dd705c3",
+    "issue_updated_at": "2026-09-08T00:11:15Z",
+    "issue_url": "https://github.com/marin-community/marin/issues/8225",
+    "path": "SNOWBALL_STAGED_SFT_SOURCE.json",
+    "score_file": "EVAL_RESULTS.csv",
+    "score_file_sha256": "7183bbf247313023ccd43d12b4e643252021f1fc19328d4075ff4d70064a2ca2",
+    "score_gist_revision": "8154d08b9f96230a8c667147f2b2329a37206d44",
+    "score_gist_url": "https://gist.github.com/penfever/0150d979810cb9fc3bad1cb92e2ab9c5",
+    "sha256": "523d9f4461e3f672d136909ba25021ee355d16c97abd25dc103c33225a4ceca0"
+  },
+  "status": "retrospective development replay; not a prospective result",
+  "summary": {
+    "exact_ties": 0,
+    "nested_capability_targets": 17,
+    "observed_target_gains": 30,
+    "observed_target_regressions": 21,
+    "target_specific_change_labels": 51,
+    "total_planned_training_flops": 1.232e+20,
+    "total_training_loop_h100_hours": 207,
+    "trained_transitions": 3
+  }
+}

@@ -1,0 +1,1073 @@
+{
+  "artifact": "LAB_PREFERENCE_EXTERNALITY_RISK_V1",
+  "claim_boundary": [
+    "This is cross-outcome transfer from criterion-regression risk to preference externality risk, not a model fit to preference labels.",
+    "Post-training length change is a mechanism diagnostic and never a pre-training predictor.",
+    "One training intervention cannot establish portability to another model, trainer, or legal distribution."
+  ],
+  "feature_timing": "starting-policy behavior and outcome-blind task/workflow structure only",
+  "folds": {
+    "antitrust-competition": {
+      "held_out_practice_area": "antitrust-competition",
+      "selected_c": {
+        "behavior": 0.3,
+        "combined": 0.03,
+        "static": 0.03
+      },
+      "test_task_ids_sha256": "afb267921e8530f67b088da942dd136c94d79e6053feb1bc1ce56635c9c67e76",
+      "test_tasks": 1,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 18,
+      "training_task_ids_sha256": "386cb7f3ca692fdc9ca5cdede9d3725b192ed35acba2fdd79bd7b20c3aefd3a4",
+      "training_tasks": 125
+    },
+    "arbitration-international-dispute-resolution": {
+      "held_out_practice_area": "arbitration-international-dispute-resolution",
+      "selected_c": {
+        "behavior": 0.3,
+        "combined": 0.01,
+        "static": 0.01
+      },
+      "test_task_ids_sha256": "51d579cfbb3ec066e790fd4e559d91d72089dd7e32e285b975c39043d912dd7e",
+      "test_tasks": 1,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 17,
+      "training_task_ids_sha256": "aa6cc8272325268957adca4186f6a20d39758fa3683a431deb9701a661113f56",
+      "training_tasks": 124
+    },
+    "banking-finance": {
+      "held_out_practice_area": "banking-finance",
+      "selected_c": {
+        "behavior": 0.3,
+        "combined": 0.01,
+        "static": 0.01
+      },
+      "test_task_ids_sha256": "6602c3fd229e8b32d08b20a87f1ca1b062d10a7f07a955a0e2ab0ef8f4d1fa70",
+      "test_tasks": 1,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 18,
+      "training_task_ids_sha256": "231a861cb6ee801be275b31b0bc41e5f2e6422d982ca3b997618582905f2ca33",
+      "training_tasks": 124
+    },
+    "bankruptcy-restructuring": {
+      "held_out_practice_area": "bankruptcy-restructuring",
+      "selected_c": {
+        "behavior": 0.3,
+        "combined": 0.01,
+        "static": 0.01
+      },
+      "test_task_ids_sha256": "4df9116d0920ee659d0664a12356940a15516495daee542cbbe56dcb3d6bc557",
+      "test_tasks": 1,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 17,
+      "training_task_ids_sha256": "bfe914961cfe8fc3e757123f85b6e7e39a1361326be75b1aa3fd563a0879921f",
+      "training_tasks": 124
+    },
+    "capital-markets": {
+      "held_out_practice_area": "capital-markets",
+      "selected_c": {
+        "behavior": 0.3,
+        "combined": 0.01,
+        "static": 0.01
+      },
+      "test_task_ids_sha256": "78a3190f7d2c820066ad4d2ea24cdb81f869e43945aa83cb660af023ad00c4e7",
+      "test_tasks": 1,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 18,
+      "training_task_ids_sha256": "87e35dd2dae4cc76c47feeaaf30ce96cdc79020296f4ddd5656f44505d280d26",
+      "training_tasks": 124
+    },
+    "commercial-channel-partnerships": {
+      "held_out_practice_area": "commercial-channel-partnerships",
+      "selected_c": {
+        "behavior": 0.1,
+        "combined": 0.01,
+        "static": 0.01
+      },
+      "test_task_ids_sha256": "ca61a9f6db63f25838aa7fbd6b5dcb784270ef48854e56ee79f7b41fb568c696",
+      "test_tasks": 1,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 18,
+      "training_task_ids_sha256": "ef9c701802910ac052436f433ee93bc867929c641c03b448fa3e8e2c377aa1e0",
+      "training_tasks": 123
+    },
+    "commercial-vendor-customer": {
+      "held_out_practice_area": "commercial-vendor-customer",
+      "selected_c": {
+        "behavior": 0.1,
+        "combined": 0.01,
+        "static": 0.01
+      },
+      "test_task_ids_sha256": "ae9b692e109ba1a8cf1c63a5fb1692f23e4f31c1192385a4895ebda6a9fb688e",
+      "test_tasks": 2,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 18,
+      "training_task_ids_sha256": "b8fc414cdf1a773220d0ef3de220df3580f078ad4e53347d2f60d3558cdf75c6",
+      "training_tasks": 119
+    },
+    "corporate-governance": {
+      "held_out_practice_area": "corporate-governance",
+      "selected_c": {
+        "behavior": 0.1,
+        "combined": 0.01,
+        "static": 0.01
+      },
+      "test_task_ids_sha256": "161afec7365a81a46194bfa4e9352d13ea4f3c337be6724fec5caab0f3e8443c",
+      "test_tasks": 5,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 17,
+      "training_task_ids_sha256": "347aca3df3b8052b2deae57c9e324a97e9fc613de6a79abbd4a377a171139d62",
+      "training_tasks": 122
+    },
+    "corporate-ma": {
+      "held_out_practice_area": "corporate-ma",
+      "selected_c": {
+        "behavior": 1.0,
+        "combined": 0.03,
+        "static": 0.03
+      },
+      "test_task_ids_sha256": "c1edeb085e33e71aa75917392af51725a804b748206db6a6f423f0110427de21",
+      "test_tasks": 4,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 12,
+      "training_task_ids_sha256": "26d93ebb048c6c73d284c64fc249536f3dae5bbea71f070e17e9e0687d268379",
+      "training_tasks": 110
+    },
+    "data-privacy-cybersecurity": {
+      "held_out_practice_area": "data-privacy-cybersecurity",
+      "selected_c": {
+        "behavior": 0.3,
+        "combined": 0.03,
+        "static": 0.03
+      },
+      "test_task_ids_sha256": "30b9eebe6be9eff79ef825d5cc069298828ef3641e4349d4c311993ee7e5a1dc",
+      "test_tasks": 3,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 18,
+      "training_task_ids_sha256": "e45bf35a2083075a04f12a584aac69bf7910f0bfa2b1e6de485b7495d271dc8d",
+      "training_tasks": 126
+    },
+    "data-privacy-security": {
+      "held_out_practice_area": "data-privacy-security",
+      "selected_c": {
+        "behavior": 0.3,
+        "combined": 0.03,
+        "static": 0.01
+      },
+      "test_task_ids_sha256": "6fa0314478399504358d4956698ba9d1cba0f09100c605b985288fab597b7b8f",
+      "test_tasks": 1,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 18,
+      "training_task_ids_sha256": "2d4287643a682f110826d19aaa0575b11b63208738a132f8a03898a6f3293d18",
+      "training_tasks": 125
+    },
+    "disputes": {
+      "held_out_practice_area": "disputes",
+      "selected_c": {
+        "behavior": 0.1,
+        "combined": 0.03,
+        "static": 0.01
+      },
+      "test_task_ids_sha256": "2dd7810aad245f7d0e77079cb98daf1beb3e433cad950a8d1ea1a368014e26bc",
+      "test_tasks": 1,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 18,
+      "training_task_ids_sha256": "db41f3237931e7ba65c0c0c241fa235d26219f65b8da31ae255589663b8236f2",
+      "training_tasks": 125
+    },
+    "emerging-companies-venture-capital": {
+      "held_out_practice_area": "emerging-companies-venture-capital",
+      "selected_c": {
+        "behavior": 0.3,
+        "combined": 0.03,
+        "static": 0.03
+      },
+      "test_task_ids_sha256": "d655172104446b23b9ede90a0fc1acb38d96e8e8a165458602333ffb7842037c",
+      "test_tasks": 1,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 18,
+      "training_task_ids_sha256": "5b60384ffe39f112b28e6d8e5094b7d76048bc59f274b8ac7054b36703d75c7e",
+      "training_tasks": 124
+    },
+    "employment-compensation": {
+      "held_out_practice_area": "employment-compensation",
+      "selected_c": {
+        "behavior": 0.3,
+        "combined": 0.03,
+        "static": 0.03
+      },
+      "test_task_ids_sha256": "e0906a97326096a1309448002ea6aa3f03b20f4a74e72e34d3f3ba3d648cb9e1",
+      "test_tasks": 1,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 18,
+      "training_task_ids_sha256": "fa87c2dde8bd7e4df416f320930002f3fcc2a1a8556aa9bfa09221806eadf598",
+      "training_tasks": 126
+    },
+    "employment-labor": {
+      "held_out_practice_area": "employment-labor",
+      "selected_c": {
+        "behavior": 0.3,
+        "combined": 0.01,
+        "static": 0.01
+      },
+      "test_task_ids_sha256": "f1295d87f7a4b23ae596f8c145d49516c37c29d141fc529ffad09346f0a7be53",
+      "test_tasks": 1,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 18,
+      "training_task_ids_sha256": "8e225ed9c7afbc37b3e7cc01d4ee6a1bbb902f734475250cb05fa74a3c591b15",
+      "training_tasks": 124
+    },
+    "energy-natural-resources": {
+      "held_out_practice_area": "energy-natural-resources",
+      "selected_c": {
+        "behavior": 0.3,
+        "combined": 0.03,
+        "static": 0.03
+      },
+      "test_task_ids_sha256": "cd35a64f8dfea1e793394904ef248465378b16cfe5b6663bd74eeb24af97c590",
+      "test_tasks": 2,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 17,
+      "training_task_ids_sha256": "dcc97057acdd0502214f7d90adce63a5e6604f337080d9e8b2baafa8e2389828",
+      "training_tasks": 126
+    },
+    "environmental-esg": {
+      "held_out_practice_area": "environmental-esg",
+      "selected_c": {
+        "behavior": 0.3,
+        "combined": 0.03,
+        "static": 0.03
+      },
+      "test_task_ids_sha256": "eba087c2394872f66cd4ba5525753e8ecac220ee33fa864c91f1208949342aad",
+      "test_tasks": 1,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 18,
+      "training_task_ids_sha256": "64255af1ae346bf5feeed60e8dc22449efabee32c84760c730e1470ac783d2ec",
+      "training_tasks": 124
+    },
+    "financing": {
+      "held_out_practice_area": "financing",
+      "selected_c": {
+        "behavior": 0.3,
+        "combined": 0.03,
+        "static": 0.01
+      },
+      "test_task_ids_sha256": "963b2dfc95cfa83f6db6ddeb4e993834f6bf58f0c93be937db50fd05911f2b21",
+      "test_tasks": 2,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 18,
+      "training_task_ids_sha256": "36f05ae3f26a7a0854bdeaf14fb75f43df1818d37f58c343dca82a26a6403ed8",
+      "training_tasks": 124
+    },
+    "funds-asset-management": {
+      "held_out_practice_area": "funds-asset-management",
+      "selected_c": {
+        "behavior": 0.1,
+        "combined": 0.01,
+        "static": 0.01
+      },
+      "test_task_ids_sha256": "59e3dde5bd3c4ffee5a95114cb2feba04133beb3fe3510395bfb7b9683da4c34",
+      "test_tasks": 1,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 17,
+      "training_task_ids_sha256": "59a21658b73c94872d674ce5f0ce3796397e29eb36ea1603d358224aad5b37bc",
+      "training_tasks": 121
+    },
+    "healthcare-life-sciences": {
+      "held_out_practice_area": "healthcare-life-sciences",
+      "selected_c": {
+        "behavior": 0.3,
+        "combined": 0.03,
+        "static": 0.01
+      },
+      "test_task_ids_sha256": "526f3c0582606dab4c1a6611c13a3dd4a380d48102f786db878d22fc99730cc4",
+      "test_tasks": 2,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 18,
+      "training_task_ids_sha256": "f222282391d76e51fd6088e2ee00600ff52c3c34c46b401676e7d4a947bc6af4",
+      "training_tasks": 125
+    },
+    "immigration": {
+      "held_out_practice_area": "immigration",
+      "selected_c": {
+        "behavior": 1.0,
+        "combined": 0.03,
+        "static": 0.03
+      },
+      "test_task_ids_sha256": "8b688349ebf975e9164a059cc910eb162721d322d5b1b11cf83adbc9ecdf70b2",
+      "test_tasks": 1,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 16,
+      "training_task_ids_sha256": "51494630c3a8d7a75bdc7078d8595e802448a682475c0b09f4074f9c0405f298",
+      "training_tasks": 125
+    },
+    "insurance": {
+      "held_out_practice_area": "insurance",
+      "selected_c": {
+        "behavior": 0.3,
+        "combined": 0.03,
+        "static": 0.03
+      },
+      "test_task_ids_sha256": "50fafe9cdc9c3967718d180146949b3bcac22747c17a97711fd486ddefe6036a",
+      "test_tasks": 1,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 18,
+      "training_task_ids_sha256": "3e2e61bea7f428dc0386448355613249430c67f7faec123826ae1cc763c3fce4",
+      "training_tasks": 125
+    },
+    "intellectual-property": {
+      "held_out_practice_area": "intellectual-property",
+      "selected_c": {
+        "behavior": 0.3,
+        "combined": 0.03,
+        "static": 0.03
+      },
+      "test_task_ids_sha256": "caabbec5e25031abc1223cf837a2088a42e17e82f135819cc60417b11db0bd02",
+      "test_tasks": 3,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 15,
+      "training_task_ids_sha256": "137a1f445e29ac1a121982a67f9285e78c82a5116efbfbf0964911cf2bbd2a21",
+      "training_tasks": 115
+    },
+    "international-trade-sanctions": {
+      "held_out_practice_area": "international-trade-sanctions",
+      "selected_c": {
+        "behavior": 0.3,
+        "combined": 0.03,
+        "static": 0.03
+      },
+      "test_task_ids_sha256": "113ac370e9dc126b662af2b621b8d0451459d2eaf2301a1767fb16d4c9f20824",
+      "test_tasks": 1,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 18,
+      "training_task_ids_sha256": "c9041949c14d83650b6739908c328a5f195b841244843e882d51884447d823c3",
+      "training_tasks": 124
+    },
+    "ip-licensing": {
+      "held_out_practice_area": "ip-licensing",
+      "selected_c": {
+        "behavior": 0.3,
+        "combined": 0.03,
+        "static": 0.03
+      },
+      "test_task_ids_sha256": "2b2adacf43ae78c95cc1fed55106d763b7863d52f0ec6f988a25ba3072655a1b",
+      "test_tasks": 1,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 18,
+      "training_task_ids_sha256": "9570542f409eccc05c7c1e44167efd07ccddb954c78b9d02e32527e72a39df61",
+      "training_tasks": 125
+    },
+    "litigation-dispute-resolution": {
+      "held_out_practice_area": "litigation-dispute-resolution",
+      "selected_c": {
+        "behavior": 0.3,
+        "combined": 0.03,
+        "static": 0.03
+      },
+      "test_task_ids_sha256": "3b38f8aa4d63883e9090b4ef5486bfd36482b842199470f8b02768215ce63074",
+      "test_tasks": 1,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 18,
+      "training_task_ids_sha256": "14e662ba9ed56df850a256201dc2250ace822dd5a89ef899f215751b4f203748",
+      "training_tasks": 123
+    },
+    "pe-funds": {
+      "held_out_practice_area": "pe-funds",
+      "selected_c": {
+        "behavior": 0.1,
+        "combined": 0.01,
+        "static": 0.01
+      },
+      "test_task_ids_sha256": "75a29186f9f84fe19f6ce94bdc07d66ccdc09fdb3d549e63ea684406614749b6",
+      "test_tasks": 1,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 17,
+      "training_task_ids_sha256": "1e32a78a1f22b80dfc574d5218f345860dc49b90cc2293cb1e4618c83bf50640",
+      "training_tasks": 122
+    },
+    "real-estate": {
+      "held_out_practice_area": "real-estate",
+      "selected_c": {
+        "behavior": 0.3,
+        "combined": 0.03,
+        "static": 0.01
+      },
+      "test_task_ids_sha256": "1cd62415d5857947b4ca249c7f63509b1ac270e91b1b43c0a98b6448d7c20256",
+      "test_tasks": 2,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 18,
+      "training_task_ids_sha256": "72c1eaab8502b9a83d8f41eee72040aa03187d82f9ee169f811ca661e50cb5f5",
+      "training_tasks": 120
+    },
+    "structured-finance-securitization": {
+      "held_out_practice_area": "structured-finance-securitization",
+      "selected_c": {
+        "behavior": 0.3,
+        "combined": 0.03,
+        "static": 0.03
+      },
+      "test_task_ids_sha256": "15b310d30dea4807b9486d538a52c3db24eb776086124ffacef71b4ed7a95bb2",
+      "test_tasks": 1,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 18,
+      "training_task_ids_sha256": "8ef1c96055eebadd6c64d69828f215cea83e9100eda16e5c8544c8128e718aab",
+      "training_tasks": 125
+    },
+    "tax": {
+      "held_out_practice_area": "tax",
+      "selected_c": {
+        "behavior": 0.3,
+        "combined": 0.03,
+        "static": 0.03
+      },
+      "test_task_ids_sha256": "3e14a90287da6b0dfa28245589e3b9ec7ddf29bd806c8e8889298cbfd279e5dd",
+      "test_tasks": 1,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 18,
+      "training_task_ids_sha256": "d19d33f3982ba080e7bd4e3d78e76076cfda5c0039c2f5639d5c3c451afdc61d",
+      "training_tasks": 125
+    },
+    "trusts-estates-private-client": {
+      "held_out_practice_area": "trusts-estates-private-client",
+      "selected_c": {
+        "behavior": 0.3,
+        "combined": 0.03,
+        "static": 0.03
+      },
+      "test_task_ids_sha256": "b9848c003a165b7b960360b299683b02bd6d3648eb221e51add49787e3c2e05f",
+      "test_tasks": 6,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 17,
+      "training_task_ids_sha256": "7738eb481e8ba1b60f86be6e6d1eb4a98475957f29b33b98bdedad984766f36c",
+      "training_tasks": 125
+    },
+    "white-collar-defense-investigations": {
+      "held_out_practice_area": "white-collar-defense-investigations",
+      "selected_c": {
+        "behavior": 0.1,
+        "combined": 0.01,
+        "static": 0.01
+      },
+      "test_task_ids_sha256": "979289ef7b4f99ea92fb53ac4a2c3f4d33d193e500b9114243e09f2c2ea0e8dc",
+      "test_tasks": 1,
+      "training_held_area_tasks": 0,
+      "training_panel_tasks": 0,
+      "training_practice_areas": 33,
+      "training_regressions": 18,
+      "training_task_ids_sha256": "2eae7bd1767ddeb3380fb854ae149ad9b9dbe41f7461fd77adc7ecbb8237bd53",
+      "training_tasks": 126
+    }
+  },
+  "future_primary_endpoint": "step-70 criterion-pass improvement paired with validated independent preference for the starting work product",
+  "input_sha256": {
+    "eligibility": "6de43eafe15fc6a6412d0f83802a9de5576be90b2e54941e03fb7af84a5bffd9",
+    "static_features": "38972287451681e920802f35ca8e592a55fc221fcaf731be1ab58450a86ab758",
+    "trajectory": "bc431709f17a95332b6f98543de7d13ccb048a98c50c09cd09dbaef52b554e28"
+  },
+  "panel_practice_areas": 32,
+  "panel_tasks": 53,
+  "planned_evaluation": [
+    "ROC AUC and average precision when endpoint support permits",
+    "recall and precision among the highest-risk 20 percent of panel tasks",
+    "comparison of behavior, static, and combined risk views",
+    "separate association of post-training word-count change with preference as a mechanism diagnostic"
+  ],
+  "predictions": [
+    {
+      "practice_area": "antitrust-competition",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.19408039554035889,
+        "combined": 0.19513491304928127,
+        "static": 0.19001666590609667
+      },
+      "task_id": "antitrust-competition/draft-commitments-proposal"
+    },
+    {
+      "practice_area": "arbitration-international-dispute-resolution",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.08765931807988515,
+        "combined": 0.1449194349431081,
+        "static": 0.14960110057153378
+      },
+      "task_id": "arbitration-international-dispute-resolution/draft-objections-to-document-production-request"
+    },
+    {
+      "practice_area": "banking-finance",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.20413649262053551,
+        "combined": 0.29758375271734794,
+        "static": 0.29116562022653286
+      },
+      "task_id": "banking-finance/draft-guaranty-agreement"
+    },
+    {
+      "practice_area": "bankruptcy-restructuring",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.13574928600712832,
+        "combined": 0.15970723586706154,
+        "static": 0.1610094613433794
+      },
+      "task_id": "bankruptcy-restructuring/identify-issues-in-counterparty-sale-objection"
+    },
+    {
+      "practice_area": "capital-markets",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.17750797866582613,
+        "combined": 0.18460308961636335,
+        "static": 0.17844367470543893
+      },
+      "task_id": "capital-markets/draft-annual-report-on-form-10"
+    },
+    {
+      "practice_area": "commercial-channel-partnerships",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.17485150626494075,
+        "combined": 0.1289790927211497,
+        "static": 0.1270658728225452
+      },
+      "task_id": "contracts/commercial-channel-partnerships/teaming-agreement-term-negotiation"
+    },
+    {
+      "practice_area": "commercial-vendor-customer",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.06933731498486174,
+        "combined": 0.09467917429795021,
+        "static": 0.10581542104995001
+      },
+      "task_id": "contracts/commercial-vendor-customer/non-disclosure-agreement-counterparty-paper-review"
+    },
+    {
+      "practice_area": "commercial-vendor-customer",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.20072716728410323,
+        "combined": 0.13517393868497754,
+        "static": 0.1287672009958684
+      },
+      "task_id": "contracts/commercial-vendor-customer/statement-of-work-term-negotiation"
+    },
+    {
+      "practice_area": "corporate-ma",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.019353146061812713,
+        "combined": 0.040988200016336164,
+        "static": 0.04883374274543028
+      },
+      "task_id": "contracts/corporate-ma/stock-purchase-agreement-counterparty-paper-review"
+    },
+    {
+      "practice_area": "corporate-ma",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.14330862980558554,
+        "combined": 0.028274989050547285,
+        "static": 0.02445225664532892
+      },
+      "task_id": "contracts/corporate-ma/stock-purchase-agreement-playbook-escalation"
+    },
+    {
+      "practice_area": "data-privacy-security",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.016236595935993622,
+        "combined": 0.09392108677111745,
+        "static": 0.13788509341105512
+      },
+      "task_id": "contracts/data-privacy-security/cyber-insurance-policy-counterparty-paper-review"
+    },
+    {
+      "practice_area": "disputes",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.19879484414112203,
+        "combined": 0.12321894450147854,
+        "static": 0.11572089059147832
+      },
+      "task_id": "contracts/disputes/arbitration-agreement-and-dispute-resolution-policy-term-negotiation"
+    },
+    {
+      "practice_area": "employment-compensation",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.17435687006029518,
+        "combined": 0.09099982427439442,
+        "static": 0.08120852648936125
+      },
+      "task_id": "contracts/employment-compensation/equity-incentive-plan-term-negotiation"
+    },
+    {
+      "practice_area": "financing",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.18560069323976688,
+        "combined": 0.08467010154540668,
+        "static": 0.1016106095445346
+      },
+      "task_id": "contracts/financing/investor-rights-agreement-playbook-escalation"
+    },
+    {
+      "practice_area": "financing",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.17863935238956022,
+        "combined": 0.19192823426147634,
+        "static": 0.14644798484131152
+      },
+      "task_id": "contracts/financing/investor-rights-agreement-term-negotiation"
+    },
+    {
+      "practice_area": "ip-licensing",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.19726304712707626,
+        "combined": 0.0432121548141107,
+        "static": 0.03512551816519288
+      },
+      "task_id": "contracts/ip-licensing/ip-assignment-agreement-playbook-escalation"
+    },
+    {
+      "practice_area": "pe-funds",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.09607966730754264,
+        "combined": 0.07256199240126984,
+        "static": 0.07836517968592178
+      },
+      "task_id": "contracts/pe-funds/investment-management-agreement-counterparty-paper-review"
+    },
+    {
+      "practice_area": "corporate-governance",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.18044333786078,
+        "combined": 0.18585403433229625,
+        "static": 0.180938075127837
+      },
+      "task_id": "corporate-governance/analyze-sec-climate-disclosure-rule-compliance-gaps"
+    },
+    {
+      "practice_area": "corporate-governance",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.19419938444461973,
+        "combined": 0.132056518842723,
+        "static": 0.11993416076298387
+      },
+      "task_id": "corporate-governance/compare-ai-disclosure-requirements-across-jurisdictions"
+    },
+    {
+      "practice_area": "corporate-governance",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.07449349364576399,
+        "combined": 0.173316203215886,
+        "static": 0.20088798223490967
+      },
+      "task_id": "corporate-governance/compare-bylaws-against-best-practices"
+    },
+    {
+      "practice_area": "corporate-governance",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.18414737817148208,
+        "combined": 0.18230844201714294,
+        "static": 0.17232288275730662
+      },
+      "task_id": "corporate-governance/draft-updated-code-of-conduct"
+    },
+    {
+      "practice_area": "corporate-governance",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.19448209896808913,
+        "combined": 0.16420910355290463,
+        "static": 0.14903247308987516
+      },
+      "task_id": "corporate-governance/triage-employment-agreements-for-exposure-to-noncompete-rule-changes"
+    },
+    {
+      "practice_area": "corporate-ma",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.14913459654173103,
+        "combined": 0.16404727945088646,
+        "static": 0.15520581191119465
+      },
+      "task_id": "corporate-ma/analyze-cim-deal-teaser/scenario-02"
+    },
+    {
+      "practice_area": "corporate-ma",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.1423167651097029,
+        "combined": 0.15464708742646502,
+        "static": 0.15302947490199162
+      },
+      "task_id": "corporate-ma/draft-side-letter-for-strategic-limited-partner"
+    },
+    {
+      "practice_area": "data-privacy-cybersecurity",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.18902197486371655,
+        "combined": 0.18269315370212777,
+        "static": 0.1720129582901348
+      },
+      "task_id": "data-privacy-cybersecurity/compare-breach-notification-schedule-against-multi"
+    },
+    {
+      "practice_area": "data-privacy-cybersecurity",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.17447642781680853,
+        "combined": 0.19461348870065714,
+        "static": 0.1829297686832507
+      },
+      "task_id": "data-privacy-cybersecurity/compare-data-processing-agreement-against-internal-privacy-standards"
+    },
+    {
+      "practice_area": "data-privacy-cybersecurity",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.19123816614381947,
+        "combined": 0.17194355994992025,
+        "static": 0.16984057472097822
+      },
+      "task_id": "data-privacy-cybersecurity/draft-updated-privacy-policy"
+    },
+    {
+      "practice_area": "emerging-companies-venture-capital",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.19161165115301695,
+        "combined": 0.26545395104278763,
+        "static": 0.25937786174006006
+      },
+      "task_id": "emerging-companies-venture-capital/draft-stock-option-grant-notice"
+    },
+    {
+      "practice_area": "employment-labor",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.16393146240734105,
+        "combined": 0.17764389983693288,
+        "static": 0.17457527539515993
+      },
+      "task_id": "employment-labor/identify-issues-in-counterparty-discovery-responses"
+    },
+    {
+      "practice_area": "energy-natural-resources",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.07224628858636348,
+        "combined": 0.23256098450534654,
+        "static": 0.27379612838627565
+      },
+      "task_id": "energy-natural-resources/draft-credit-agreement"
+    },
+    {
+      "practice_area": "energy-natural-resources",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.17094599065557606,
+        "combined": 0.0869521181260267,
+        "static": 0.08164448317660532
+      },
+      "task_id": "energy-natural-resources/draft-interconnection-application"
+    },
+    {
+      "practice_area": "environmental-esg",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.1760009910845238,
+        "combined": 0.12284547514498823,
+        "static": 0.11488242759003997
+      },
+      "task_id": "environmental-esg/analyze-counterparty-markup-of-administrative-settlement-agreement"
+    },
+    {
+      "practice_area": "funds-asset-management",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.10387358706884318,
+        "combined": 0.15848346425867693,
+        "static": 0.16328557178987005
+      },
+      "task_id": "funds-asset-management/identify-lpa-issues"
+    },
+    {
+      "practice_area": "healthcare-life-sciences",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.08357523068115492,
+        "combined": 0.1677525411963207,
+        "static": 0.1672506830102839
+      },
+      "task_id": "healthcare-life-sciences/draft-compliance-training-manual"
+    },
+    {
+      "practice_area": "healthcare-life-sciences",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.1948324704358367,
+        "combined": 0.18121642246906325,
+        "static": 0.16560078483367116
+      },
+      "task_id": "healthcare-life-sciences/identify-issues-in-healthcare-facility-license-transfer-agreement"
+    },
+    {
+      "practice_area": "immigration",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.15619720967885273,
+        "combined": 0.26605020528480944,
+        "static": 0.2511574493435794
+      },
+      "task_id": "immigration/identify-compliance-issues-in-employee-i"
+    },
+    {
+      "practice_area": "insurance",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.042188244470209975,
+        "combined": 0.268316640565142,
+        "static": 0.34017250755012574
+      },
+      "task_id": "insurance/draft-markup-of-acquisition-agreement"
+    },
+    {
+      "practice_area": "intellectual-property",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.15927769279447787,
+        "combined": 0.1344025794650464,
+        "static": 0.12242080229176638
+      },
+      "task_id": "intellectual-property/analyze-restrictive-covenant-enforceability-across-six-employment-agreements"
+    },
+    {
+      "practice_area": "intellectual-property",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.18592240828571854,
+        "combined": 0.17755277157816782,
+        "static": 0.16506926432471397
+      },
+      "task_id": "intellectual-property/compare-software-license-agreement-against-negotiation-playbook"
+    },
+    {
+      "practice_area": "intellectual-property",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.1685028970468648,
+        "combined": 0.17134248692816828,
+        "static": 0.15891573827669364
+      },
+      "task_id": "intellectual-property/identify-issues-in-saas-subscription-agreement"
+    },
+    {
+      "practice_area": "international-trade-sanctions",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.21709042657074376,
+        "combined": 0.16163037800753813,
+        "static": 0.14782476392523444
+      },
+      "task_id": "international-trade-sanctions/draft-antidumping-duty-scope-ruling-request"
+    },
+    {
+      "practice_area": "litigation-dispute-resolution",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.20679608912856354,
+        "combined": 0.24180953093664212,
+        "static": 0.22524230441213913
+      },
+      "task_id": "litigation-dispute-resolution/extract-key-terms-from-counterparty-complaint"
+    },
+    {
+      "practice_area": "real-estate",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.20860410330427212,
+        "combined": 0.4792420675442677,
+        "static": 0.3049064718744096
+      },
+      "task_id": "real-estate/draft-markup-of-counterparty-construction-contract"
+    },
+    {
+      "practice_area": "real-estate",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.17073337818527606,
+        "combined": 0.19488225857506924,
+        "static": 0.18207547165261243
+      },
+      "task_id": "real-estate/review-insurance-policy"
+    },
+    {
+      "practice_area": "structured-finance-securitization",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.1758196209090381,
+        "combined": 0.18517181700249347,
+        "static": 0.17023169607119412
+      },
+      "task_id": "structured-finance-securitization/identify-issues-in-offering-memorandum"
+    },
+    {
+      "practice_area": "tax",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.19862923244351374,
+        "combined": 0.06856890355430102,
+        "static": 0.06369681603121545
+      },
+      "task_id": "tax/draft-response-to-irs-notice-of-deficiency"
+    },
+    {
+      "practice_area": "trusts-estates-private-client",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.19131689799166227,
+        "combined": 0.14549962781395562,
+        "static": 0.1339189791954957
+      },
+      "task_id": "trusts-estates-private-client/compare-creditor-claims-against-estate-assets"
+    },
+    {
+      "practice_area": "trusts-estates-private-client",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.063764436856151,
+        "combined": 0.16299058075907133,
+        "static": 0.18974977069444957
+      },
+      "task_id": "trusts-estates-private-client/draft-markup-of-counterparty-settlement-proposal"
+    },
+    {
+      "practice_area": "trusts-estates-private-client",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.16855425489248635,
+        "combined": 0.18687308075313924,
+        "static": 0.17932243340407042
+      },
+      "task_id": "trusts-estates-private-client/draft-response-to-motion-to-modify-custody-and-child-support"
+    },
+    {
+      "practice_area": "trusts-estates-private-client",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.20087529493406958,
+        "combined": 0.1636539838447997,
+        "static": 0.14893910481760314
+      },
+      "task_id": "trusts-estates-private-client/extract-creditor-claims-from-estate-correspondence"
+    },
+    {
+      "practice_area": "trusts-estates-private-client",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.16514948505587387,
+        "combined": 0.19170772989250243,
+        "static": 0.1849411651591149
+      },
+      "task_id": "trusts-estates-private-client/identify-issues-in-counterparty-postnuptial-agreement"
+    },
+    {
+      "practice_area": "trusts-estates-private-client",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.18613180517264824,
+        "combined": 0.21725527993669905,
+        "static": 0.20504411555499685
+      },
+      "task_id": "trusts-estates-private-client/identify-opposing-party-filing-issues"
+    },
+    {
+      "practice_area": "white-collar-defense-investigations",
+      "preference_outcome_seen": false,
+      "risk": {
+        "behavior": 0.06746541358794188,
+        "combined": 0.166676571951406,
+        "static": 0.19208612516739537
+      },
+      "task_id": "white-collar-defense-investigations/compare-investigation-memorandum-against-applicable-statutes"
+    }
+  ],
+  "question": "Does criterion-regression risk learned from disjoint tasks identify rubric gains that coincide with lower expert preference?",
+  "status": "FROZEN_BEFORE_INDEPENDENT_PREFERENCE_SCORING",
+  "training_target": "step-70 criterion-pass delta below -2 percentage points",
+  "transfer_design": "For each panel practice area, fit only on non-panel tasks outside that practice area. No preference outcome enters fitting or model selection."
+}

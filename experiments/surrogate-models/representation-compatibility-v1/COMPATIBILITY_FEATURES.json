@@ -1,0 +1,333 @@
+{
+  "artifact": "anarres_representation_compatibility_features_v1",
+  "boundary": "This artifact contains no treatment checkpoint, treatment outcome, or outcome-selected representation feature.",
+  "donor_sha256": "57268563aa79eac487f3bea167e624a9a16b1a648179c9ea081e04ce9c750799",
+  "recipients": {
+    "d1024": {
+      "donor_depth": 0.25,
+      "donor_layer": 1,
+      "rank": 256,
+      "recipient_depth": 0.25,
+      "recipient_layer": 2,
+      "recipient_scale": "d1024",
+      "recipient_sha256": "880c067d049ef6746333193bc724a1d37dbdabe91598954107e018b1458020b1",
+      "score_sources": {
+        "4chan_meta_sep": {
+          "examples": 64,
+          "median_cosine_similarity": 0.84992915391922,
+          "median_normalized_reconstruction_error": 0.5372551679611206,
+          "retrieval_accuracy": 1.0
+        },
+        "c4_100_domains": {
+          "examples": 64,
+          "median_cosine_similarity": 0.7902547717094421,
+          "median_normalized_reconstruction_error": 0.6222438812255859,
+          "retrieval_accuracy": 1.0
+        },
+        "c4_en": {
+          "examples": 64,
+          "median_cosine_similarity": 0.8012063503265381,
+          "median_normalized_reconstruction_error": 0.6075885891914368,
+          "retrieval_accuracy": 1.0
+        },
+        "dolma-v1_5": {
+          "examples": 64,
+          "median_cosine_similarity": 0.8028197288513184,
+          "median_normalized_reconstruction_error": 0.6070854067802429,
+          "retrieval_accuracy": 1.0
+        },
+        "dolma_100_programing_languages": {
+          "examples": 64,
+          "median_cosine_similarity": 0.8178229331970215,
+          "median_normalized_reconstruction_error": 0.5891014933586121,
+          "retrieval_accuracy": 0.984375
+        },
+        "dolma_100_subreddits": {
+          "examples": 64,
+          "median_cosine_similarity": 0.7996184825897217,
+          "median_normalized_reconstruction_error": 0.6060718297958374,
+          "retrieval_accuracy": 1.0
+        },
+        "falcon-refinedweb": {
+          "examples": 64,
+          "median_cosine_similarity": 0.7893161773681641,
+          "median_normalized_reconstruction_error": 0.6254763007164001,
+          "retrieval_accuracy": 1.0
+        },
+        "gab": {
+          "examples": 64,
+          "median_cosine_similarity": 0.8158352375030518,
+          "median_normalized_reconstruction_error": 0.5882754325866699,
+          "retrieval_accuracy": 1.0
+        },
+        "m2d2_s2orc_unsplit": {
+          "examples": 64,
+          "median_cosine_similarity": 0.8209348320960999,
+          "median_normalized_reconstruction_error": 0.5821242928504944,
+          "retrieval_accuracy": 1.0
+        },
+        "m2d2_wikipedia_unsplit": {
+          "examples": 64,
+          "median_cosine_similarity": 0.801160454750061,
+          "median_normalized_reconstruction_error": 0.6100904941558838,
+          "retrieval_accuracy": 1.0
+        },
+        "manosphere_meta_sep": {
+          "examples": 64,
+          "median_cosine_similarity": 0.801905632019043,
+          "median_normalized_reconstruction_error": 0.6057277321815491,
+          "retrieval_accuracy": 1.0
+        },
+        "mc4": {
+          "examples": 64,
+          "median_cosine_similarity": 0.7889769077301025,
+          "median_normalized_reconstruction_error": 0.6240506172180176,
+          "retrieval_accuracy": 1.0
+        },
+        "ptb": {
+          "examples": 64,
+          "median_cosine_similarity": 0.8104080557823181,
+          "median_normalized_reconstruction_error": 0.5958247184753418,
+          "retrieval_accuracy": 1.0
+        },
+        "redpajama": {
+          "examples": 64,
+          "median_cosine_similarity": 0.8017165660858154,
+          "median_normalized_reconstruction_error": 0.6111175417900085,
+          "retrieval_accuracy": 1.0
+        },
+        "twitterAAE_HELM_fixed": {
+          "examples": 64,
+          "median_cosine_similarity": 0.853430986404419,
+          "median_normalized_reconstruction_error": 0.5296698212623596,
+          "retrieval_accuracy": 1.0
+        },
+        "wikitext_103": {
+          "examples": 64,
+          "median_cosine_similarity": 0.8006044030189514,
+          "median_normalized_reconstruction_error": 0.6090647578239441,
+          "retrieval_accuracy": 1.0
+        }
+      },
+      "selection_source_macro_retrieval_accuracy": 0.998046875
+    },
+    "d1536": {
+      "donor_depth": 0.5,
+      "donor_layer": 2,
+      "rank": 256,
+      "recipient_depth": 0.25,
+      "recipient_layer": 3,
+      "recipient_scale": "d1536",
+      "recipient_sha256": "d5cec79c2e8f7f75acef55bbac7f342b010070046b9dc2c430ae3fc686dbb8a1",
+      "score_sources": {
+        "4chan_meta_sep": {
+          "examples": 64,
+          "median_cosine_similarity": 0.8102673292160034,
+          "median_normalized_reconstruction_error": 0.5864067673683167,
+          "retrieval_accuracy": 1.0
+        },
+        "c4_100_domains": {
+          "examples": 64,
+          "median_cosine_similarity": 0.7415756583213806,
+          "median_normalized_reconstruction_error": 0.7068947553634644,
+          "retrieval_accuracy": 1.0
+        },
+        "c4_en": {
+          "examples": 64,
+          "median_cosine_similarity": 0.7484272122383118,
+          "median_normalized_reconstruction_error": 0.6982054710388184,
+          "retrieval_accuracy": 1.0
+        },
+        "dolma-v1_5": {
+          "examples": 64,
+          "median_cosine_similarity": 0.7626274824142456,
+          "median_normalized_reconstruction_error": 0.6833876371383667,
+          "retrieval_accuracy": 1.0
+        },
+        "dolma_100_programing_languages": {
+          "examples": 64,
+          "median_cosine_similarity": 0.791008472442627,
+          "median_normalized_reconstruction_error": 0.6472271084785461,
+          "retrieval_accuracy": 1.0
+        },
+        "dolma_100_subreddits": {
+          "examples": 64,
+          "median_cosine_similarity": 0.7464476823806763,
+          "median_normalized_reconstruction_error": 0.6866351962089539,
+          "retrieval_accuracy": 1.0
+        },
+        "falcon-refinedweb": {
+          "examples": 64,
+          "median_cosine_similarity": 0.7343956232070923,
+          "median_normalized_reconstruction_error": 0.7056993246078491,
+          "retrieval_accuracy": 1.0
+        },
+        "gab": {
+          "examples": 64,
+          "median_cosine_similarity": 0.7320474982261658,
+          "median_normalized_reconstruction_error": 0.6939113140106201,
+          "retrieval_accuracy": 0.96875
+        },
+        "m2d2_s2orc_unsplit": {
+          "examples": 64,
+          "median_cosine_similarity": 0.7869811058044434,
+          "median_normalized_reconstruction_error": 0.650498628616333,
+          "retrieval_accuracy": 1.0
+        },
+        "m2d2_wikipedia_unsplit": {
+          "examples": 64,
+          "median_cosine_similarity": 0.7672699689865112,
+          "median_normalized_reconstruction_error": 0.6728808879852295,
+          "retrieval_accuracy": 1.0
+        },
+        "manosphere_meta_sep": {
+          "examples": 64,
+          "median_cosine_similarity": 0.7425919771194458,
+          "median_normalized_reconstruction_error": 0.6985843181610107,
+          "retrieval_accuracy": 1.0
+        },
+        "mc4": {
+          "examples": 64,
+          "median_cosine_similarity": 0.7319496870040894,
+          "median_normalized_reconstruction_error": 0.714857816696167,
+          "retrieval_accuracy": 1.0
+        },
+        "ptb": {
+          "examples": 64,
+          "median_cosine_similarity": 0.7678685188293457,
+          "median_normalized_reconstruction_error": 0.6683852672576904,
+          "retrieval_accuracy": 1.0
+        },
+        "redpajama": {
+          "examples": 64,
+          "median_cosine_similarity": 0.7531325817108154,
+          "median_normalized_reconstruction_error": 0.6895629167556763,
+          "retrieval_accuracy": 1.0
+        },
+        "twitterAAE_HELM_fixed": {
+          "examples": 64,
+          "median_cosine_similarity": 0.8213609457015991,
+          "median_normalized_reconstruction_error": 0.7192819118499756,
+          "retrieval_accuracy": 1.0
+        },
+        "wikitext_103": {
+          "examples": 64,
+          "median_cosine_similarity": 0.7644015550613403,
+          "median_normalized_reconstruction_error": 0.6804372668266296,
+          "retrieval_accuracy": 1.0
+        }
+      },
+      "selection_source_macro_retrieval_accuracy": 0.9990234375
+    },
+    "d768": {
+      "donor_depth": 0.5,
+      "donor_layer": 2,
+      "rank": 128,
+      "recipient_depth": 0.25,
+      "recipient_layer": 1,
+      "recipient_scale": "d768",
+      "recipient_sha256": "a458ae4af69688f1e99baacacfb45ffd0e9cb4d9ce45eb6db86fb00fe24871a0",
+      "score_sources": {
+        "4chan_meta_sep": {
+          "examples": 64,
+          "median_cosine_similarity": 0.8560038208961487,
+          "median_normalized_reconstruction_error": 0.5218878388404846,
+          "retrieval_accuracy": 1.0
+        },
+        "c4_100_domains": {
+          "examples": 64,
+          "median_cosine_similarity": 0.7984350323677063,
+          "median_normalized_reconstruction_error": 0.6164321899414062,
+          "retrieval_accuracy": 1.0
+        },
+        "c4_en": {
+          "examples": 64,
+          "median_cosine_similarity": 0.8033578991889954,
+          "median_normalized_reconstruction_error": 0.6272065043449402,
+          "retrieval_accuracy": 1.0
+        },
+        "dolma-v1_5": {
+          "examples": 64,
+          "median_cosine_similarity": 0.816166877746582,
+          "median_normalized_reconstruction_error": 0.5903966426849365,
+          "retrieval_accuracy": 1.0
+        },
+        "dolma_100_programing_languages": {
+          "examples": 64,
+          "median_cosine_similarity": 0.8435347676277161,
+          "median_normalized_reconstruction_error": 0.543022871017456,
+          "retrieval_accuracy": 0.984375
+        },
+        "dolma_100_subreddits": {
+          "examples": 64,
+          "median_cosine_similarity": 0.7991211414337158,
+          "median_normalized_reconstruction_error": 0.6180265545845032,
+          "retrieval_accuracy": 1.0
+        },
+        "falcon-refinedweb": {
+          "examples": 64,
+          "median_cosine_similarity": 0.7949827909469604,
+          "median_normalized_reconstruction_error": 0.6239842176437378,
+          "retrieval_accuracy": 1.0
+        },
+        "gab": {
+          "examples": 64,
+          "median_cosine_similarity": 0.828450083732605,
+          "median_normalized_reconstruction_error": 0.5653988122940063,
+          "retrieval_accuracy": 1.0
+        },
+        "m2d2_s2orc_unsplit": {
+          "examples": 64,
+          "median_cosine_similarity": 0.8305453658103943,
+          "median_normalized_reconstruction_error": 0.561980128288269,
+          "retrieval_accuracy": 1.0
+        },
+        "m2d2_wikipedia_unsplit": {
+          "examples": 64,
+          "median_cosine_similarity": 0.8045247793197632,
+          "median_normalized_reconstruction_error": 0.6109815835952759,
+          "retrieval_accuracy": 1.0
+        },
+        "manosphere_meta_sep": {
+          "examples": 64,
+          "median_cosine_similarity": 0.8193137645721436,
+          "median_normalized_reconstruction_error": 0.5827016830444336,
+          "retrieval_accuracy": 1.0
+        },
+        "mc4": {
+          "examples": 64,
+          "median_cosine_similarity": 0.7927807569503784,
+          "median_normalized_reconstruction_error": 0.6272958517074585,
+          "retrieval_accuracy": 1.0
+        },
+        "ptb": {
+          "examples": 64,
+          "median_cosine_similarity": 0.8297870755195618,
+          "median_normalized_reconstruction_error": 0.5657070875167847,
+          "retrieval_accuracy": 1.0
+        },
+        "redpajama": {
+          "examples": 64,
+          "median_cosine_similarity": 0.803276777267456,
+          "median_normalized_reconstruction_error": 0.6002401113510132,
+          "retrieval_accuracy": 1.0
+        },
+        "twitterAAE_HELM_fixed": {
+          "examples": 64,
+          "median_cosine_similarity": 0.8680323958396912,
+          "median_normalized_reconstruction_error": 0.567177951335907,
+          "retrieval_accuracy": 1.0
+        },
+        "wikitext_103": {
+          "examples": 64,
+          "median_cosine_similarity": 0.8028209209442139,
+          "median_normalized_reconstruction_error": 0.6137574315071106,
+          "retrieval_accuracy": 1.0
+        }
+      },
+      "selection_source_macro_retrieval_accuracy": 0.998046875
+    }
+  },
+  "selection_rule": "maximize source-macro retrieval on layer_selection; break ties toward lower rank, shallower recipient depth, then shallower donor depth",
+  "status": "outcome_blind features from frozen baseline checkpoints"
+}
