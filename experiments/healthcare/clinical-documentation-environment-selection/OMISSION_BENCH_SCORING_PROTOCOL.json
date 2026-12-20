@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "study_id": "clinical_documentation_environment_selection_v1",
+  "status": "FROZEN_BEFORE_AUTOMATIC_EVALUATOR_SELECTION",
+  "evaluation_pairs": 495,
+  "gates": {
+    "omission_paired_discrimination_lower_95": 0.75,
+    "commission_paired_discrimination_lower_95": 0.75,
+    "omission_detection_sensitivity_lower_95": 0.75,
+    "clean_note_specificity_lower_95": 0.8
+  },
+  "bootstrap": {
+    "samples": 2000,
+    "seed": 0,
+    "cluster": "source note"
+  },
+  "boundary": "passing verified error pairs qualifies an evaluator for further clinician comparison, not clinical use"
+}

@@ -1,0 +1,155 @@
+{
+  "artifacts": [
+    {
+      "reference": {
+        "license": "Apache-2.0",
+        "media_type": "application/json",
+        "producing_run": "prospective_cupid_can_v141_v2",
+        "sha256": "sha256:0b5fd2b8a39584d369b544733373be93243888187c6501754c6c21b86e1b4a0c",
+        "size_bytes": 5116,
+        "uri": "repo://experiments/robotics/environment-selection/prospective-cupid-can-v141/PROFILE_MEASUREMENTS.json"
+      },
+      "role": "native-measurements"
+    },
+    {
+      "reference": {
+        "license": "Apache-2.0",
+        "media_type": "application/json",
+        "sha256": "sha256:3067b648911ad8943e068f37c210333f15d9847bc18b14c7d912eff0c6da9543",
+        "size_bytes": 4554,
+        "uri": "repo://experiments/robotics/environment-selection/prospective-cupid-can-v141/PROTOCOL.json"
+      },
+      "role": "measurement-contract"
+    },
+    {
+      "reference": {
+        "license": "Apache-2.0",
+        "media_type": "application/json",
+        "sha256": "sha256:06d1874a9f2623039efbcfe082a7db75c459926f8b149d4a21f54bb8bb900249",
+        "size_bytes": 634,
+        "uri": "repo://experiments/robotics/environment-selection/prospective-cupid-can-v141/QUALIFICATION.json"
+      },
+      "role": "qualification"
+    }
+  ],
+  "attributes": {
+    "better_tier_count": 56,
+    "candidate_construction": "150 highest merged CUPID ranks",
+    "candidate_count": 150,
+    "candidate_id": "cupid_50",
+    "candidate_outcomes_opened": false,
+    "frozen_point_prediction": false,
+    "membership_sha256": "9cb436e0dc29ae4fe5e2612039ea0c004a5359c4fe706f47451238d8b90876f7",
+    "okay_tier_count": 50,
+    "score_missingness_rate": 0.0,
+    "score_missingness_rate_unit": "fraction_of_expected_scores",
+    "selected_fraction": 0.5,
+    "selected_fraction_unit": "fraction_of_demonstration_pool",
+    "starting_policy_failure_rate": 0.07333333333333333,
+    "starting_policy_failure_rate_unit": "fraction_of_scoring_rollouts",
+    "tier_balance_constraint_applied": false,
+    "worse_tier_count": 44
+  },
+  "coordinates": [
+    {
+      "definition": {
+        "revision": "v1",
+        "uri": "https://github.com/anarres-organization/anarres/blob/main/docs/conventions/robotics-cupid-candidate-measurement-v1.md"
+      },
+      "direction": "contextual",
+      "estimator": "candidate mean of three-checkpoint merged ordinal CUPID ranks",
+      "name": "mean_cupid_rank_percentile",
+      "role": "target_affinity",
+      "sample_count": 150,
+      "unit": "rank_percentile",
+      "value": 0.6651950947603121
+    },
+    {
+      "definition": {
+        "revision": "v1",
+        "uri": "https://github.com/anarres-organization/anarres/blob/main/docs/conventions/robotics-cupid-candidate-measurement-v1.md"
+      },
+      "direction": "higher",
+      "estimator": "normalized effective sample size across three operator tiers",
+      "name": "operator_tier_effective_coverage",
+      "role": "coverage",
+      "sample_count": 150,
+      "unit": "fraction",
+      "value": 0.9904912836767037
+    },
+    {
+      "definition": {
+        "revision": "v1",
+        "uri": "https://github.com/anarres-organization/anarres/blob/main/docs/conventions/robotics-cupid-candidate-measurement-v1.md"
+      },
+      "direction": "lower",
+      "estimator": "arithmetic mean over selected demonstration lengths",
+      "name": "mean_demonstration_action_steps",
+      "role": "cost",
+      "sample_count": 150,
+      "unit": "action_steps_per_demonstration",
+      "value": 191.77333333333334
+    },
+    {
+      "definition": {
+        "revision": "v1",
+        "uri": "https://github.com/anarres-organization/anarres/blob/main/docs/conventions/robotics-cupid-candidate-measurement-v1.md"
+      },
+      "direction": "higher",
+      "estimator": "mean pairwise Spearman correlation across three checkpoint rankings",
+      "name": "measurement_rank_reliability",
+      "role": "reliability",
+      "sample_count": 3,
+      "unit": "spearman_correlation",
+      "value": 0.21357941014159412
+    }
+  ],
+  "domain": "robotics",
+  "environment_id": "robomimic-can-v141-cupid_50",
+  "measurement_contract": {
+    "cost_unit": "optimizer_steps",
+    "id": "robotics.cupid-can-v141-candidate-measurement.v1",
+    "kind": "multi-checkpoint-performance-influence-measurement",
+    "repetitions": 3,
+    "revision": "v1"
+  },
+  "producer": {
+    "id": "robotics.cupid-can-v141-candidate-measurement",
+    "kind": "domain-adapter",
+    "revision": "v2"
+  },
+  "qualification_checks": [
+    {
+      "category": "measurement",
+      "check_id": "closed-loop-outcome-support",
+      "severity": "error",
+      "status": "pass",
+      "summary": "The scoring policy produced both successful and failed episodes."
+    },
+    {
+      "category": "measurement",
+      "check_id": "measurement-reliability",
+      "severity": "error",
+      "status": "pass",
+      "summary": "The three checkpoint rankings passed the frozen reliability gate."
+    },
+    {
+      "category": "robotics.chronology",
+      "check_id": "candidate-outcomes-sealed",
+      "severity": "error",
+      "status": "pass",
+      "summary": "Candidate identities and measurements were released before outcomes opened."
+    }
+  ],
+  "schema_version": "anarres.environment-profile-input.v1",
+  "source": {
+    "license": "MIT",
+    "revision": "sha256:b6ceaed84c0335613a5001c900493b226481c132c792ec2cbdb99cb12c62baf0",
+    "uri": "http://downloads.cs.stanford.edu/downloads/rt_benchmark/can/mh/low_dim_v141.hdf5"
+  },
+  "subject": {
+    "id": "robomimic-diffusion-policy-can-v141-scoring-ensemble",
+    "kind": "policy-ensemble",
+    "revision": "sha256:2bfd6ce172c022e1a066039947ad866a6b2cd14d73613bd418d1fd7fda668750"
+  }
+}

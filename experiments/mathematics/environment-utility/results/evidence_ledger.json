@@ -1,0 +1,109 @@
+{
+  "schema": "mathematics-environment-utility-evidence-ledger-v1",
+  "study_id": "mathematics-environment-utility-across-scale-v1",
+  "title": "Environment utility across model scale",
+  "decision_question": "Given a starting policy and a generated-action-token budget, which measured environment distribution will produce the greatest held-out improvement?",
+  "authoritative_record": {
+    "manifest": "MANIFEST.sha256",
+    "integrity_audit": "scripts/audit_study.py"
+  },
+  "flagship_decision": {
+    "evidence_tier": "prospective",
+    "starting_policy": "Qwen3 Base 14B common warm start",
+    "candidate_panel": [
+      "HH",
+      "HL",
+      "LH",
+      "LL"
+    ],
+    "target": "Change in pass@1 on the fixed, disjoint 1,000-prompt OpenR1-Math evaluation panel",
+    "compute_axis": "Cumulative generated action tokens",
+    "budgets": [
+      8000000,
+      16000000,
+      24000000
+    ]
+  },
+  "decision_evaluation": {
+    "curve_rmse_pp": 2.29,
+    "pairwise_rank_accuracy_percent": 77.8,
+    "best_candidate_decisions": "2/3",
+    "mean_allocation_regret_pp": 0.29,
+    "empirical_envelope_coverage": "11/12",
+    "stage_d_probe_generated_action_tokens": 73886662,
+    "measurement_cost_scope": "The final 14B confirmation probe only. Earlier construction probes, training, and evaluation are excluded."
+  },
+  "claims": [
+    {
+      "claim_id": "controlled-environment-effect",
+      "status": "supported_within_scope",
+      "evidence_tier": "controlled",
+      "statement": "Environment choice changes held-out utility under a fixed trainer, starting policy, verifier, and generated-token budget.",
+      "independent_unit": "Scale-by-environment cell, with two training seeds per cell",
+      "artifacts": [
+        "scripts/audit_study.py",
+        "results/g1/1p7b_4b_curves.csv",
+        "results/g1/8b_curves.csv",
+        "results/g1/14b_curves.csv"
+      ]
+    },
+    {
+      "claim_id": "prospective-14b-curve-transfer",
+      "status": "supported_within_scope",
+      "evidence_tier": "prospective",
+      "statement": "The predictor frozen after the 8B test transfers to the untouched 14B four-cell utility surface with low curve error and useful pairwise ordering.",
+      "independent_unit": "Four 14B environment cells evaluated at three matched token budgets",
+      "artifacts": [
+        "results/prospective/14b_final_frozen_forecast.json",
+        "results/prospective/14b_final_frozen_forecast_score.json",
+        "results/prospective/summary_scores.json"
+      ]
+    },
+    {
+      "claim_id": "allocation-advantage-not-established",
+      "status": "not_established",
+      "evidence_tier": "prospective",
+      "statement": "The current result does not establish a unique allocation advantage over simple fixed-label or crossover rules on the 14B decisions.",
+      "independent_unit": "Three 14B token-budget decisions",
+      "artifacts": [
+        "results/sensitivity/14b_decision_margin_audit.csv",
+        "results/prospective/summary_scores.json"
+      ]
+    },
+    {
+      "claim_id": "composition-transfer-failed",
+      "status": "failed_transfer",
+      "evidence_tier": "prospective",
+      "statement": "Transfer across model scale did not extend to the frozen uniform-mixture composition.",
+      "independent_unit": "One frozen 14B mixture assembled from the four cells, trained with two seeds, and evaluated at three token budgets",
+      "artifacts": [
+        "results/independent_candidate/uniform_14b_forecast.json",
+        "results/independent_candidate/14b_uniform_candidate_stress_test.csv",
+        "results/independent_candidate/audit.json"
+      ]
+    },
+    {
+      "claim_id": "measurement-cost-bounded",
+      "status": "accounting_boundary",
+      "evidence_tier": "measured",
+      "statement": "The released token accounting identifies the cost of the final policy-relative measurement without presenting it as the complete cost of selection.",
+      "independent_unit": "Four 14B Stage-D cell measurements",
+      "artifacts": [
+        "results/sensitivity/prerl_coordinate_table.csv"
+      ]
+    }
+  ],
+  "reproduction": [
+    "python scripts/inspect_release.py",
+    "python scripts/audit_study.py",
+    "python scripts/summarize_prerl.py",
+    "python scripts/reproduce_tables.py"
+  ],
+  "scope": [
+    "One dense model family",
+    "One mathematical training source and deterministic verifier contract",
+    "A controlled four-cell intervention family",
+    "Two training seeds per cell",
+    "No universal environment selector or composition-transfer claim"
+  ]
+}

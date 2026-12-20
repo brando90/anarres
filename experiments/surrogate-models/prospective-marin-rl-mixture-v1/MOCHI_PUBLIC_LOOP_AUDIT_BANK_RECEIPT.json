@@ -1,0 +1,27 @@
+{
+  "artifact": "anarres_public_agenttrove_loop_audit_bank_receipt_v1",
+  "audit_bank_sha256": "a9bb1a47b1c0cf7917778b26621e911e2a021139c0e63025f55459228d006141",
+  "claim_boundary": "The generated bank contains deterministic identities and behavior features, not manual loop labels. Its records must be reviewed before they can define a filter candidate.",
+  "contains_manual_labels": false,
+  "contains_raw_conversations": false,
+  "counts": {
+    "both": 0,
+    "noop_run_8": 122,
+    "records": 133,
+    "wait_run_8": 11
+  },
+  "current_filter_fired": {
+    "false": 103,
+    "true": 30
+  },
+  "generated_bytes": 123636,
+  "identity": "SHA-256 of the source row fields and native conversation record",
+  "reproducer": "measure_public_loop_sources.py --audit-bank-output <path>",
+  "source_distribution": {
+    "StackExchange Overflow": 100,
+    "exp_tas": 30,
+    "r2egym": 1,
+    "swesmith": 2
+  },
+  "source_measurement_sha256": "c81836d86ab30211cc939244f997a94dd79501eccf99a7f8382dff729a71666c"
+}

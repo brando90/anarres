@@ -1,0 +1,2195 @@
+{
+  "claim_boundary": "The source, landmarks, and feature families were selected after outcomes were public. This sweep qualifies baselines and cannot support a prospective claim.",
+  "evidence_tier": "exploratory_development",
+  "landmarks": {
+    "1": {
+      "conditions": {
+        "fsm_reimplementation": [
+          "fsm_unique_state_rate",
+          "fsm_activity_entropy",
+          "fsm_early_activity_entropy",
+          "fsm_late_activity_entropy",
+          "fsm_self_loop_rate",
+          "fsm_self_loop_drift",
+          "fsm_transition_diversity_rate",
+          "fsm_visit_rate:search",
+          "fsm_visit_rate:read",
+          "fsm_visit_rate:edit",
+          "fsm_visit_rate:test",
+          "fsm_visit_rate:execute",
+          "fsm_visit_rate:network",
+          "fsm_visit_rate:git",
+          "fsm_visit_rate:other",
+          "fsm_error_rate:search",
+          "fsm_error_rate:read",
+          "fsm_error_rate:edit",
+          "fsm_error_rate:test",
+          "fsm_error_rate:execute",
+          "fsm_error_rate:network",
+          "fsm_error_rate:git",
+          "fsm_error_rate:other",
+          "fsm_mean_output_chars:search",
+          "fsm_mean_output_chars:read",
+          "fsm_mean_output_chars:edit",
+          "fsm_mean_output_chars:test",
+          "fsm_mean_output_chars:execute",
+          "fsm_mean_output_chars:network",
+          "fsm_mean_output_chars:git",
+          "fsm_mean_output_chars:other",
+          "fsm_max_output_chars:search",
+          "fsm_max_output_chars:read",
+          "fsm_max_output_chars:edit",
+          "fsm_max_output_chars:test",
+          "fsm_max_output_chars:execute",
+          "fsm_max_output_chars:network",
+          "fsm_max_output_chars:git",
+          "fsm_max_output_chars:other",
+          "fsm_terminal:search",
+          "fsm_terminal:read",
+          "fsm_terminal:edit",
+          "fsm_terminal:test",
+          "fsm_terminal:execute",
+          "fsm_terminal:network",
+          "fsm_terminal:git",
+          "fsm_terminal:other"
+        ],
+        "structural_behavior": [
+          "distinct_action_rate",
+          "immediate_repeat_rate",
+          "two_cycle_rate",
+          "max_action_share",
+          "inspection_rate",
+          "edit_rate",
+          "verification_rate",
+          "verification_after_edit",
+          "error_then_change_rate",
+          "error_then_repeat_rate"
+        ],
+        "surface": [
+          "command_chars_per_step",
+          "analysis_chars_per_step",
+          "output_chars_per_step",
+          "nonempty_output_rate",
+          "error_output_rate",
+          "outcome_marker_rate"
+        ],
+        "surface_plus_fsm_l1": [
+          "command_chars_per_step",
+          "analysis_chars_per_step",
+          "output_chars_per_step",
+          "nonempty_output_rate",
+          "error_output_rate",
+          "outcome_marker_rate",
+          "fsm_unique_state_rate",
+          "fsm_activity_entropy",
+          "fsm_early_activity_entropy",
+          "fsm_late_activity_entropy",
+          "fsm_self_loop_rate",
+          "fsm_self_loop_drift",
+          "fsm_transition_diversity_rate",
+          "fsm_visit_rate:search",
+          "fsm_visit_rate:read",
+          "fsm_visit_rate:edit",
+          "fsm_visit_rate:test",
+          "fsm_visit_rate:execute",
+          "fsm_visit_rate:network",
+          "fsm_visit_rate:git",
+          "fsm_visit_rate:other",
+          "fsm_error_rate:search",
+          "fsm_error_rate:read",
+          "fsm_error_rate:edit",
+          "fsm_error_rate:test",
+          "fsm_error_rate:execute",
+          "fsm_error_rate:network",
+          "fsm_error_rate:git",
+          "fsm_error_rate:other",
+          "fsm_mean_output_chars:search",
+          "fsm_mean_output_chars:read",
+          "fsm_mean_output_chars:edit",
+          "fsm_mean_output_chars:test",
+          "fsm_mean_output_chars:execute",
+          "fsm_mean_output_chars:network",
+          "fsm_mean_output_chars:git",
+          "fsm_mean_output_chars:other",
+          "fsm_max_output_chars:search",
+          "fsm_max_output_chars:read",
+          "fsm_max_output_chars:edit",
+          "fsm_max_output_chars:test",
+          "fsm_max_output_chars:execute",
+          "fsm_max_output_chars:network",
+          "fsm_max_output_chars:git",
+          "fsm_max_output_chars:other",
+          "fsm_terminal:search",
+          "fsm_terminal:read",
+          "fsm_terminal:edit",
+          "fsm_terminal:test",
+          "fsm_terminal:execute",
+          "fsm_terminal:network",
+          "fsm_terminal:git",
+          "fsm_terminal:other"
+        ],
+        "surface_plus_fsm_reimplementation": [
+          "command_chars_per_step",
+          "analysis_chars_per_step",
+          "output_chars_per_step",
+          "nonempty_output_rate",
+          "error_output_rate",
+          "outcome_marker_rate",
+          "fsm_unique_state_rate",
+          "fsm_activity_entropy",
+          "fsm_early_activity_entropy",
+          "fsm_late_activity_entropy",
+          "fsm_self_loop_rate",
+          "fsm_self_loop_drift",
+          "fsm_transition_diversity_rate",
+          "fsm_visit_rate:search",
+          "fsm_visit_rate:read",
+          "fsm_visit_rate:edit",
+          "fsm_visit_rate:test",
+          "fsm_visit_rate:execute",
+          "fsm_visit_rate:network",
+          "fsm_visit_rate:git",
+          "fsm_visit_rate:other",
+          "fsm_error_rate:search",
+          "fsm_error_rate:read",
+          "fsm_error_rate:edit",
+          "fsm_error_rate:test",
+          "fsm_error_rate:execute",
+          "fsm_error_rate:network",
+          "fsm_error_rate:git",
+          "fsm_error_rate:other",
+          "fsm_mean_output_chars:search",
+          "fsm_mean_output_chars:read",
+          "fsm_mean_output_chars:edit",
+          "fsm_mean_output_chars:test",
+          "fsm_mean_output_chars:execute",
+          "fsm_mean_output_chars:network",
+          "fsm_mean_output_chars:git",
+          "fsm_mean_output_chars:other",
+          "fsm_max_output_chars:search",
+          "fsm_max_output_chars:read",
+          "fsm_max_output_chars:edit",
+          "fsm_max_output_chars:test",
+          "fsm_max_output_chars:execute",
+          "fsm_max_output_chars:network",
+          "fsm_max_output_chars:git",
+          "fsm_max_output_chars:other",
+          "fsm_terminal:search",
+          "fsm_terminal:read",
+          "fsm_terminal:edit",
+          "fsm_terminal:test",
+          "fsm_terminal:execute",
+          "fsm_terminal:network",
+          "fsm_terminal:git",
+          "fsm_terminal:other"
+        ],
+        "surface_plus_structural_behavior": [
+          "command_chars_per_step",
+          "analysis_chars_per_step",
+          "output_chars_per_step",
+          "nonempty_output_rate",
+          "error_output_rate",
+          "outcome_marker_rate",
+          "distinct_action_rate",
+          "immediate_repeat_rate",
+          "two_cycle_rate",
+          "max_action_share",
+          "inspection_rate",
+          "edit_rate",
+          "verification_rate",
+          "verification_after_edit",
+          "error_then_change_rate",
+          "error_then_repeat_rate"
+        ]
+      },
+      "ended_before_landmark_count": 0,
+      "estimators": {
+        "fsm_reimplementation": "standardized_l1_logistic_regression_c_0.1_class_weight_balanced",
+        "prevalence": "training_fold_prevalence",
+        "structural_behavior": "standardized_l2_logistic_regression_c_1",
+        "surface": "standardized_l2_logistic_regression_c_1",
+        "surface_plus_fsm_l1": "standardized_l1_logistic_regression_c_0.1",
+        "surface_plus_fsm_reimplementation": "standardized_l1_logistic_regression_c_0.1_class_weight_balanced",
+        "surface_plus_structural_behavior": "standardized_l2_logistic_regression_c_1"
+      },
+      "record_count": 1794,
+      "record_digest": "223115d9ee67a3a61e04fa82b611e535246305999f369b42e70c236690a6070c",
+      "splits": {
+        "model": {
+          "fsm_incremental_value": {
+            "brier_reduction": 0.0007053106122861252,
+            "log_loss_reduction": -0.008565927219614022,
+            "roc_auc_increase": -0.008020187195392103,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.03679320922777348,
+              0.007832915103006252
+            ]
+          },
+          "fsm_paper_classifier_incremental_value": {
+            "brier_reduction": -0.023697463546770492,
+            "log_loss_reduction": -0.057811200829359644,
+            "roc_auc_increase": 0.001759110544971132
+          },
+          "fsm_reimplementation": {
+            "brier": 0.24968917838946778,
+            "expected_calibration_error_10_bin": 0.15920139358037982,
+            "log_loss": 0.7113840181977958,
+            "record_count": 1794,
+            "roc_auc": 0.5047311143110325
+          },
+          "incremental_value": {
+            "brier_reduction": 0.0009356005683502644,
+            "log_loss_reduction": 0.0018904089349967013,
+            "roc_auc_increase": 0.011577176561807678,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.0026469202497836327,
+              0.006021421005910346
+            ]
+          },
+          "prevalence": {
+            "brier": 0.22478396807591483,
+            "expected_calibration_error_10_bin": 8.071585855984331e-05,
+            "log_loss": 0.6418898812935468,
+            "record_count": 1794,
+            "roc_auc": 0.4594089222419141
+          },
+          "structural_behavior": {
+            "brier": 0.22433484709606843,
+            "expected_calibration_error_10_bin": 0.0005654862731781826,
+            "log_loss": 0.6409287308640987,
+            "record_count": 1794,
+            "roc_auc": 0.5074670469649978
+          },
+          "surface": {
+            "brier": 0.22493967171423046,
+            "expected_calibration_error_10_bin": 0.014592557487526307,
+            "log_loss": 0.6516539324053485,
+            "record_count": 1794,
+            "roc_auc": 0.5182986264953479
+          },
+          "surface_plus_fsm_l1": {
+            "brier": 0.22423436110194434,
+            "expected_calibration_error_10_bin": 0.0172554282119293,
+            "log_loss": 0.6602198596249625,
+            "record_count": 1794,
+            "roc_auc": 0.5102784392999558
+          },
+          "surface_plus_fsm_reimplementation": {
+            "brier": 0.24863713526100095,
+            "expected_calibration_error_10_bin": 0.15792972026163846,
+            "log_loss": 0.7094651332347082,
+            "record_count": 1794,
+            "roc_auc": 0.520057737040319
+          },
+          "surface_plus_structural_behavior": {
+            "brier": 0.2240040711458802,
+            "expected_calibration_error_10_bin": 0.015080328839661225,
+            "log_loss": 0.6497635234703518,
+            "record_count": 1794,
+            "roc_auc": 0.5298758030571555
+          }
+        },
+        "scaffold": {
+          "fsm_incremental_value": {
+            "brier_reduction": 0.0007929798228735185,
+            "log_loss_reduction": -0.028773399026358004,
+            "roc_auc_increase": 0.006648759415152861,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.08818344757509725,
+              0.014998285340437673
+            ]
+          },
+          "fsm_paper_classifier_incremental_value": {
+            "brier_reduction": -0.017373182071428767,
+            "log_loss_reduction": -0.06431194378298366,
+            "roc_auc_increase": 0.012517999556934
+          },
+          "fsm_reimplementation": {
+            "brier": 0.2506102205745935,
+            "expected_calibration_error_10_bin": 0.1582920484768042,
+            "log_loss": 0.7330121737448503,
+            "record_count": 1794,
+            "roc_auc": 0.5139143498006202
+          },
+          "incremental_value": {
+            "brier_reduction": 0.000655895755275776,
+            "log_loss_reduction": 0.004451645111166136,
+            "roc_auc_increase": 0.013305134027470078,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.0014428248952459422,
+              0.010080563404107387
+            ]
+          },
+          "prevalence": {
+            "brier": 0.22555885692394304,
+            "expected_calibration_error_10_bin": 0.0007811182921829696,
+            "log_loss": 0.6436142775292581,
+            "record_count": 1794,
+            "roc_auc": 0.4626799955693398
+          },
+          "structural_behavior": {
+            "brier": 0.22626753339479044,
+            "expected_calibration_error_10_bin": 0.013617521583093536,
+            "log_loss": 0.6451794548892835,
+            "record_count": 1794,
+            "roc_auc": 0.4901923183429331
+          },
+          "surface": {
+            "brier": 0.23229243893879084,
+            "expected_calibration_error_10_bin": 0.04672777571610684,
+            "log_loss": 0.6685485010387036,
+            "record_count": 1794,
+            "roc_auc": 0.47399410168365086
+          },
+          "surface_plus_fsm_l1": {
+            "brier": 0.23149945911591732,
+            "expected_calibration_error_10_bin": 0.044544698067930495,
+            "log_loss": 0.6973219000650616,
+            "record_count": 1794,
+            "roc_auc": 0.4806428610988037
+          },
+          "surface_plus_fsm_reimplementation": {
+            "brier": 0.2496656210102196,
+            "expected_calibration_error_10_bin": 0.13934120741937817,
+            "log_loss": 0.7328604448216872,
+            "record_count": 1794,
+            "roc_auc": 0.48651210124058486
+          },
+          "surface_plus_structural_behavior": {
+            "brier": 0.23163654318351506,
+            "expected_calibration_error_10_bin": 0.049852405447607585,
+            "log_loss": 0.6640968559275374,
+            "record_count": 1794,
+            "roc_auc": 0.48729923571112094
+          }
+        },
+        "task": {
+          "fsm_incremental_value": {
+            "brier_reduction": -0.0036896655256275224,
+            "log_loss_reduction": -0.028159379054952693,
+            "roc_auc_increase": -0.013568896765618066,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.06786652575383553,
+              -0.0024097758512796053
+            ]
+          },
+          "fsm_paper_classifier_incremental_value": {
+            "brier_reduction": -0.028683733465626027,
+            "log_loss_reduction": -0.07738810109523186,
+            "roc_auc_increase": 0.04035777580859545
+          },
+          "fsm_reimplementation": {
+            "brier": 0.25694489119625524,
+            "expected_calibration_error_10_bin": 0.1745126235496166,
+            "log_loss": 0.7293718282731215,
+            "record_count": 1794,
+            "roc_auc": 0.49706191847585285
+          },
+          "incremental_value": {
+            "brier_reduction": -0.00040942555522741064,
+            "log_loss_reduction": -0.0034200897916092377,
+            "roc_auc_increase": 0.025135688967656222,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.00976357330576574,
+              0.0018025520946733959
+            ]
+          },
+          "prevalence": {
+            "brier": 0.22774586555948767,
+            "expected_calibration_error_10_bin": 0.00023555411101444657,
+            "log_loss": 0.6485082412888512,
+            "record_count": 1794,
+            "roc_auc": 0.4033091493132477
+          },
+          "structural_behavior": {
+            "brier": 0.22852155257267162,
+            "expected_calibration_error_10_bin": 0.009709183630742444,
+            "log_loss": 0.6503485755612273,
+            "record_count": 1794,
+            "roc_auc": 0.4516254984492689
+          },
+          "surface": {
+            "brier": 0.22785387986062,
+            "expected_calibration_error_10_bin": 0.008458039165805939,
+            "log_loss": 0.6511392609389612,
+            "record_count": 1794,
+            "roc_auc": 0.4575369683207798
+          },
+          "surface_plus_fsm_l1": {
+            "brier": 0.23154354538624752,
+            "expected_calibration_error_10_bin": 0.0465760856653903,
+            "log_loss": 0.6792986399939139,
+            "record_count": 1794,
+            "roc_auc": 0.4439680715551617
+          },
+          "surface_plus_fsm_reimplementation": {
+            "brier": 0.25653761332624603,
+            "expected_calibration_error_10_bin": 0.17443502566525756,
+            "log_loss": 0.7285273620341931,
+            "record_count": 1794,
+            "roc_auc": 0.49789474412937523
+          },
+          "surface_plus_structural_behavior": {
+            "brier": 0.2282633054158474,
+            "expected_calibration_error_10_bin": 0.0439041394025685,
+            "log_loss": 0.6545593507305705,
+            "record_count": 1794,
+            "roc_auc": 0.482672657288436
+          }
+        }
+      }
+    },
+    "16": {
+      "conditions": {
+        "fsm_reimplementation": [
+          "fsm_unique_state_rate",
+          "fsm_activity_entropy",
+          "fsm_early_activity_entropy",
+          "fsm_late_activity_entropy",
+          "fsm_self_loop_rate",
+          "fsm_self_loop_drift",
+          "fsm_transition_diversity_rate",
+          "fsm_visit_rate:search",
+          "fsm_visit_rate:read",
+          "fsm_visit_rate:edit",
+          "fsm_visit_rate:test",
+          "fsm_visit_rate:execute",
+          "fsm_visit_rate:network",
+          "fsm_visit_rate:git",
+          "fsm_visit_rate:other",
+          "fsm_error_rate:search",
+          "fsm_error_rate:read",
+          "fsm_error_rate:edit",
+          "fsm_error_rate:test",
+          "fsm_error_rate:execute",
+          "fsm_error_rate:network",
+          "fsm_error_rate:git",
+          "fsm_error_rate:other",
+          "fsm_mean_output_chars:search",
+          "fsm_mean_output_chars:read",
+          "fsm_mean_output_chars:edit",
+          "fsm_mean_output_chars:test",
+          "fsm_mean_output_chars:execute",
+          "fsm_mean_output_chars:network",
+          "fsm_mean_output_chars:git",
+          "fsm_mean_output_chars:other",
+          "fsm_max_output_chars:search",
+          "fsm_max_output_chars:read",
+          "fsm_max_output_chars:edit",
+          "fsm_max_output_chars:test",
+          "fsm_max_output_chars:execute",
+          "fsm_max_output_chars:network",
+          "fsm_max_output_chars:git",
+          "fsm_max_output_chars:other",
+          "fsm_terminal:search",
+          "fsm_terminal:read",
+          "fsm_terminal:edit",
+          "fsm_terminal:test",
+          "fsm_terminal:execute",
+          "fsm_terminal:network",
+          "fsm_terminal:git",
+          "fsm_terminal:other"
+        ],
+        "structural_behavior": [
+          "distinct_action_rate",
+          "immediate_repeat_rate",
+          "two_cycle_rate",
+          "max_action_share",
+          "inspection_rate",
+          "edit_rate",
+          "verification_rate",
+          "verification_after_edit",
+          "error_then_change_rate",
+          "error_then_repeat_rate"
+        ],
+        "surface": [
+          "command_chars_per_step",
+          "analysis_chars_per_step",
+          "output_chars_per_step",
+          "nonempty_output_rate",
+          "error_output_rate",
+          "outcome_marker_rate"
+        ],
+        "surface_plus_fsm_l1": [
+          "command_chars_per_step",
+          "analysis_chars_per_step",
+          "output_chars_per_step",
+          "nonempty_output_rate",
+          "error_output_rate",
+          "outcome_marker_rate",
+          "fsm_unique_state_rate",
+          "fsm_activity_entropy",
+          "fsm_early_activity_entropy",
+          "fsm_late_activity_entropy",
+          "fsm_self_loop_rate",
+          "fsm_self_loop_drift",
+          "fsm_transition_diversity_rate",
+          "fsm_visit_rate:search",
+          "fsm_visit_rate:read",
+          "fsm_visit_rate:edit",
+          "fsm_visit_rate:test",
+          "fsm_visit_rate:execute",
+          "fsm_visit_rate:network",
+          "fsm_visit_rate:git",
+          "fsm_visit_rate:other",
+          "fsm_error_rate:search",
+          "fsm_error_rate:read",
+          "fsm_error_rate:edit",
+          "fsm_error_rate:test",
+          "fsm_error_rate:execute",
+          "fsm_error_rate:network",
+          "fsm_error_rate:git",
+          "fsm_error_rate:other",
+          "fsm_mean_output_chars:search",
+          "fsm_mean_output_chars:read",
+          "fsm_mean_output_chars:edit",
+          "fsm_mean_output_chars:test",
+          "fsm_mean_output_chars:execute",
+          "fsm_mean_output_chars:network",
+          "fsm_mean_output_chars:git",
+          "fsm_mean_output_chars:other",
+          "fsm_max_output_chars:search",
+          "fsm_max_output_chars:read",
+          "fsm_max_output_chars:edit",
+          "fsm_max_output_chars:test",
+          "fsm_max_output_chars:execute",
+          "fsm_max_output_chars:network",
+          "fsm_max_output_chars:git",
+          "fsm_max_output_chars:other",
+          "fsm_terminal:search",
+          "fsm_terminal:read",
+          "fsm_terminal:edit",
+          "fsm_terminal:test",
+          "fsm_terminal:execute",
+          "fsm_terminal:network",
+          "fsm_terminal:git",
+          "fsm_terminal:other"
+        ],
+        "surface_plus_fsm_reimplementation": [
+          "command_chars_per_step",
+          "analysis_chars_per_step",
+          "output_chars_per_step",
+          "nonempty_output_rate",
+          "error_output_rate",
+          "outcome_marker_rate",
+          "fsm_unique_state_rate",
+          "fsm_activity_entropy",
+          "fsm_early_activity_entropy",
+          "fsm_late_activity_entropy",
+          "fsm_self_loop_rate",
+          "fsm_self_loop_drift",
+          "fsm_transition_diversity_rate",
+          "fsm_visit_rate:search",
+          "fsm_visit_rate:read",
+          "fsm_visit_rate:edit",
+          "fsm_visit_rate:test",
+          "fsm_visit_rate:execute",
+          "fsm_visit_rate:network",
+          "fsm_visit_rate:git",
+          "fsm_visit_rate:other",
+          "fsm_error_rate:search",
+          "fsm_error_rate:read",
+          "fsm_error_rate:edit",
+          "fsm_error_rate:test",
+          "fsm_error_rate:execute",
+          "fsm_error_rate:network",
+          "fsm_error_rate:git",
+          "fsm_error_rate:other",
+          "fsm_mean_output_chars:search",
+          "fsm_mean_output_chars:read",
+          "fsm_mean_output_chars:edit",
+          "fsm_mean_output_chars:test",
+          "fsm_mean_output_chars:execute",
+          "fsm_mean_output_chars:network",
+          "fsm_mean_output_chars:git",
+          "fsm_mean_output_chars:other",
+          "fsm_max_output_chars:search",
+          "fsm_max_output_chars:read",
+          "fsm_max_output_chars:edit",
+          "fsm_max_output_chars:test",
+          "fsm_max_output_chars:execute",
+          "fsm_max_output_chars:network",
+          "fsm_max_output_chars:git",
+          "fsm_max_output_chars:other",
+          "fsm_terminal:search",
+          "fsm_terminal:read",
+          "fsm_terminal:edit",
+          "fsm_terminal:test",
+          "fsm_terminal:execute",
+          "fsm_terminal:network",
+          "fsm_terminal:git",
+          "fsm_terminal:other"
+        ],
+        "surface_plus_structural_behavior": [
+          "command_chars_per_step",
+          "analysis_chars_per_step",
+          "output_chars_per_step",
+          "nonempty_output_rate",
+          "error_output_rate",
+          "outcome_marker_rate",
+          "distinct_action_rate",
+          "immediate_repeat_rate",
+          "two_cycle_rate",
+          "max_action_share",
+          "inspection_rate",
+          "edit_rate",
+          "verification_rate",
+          "verification_after_edit",
+          "error_then_change_rate",
+          "error_then_repeat_rate"
+        ]
+      },
+      "ended_before_landmark_count": 630,
+      "estimators": {
+        "fsm_reimplementation": "standardized_l1_logistic_regression_c_0.1_class_weight_balanced",
+        "prevalence": "training_fold_prevalence",
+        "structural_behavior": "standardized_l2_logistic_regression_c_1",
+        "surface": "standardized_l2_logistic_regression_c_1",
+        "surface_plus_fsm_l1": "standardized_l1_logistic_regression_c_0.1",
+        "surface_plus_fsm_reimplementation": "standardized_l1_logistic_regression_c_0.1_class_weight_balanced",
+        "surface_plus_structural_behavior": "standardized_l2_logistic_regression_c_1"
+      },
+      "record_count": 1164,
+      "record_digest": "669e91747ac7a6eef2f4349af2c169d8bbfc9fb4d79d04c410108f3d2d84436d",
+      "splits": {
+        "model": {
+          "fsm_incremental_value": {
+            "brier_reduction": 0.003296267679125553,
+            "log_loss_reduction": 0.012609992496986577,
+            "roc_auc_increase": 0.008672375667791776,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.003090565972531015,
+              0.031675816107870916
+            ]
+          },
+          "fsm_paper_classifier_incremental_value": {
+            "brier_reduction": -0.047933832080450905,
+            "log_loss_reduction": -0.09207961630419415,
+            "roc_auc_increase": 0.01116146011270347
+          },
+          "fsm_reimplementation": {
+            "brier": 0.24728807924114507,
+            "expected_calibration_error_10_bin": 0.23133741956423712,
+            "log_loss": 0.6883045785658702,
+            "record_count": 1164,
+            "roc_auc": 0.5283935831928609
+          },
+          "incremental_value": {
+            "brier_reduction": 0.000567164659177416,
+            "log_loss_reduction": 0.0018864681380291737,
+            "roc_auc_increase": 0.028363548991414023,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.011548693099314583,
+              0.015629746463378905
+            ]
+          },
+          "prevalence": {
+            "brier": 0.1972312051710935,
+            "expected_calibration_error_10_bin": 0.00013029808326991965,
+            "log_loss": 0.5837916167591733,
+            "record_count": 1164,
+            "roc_auc": 0.4389066799818293
+          },
+          "structural_behavior": {
+            "brier": 0.1963869829855515,
+            "expected_calibration_error_10_bin": 0.01593679299274838,
+            "log_loss": 0.5819662334209851,
+            "record_count": 1164,
+            "roc_auc": 0.5526161666597837
+          },
+          "surface": {
+            "brier": 0.1997618434806197,
+            "expected_calibration_error_10_bin": 0.03846209350239245,
+            "log_loss": 0.5993917454951682,
+            "record_count": 1164,
+            "roc_auc": 0.509875620863258
+          },
+          "surface_plus_fsm_l1": {
+            "brier": 0.19646557580149415,
+            "expected_calibration_error_10_bin": 0.043289724497211114,
+            "log_loss": 0.5867817529981816,
+            "record_count": 1164,
+            "roc_auc": 0.5185479965310498
+          },
+          "surface_plus_fsm_reimplementation": {
+            "brier": 0.2476956755610706,
+            "expected_calibration_error_10_bin": 0.22951358779593067,
+            "log_loss": 0.6914713617993623,
+            "record_count": 1164,
+            "roc_auc": 0.5210370809759615
+          },
+          "surface_plus_structural_behavior": {
+            "brier": 0.1991946788214423,
+            "expected_calibration_error_10_bin": 0.051376077676235345,
+            "log_loss": 0.597505277357139,
+            "record_count": 1164,
+            "roc_auc": 0.538239169854672
+          }
+        },
+        "scaffold": {
+          "fsm_incremental_value": {
+            "brier_reduction": 0.006284159766297037,
+            "log_loss_reduction": 0.0687994470192077,
+            "roc_auc_increase": 0.011739618490556047,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              0.016761533738174135,
+              0.11444582441230929
+            ]
+          },
+          "fsm_paper_classifier_incremental_value": {
+            "brier_reduction": -0.029741471198858338,
+            "log_loss_reduction": 0.0001784649539924299,
+            "roc_auc_increase": 0.0154863851210566
+          },
+          "fsm_reimplementation": {
+            "brier": 0.2584153437087388,
+            "expected_calibration_error_10_bin": 0.24204921487693778,
+            "log_loss": 0.7490767794987436,
+            "record_count": 1164,
+            "roc_auc": 0.49217796766067357
+          },
+          "incremental_value": {
+            "brier_reduction": -0.002489829949786332,
+            "log_loss_reduction": -0.027432090310105073,
+            "roc_auc_increase": 0.01937581420842982,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.06166862843748663,
+              0.0042378922823344016
+            ]
+          },
+          "prevalence": {
+            "brier": 0.1976293055746165,
+            "expected_calibration_error_10_bin": 0.0017113040103539645,
+            "log_loss": 0.5847887635814389,
+            "record_count": 1164,
+            "roc_auc": 0.46191850970292425
+          },
+          "structural_behavior": {
+            "brier": 0.20164711679547104,
+            "expected_calibration_error_10_bin": 0.054644799022412836,
+            "log_loss": 0.595527987047459,
+            "record_count": 1164,
+            "roc_auc": 0.5241155866242684
+          },
+          "surface": {
+            "brier": 0.21408528583268716,
+            "expected_calibration_error_10_bin": 0.08959101056664633,
+            "log_loss": 0.7422796786141463,
+            "record_count": 1164,
+            "roc_auc": 0.5031329426384296
+          },
+          "surface_plus_fsm_l1": {
+            "brier": 0.20780112606639012,
+            "expected_calibration_error_10_bin": 0.0962351738793632,
+            "log_loss": 0.6734802315949386,
+            "record_count": 1164,
+            "roc_auc": 0.5148725611289856
+          },
+          "surface_plus_fsm_reimplementation": {
+            "brier": 0.2438267570315455,
+            "expected_calibration_error_10_bin": 0.20480871068140735,
+            "log_loss": 0.7421012136601539,
+            "record_count": 1164,
+            "roc_auc": 0.5186193277594862
+          },
+          "surface_plus_structural_behavior": {
+            "brier": 0.2165751157824735,
+            "expected_calibration_error_10_bin": 0.10740290991074991,
+            "log_loss": 0.7697117689242514,
+            "record_count": 1164,
+            "roc_auc": 0.5225087568468594
+          }
+        },
+        "task": {
+          "fsm_incremental_value": {
+            "brier_reduction": 0.0017511576110439964,
+            "log_loss_reduction": 0.005733108841976753,
+            "roc_auc_increase": 0.013263854213986237,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.009769748238053901,
+              0.02195575468368233
+            ]
+          },
+          "fsm_paper_classifier_incremental_value": {
+            "brier_reduction": -0.04748759685968906,
+            "log_loss_reduction": -0.09303894669277302,
+            "roc_auc_increase": 0.08541726891497697
+          },
+          "fsm_reimplementation": {
+            "brier": 0.25247908501654814,
+            "expected_calibration_error_10_bin": 0.2343662057136767,
+            "log_loss": 0.7007871780421897,
+            "record_count": 1164,
+            "roc_auc": 0.4955005011957367
+          },
+          "incremental_value": {
+            "brier_reduction": -0.00665930907678336,
+            "log_loss_reduction": -0.016190700279539505,
+            "roc_auc_increase": 0.015674098880099796,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.02979937303154681,
+              -0.0024088494204899647
+            ]
+          },
+          "prevalence": {
+            "brier": 0.2042217854277002,
+            "expected_calibration_error_10_bin": 0.07529002155174322,
+            "log_loss": 0.6022337423495641,
+            "record_count": 1164,
+            "roc_auc": 0.3472854713304776
+          },
+          "structural_behavior": {
+            "brier": 0.20988446547984116,
+            "expected_calibration_error_10_bin": 0.09002575566828457,
+            "log_loss": 0.61586829031238,
+            "record_count": 1164,
+            "roc_auc": 0.4275124548079125
+          },
+          "surface": {
+            "brier": 0.20647099985578654,
+            "expected_calibration_error_10_bin": 0.08043252064846934,
+            "log_loss": 0.6110305344329353,
+            "record_count": 1164,
+            "roc_auc": 0.4047671786246588
+          },
+          "surface_plus_fsm_l1": {
+            "brier": 0.20471984224474254,
+            "expected_calibration_error_10_bin": 0.05686301541454274,
+            "log_loss": 0.6052974255909586,
+            "record_count": 1164,
+            "roc_auc": 0.418031032838645
+          },
+          "surface_plus_fsm_reimplementation": {
+            "brier": 0.2539585967154756,
+            "expected_calibration_error_10_bin": 0.23856838525933707,
+            "log_loss": 0.7040694811257083,
+            "record_count": 1164,
+            "roc_auc": 0.49018444753963575
+          },
+          "surface_plus_structural_behavior": {
+            "brier": 0.2131303089325699,
+            "expected_calibration_error_10_bin": 0.10282937776866749,
+            "log_loss": 0.6272212347124748,
+            "record_count": 1164,
+            "roc_auc": 0.42044127750475857
+          }
+        }
+      }
+    },
+    "2": {
+      "conditions": {
+        "fsm_reimplementation": [
+          "fsm_unique_state_rate",
+          "fsm_activity_entropy",
+          "fsm_early_activity_entropy",
+          "fsm_late_activity_entropy",
+          "fsm_self_loop_rate",
+          "fsm_self_loop_drift",
+          "fsm_transition_diversity_rate",
+          "fsm_visit_rate:search",
+          "fsm_visit_rate:read",
+          "fsm_visit_rate:edit",
+          "fsm_visit_rate:test",
+          "fsm_visit_rate:execute",
+          "fsm_visit_rate:network",
+          "fsm_visit_rate:git",
+          "fsm_visit_rate:other",
+          "fsm_error_rate:search",
+          "fsm_error_rate:read",
+          "fsm_error_rate:edit",
+          "fsm_error_rate:test",
+          "fsm_error_rate:execute",
+          "fsm_error_rate:network",
+          "fsm_error_rate:git",
+          "fsm_error_rate:other",
+          "fsm_mean_output_chars:search",
+          "fsm_mean_output_chars:read",
+          "fsm_mean_output_chars:edit",
+          "fsm_mean_output_chars:test",
+          "fsm_mean_output_chars:execute",
+          "fsm_mean_output_chars:network",
+          "fsm_mean_output_chars:git",
+          "fsm_mean_output_chars:other",
+          "fsm_max_output_chars:search",
+          "fsm_max_output_chars:read",
+          "fsm_max_output_chars:edit",
+          "fsm_max_output_chars:test",
+          "fsm_max_output_chars:execute",
+          "fsm_max_output_chars:network",
+          "fsm_max_output_chars:git",
+          "fsm_max_output_chars:other",
+          "fsm_terminal:search",
+          "fsm_terminal:read",
+          "fsm_terminal:edit",
+          "fsm_terminal:test",
+          "fsm_terminal:execute",
+          "fsm_terminal:network",
+          "fsm_terminal:git",
+          "fsm_terminal:other"
+        ],
+        "structural_behavior": [
+          "distinct_action_rate",
+          "immediate_repeat_rate",
+          "two_cycle_rate",
+          "max_action_share",
+          "inspection_rate",
+          "edit_rate",
+          "verification_rate",
+          "verification_after_edit",
+          "error_then_change_rate",
+          "error_then_repeat_rate"
+        ],
+        "surface": [
+          "command_chars_per_step",
+          "analysis_chars_per_step",
+          "output_chars_per_step",
+          "nonempty_output_rate",
+          "error_output_rate",
+          "outcome_marker_rate"
+        ],
+        "surface_plus_fsm_l1": [
+          "command_chars_per_step",
+          "analysis_chars_per_step",
+          "output_chars_per_step",
+          "nonempty_output_rate",
+          "error_output_rate",
+          "outcome_marker_rate",
+          "fsm_unique_state_rate",
+          "fsm_activity_entropy",
+          "fsm_early_activity_entropy",
+          "fsm_late_activity_entropy",
+          "fsm_self_loop_rate",
+          "fsm_self_loop_drift",
+          "fsm_transition_diversity_rate",
+          "fsm_visit_rate:search",
+          "fsm_visit_rate:read",
+          "fsm_visit_rate:edit",
+          "fsm_visit_rate:test",
+          "fsm_visit_rate:execute",
+          "fsm_visit_rate:network",
+          "fsm_visit_rate:git",
+          "fsm_visit_rate:other",
+          "fsm_error_rate:search",
+          "fsm_error_rate:read",
+          "fsm_error_rate:edit",
+          "fsm_error_rate:test",
+          "fsm_error_rate:execute",
+          "fsm_error_rate:network",
+          "fsm_error_rate:git",
+          "fsm_error_rate:other",
+          "fsm_mean_output_chars:search",
+          "fsm_mean_output_chars:read",
+          "fsm_mean_output_chars:edit",
+          "fsm_mean_output_chars:test",
+          "fsm_mean_output_chars:execute",
+          "fsm_mean_output_chars:network",
+          "fsm_mean_output_chars:git",
+          "fsm_mean_output_chars:other",
+          "fsm_max_output_chars:search",
+          "fsm_max_output_chars:read",
+          "fsm_max_output_chars:edit",
+          "fsm_max_output_chars:test",
+          "fsm_max_output_chars:execute",
+          "fsm_max_output_chars:network",
+          "fsm_max_output_chars:git",
+          "fsm_max_output_chars:other",
+          "fsm_terminal:search",
+          "fsm_terminal:read",
+          "fsm_terminal:edit",
+          "fsm_terminal:test",
+          "fsm_terminal:execute",
+          "fsm_terminal:network",
+          "fsm_terminal:git",
+          "fsm_terminal:other"
+        ],
+        "surface_plus_fsm_reimplementation": [
+          "command_chars_per_step",
+          "analysis_chars_per_step",
+          "output_chars_per_step",
+          "nonempty_output_rate",
+          "error_output_rate",
+          "outcome_marker_rate",
+          "fsm_unique_state_rate",
+          "fsm_activity_entropy",
+          "fsm_early_activity_entropy",
+          "fsm_late_activity_entropy",
+          "fsm_self_loop_rate",
+          "fsm_self_loop_drift",
+          "fsm_transition_diversity_rate",
+          "fsm_visit_rate:search",
+          "fsm_visit_rate:read",
+          "fsm_visit_rate:edit",
+          "fsm_visit_rate:test",
+          "fsm_visit_rate:execute",
+          "fsm_visit_rate:network",
+          "fsm_visit_rate:git",
+          "fsm_visit_rate:other",
+          "fsm_error_rate:search",
+          "fsm_error_rate:read",
+          "fsm_error_rate:edit",
+          "fsm_error_rate:test",
+          "fsm_error_rate:execute",
+          "fsm_error_rate:network",
+          "fsm_error_rate:git",
+          "fsm_error_rate:other",
+          "fsm_mean_output_chars:search",
+          "fsm_mean_output_chars:read",
+          "fsm_mean_output_chars:edit",
+          "fsm_mean_output_chars:test",
+          "fsm_mean_output_chars:execute",
+          "fsm_mean_output_chars:network",
+          "fsm_mean_output_chars:git",
+          "fsm_mean_output_chars:other",
+          "fsm_max_output_chars:search",
+          "fsm_max_output_chars:read",
+          "fsm_max_output_chars:edit",
+          "fsm_max_output_chars:test",
+          "fsm_max_output_chars:execute",
+          "fsm_max_output_chars:network",
+          "fsm_max_output_chars:git",
+          "fsm_max_output_chars:other",
+          "fsm_terminal:search",
+          "fsm_terminal:read",
+          "fsm_terminal:edit",
+          "fsm_terminal:test",
+          "fsm_terminal:execute",
+          "fsm_terminal:network",
+          "fsm_terminal:git",
+          "fsm_terminal:other"
+        ],
+        "surface_plus_structural_behavior": [
+          "command_chars_per_step",
+          "analysis_chars_per_step",
+          "output_chars_per_step",
+          "nonempty_output_rate",
+          "error_output_rate",
+          "outcome_marker_rate",
+          "distinct_action_rate",
+          "immediate_repeat_rate",
+          "two_cycle_rate",
+          "max_action_share",
+          "inspection_rate",
+          "edit_rate",
+          "verification_rate",
+          "verification_after_edit",
+          "error_then_change_rate",
+          "error_then_repeat_rate"
+        ]
+      },
+      "ended_before_landmark_count": 8,
+      "estimators": {
+        "fsm_reimplementation": "standardized_l1_logistic_regression_c_0.1_class_weight_balanced",
+        "prevalence": "training_fold_prevalence",
+        "structural_behavior": "standardized_l2_logistic_regression_c_1",
+        "surface": "standardized_l2_logistic_regression_c_1",
+        "surface_plus_fsm_l1": "standardized_l1_logistic_regression_c_0.1",
+        "surface_plus_fsm_reimplementation": "standardized_l1_logistic_regression_c_0.1_class_weight_balanced",
+        "surface_plus_structural_behavior": "standardized_l2_logistic_regression_c_1"
+      },
+      "record_count": 1786,
+      "record_digest": "a23d8c06a1afda436419f699e641d4ac7e0a646754034b8fb4fd45108df05637",
+      "splits": {
+        "model": {
+          "fsm_incremental_value": {
+            "brier_reduction": 0.001710152921922642,
+            "log_loss_reduction": -0.06141659257165233,
+            "roc_auc_increase": 0.011665850531464517,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.1620231871094386,
+              0.017870555928467893
+            ]
+          },
+          "fsm_paper_classifier_incremental_value": {
+            "brier_reduction": -0.023183349221209654,
+            "log_loss_reduction": -0.11186580291825987,
+            "roc_auc_increase": 0.018831099076023317
+          },
+          "fsm_reimplementation": {
+            "brier": 0.24936084931615038,
+            "expected_calibration_error_10_bin": 0.16091113182732458,
+            "log_loss": 0.7685380793419002,
+            "record_count": 1786,
+            "roc_auc": 0.5417791468387665
+          },
+          "incremental_value": {
+            "brier_reduction": 0.0008065678492645556,
+            "log_loss_reduction": -0.003167329044238665,
+            "roc_auc_increase": 0.019797905392491266,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.01101230589441314,
+              0.0038316517581216095
+            ]
+          },
+          "prevalence": {
+            "brier": 0.2250744414429498,
+            "expected_calibration_error_10_bin": 5.108525419800225e-05,
+            "log_loss": 0.642488247627038,
+            "record_count": 1786,
+            "roc_auc": 0.4603567557160855
+          },
+          "structural_behavior": {
+            "brier": 0.2262066189562656,
+            "expected_calibration_error_10_bin": 0.015323741698075752,
+            "log_loss": 0.6450022478244312,
+            "record_count": 1786,
+            "roc_auc": 0.5213611182028842
+          },
+          "surface": {
+            "brier": 0.22599754533706026,
+            "expected_calibration_error_10_bin": 0.012871745708101238,
+            "log_loss": 0.6557100968697521,
+            "record_count": 1786,
+            "roc_auc": 0.5338765864063962
+          },
+          "surface_plus_fsm_l1": {
+            "brier": 0.22428739241513762,
+            "expected_calibration_error_10_bin": 0.015954182997629483,
+            "log_loss": 0.7171266894414045,
+            "record_count": 1786,
+            "roc_auc": 0.5455424369378608
+          },
+          "surface_plus_fsm_reimplementation": {
+            "brier": 0.24918089455826992,
+            "expected_calibration_error_10_bin": 0.16223035586076515,
+            "log_loss": 0.767575899788012,
+            "record_count": 1786,
+            "roc_auc": 0.5527076854824196
+          },
+          "surface_plus_structural_behavior": {
+            "brier": 0.2251909774877957,
+            "expected_calibration_error_10_bin": 0.03619645641683467,
+            "log_loss": 0.6588774259139908,
+            "record_count": 1786,
+            "roc_auc": 0.5536744917988875
+          }
+        },
+        "scaffold": {
+          "fsm_incremental_value": {
+            "brier_reduction": 0.0033112638191903354,
+            "log_loss_reduction": 0.006782241104145825,
+            "roc_auc_increase": 0.003497522994783675,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.01527496066323904,
+              0.023467242703838646
+            ]
+          },
+          "fsm_paper_classifier_incremental_value": {
+            "brier_reduction": -0.013089761622555263,
+            "log_loss_reduction": -0.024814726025892853,
+            "roc_auc_increase": 0.014366769764771692
+          },
+          "fsm_reimplementation": {
+            "brier": 0.24935091767105327,
+            "expected_calibration_error_10_bin": 0.15983450057308865,
+            "log_loss": 0.7039701560963135,
+            "record_count": 1786,
+            "roc_auc": 0.5292929757963596
+          },
+          "incremental_value": {
+            "brier_reduction": -0.0013716966311437817,
+            "log_loss_reduction": -0.01074100517679244,
+            "roc_auc_increase": 0.01640780532175956,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.023021202337501816,
+              -0.0009325802729519914
+            ]
+          },
+          "prevalence": {
+            "brier": 0.2259201400553218,
+            "expected_calibration_error_10_bin": 0.0008305198391578283,
+            "log_loss": 0.6443664492569817,
+            "record_count": 1786,
+            "roc_auc": 0.4619932114292411
+          },
+          "structural_behavior": {
+            "brier": 0.23148905763711963,
+            "expected_calibration_error_10_bin": 0.022684452428980293,
+            "log_loss": 0.6637568209909827,
+            "record_count": 1786,
+            "roc_auc": 0.5093450968410684
+          },
+          "surface": {
+            "brier": 0.2327771121143566,
+            "expected_calibration_error_10_bin": 0.0421917785954486,
+            "log_loss": 0.6737108048981371,
+            "record_count": 1786,
+            "roc_auc": 0.49676754655807187
+          },
+          "surface_plus_fsm_l1": {
+            "brier": 0.22946584829516625,
+            "expected_calibration_error_10_bin": 0.038419573487780245,
+            "log_loss": 0.6669285637939912,
+            "record_count": 1786,
+            "roc_auc": 0.5002650695528555
+          },
+          "surface_plus_fsm_reimplementation": {
+            "brier": 0.24586687373691185,
+            "expected_calibration_error_10_bin": 0.13648898105013868,
+            "log_loss": 0.6985255309240299,
+            "record_count": 1786,
+            "roc_auc": 0.5111343163228436
+          },
+          "surface_plus_structural_behavior": {
+            "brier": 0.23414880874550037,
+            "expected_calibration_error_10_bin": 0.04707207065389525,
+            "log_loss": 0.6844518100749295,
+            "record_count": 1786,
+            "roc_auc": 0.5131753518798314
+          }
+        },
+        "task": {
+          "fsm_incremental_value": {
+            "brier_reduction": -0.0015399184411207245,
+            "log_loss_reduction": -0.050455734565796884,
+            "roc_auc_increase": -0.003072714158759926,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.13758121508232948,
+              0.003163881756045794
+            ]
+          },
+          "fsm_paper_classifier_incremental_value": {
+            "brier_reduction": -0.02636249543793176,
+            "log_loss_reduction": -0.0996544958932335,
+            "roc_auc_increase": 0.030526944320047766
+          },
+          "fsm_reimplementation": {
+            "brier": 0.25377272273737483,
+            "expected_calibration_error_10_bin": 0.1661773969015104,
+            "log_loss": 0.7575129181195684,
+            "record_count": 1786,
+            "roc_auc": 0.5103237615322693
+          },
+          "incremental_value": {
+            "brier_reduction": -0.0005358046386548798,
+            "log_loss_reduction": -0.005130106615468311,
+            "roc_auc_increase": 0.017914516464307084,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.015415949129899461,
+              0.0038016753864656746
+            ]
+          },
+          "prevalence": {
+            "brier": 0.22725888026351915,
+            "expected_calibration_error_10_bin": 4.065440071460147e-05,
+            "log_loss": 0.647296834228623,
+            "record_count": 1786,
+            "roc_auc": 0.42255783747888165
+          },
+          "structural_behavior": {
+            "brier": 0.2278602518953717,
+            "expected_calibration_error_10_bin": 0.030140298926572946,
+            "log_loss": 0.64857734664459,
+            "record_count": 1786,
+            "roc_auc": 0.4778499511016431
+          },
+          "surface": {
+            "brier": 0.2271840476770796,
+            "expected_calibration_error_10_bin": 0.017087179082899306,
+            "log_loss": 0.6571101139096,
+            "record_count": 1786,
+            "roc_auc": 0.48764496863111106
+          },
+          "surface_plus_fsm_l1": {
+            "brier": 0.2287239661182003,
+            "expected_calibration_error_10_bin": 0.02639724528968888,
+            "log_loss": 0.7075658484753968,
+            "record_count": 1786,
+            "roc_auc": 0.48457225447235114
+          },
+          "surface_plus_fsm_reimplementation": {
+            "brier": 0.25354654311501135,
+            "expected_calibration_error_10_bin": 0.1679709076861576,
+            "log_loss": 0.7567646098028334,
+            "record_count": 1786,
+            "roc_auc": 0.5181719129511588
+          },
+          "surface_plus_structural_behavior": {
+            "brier": 0.22771985231573447,
+            "expected_calibration_error_10_bin": 0.0441454184988472,
+            "log_loss": 0.6622402205250683,
+            "record_count": 1786,
+            "roc_auc": 0.5055594850954181
+          }
+        }
+      }
+    },
+    "4": {
+      "conditions": {
+        "fsm_reimplementation": [
+          "fsm_unique_state_rate",
+          "fsm_activity_entropy",
+          "fsm_early_activity_entropy",
+          "fsm_late_activity_entropy",
+          "fsm_self_loop_rate",
+          "fsm_self_loop_drift",
+          "fsm_transition_diversity_rate",
+          "fsm_visit_rate:search",
+          "fsm_visit_rate:read",
+          "fsm_visit_rate:edit",
+          "fsm_visit_rate:test",
+          "fsm_visit_rate:execute",
+          "fsm_visit_rate:network",
+          "fsm_visit_rate:git",
+          "fsm_visit_rate:other",
+          "fsm_error_rate:search",
+          "fsm_error_rate:read",
+          "fsm_error_rate:edit",
+          "fsm_error_rate:test",
+          "fsm_error_rate:execute",
+          "fsm_error_rate:network",
+          "fsm_error_rate:git",
+          "fsm_error_rate:other",
+          "fsm_mean_output_chars:search",
+          "fsm_mean_output_chars:read",
+          "fsm_mean_output_chars:edit",
+          "fsm_mean_output_chars:test",
+          "fsm_mean_output_chars:execute",
+          "fsm_mean_output_chars:network",
+          "fsm_mean_output_chars:git",
+          "fsm_mean_output_chars:other",
+          "fsm_max_output_chars:search",
+          "fsm_max_output_chars:read",
+          "fsm_max_output_chars:edit",
+          "fsm_max_output_chars:test",
+          "fsm_max_output_chars:execute",
+          "fsm_max_output_chars:network",
+          "fsm_max_output_chars:git",
+          "fsm_max_output_chars:other",
+          "fsm_terminal:search",
+          "fsm_terminal:read",
+          "fsm_terminal:edit",
+          "fsm_terminal:test",
+          "fsm_terminal:execute",
+          "fsm_terminal:network",
+          "fsm_terminal:git",
+          "fsm_terminal:other"
+        ],
+        "structural_behavior": [
+          "distinct_action_rate",
+          "immediate_repeat_rate",
+          "two_cycle_rate",
+          "max_action_share",
+          "inspection_rate",
+          "edit_rate",
+          "verification_rate",
+          "verification_after_edit",
+          "error_then_change_rate",
+          "error_then_repeat_rate"
+        ],
+        "surface": [
+          "command_chars_per_step",
+          "analysis_chars_per_step",
+          "output_chars_per_step",
+          "nonempty_output_rate",
+          "error_output_rate",
+          "outcome_marker_rate"
+        ],
+        "surface_plus_fsm_l1": [
+          "command_chars_per_step",
+          "analysis_chars_per_step",
+          "output_chars_per_step",
+          "nonempty_output_rate",
+          "error_output_rate",
+          "outcome_marker_rate",
+          "fsm_unique_state_rate",
+          "fsm_activity_entropy",
+          "fsm_early_activity_entropy",
+          "fsm_late_activity_entropy",
+          "fsm_self_loop_rate",
+          "fsm_self_loop_drift",
+          "fsm_transition_diversity_rate",
+          "fsm_visit_rate:search",
+          "fsm_visit_rate:read",
+          "fsm_visit_rate:edit",
+          "fsm_visit_rate:test",
+          "fsm_visit_rate:execute",
+          "fsm_visit_rate:network",
+          "fsm_visit_rate:git",
+          "fsm_visit_rate:other",
+          "fsm_error_rate:search",
+          "fsm_error_rate:read",
+          "fsm_error_rate:edit",
+          "fsm_error_rate:test",
+          "fsm_error_rate:execute",
+          "fsm_error_rate:network",
+          "fsm_error_rate:git",
+          "fsm_error_rate:other",
+          "fsm_mean_output_chars:search",
+          "fsm_mean_output_chars:read",
+          "fsm_mean_output_chars:edit",
+          "fsm_mean_output_chars:test",
+          "fsm_mean_output_chars:execute",
+          "fsm_mean_output_chars:network",
+          "fsm_mean_output_chars:git",
+          "fsm_mean_output_chars:other",
+          "fsm_max_output_chars:search",
+          "fsm_max_output_chars:read",
+          "fsm_max_output_chars:edit",
+          "fsm_max_output_chars:test",
+          "fsm_max_output_chars:execute",
+          "fsm_max_output_chars:network",
+          "fsm_max_output_chars:git",
+          "fsm_max_output_chars:other",
+          "fsm_terminal:search",
+          "fsm_terminal:read",
+          "fsm_terminal:edit",
+          "fsm_terminal:test",
+          "fsm_terminal:execute",
+          "fsm_terminal:network",
+          "fsm_terminal:git",
+          "fsm_terminal:other"
+        ],
+        "surface_plus_fsm_reimplementation": [
+          "command_chars_per_step",
+          "analysis_chars_per_step",
+          "output_chars_per_step",
+          "nonempty_output_rate",
+          "error_output_rate",
+          "outcome_marker_rate",
+          "fsm_unique_state_rate",
+          "fsm_activity_entropy",
+          "fsm_early_activity_entropy",
+          "fsm_late_activity_entropy",
+          "fsm_self_loop_rate",
+          "fsm_self_loop_drift",
+          "fsm_transition_diversity_rate",
+          "fsm_visit_rate:search",
+          "fsm_visit_rate:read",
+          "fsm_visit_rate:edit",
+          "fsm_visit_rate:test",
+          "fsm_visit_rate:execute",
+          "fsm_visit_rate:network",
+          "fsm_visit_rate:git",
+          "fsm_visit_rate:other",
+          "fsm_error_rate:search",
+          "fsm_error_rate:read",
+          "fsm_error_rate:edit",
+          "fsm_error_rate:test",
+          "fsm_error_rate:execute",
+          "fsm_error_rate:network",
+          "fsm_error_rate:git",
+          "fsm_error_rate:other",
+          "fsm_mean_output_chars:search",
+          "fsm_mean_output_chars:read",
+          "fsm_mean_output_chars:edit",
+          "fsm_mean_output_chars:test",
+          "fsm_mean_output_chars:execute",
+          "fsm_mean_output_chars:network",
+          "fsm_mean_output_chars:git",
+          "fsm_mean_output_chars:other",
+          "fsm_max_output_chars:search",
+          "fsm_max_output_chars:read",
+          "fsm_max_output_chars:edit",
+          "fsm_max_output_chars:test",
+          "fsm_max_output_chars:execute",
+          "fsm_max_output_chars:network",
+          "fsm_max_output_chars:git",
+          "fsm_max_output_chars:other",
+          "fsm_terminal:search",
+          "fsm_terminal:read",
+          "fsm_terminal:edit",
+          "fsm_terminal:test",
+          "fsm_terminal:execute",
+          "fsm_terminal:network",
+          "fsm_terminal:git",
+          "fsm_terminal:other"
+        ],
+        "surface_plus_structural_behavior": [
+          "command_chars_per_step",
+          "analysis_chars_per_step",
+          "output_chars_per_step",
+          "nonempty_output_rate",
+          "error_output_rate",
+          "outcome_marker_rate",
+          "distinct_action_rate",
+          "immediate_repeat_rate",
+          "two_cycle_rate",
+          "max_action_share",
+          "inspection_rate",
+          "edit_rate",
+          "verification_rate",
+          "verification_after_edit",
+          "error_then_change_rate",
+          "error_then_repeat_rate"
+        ]
+      },
+      "ended_before_landmark_count": 69,
+      "estimators": {
+        "fsm_reimplementation": "standardized_l1_logistic_regression_c_0.1_class_weight_balanced",
+        "prevalence": "training_fold_prevalence",
+        "structural_behavior": "standardized_l2_logistic_regression_c_1",
+        "surface": "standardized_l2_logistic_regression_c_1",
+        "surface_plus_fsm_l1": "standardized_l1_logistic_regression_c_0.1",
+        "surface_plus_fsm_reimplementation": "standardized_l1_logistic_regression_c_0.1_class_weight_balanced",
+        "surface_plus_structural_behavior": "standardized_l2_logistic_regression_c_1"
+      },
+      "record_count": 1725,
+      "record_digest": "5d5271fe44dd4c462dedb5b422143da25a0a1b7fce673a6965feb0e2a21f2d93",
+      "splits": {
+        "model": {
+          "fsm_incremental_value": {
+            "brier_reduction": 0.0017451348276569245,
+            "log_loss_reduction": 0.01083506529863365,
+            "roc_auc_increase": 0.019456645788997307,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.004388649769260839,
+              0.029830022228712172
+            ]
+          },
+          "fsm_paper_classifier_incremental_value": {
+            "brier_reduction": -0.026520724742914226,
+            "log_loss_reduction": -0.04847067790546555,
+            "roc_auc_increase": 0.024525711621768087
+          },
+          "fsm_reimplementation": {
+            "brier": 0.24766243560686446,
+            "expected_calibration_error_10_bin": 0.16956004798077765,
+            "log_loss": 0.6916389595161886,
+            "record_count": 1725,
+            "roc_auc": 0.570655875666365
+          },
+          "incremental_value": {
+            "brier_reduction": 0.0016225433731750782,
+            "log_loss_reduction": 0.0002968279843762467,
+            "roc_auc_increase": 0.021591586773507032,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.011772651301688822,
+              0.011856098574836082
+            ]
+          },
+          "prevalence": {
+            "brier": 0.22232833699551507,
+            "expected_calibration_error_10_bin": 4.492128629529635e-05,
+            "log_loss": 0.636786026266625,
+            "record_count": 1725,
+            "roc_auc": 0.464157814595398
+          },
+          "structural_behavior": {
+            "brier": 0.22030630526247788,
+            "expected_calibration_error_10_bin": 0.0264222634060102,
+            "log_loss": 0.6321476602068229,
+            "record_count": 1725,
+            "roc_auc": 0.5621403294211669
+          },
+          "surface": {
+            "brier": 0.2202107789042995,
+            "expected_calibration_error_10_bin": 0.013596357882907709,
+            "log_loss": 0.6422602281807385,
+            "record_count": 1725,
+            "roc_auc": 0.5637470219805835
+          },
+          "surface_plus_fsm_l1": {
+            "brier": 0.21846564407664257,
+            "expected_calibration_error_10_bin": 0.02770200720408515,
+            "log_loss": 0.6314251628821048,
+            "record_count": 1725,
+            "roc_auc": 0.5832036677695808
+          },
+          "surface_plus_fsm_reimplementation": {
+            "brier": 0.24673150364721372,
+            "expected_calibration_error_10_bin": 0.17097850664250683,
+            "log_loss": 0.690730906086204,
+            "record_count": 1725,
+            "roc_auc": 0.5882727336023515
+          },
+          "surface_plus_structural_behavior": {
+            "brier": 0.21858823553112441,
+            "expected_calibration_error_10_bin": 0.018857708367325733,
+            "log_loss": 0.6419634001963622,
+            "record_count": 1725,
+            "roc_auc": 0.5853386087540905
+          }
+        },
+        "scaffold": {
+          "fsm_incremental_value": {
+            "brier_reduction": 0.0039149840330153785,
+            "log_loss_reduction": 0.021043678760471085,
+            "roc_auc_increase": 0.014384552744621415,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.017775750471381285,
+              0.05174478054090979
+            ]
+          },
+          "fsm_paper_classifier_incremental_value": {
+            "brier_reduction": -0.010119874458754424,
+            "log_loss_reduction": 0.005922443144719014,
+            "roc_auc_increase": 0.02313622149501876
+          },
+          "fsm_reimplementation": {
+            "brier": 0.25223534191280067,
+            "expected_calibration_error_10_bin": 0.17701904847911057,
+            "log_loss": 0.7193993023855417,
+            "record_count": 1725,
+            "roc_auc": 0.5547781507975189
+          },
+          "incremental_value": {
+            "brier_reduction": -0.001159675727576942,
+            "log_loss_reduction": -0.008009854874712508,
+            "roc_auc_increase": 0.015275309759427536,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.020235990815290532,
+              0.004216693387139617
+            ]
+          },
+          "prevalence": {
+            "brier": 0.22354585814218286,
+            "expected_calibration_error_10_bin": 0.0007169009753084654,
+            "log_loss": 0.6395122162726546,
+            "record_count": 1725,
+            "roc_auc": 0.45767352733723443
+          },
+          "structural_behavior": {
+            "brier": 0.225080329162578,
+            "expected_calibration_error_10_bin": 0.04625969900169748,
+            "log_loss": 0.6428221182179269,
+            "record_count": 1725,
+            "roc_auc": 0.5327128054078107
+          },
+          "surface": {
+            "brier": 0.24145909285383296,
+            "expected_calibration_error_10_bin": 0.07695387825301664,
+            "log_loss": 0.7593357116554941,
+            "record_count": 1725,
+            "roc_auc": 0.49533809412811763
+          },
+          "surface_plus_fsm_l1": {
+            "brier": 0.23754410882081758,
+            "expected_calibration_error_10_bin": 0.09335858142942934,
+            "log_loss": 0.738292032895023,
+            "record_count": 1725,
+            "roc_auc": 0.509722646872739
+          },
+          "surface_plus_fsm_reimplementation": {
+            "brier": 0.2515789673125874,
+            "expected_calibration_error_10_bin": 0.15707654542606297,
+            "log_loss": 0.7534132685107751,
+            "record_count": 1725,
+            "roc_auc": 0.5184743156231364
+          },
+          "surface_plus_structural_behavior": {
+            "brier": 0.2426187685814099,
+            "expected_calibration_error_10_bin": 0.1024373238692226,
+            "log_loss": 0.7673455665302066,
+            "record_count": 1725,
+            "roc_auc": 0.5106134038875452
+          }
+        },
+        "task": {
+          "fsm_incremental_value": {
+            "brier_reduction": -0.005205687140984988,
+            "log_loss_reduction": -0.02615784112502162,
+            "roc_auc_increase": -0.012021057283925218,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.053006891080215945,
+              -0.004488878643849155
+            ]
+          },
+          "fsm_paper_classifier_incremental_value": {
+            "brier_reduction": -0.03191333220588266,
+            "log_loss_reduction": -0.08001880480314472,
+            "roc_auc_increase": 0.003531242337370566
+          },
+          "fsm_reimplementation": {
+            "brier": 0.2563839438581683,
+            "expected_calibration_error_10_bin": 0.1750483342073066,
+            "log_loss": 0.7312833928036899,
+            "record_count": 1725,
+            "roc_auc": 0.5186809228151856
+          },
+          "incremental_value": {
+            "brier_reduction": -0.0020086634585992635,
+            "log_loss_reduction": -0.008760519199747852,
+            "roc_auc_increase": 0.007475699058839935,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.022337987681052118,
+              0.004507523334687849
+            ]
+          },
+          "prevalence": {
+            "brier": 0.22415586473400906,
+            "expected_calibration_error_10_bin": 1.5090219489366508e-05,
+            "log_loss": 0.6409630961667743,
+            "record_count": 1725,
+            "roc_auc": 0.4277412157887248
+          },
+          "structural_behavior": {
+            "brier": 0.22604094743860173,
+            "expected_calibration_error_10_bin": 0.06532822748293249,
+            "log_loss": 0.64538921226706,
+            "record_count": 1725,
+            "roc_auc": 0.5139660407402138
+          },
+          "surface": {
+            "brier": 0.22376746790875696,
+            "expected_calibration_error_10_bin": 0.025486365945635643,
+            "log_loss": 0.6508836494168002,
+            "record_count": 1725,
+            "roc_auc": 0.5271495472805044
+          },
+          "surface_plus_fsm_l1": {
+            "brier": 0.22897315504974194,
+            "expected_calibration_error_10_bin": 0.04945883236686168,
+            "log_loss": 0.6770414905418218,
+            "record_count": 1725,
+            "roc_auc": 0.5151284899965792
+          },
+          "surface_plus_fsm_reimplementation": {
+            "brier": 0.2556808001146396,
+            "expected_calibration_error_10_bin": 0.16878269337633478,
+            "log_loss": 0.7309024542199449,
+            "record_count": 1725,
+            "roc_auc": 0.530680789617875
+          },
+          "surface_plus_structural_behavior": {
+            "brier": 0.22577613136735622,
+            "expected_calibration_error_10_bin": 0.057921946494656214,
+            "log_loss": 0.6596441686165481,
+            "record_count": 1725,
+            "roc_auc": 0.5346252463393444
+          }
+        }
+      }
+    },
+    "8": {
+      "conditions": {
+        "fsm_reimplementation": [
+          "fsm_unique_state_rate",
+          "fsm_activity_entropy",
+          "fsm_early_activity_entropy",
+          "fsm_late_activity_entropy",
+          "fsm_self_loop_rate",
+          "fsm_self_loop_drift",
+          "fsm_transition_diversity_rate",
+          "fsm_visit_rate:search",
+          "fsm_visit_rate:read",
+          "fsm_visit_rate:edit",
+          "fsm_visit_rate:test",
+          "fsm_visit_rate:execute",
+          "fsm_visit_rate:network",
+          "fsm_visit_rate:git",
+          "fsm_visit_rate:other",
+          "fsm_error_rate:search",
+          "fsm_error_rate:read",
+          "fsm_error_rate:edit",
+          "fsm_error_rate:test",
+          "fsm_error_rate:execute",
+          "fsm_error_rate:network",
+          "fsm_error_rate:git",
+          "fsm_error_rate:other",
+          "fsm_mean_output_chars:search",
+          "fsm_mean_output_chars:read",
+          "fsm_mean_output_chars:edit",
+          "fsm_mean_output_chars:test",
+          "fsm_mean_output_chars:execute",
+          "fsm_mean_output_chars:network",
+          "fsm_mean_output_chars:git",
+          "fsm_mean_output_chars:other",
+          "fsm_max_output_chars:search",
+          "fsm_max_output_chars:read",
+          "fsm_max_output_chars:edit",
+          "fsm_max_output_chars:test",
+          "fsm_max_output_chars:execute",
+          "fsm_max_output_chars:network",
+          "fsm_max_output_chars:git",
+          "fsm_max_output_chars:other",
+          "fsm_terminal:search",
+          "fsm_terminal:read",
+          "fsm_terminal:edit",
+          "fsm_terminal:test",
+          "fsm_terminal:execute",
+          "fsm_terminal:network",
+          "fsm_terminal:git",
+          "fsm_terminal:other"
+        ],
+        "structural_behavior": [
+          "distinct_action_rate",
+          "immediate_repeat_rate",
+          "two_cycle_rate",
+          "max_action_share",
+          "inspection_rate",
+          "edit_rate",
+          "verification_rate",
+          "verification_after_edit",
+          "error_then_change_rate",
+          "error_then_repeat_rate"
+        ],
+        "surface": [
+          "command_chars_per_step",
+          "analysis_chars_per_step",
+          "output_chars_per_step",
+          "nonempty_output_rate",
+          "error_output_rate",
+          "outcome_marker_rate"
+        ],
+        "surface_plus_fsm_l1": [
+          "command_chars_per_step",
+          "analysis_chars_per_step",
+          "output_chars_per_step",
+          "nonempty_output_rate",
+          "error_output_rate",
+          "outcome_marker_rate",
+          "fsm_unique_state_rate",
+          "fsm_activity_entropy",
+          "fsm_early_activity_entropy",
+          "fsm_late_activity_entropy",
+          "fsm_self_loop_rate",
+          "fsm_self_loop_drift",
+          "fsm_transition_diversity_rate",
+          "fsm_visit_rate:search",
+          "fsm_visit_rate:read",
+          "fsm_visit_rate:edit",
+          "fsm_visit_rate:test",
+          "fsm_visit_rate:execute",
+          "fsm_visit_rate:network",
+          "fsm_visit_rate:git",
+          "fsm_visit_rate:other",
+          "fsm_error_rate:search",
+          "fsm_error_rate:read",
+          "fsm_error_rate:edit",
+          "fsm_error_rate:test",
+          "fsm_error_rate:execute",
+          "fsm_error_rate:network",
+          "fsm_error_rate:git",
+          "fsm_error_rate:other",
+          "fsm_mean_output_chars:search",
+          "fsm_mean_output_chars:read",
+          "fsm_mean_output_chars:edit",
+          "fsm_mean_output_chars:test",
+          "fsm_mean_output_chars:execute",
+          "fsm_mean_output_chars:network",
+          "fsm_mean_output_chars:git",
+          "fsm_mean_output_chars:other",
+          "fsm_max_output_chars:search",
+          "fsm_max_output_chars:read",
+          "fsm_max_output_chars:edit",
+          "fsm_max_output_chars:test",
+          "fsm_max_output_chars:execute",
+          "fsm_max_output_chars:network",
+          "fsm_max_output_chars:git",
+          "fsm_max_output_chars:other",
+          "fsm_terminal:search",
+          "fsm_terminal:read",
+          "fsm_terminal:edit",
+          "fsm_terminal:test",
+          "fsm_terminal:execute",
+          "fsm_terminal:network",
+          "fsm_terminal:git",
+          "fsm_terminal:other"
+        ],
+        "surface_plus_fsm_reimplementation": [
+          "command_chars_per_step",
+          "analysis_chars_per_step",
+          "output_chars_per_step",
+          "nonempty_output_rate",
+          "error_output_rate",
+          "outcome_marker_rate",
+          "fsm_unique_state_rate",
+          "fsm_activity_entropy",
+          "fsm_early_activity_entropy",
+          "fsm_late_activity_entropy",
+          "fsm_self_loop_rate",
+          "fsm_self_loop_drift",
+          "fsm_transition_diversity_rate",
+          "fsm_visit_rate:search",
+          "fsm_visit_rate:read",
+          "fsm_visit_rate:edit",
+          "fsm_visit_rate:test",
+          "fsm_visit_rate:execute",
+          "fsm_visit_rate:network",
+          "fsm_visit_rate:git",
+          "fsm_visit_rate:other",
+          "fsm_error_rate:search",
+          "fsm_error_rate:read",
+          "fsm_error_rate:edit",
+          "fsm_error_rate:test",
+          "fsm_error_rate:execute",
+          "fsm_error_rate:network",
+          "fsm_error_rate:git",
+          "fsm_error_rate:other",
+          "fsm_mean_output_chars:search",
+          "fsm_mean_output_chars:read",
+          "fsm_mean_output_chars:edit",
+          "fsm_mean_output_chars:test",
+          "fsm_mean_output_chars:execute",
+          "fsm_mean_output_chars:network",
+          "fsm_mean_output_chars:git",
+          "fsm_mean_output_chars:other",
+          "fsm_max_output_chars:search",
+          "fsm_max_output_chars:read",
+          "fsm_max_output_chars:edit",
+          "fsm_max_output_chars:test",
+          "fsm_max_output_chars:execute",
+          "fsm_max_output_chars:network",
+          "fsm_max_output_chars:git",
+          "fsm_max_output_chars:other",
+          "fsm_terminal:search",
+          "fsm_terminal:read",
+          "fsm_terminal:edit",
+          "fsm_terminal:test",
+          "fsm_terminal:execute",
+          "fsm_terminal:network",
+          "fsm_terminal:git",
+          "fsm_terminal:other"
+        ],
+        "surface_plus_structural_behavior": [
+          "command_chars_per_step",
+          "analysis_chars_per_step",
+          "output_chars_per_step",
+          "nonempty_output_rate",
+          "error_output_rate",
+          "outcome_marker_rate",
+          "distinct_action_rate",
+          "immediate_repeat_rate",
+          "two_cycle_rate",
+          "max_action_share",
+          "inspection_rate",
+          "edit_rate",
+          "verification_rate",
+          "verification_after_edit",
+          "error_then_change_rate",
+          "error_then_repeat_rate"
+        ]
+      },
+      "ended_before_landmark_count": 225,
+      "estimators": {
+        "fsm_reimplementation": "standardized_l1_logistic_regression_c_0.1_class_weight_balanced",
+        "prevalence": "training_fold_prevalence",
+        "structural_behavior": "standardized_l2_logistic_regression_c_1",
+        "surface": "standardized_l2_logistic_regression_c_1",
+        "surface_plus_fsm_l1": "standardized_l1_logistic_regression_c_0.1",
+        "surface_plus_fsm_reimplementation": "standardized_l1_logistic_regression_c_0.1_class_weight_balanced",
+        "surface_plus_structural_behavior": "standardized_l2_logistic_regression_c_1"
+      },
+      "record_count": 1569,
+      "record_digest": "0301540a839693a2c6f294bd91923b7e3d364e46b8e83f5b3b4af42212cad8cb",
+      "splits": {
+        "model": {
+          "fsm_incremental_value": {
+            "brier_reduction": 0.002369112557140035,
+            "log_loss_reduction": 0.0041227254523769075,
+            "roc_auc_increase": 0.016511274489670158,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.008744087531098493,
+              0.019960226472141594
+            ]
+          },
+          "fsm_paper_classifier_incremental_value": {
+            "brier_reduction": -0.030034797553576298,
+            "log_loss_reduction": -0.06155380057861648,
+            "roc_auc_increase": 0.018570516434729623
+          },
+          "fsm_reimplementation": {
+            "brier": 0.24697694754405192,
+            "expected_calibration_error_10_bin": 0.18501067312815925,
+            "log_loss": 0.6900255501004642,
+            "record_count": 1569,
+            "roc_auc": 0.5709729031390838
+          },
+          "incremental_value": {
+            "brier_reduction": 0.0014708222532939241,
+            "log_loss_reduction": 0.001668623526497326,
+            "roc_auc_increase": 0.025099228204333413,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.012218232721841246,
+              0.016129769084586524
+            ]
+          },
+          "prevalence": {
+            "brier": 0.21789923854234153,
+            "expected_calibration_error_10_bin": 2.8868884161648012e-05,
+            "log_loss": 0.6275602440532962,
+            "record_count": 1569,
+            "roc_auc": 0.4617742712374494
+          },
+          "structural_behavior": {
+            "brier": 0.21491048510022592,
+            "expected_calibration_error_10_bin": 0.01877330311547875,
+            "log_loss": 0.6209807026850579,
+            "record_count": 1569,
+            "roc_auc": 0.5761424778860192
+          },
+          "surface": {
+            "brier": 0.21483581951280958,
+            "expected_calibration_error_10_bin": 0.016236315651354364,
+            "log_loss": 0.625317377877878,
+            "record_count": 1569,
+            "roc_auc": 0.5670924549225778
+          },
+          "surface_plus_fsm_l1": {
+            "brier": 0.21246670695566955,
+            "expected_calibration_error_10_bin": 0.02629753721672742,
+            "log_loss": 0.6211946524255011,
+            "record_count": 1569,
+            "roc_auc": 0.5836037294122479
+          },
+          "surface_plus_fsm_reimplementation": {
+            "brier": 0.24487061706638588,
+            "expected_calibration_error_10_bin": 0.18388978169380987,
+            "log_loss": 0.6868711784564945,
+            "record_count": 1569,
+            "roc_auc": 0.5856629713573074
+          },
+          "surface_plus_structural_behavior": {
+            "brier": 0.21336499725951566,
+            "expected_calibration_error_10_bin": 0.029467607351059074,
+            "log_loss": 0.6236487543513807,
+            "record_count": 1569,
+            "roc_auc": 0.5921916831269112
+          }
+        },
+        "scaffold": {
+          "fsm_incremental_value": {
+            "brier_reduction": 0.0008279396575745501,
+            "log_loss_reduction": 0.016113547238762904,
+            "roc_auc_increase": -0.0016326446790160265,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.03590442605498554,
+              0.05289086498756915
+            ]
+          },
+          "fsm_paper_classifier_incremental_value": {
+            "brier_reduction": -0.015401031944594579,
+            "log_loss_reduction": -0.0015976586792256775,
+            "roc_auc_increase": 0.00679288469365269
+          },
+          "fsm_reimplementation": {
+            "brier": 0.25488522426242577,
+            "expected_calibration_error_10_bin": 0.18560340259634303,
+            "log_loss": 0.7403049424558238,
+            "record_count": 1569,
+            "roc_auc": 0.5478152992528481
+          },
+          "incremental_value": {
+            "brier_reduction": -0.003416707463392954,
+            "log_loss_reduction": -0.02149520334255084,
+            "roc_auc_increase": 0.006959976401796686,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.03884843925796311,
+              -0.004061163638899065
+            ]
+          },
+          "prevalence": {
+            "brier": 0.21899833960900172,
+            "expected_calibration_error_10_bin": 0.00015659141559731804,
+            "log_loss": 0.630058844186139,
+            "record_count": 1569,
+            "roc_auc": 0.4601014872095498
+          },
+          "structural_behavior": {
+            "brier": 0.22257984109168086,
+            "expected_calibration_error_10_bin": 0.06752368523835775,
+            "log_loss": 0.6400300156799645,
+            "record_count": 1569,
+            "roc_auc": 0.5391461333671873
+          },
+          "surface": {
+            "brier": 0.2351148174733162,
+            "expected_calibration_error_10_bin": 0.08361041296408424,
+            "log_loss": 0.7592884926456225,
+            "record_count": 1569,
+            "roc_auc": 0.5095120922122196
+          },
+          "surface_plus_fsm_l1": {
+            "brier": 0.23428687781574165,
+            "expected_calibration_error_10_bin": 0.11516871651886976,
+            "log_loss": 0.7431749454068596,
+            "record_count": 1569,
+            "roc_auc": 0.5078794475332036
+          },
+          "surface_plus_fsm_reimplementation": {
+            "brier": 0.2505158494179108,
+            "expected_calibration_error_10_bin": 0.1637264805187191,
+            "log_loss": 0.7608861513248482,
+            "record_count": 1569,
+            "roc_auc": 0.5163049769058723
+          },
+          "surface_plus_structural_behavior": {
+            "brier": 0.23853152493670915,
+            "expected_calibration_error_10_bin": 0.12506474580619698,
+            "log_loss": 0.7807836959881733,
+            "record_count": 1569,
+            "roc_auc": 0.5164720686140163
+          }
+        },
+        "task": {
+          "fsm_incremental_value": {
+            "brier_reduction": -0.007728437903845503,
+            "log_loss_reduction": -0.018457628468284804,
+            "roc_auc_increase": -0.03193225224686996,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.03348613422435578,
+              -0.0035582830796132437
+            ]
+          },
+          "fsm_paper_classifier_incremental_value": {
+            "brier_reduction": -0.03831386335301931,
+            "log_loss_reduction": -0.08039232462081014,
+            "roc_auc_increase": -0.00885119316548233
+          },
+          "fsm_reimplementation": {
+            "brier": 0.2603268954333141,
+            "expected_calibration_error_10_bin": 0.1907250626859361,
+            "log_loss": 0.7210400858928567,
+            "record_count": 1569,
+            "roc_auc": 0.5006114249655549
+          },
+          "incremental_value": {
+            "brier_reduction": -0.007540036980917292,
+            "log_loss_reduction": -0.017237234040098914,
+            "roc_auc_increase": 0.009754795251981863,
+            "task_cluster_bootstrap_95_percent_log_loss_reduction_interval": [
+              -0.03864848332660384,
+              0.0012026431851686974
+            ]
+          },
+          "prevalence": {
+            "brier": 0.2215213020551818,
+            "expected_calibration_error_10_bin": 0.09720226421444828,
+            "log_loss": 0.635930501638678,
+            "record_count": 1569,
+            "roc_auc": 0.3932890742559285
+          },
+          "structural_behavior": {
+            "brier": 0.2274805847655612,
+            "expected_calibration_error_10_bin": 0.0497180603923791,
+            "log_loss": 0.6490377947734318,
+            "record_count": 1569,
+            "roc_auc": 0.5072166815400068
+          },
+          "surface": {
+            "brier": 0.22065361358609628,
+            "expected_calibration_error_10_bin": 0.04610292045209896,
+            "log_loss": 0.6371748341532776,
+            "record_count": 1569,
+            "roc_auc": 0.5091125656698416
+          },
+          "surface_plus_fsm_l1": {
+            "brier": 0.22838205148994178,
+            "expected_calibration_error_10_bin": 0.08395689939235967,
+            "log_loss": 0.6556324626215624,
+            "record_count": 1569,
+            "roc_auc": 0.4771803134229717
+          },
+          "surface_plus_fsm_reimplementation": {
+            "brier": 0.2589674769391156,
+            "expected_calibration_error_10_bin": 0.18869286465687918,
+            "log_loss": 0.7175671587740877,
+            "record_count": 1569,
+            "roc_auc": 0.5002613725043593
+          },
+          "surface_plus_structural_behavior": {
+            "brier": 0.22819365056701357,
+            "expected_calibration_error_10_bin": 0.06073114629897376,
+            "log_loss": 0.6544120681933765,
+            "record_count": 1569,
+            "roc_auc": 0.5188673609218235
+          }
+        }
+      }
+    }
+  },
+  "sampling_rule": "fixed_observed_step_landmark",
+  "schema_version": 1,
+  "source_revision": "d80f527918762bdb2dc0c6746964d908198ee10b",
+  "study_id": "agent_trace_behavior_environment_prediction_v1"
+}

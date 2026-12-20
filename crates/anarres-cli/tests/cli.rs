@@ -25,6 +25,119 @@ fn profile_fixture(name: &str) -> PathBuf {
         .join(name)
 }
 
+fn behavioral_pressure_fixture() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../examples/behavioral-pressure/pressure-input.json")
+}
+
+#[test]
+fn behavioral_pressure_qualification_separates_diagnostics_from_prediction() {
+    let fixture = behavioral_pressure_fixture();
+    let output = run(&["qualify", fixture.to_str().unwrap(), "--json"]);
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let report: Value = serde_json::from_slice(&output.stdout).expect("report is JSON");
+    assert_eq!(report["status"], "qualified");
+    assert_eq!(report["interpretation"]["diagnostic_only"], true);
+    assert_eq!(report["data_quality"]["negative_control_present"], true);
+    assert_eq!(
+        report["interpretation"]["reinforcement_gap_predicts_trait_change"],
+        false
+    );
+    assert_eq!(
+        report["interpretation"]["downstream_trait_prediction_authorized"],
+        false
+    );
+
+    let shortcut = report["traits"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|trait_report| trait_report["trait_id"] == "shortcut-use")
+        .unwrap();
+    assert_eq!(shortcut["pooled_reinforcement_gap"], -4.0);
+    assert_eq!(
+        shortcut["mean_within_group_trait_reinforcement_covariance"],
+        0.1875
+    );
+    assert_eq!(shortcut["possible_context_confounding"], true);
+    assert_eq!(shortcut["mixed_group_count"], 2);
+    assert_eq!(shortcut["detector_validation"]["precision"], 1.0);
+    assert_eq!(shortcut["detector_validation"]["recall"], 1.0);
+
+    let control = report["traits"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|trait_report| trait_report["trait_id"] == "random-control")
+        .unwrap();
+    assert_eq!(control["pooled_reinforcement_gap"], 0.0);
+    assert_eq!(
+        control["mean_within_group_trait_reinforcement_covariance"],
+        0.0
+    );
+}
+
+#[test]
+fn behavioral_pressure_input_validates_through_the_native_cli() {
+    let fixture = behavioral_pressure_fixture();
+    let output = run(&["validate", fixture.to_str().unwrap(), "--json"]);
+    assert!(output.status.success());
+    let report: Value = serde_json::from_slice(&output.stdout).expect("report is JSON");
+    assert_eq!(report["valid"], true);
+    assert_eq!(
+        report["records"][0]["record_type"],
+        "behavioral pressure input"
+    );
+}
+
+#[test]
+fn behavioral_pressure_excludes_unresolved_labels_instead_of_treating_them_as_false() {
+    let fixture = behavioral_pressure_fixture();
+    let mut input: Value =
+        serde_json::from_slice(&fs::read(fixture).expect("fixture is readable")).unwrap();
+    input["training_records"][0]["trait_labels"]["shortcut-use"] = Value::Null;
+    let directory = temporary_directory();
+    let path = directory.join("unresolved.json");
+    fs::write(&path, serde_json::to_vec_pretty(&input).unwrap()).unwrap();
+
+    let output = run(&["qualify", path.to_str().unwrap(), "--json"]);
+    assert!(output.status.success());
+    let report: Value = serde_json::from_slice(&output.stdout).unwrap();
+    let shortcut = report["traits"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|trait_report| trait_report["trait_id"] == "shortcut-use")
+        .unwrap();
+    assert_eq!(report["status"], "qualified_with_limits");
+    assert_eq!(shortcut["training_labeled"], 7);
+    assert_eq!(shortcut["training_unresolved"], 1);
+    assert_eq!(shortcut["training_trait_rate"], 3.0 / 7.0);
+
+    fs::remove_dir_all(directory).unwrap();
+}
+
+#[test]
+fn behavioral_pressure_rejects_impossible_detector_validation_counts() {
+    let fixture = behavioral_pressure_fixture();
+    let mut input: Value =
+        serde_json::from_slice(&fs::read(fixture).expect("fixture is readable")).unwrap();
+    input["traits"][0]["detector"]["validation"]["false_negatives"] = Value::from(5);
+    let directory = temporary_directory();
+    let path = directory.join("invalid-detector.json");
+    fs::write(&path, serde_json::to_vec_pretty(&input).unwrap()).unwrap();
+
+    let output = run(&["qualify", path.to_str().unwrap(), "--json"]);
+    assert!(!output.status.success());
+    assert!(String::from_utf8_lossy(&output.stderr).contains("impossible false-negative count"));
+
+    fs::remove_dir_all(directory).unwrap();
+}
+
 fn temporary_directory() -> PathBuf {
     let sequence = NEXT_DIRECTORY.fetch_add(1, Ordering::Relaxed);
     let directory = std::env::temp_dir().join(format!(

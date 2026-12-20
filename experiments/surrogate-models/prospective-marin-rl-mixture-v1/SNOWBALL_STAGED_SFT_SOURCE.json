@@ -1,0 +1,284 @@
+{
+  "artifact": "anarres_snowball_staged_sft_source_v1",
+  "source": {
+    "issue_url": "https://github.com/marin-community/marin/issues/8225",
+    "issue_updated_at": "2026-09-08T00:11:15Z",
+    "issue_body_sha256": "2c6c409ae12447b8d984d5c5da0269be36cdca74865062a0173318f94dd705c3",
+    "score_gist_url": "https://gist.github.com/penfever/0150d979810cb9fc3bad1cb92e2ab9c5",
+    "score_gist_revision": "8154d08b9f96230a8c667147f2b2329a37206d44",
+    "score_file": "EVAL_RESULTS.csv",
+    "score_file_sha256": "7183bbf247313023ccd43d12b4e643252021f1fc19328d4075ff4d70064a2ca2",
+    "hash_rule": "SHA-256 of the exact UTF-8 source text without an added newline"
+  },
+  "shared_contract": {
+    "independent_unit": "trained stage transition",
+    "model_family": "Grug",
+    "model": "Snowball 67B-A2B",
+    "pretraining_tokens": 5700000000000,
+    "global_batch_sequences": 64,
+    "sequence_length_tokens": 32768,
+    "accelerator": "H100",
+    "accelerators": 64,
+    "initial_checkpoint": "laion/snowball-67b-a2b-cooldown-step105149@b4d2656de8c39b699f7bbcbc878ca96996b319f3",
+    "targets": [
+      "aime24",
+      "arc_challenge",
+      "arc_easy",
+      "boolq",
+      "drop",
+      "gsm8k_0shot",
+      "hellaswag",
+      "lambada",
+      "math500",
+      "mmlu",
+      "nq_open",
+      "olympiadbench",
+      "openbookqa",
+      "piqa",
+      "triviaqa",
+      "truthfulqa",
+      "winogrande"
+    ]
+  },
+  "checkpoints": {
+    "base": {
+      "checkpoint": "laion/snowball-67b-a2b-cooldown-step105149@b4d2656de8c39b699f7bbcbc878ca96996b319f3",
+      "metrics": {
+        "aime24": 8.33,
+        "arc_challenge": 66.30,
+        "arc_easy": 80.68,
+        "boolq": 85.11,
+        "drop": 0.50,
+        "gsm8k_0shot": 65.13,
+        "hellaswag": 84.48,
+        "lambada": 46.98,
+        "math500": 56.40,
+        "mmlu": 73.14,
+        "nq_open": 33.05,
+        "olympiadbench": 10.33,
+        "openbookqa": 46.60,
+        "piqa": 83.19,
+        "triviaqa": 75.95,
+        "truthfulqa": 50.09,
+        "winogrande": 74.19
+      }
+    },
+    "chat": {
+      "checkpoint": "laion/snowball-67b-a2b-sft-s1-chat-step257@6590cba0c7af393d9029caad83a90689b1f0bcbd",
+      "metrics": {
+        "aime24": 14.00,
+        "arc_challenge": 68.34,
+        "arc_easy": 82.41,
+        "boolq": 85.35,
+        "drop": 67.08,
+        "gsm8k_0shot": 82.41,
+        "hellaswag": 84.43,
+        "lambada": 45.95,
+        "math500": 75.60,
+        "mmlu": 74.29,
+        "nq_open": 21.63,
+        "olympiadbench": 20.33,
+        "openbookqa": 47.60,
+        "piqa": 83.30,
+        "triviaqa": 67.57,
+        "truthfulqa": 55.20,
+        "winogrande": 74.51
+      }
+    },
+    "thinking": {
+      "checkpoint": "laion/snowball-67b-a2b-sft-s2-thinking-step630@cb70e49a1cdb95a30122b0ef203c33855e728390",
+      "metrics": {
+        "aime24": 23.00,
+        "arc_challenge": 66.64,
+        "arc_easy": 78.79,
+        "boolq": 85.50,
+        "drop": 35.21,
+        "gsm8k_0shot": 89.01,
+        "hellaswag": 84.66,
+        "lambada": 42.95,
+        "math500": 70.00,
+        "mmlu": 71.62,
+        "nq_open": 0.00,
+        "olympiadbench": 13.67,
+        "openbookqa": 47.80,
+        "piqa": 83.13,
+        "triviaqa": 0.38,
+        "truthfulqa": 54.96,
+        "winogrande": 69.69
+      }
+    },
+    "nemotron_terminal": {
+      "checkpoint": "laion/snowball-67b-a2b-sft-s3-nemotron-terminal-step1888@680bec3ade494b61ead6861fa24fc4071f8dc294",
+      "metrics": {
+        "aime24": 37.00,
+        "arc_challenge": 66.47,
+        "arc_easy": 79.97,
+        "boolq": 86.15,
+        "drop": 41.72,
+        "gsm8k_0shot": 85.75,
+        "hellaswag": 84.58,
+        "lambada": 44.67,
+        "math500": 78.20,
+        "mmlu": 73.50,
+        "nq_open": 1.16,
+        "olympiadbench": 9.00,
+        "openbookqa": 46.80,
+        "piqa": 83.41,
+        "triviaqa": 12.89,
+        "truthfulqa": 56.38,
+        "winogrande": 71.74
+      }
+    }
+  },
+  "cross_scale_checkpoints": {
+    "base": {
+      "checkpoint": "unreleased Snowball 2T cooldown step 42150; public score table only",
+      "metrics": {
+        "aime24": 6.00,
+        "arc_challenge": 64.33,
+        "arc_easy": 79.71,
+        "boolq": 82.94,
+        "drop": 10.32,
+        "gsm8k_0shot": 60.05,
+        "hellaswag": 83.13,
+        "lambada": 45.76,
+        "math500": 37.40,
+        "mmlu": 68.93,
+        "nq_open": 29.56,
+        "olympiadbench": 12.67,
+        "openbookqa": 46.60,
+        "piqa": 83.19,
+        "triviaqa": 72.02,
+        "truthfulqa": 45.88,
+        "winogrande": 71.51
+      }
+    },
+    "chat": {
+      "checkpoint": "penfever/grug-67b-a2b-sft-s1-wildchat-step257@16989a23624f7a839b937aa21204873bd54bff65",
+      "metrics": {
+        "aime24": 12.33,
+        "arc_challenge": 66.47,
+        "arc_easy": 80.93,
+        "boolq": 85.08,
+        "drop": 62.49,
+        "gsm8k_0shot": 80.52,
+        "hellaswag": 83.34,
+        "lambada": 44.52,
+        "math500": 69.40,
+        "mmlu": 69.55,
+        "nq_open": 20.47,
+        "olympiadbench": 10.00,
+        "openbookqa": 44.80,
+        "piqa": 82.92,
+        "triviaqa": 66.47,
+        "truthfulqa": 53.05,
+        "winogrande": 71.74
+      }
+    },
+    "thinking": {
+      "checkpoint": "penfever/grug-67b-a2b-sft-s2-thinking-step630@b1941773d0a1469ba3c316853aa5f3f8c2b9d715",
+      "metrics": {
+        "aime24": 17.67,
+        "arc_challenge": 65.02,
+        "arc_easy": 80.13,
+        "boolq": 84.01,
+        "drop": 22.72,
+        "gsm8k_0shot": 67.10,
+        "hellaswag": 83.38,
+        "lambada": 43.08,
+        "math500": 64.00,
+        "mmlu": 68.20,
+        "nq_open": 0.00,
+        "olympiadbench": 12.67,
+        "openbookqa": 45.80,
+        "piqa": 82.64,
+        "triviaqa": 0.01,
+        "truthfulqa": 52.48,
+        "winogrande": 69.85
+      }
+    },
+    "nemotron_terminal": {
+      "checkpoint": "laion/sft-repro-thinking-step630-nemotron-terminal-step1888@0ef753164bb3004f23b5dca904f27e40710ce48e",
+      "metrics": {
+        "aime24": 19.00,
+        "arc_challenge": 64.42,
+        "arc_easy": 79.76,
+        "boolq": 84.22,
+        "drop": 12.88,
+        "gsm8k_0shot": 86.81,
+        "hellaswag": 83.21,
+        "lambada": 43.04,
+        "math500": 71.80,
+        "mmlu": 70.06,
+        "nq_open": 1.05,
+        "olympiadbench": 7.33,
+        "openbookqa": 46.40,
+        "piqa": 82.26,
+        "triviaqa": 15.92,
+        "truthfulqa": 54.16,
+        "winogrande": 67.72
+      }
+    }
+  },
+  "transitions": [
+    {
+      "transition_id": "chat_from_base",
+      "parent": "base",
+      "result": "chat",
+      "prediction_time": {
+        "environment": "WildChat instruction tuning",
+        "dataset": "nyu-dice-lab/wildchat50m-rewild-sft-385700@46a5bb5",
+        "learning_operator": "supervised_fine_tuning",
+        "packed_epochs": 1,
+        "planned_steps": 257,
+        "planned_tokens": 539000000,
+        "planned_training_flops": 1.14e19
+      },
+      "protected_training_outcomes": {
+        "training_loop_h100_hours": 18
+      }
+    },
+    {
+      "transition_id": "thinking_from_chat",
+      "parent": "chat",
+      "result": "thinking",
+      "prediction_time": {
+        "environment": "science reasoning tuning",
+        "dataset": "laion/llama-nemotron-science-reasoning-on-canonical-think-full@bae881d",
+        "learning_operator": "supervised_fine_tuning",
+        "packed_epochs": 1,
+        "planned_steps": 630,
+        "planned_tokens": 1321000000,
+        "planned_training_flops": 2.80e19
+      },
+      "protected_training_outcomes": {
+        "training_loop_h100_hours": 41
+      }
+    },
+    {
+      "transition_id": "nemotron_terminal_from_thinking",
+      "parent": "thinking",
+      "result": "nemotron_terminal",
+      "prediction_time": {
+        "environment": "terminal tool-use trajectory tuning",
+        "dataset": "nvidia/Nemotron-Terminal-Corpus@a1667c4ffdadea02a89bffe4f1bb7ca2ff19f8d9",
+        "learning_operator": "supervised_fine_tuning",
+        "packed_epochs": null,
+        "planned_steps": 1888,
+        "planned_tokens": 3959000000,
+        "planned_training_flops": 8.38e19
+      },
+      "protected_training_outcomes": {
+        "training_loop_h100_hours": 148
+      }
+    }
+  ],
+  "boundaries": {
+    "comparison": "The transitions form one dependency chain and are not alternative candidates from a common initializer.",
+    "replication": "There is one training run per transition; benchmark items and repeated generations are nested observations.",
+    "evaluation": "The pinned score table contains the final matched reruns. Some endpoints remain sensitive to answer extraction, generation limits, and small benchmark samples.",
+    "agentic_branch": "The OpenCode and Nemotron-Terminal branches use different environments and harnesses, and the common Thinking parent was not evaluated under both agentic harnesses. Agentic endpoint scores are not causal stage-transition labels.",
+    "cross_scale": "The 2T and 5.7T score tables support a retrospective direction-transfer audit. The 2T base weights are not publicly released, and this comparison is not a prospective scale test.",
+    "scope": "This is SFT trajectory evidence for capability change and regression, not an RL environment-selection panel."
+  }
+}

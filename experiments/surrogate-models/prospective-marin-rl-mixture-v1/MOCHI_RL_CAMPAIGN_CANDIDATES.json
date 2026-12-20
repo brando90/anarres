@@ -1,0 +1,2174 @@
+{
+  "artifact": "anarres_mochi_rl_data_campaign_candidates_v1",
+  "source": {
+    "repository": "marin-community/marin",
+    "revision": "1d6114d2332272b73d8e27b39331de794888ffb0",
+    "v2_path": "experiments/post_training/long_loop/campaign/mix_candidates_v2.csv",
+    "v2_sha256": "cc583ac9c45c969122444e31562ca8aff585151bb359a25bbdd403e19a752448",
+    "v3_path": "experiments/post_training/long_loop/campaign/mix_candidates_v3.csv",
+    "v3_sha256": "ea6c1776c1a1e3ca809408498cb9a9ef74989b21aede09fbeaf41546ff86c207"
+  },
+  "candidates": [
+    {
+      "candidate_id": "v2-anchor-exp4-01",
+      "panel": "v2",
+      "source_count": 8,
+      "sources": [
+        "AllenAI:IF_multi_constraints_upto5",
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:nvidia/Nemotron-RL-Agentic-Terminal-Pivot-v1",
+        "OpenAthena:pdbthink-coordinate-tasks",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "PRIME-RL:eurus2_code",
+        "Reasoning Gym:reasoning_gym",
+        "TaskTrove:swesmith-verifier-repaired-v5"
+      ],
+      "source_weight": 0.125,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 378812,
+      "minimum_source_tasks": 7016,
+      "window_quota_tasks": 8,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-anchor-exp5-01",
+      "panel": "v2",
+      "source_count": 7,
+      "sources": [
+        "AllenAI:IF_multi_constraints_upto5",
+        "BytedTsinghua-SIA:dapo_math",
+        "Lego-X:Terminal-Lego-15k",
+        "OpenAthena:pdbthink-coordinate-tasks",
+        "Reasoning Gym:reasoning_gym",
+        "TaskTrove:tasktrove-multifile-rebuilt-v1",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.14285714285714285,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 269675,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 10,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-anchor-exp4-compact",
+      "panel": "v2",
+      "source_count": 6,
+      "sources": [
+        "AllenAI:IF_multi_constraints_upto5",
+        "FWeindel:validated-tasks/fineenvs_v2",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "Reasoning Gym:reasoning_gym",
+        "SWE-rebench:ibragim-bad/SWE-rebench-V2.1@repaired-20261119",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.16666666666666666,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 277166,
+      "minimum_source_tasks": 918,
+      "window_quota_tasks": 11,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-004",
+      "panel": "v2",
+      "source_count": 4,
+      "sources": [
+        "TaskTrove:DCAgent__exp_rpt_pymethods2test-large-v2",
+        "TaskTrove:smartie-calibforge-rebuilt-v1",
+        "di-zhang-fdu:aime_1983_2024",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.25,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 7910,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 16,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-005",
+      "panel": "v2",
+      "source_count": 4,
+      "sources": [
+        "Nemotron:nemotron_ultra_mopd/agent:swe_pivot_single_step_tool_use_with_argument_comparison_agent/nebius/SWE-rebench-V2",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:laion__nemotron-gym-competitive-coding-v2",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.25,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 69660,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 16,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-006",
+      "panel": "v2",
+      "source_count": 4,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_swe_pivot_len40k/SWE-Gym/SWE-Gym",
+        "TaskTrove:DCAgent__exp_rpt_e2egit-large",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.25,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 23314,
+      "minimum_source_tasks": 502,
+      "window_quota_tasks": 16,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-007",
+      "panel": "v2",
+      "source_count": 4,
+      "sources": [
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_swe_pivot_len40k/nebius/SWE-rebench-V2",
+        "TaskTrove:laion__codeforces-v3",
+        "di-zhang-fdu:aime_1983_2024",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.25,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 13308,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 16,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-008",
+      "panel": "v2",
+      "source_count": 4,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:DCAgent2__nl2bash-tasks-cleaned-oracle-v2",
+        "TaskTrove:laion__exp_rpt_taco-v2"
+      ],
+      "source_weight": 0.25,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 76553,
+      "minimum_source_tasks": 1422,
+      "window_quota_tasks": 16,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-009",
+      "panel": "v2",
+      "source_count": 4,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:DCAgent__exp_rpt_pymethods2test-large-v2@repaired-20261118",
+        "TaskTrove:tasktrove-codeforces-rebuilt-v1"
+      ],
+      "source_weight": 0.25,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 83495,
+      "minimum_source_tasks": 3754,
+      "window_quota_tasks": 16,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-010",
+      "panel": "v2",
+      "source_count": 4,
+      "sources": [
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_swe_pivot_len40k/SWE-Gym/SWE-Gym",
+        "TaskTrove:DCAgent__exp_rpt_curriculum-easy",
+        "di-zhang-fdu:aime_1983_2024",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.25,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 2609,
+      "minimum_source_tasks": 502,
+      "window_quota_tasks": 16,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-011",
+      "panel": "v2",
+      "source_count": 4,
+      "sources": [
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "RST:laion/rts-1k-rootless-apptainer",
+        "TaskTrove:tasktrove-curriculum-easy-rebuilt-v1",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.25,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 55213,
+      "minimum_source_tasks": 505,
+      "window_quota_tasks": 16,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-012",
+      "panel": "v2",
+      "source_count": 4,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_swe_pivot_len40k/nebius/SWE-rebench-V2",
+        "TaskTrove:tasktrove-e2egit-large-rebuilt-v1",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.25,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 24594,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 16,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-013",
+      "panel": "v2",
+      "source_count": 4,
+      "sources": [
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:DCAgent__exp_rpt_unitsyn-python-large-v2",
+        "TaskTrove:swesmith-verifier-repaired-v5",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.25,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 65816,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 16,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-014",
+      "panel": "v2",
+      "source_count": 5,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "RST:laion/rts-1k-rootless-apptainer",
+        "TaskTrove:DCAgent__exp_rpt_multifile-v3",
+        "TaskTrove:laion__nemotron-gym-knowledge-openqa-v4",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.2,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 145641,
+      "minimum_source_tasks": 623,
+      "window_quota_tasks": 13,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-015",
+      "panel": "v2",
+      "source_count": 5,
+      "sources": [
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_swe_pivot_len40k/SWE-Gym/SWE-Gym",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:DCAgent__exp_rpt_e2egit-large",
+        "TaskTrove:laion__nemotron-gym-instruction-following-v3",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.2,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 105821,
+      "minimum_source_tasks": 502,
+      "window_quota_tasks": 13,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-016",
+      "panel": "v2",
+      "source_count": 5,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:nemotron_ultra_mopd/agent:swe_pivot_single_step_tool_use_with_argument_comparison_agent/nebius/SWE-rebench-V2",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_math_cot",
+        "TaskTrove:laion__codeforces-v3",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.2,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 33515,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 13,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-017",
+      "panel": "v2",
+      "source_count": 5,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:nvidia/Nemotron-RL-Agentic-Terminal-Pivot-v1",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:laion__nemotron-gym-multichallenge-advanced-v4",
+        "TaskTrove:smartie-calibforge-rebuilt-v1"
+      ],
+      "source_weight": 0.2,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 103597,
+      "minimum_source_tasks": 1068,
+      "window_quota_tasks": 13,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-018",
+      "panel": "v2",
+      "source_count": 5,
+      "sources": [
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_swe_pivot_len40k/nebius/SWE-rebench-V2",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_ds3_citation",
+        "TaskTrove:DCAgent__exp_rpt_pymethods2test-large-v2@repaired-20261118",
+        "di-zhang-fdu:aime_1983_2024",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.2,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 8775,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 13,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-019",
+      "panel": "v2",
+      "source_count": 5,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "FWeindel:validated-tasks/fineenvs_v2",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:DCAgent2__nl2bash-tasks-cleaned-oracle-v2",
+        "TaskTrove:laion__all-puzzles-v2"
+      ],
+      "source_weight": 0.2,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 80993,
+      "minimum_source_tasks": 1422,
+      "window_quota_tasks": 13,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-020",
+      "panel": "v2",
+      "source_count": 5,
+      "sources": [
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_jailbreak",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_swe_pivot_len40k/nebius/SWE-rebench-V2",
+        "TaskTrove:tasktrove-e2egit-large-rebuilt-v1",
+        "di-zhang-fdu:aime_1983_2024",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.2,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 9732,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 13,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-021",
+      "panel": "v2",
+      "source_count": 5,
+      "sources": [
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:laion__exp_rpt_taco-v2",
+        "TaskTrove:laion__nemotron-gym-competitive-coding-v2",
+        "TaskTrove:tasktrove-math_prism-qa",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.2,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 75338,
+      "minimum_source_tasks": 918,
+      "window_quota_tasks": 13,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-022",
+      "panel": "v2",
+      "source_count": 5,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Lego-X:Terminal-Lego-15k",
+        "Nemotron:nemotron_ultra_rlvr2/language_mixing_hs3_ultra_genrm_fmt",
+        "TaskTrove:tasktrove-multifile-rebuilt-v1",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.2,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 28209,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 13,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-023",
+      "panel": "v2",
+      "source_count": 5,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_stem_mcqa_cot_rima_new",
+        "TaskTrove:DCAgent__exp_rpt_multifile-v3",
+        "TaskTrove:tasktrove-curriculum-easy-rebuilt-v1",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.2,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 25243,
+      "minimum_source_tasks": 505,
+      "window_quota_tasks": 13,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-024",
+      "panel": "v2",
+      "source_count": 6,
+      "sources": [
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_structured_outputs_v2",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:DCAgent__exp_rpt_pymethods2test-large-v2",
+        "TaskTrove:laion__nemo-prism-math-v3",
+        "TaskTrove:tasktrove-codeforces-rebuilt-v1",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.16666666666666666,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 71378,
+      "minimum_source_tasks": 682,
+      "window_quota_tasks": 11,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-025",
+      "panel": "v2",
+      "source_count": 6,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_swe_pivot_len40k/SWE-Gym/SWE-Gym",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_toolcall_schema",
+        "SWE-rebench:ibragim-bad/SWE-rebench-V2.1@repaired-20261119",
+        "TaskTrove:tasktrove-math_openreasoning-qa",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.16666666666666666,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 84475,
+      "minimum_source_tasks": 502,
+      "window_quota_tasks": 11,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-026",
+      "panel": "v2",
+      "source_count": 6,
+      "sources": [
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_math_tir",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_reasoning_gym",
+        "Nemotron:nvidia/Nemotron-RL-Agentic-Terminal-Pivot-v1",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:DCAgent__exp_rpt_curriculum-easy",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.16666666666666666,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 93338,
+      "minimum_source_tasks": 505,
+      "window_quota_tasks": 11,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-027",
+      "panel": "v2",
+      "source_count": 6,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Lego-X:Terminal-Lego-15k",
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_math_cot",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_structured_outputs_v2",
+        "TaskTrove:DCAgent__exp_rpt_unitsyn-python-large-v2",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.16666666666666666,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 30230,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 11,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-028",
+      "panel": "v2",
+      "source_count": 6,
+      "sources": [
+        "EleutherAI:hendrycks_math",
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_jailbreak",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:DCAgent__exp_rpt_pymethods2test-large-v2@repaired-20261118",
+        "TaskTrove:laion__nemotron-gym-competitive-coding-v2",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.16666666666666666,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 74634,
+      "minimum_source_tasks": 918,
+      "window_quota_tasks": 11,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-029",
+      "panel": "v2",
+      "source_count": 6,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:nemotron_ultra_mopd/agent:swe_pivot_single_step_tool_use_with_argument_comparison_agent/nebius/SWE-rebench-V2",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_swe_pivot_len40k/SWE-Gym/SWE-Gym",
+        "TaskTrove:laion__nemotron-gym-arc-agi-transductive-v3",
+        "TaskTrove:laion__nemotron-gym-knowledge-mcqa-v2",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.16666666666666666,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 643104,
+      "minimum_source_tasks": 502,
+      "window_quota_tasks": 11,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-030",
+      "panel": "v2",
+      "source_count": 6,
+      "sources": [
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_comp_coding",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_nvarc_transductive",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "SWE-rebench:ibragim-bad/SWE-rebench-V2.1@repaired-20261119",
+        "TaskTrove:DCAgent__exp_rpt_e2egit-large",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.16666666666666666,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 90113,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 11,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-031",
+      "panel": "v2",
+      "source_count": 6,
+      "sources": [
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_stem_mcqa",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_swe_pivot_len40k/SWE-Gym/SWE-Gym",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_comp_coding",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_swe_pivot_len40k/nebius/SWE-rebench-V2",
+        "di-zhang-fdu:aime_1983_2024",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.16666666666666666,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 14144,
+      "minimum_source_tasks": 502,
+      "window_quota_tasks": 11,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-032",
+      "panel": "v2",
+      "source_count": 6,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "ChilleD:svamp",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_swe_pivot_len40k/nebius/SWE-rebench-V2",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_stem_mcqa_cot_rima_new",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:DCAgent2__nl2bash-tasks-cleaned-oracle-v2"
+      ],
+      "source_weight": 0.16666666666666666,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 76283,
+      "minimum_source_tasks": 700,
+      "window_quota_tasks": 11,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-033",
+      "panel": "v2",
+      "source_count": 7,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_abstention",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_nvarc_inductive",
+        "TaskTrove:swesmith-verifier-repaired-v5",
+        "TaskTrove:tasktrove-codeforces-rebuilt-v1",
+        "TaskTrove:tasktrove-math_gym-qa",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.14285714285714285,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 42826,
+      "minimum_source_tasks": 918,
+      "window_quota_tasks": 10,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-034",
+      "panel": "v2",
+      "source_count": 7,
+      "sources": [
+        "CodeParrot:apps",
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_nvarc_inductive",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_multichallenge_len40k",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "RST:laion/rts-1k-rootless-apptainer",
+        "TaskTrove:laion__exp_rpt_taco-v2",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.14285714285714285,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 67265,
+      "minimum_source_tasks": 623,
+      "window_quota_tasks": 10,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-035",
+      "panel": "v2",
+      "source_count": 7,
+      "sources": [
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_stem_mcqa",
+        "TaskTrove:DCAgent__exp_rpt_unitsyn-python-large-v2",
+        "TaskTrove:laion__nemotron-gym-instruction-following-structured-v3",
+        "TaskTrove:smartie-calibforge-rebuilt-v1",
+        "TaskTrove:tasktrove-math_stack-qa",
+        "di-zhang-fdu:aime_1983_2024",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.14285714285714285,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 129611,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 10,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-036",
+      "panel": "v2",
+      "source_count": 7,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "FWeindel:validated-tasks/fineenvs_v2",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_calendar_v2",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_jailbreak",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:DCAgent__exp_rpt_multifile-v3",
+        "TaskTrove:laion__nemotron-gym-agent-calendar-v2"
+      ],
+      "source_weight": 0.14285714285714285,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 82222,
+      "minimum_source_tasks": 910,
+      "window_quota_tasks": 10,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-037",
+      "panel": "v2",
+      "source_count": 7,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_toolcall_schema",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_instruction_following",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_math_tir",
+        "TaskTrove:DCAgent__exp_rpt_pymethods2test-large-v2",
+        "TaskTrove:laion__codeforces-v3",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.14285714285714285,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 50923,
+      "minimum_source_tasks": 918,
+      "window_quota_tasks": 10,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-038",
+      "panel": "v2",
+      "source_count": 7,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_abstention",
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_calendar_v2",
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_reasoning_gym",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:DCAgent__exp_rpt_curriculum-easy",
+        "TaskTrove:tasktrove-e2egit-large-rebuilt-v1"
+      ],
+      "source_weight": 0.14285714285714285,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 80160,
+      "minimum_source_tasks": 505,
+      "window_quota_tasks": 10,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-039",
+      "panel": "v2",
+      "source_count": 7,
+      "sources": [
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_nvarc_transductive",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_math_cot",
+        "TaskTrove:laion__exp_rpt_taco-v2",
+        "TaskTrove:tasktrove-multifile-rebuilt-v1",
+        "TaskTrove:tasktrove-safety-qa",
+        "di-zhang-fdu:aime_1983_2024",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.14285714285714285,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 62915,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 10,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-040",
+      "panel": "v2",
+      "source_count": 7,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_abstention",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_stem_mcqa",
+        "OpenAI:gsm8k",
+        "TaskTrove:DCAgent__exp_rpt_curriculum-easy",
+        "TaskTrove:tasktrove-curriculum-easy-rebuilt-v1",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.14285714285714285,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 30462,
+      "minimum_source_tasks": 505,
+      "window_quota_tasks": 10,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-041",
+      "panel": "v2",
+      "source_count": 7,
+      "sources": [
+        "Lego-X:Terminal-Lego-15k",
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_comp_coding",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_instruction_following",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:laion__nemotron-gym-math-stack-overflow-v3",
+        "TaskTrove:tasktrove-e2egit-large-rebuilt-v1",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.14285714285714285,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 190651,
+      "minimum_source_tasks": 918,
+      "window_quota_tasks": 10,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-042",
+      "panel": "v2",
+      "source_count": 8,
+      "sources": [
+        "FWeindel:validated-tasks/fineenvs_v2",
+        "Gretel:gretel_text_to_sql",
+        "Nemotron:Nemotron-Cascade-2-RL-data/multi-domain-RL",
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_math_tir",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_swe_pivot_len40k/nebius/SWE-rebench-V2",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_structured_outputs_v2",
+        "di-zhang-fdu:aime_1983_2024",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.125,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 80891,
+      "minimum_source_tasks": 682,
+      "window_quota_tasks": 8,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-043",
+      "panel": "v2",
+      "source_count": 8,
+      "sources": [
+        "Nemotron:Nemotron-Cascade-2-RL-data/MOPD",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_nvarc_inductive",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:DCAgent__exp_rpt_e2egit-large",
+        "TaskTrove:swesmith-verifier-repaired-v5",
+        "TaskTrove:tasktrove-knowledge-openqa-qa",
+        "agentica-org:deepscaler",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.125,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 233658,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 8,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-044",
+      "panel": "v2",
+      "source_count": 8,
+      "sources": [
+        "Nemotron:nemotron_ultra_rlvr1/language_mixing_hs3_ultra_genrm_fmt",
+        "Nemotron:nvidia/Nemotron-RL-Agentic-Terminal-Pivot-v1",
+        "TaskTrove:DCAgent__exp_rpt_unitsyn-python-large-v2",
+        "TaskTrove:laion__nemotron-gym-safety-v3",
+        "TaskTrove:tasktrove-puzzles-qa",
+        "TaskTrove:tasktrove-science-openqa-qa",
+        "di-zhang-fdu:aime_1983_2024",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.125,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 288885,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 8,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-045",
+      "panel": "v2",
+      "source_count": 8,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_instruction_following",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_toolcall_schema",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_structured_outputs_v3",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:laion__nemotron-gym-science-so-openq-v3",
+        "TaskTrove:swesmith-verifier-repaired-v5",
+        "TaskTrove:tasktrove-curriculum-easy-rebuilt-v1"
+      ],
+      "source_weight": 0.125,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 242736,
+      "minimum_source_tasks": 505,
+      "window_quota_tasks": 8,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-046",
+      "panel": "v2",
+      "source_count": 8,
+      "sources": [
+        "AI-MO:numina_math",
+        "Nemotron:nemotron_ultra_mopd/agent:swe_pivot_single_step_tool_use_with_argument_comparison_agent/nebius/SWE-rebench-V2",
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_nvarc_transductive",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_swe_pivot_len40k/SWE-Gym/SWE-Gym",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_calendar_v2",
+        "TaskTrove:SankalpKJ__nemotron-math-oracle-filtered-v2",
+        "di-zhang-fdu:aime_1983_2024",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.125,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 859632,
+      "minimum_source_tasks": 502,
+      "window_quota_tasks": 8,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-047",
+      "panel": "v2",
+      "source_count": 8,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_stem_mcqa_cot_rima_new",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_swe_pivot_len40k/SWE-Gym/SWE-Gym",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_reasoning_gym",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:laion__nemotron-gym-competitive-coding-v2",
+        "TaskTrove:laion__nemotron-gym-instruction-following-calendar-v3",
+        "TaskTrove:laion__nemotron-gym-math-stack-overflow-v3"
+      ],
+      "source_weight": 0.125,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 204274,
+      "minimum_source_tasks": 502,
+      "window_quota_tasks": 8,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-048",
+      "panel": "v2",
+      "source_count": 8,
+      "sources": [
+        "Nemotron:nemotron_ultra_mopd/ultra_v3_agentic_rl_step73_structured_outputs_v2",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_tau_pivot",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_ds2_freeform",
+        "TaskTrove:laion__exp_rpt_taco-v2",
+        "TaskTrove:laion__nemotron-gym-arc-agi-python-inductive-v2",
+        "TaskTrove:laion__nemotron-gym-competitive-coding-v2",
+        "di-zhang-fdu:aime_1983_2024",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.125,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 59199,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 8,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-049",
+      "panel": "v2",
+      "source_count": 8,
+      "sources": [
+        "Nemotron:nemotron_ultra_mopd/agent:swe_pivot_single_step_tool_use_with_argument_comparison_agent/nebius/SWE-rebench-V2",
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_multichallenge_len40k",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_ds3_citation",
+        "OpenAthena:structure-closure",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:laion__codeforces-v3",
+        "TaskTrove:laion__nemotron-gym-reasoning-gym-v2",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.125,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 139773,
+      "minimum_source_tasks": 918,
+      "window_quota_tasks": 8,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v2-mix-050",
+      "panel": "v2",
+      "source_count": 8,
+      "sources": [
+        "Marin:forge-main-20261117",
+        "Nemotron:Nemotron-RL-instruction_following-structured_outputs",
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_multichallenge_len40k",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_swe_pivot_len40k/SWE-Gym/SWE-Gym",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_swe_pivot_len40k/nebius/SWE-rebench-V2",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:laion__nemotron-gym-math-openmathreasoning-v2",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.125,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 112961,
+      "minimum_source_tasks": 502,
+      "window_quota_tasks": 8,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-anchor-exp4-01",
+      "panel": "v3",
+      "source_count": 8,
+      "sources": [
+        "AllenAI:Dolci-Think-SFT-Clean-v2/precise-if",
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:nvidia/Nemotron-RL-Agentic-Terminal-Pivot-v1",
+        "OpenAthena:pdbthink-coordinate-tasks",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "PRIME-RL:eurus2_code",
+        "Reasoning Gym:reasoning_gym",
+        "TaskTrove:swesmith-verifier-repaired-v5"
+      ],
+      "source_weight": 0.125,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 415614,
+      "minimum_source_tasks": 7016,
+      "window_quota_tasks": 8,
+      "stale_grader_sources": [
+        "Reasoning Gym:reasoning_gym"
+      ],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-anchor-exp5-01",
+      "panel": "v3",
+      "source_count": 7,
+      "sources": [
+        "AllenAI:IF_multi_constraints_upto5",
+        "BytedTsinghua-SIA:dapo_math",
+        "Lego-X:Terminal-Lego-15k",
+        "Nemotron:Nemotron-RL-knowledge-mcqa",
+        "TaskTrove:laion__nemotron-gym-structured-outputs-v4",
+        "TaskTrove:tasktrove-multifile-rebuilt-v1",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.14285714285714285,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 785048,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 10,
+      "stale_grader_sources": [
+        "pafitis:hardmath@rhs"
+      ],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-anchor-r41-compact",
+      "panel": "v3",
+      "source_count": 6,
+      "sources": [
+        "AllenAI:Dolci-Think-SFT-Clean-v2/precise-if",
+        "FWeindel:validated-tasks/fineenvs_v2",
+        "Nemotron:Nemotron-RL-knowledge-mcqa",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "SWE-rebench:ibragim-bad/SWE-rebench-V2.1@repaired-20261119",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.16666666666666666,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 822380,
+      "minimum_source_tasks": 918,
+      "window_quota_tasks": 11,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-004",
+      "panel": "v3",
+      "source_count": 4,
+      "sources": [
+        "TaskTrove:DCAgent__exp_rpt_e2egit-large",
+        "TaskTrove:laion__codeforces-v3",
+        "di-zhang-fdu:aime_1983_2024",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.25,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 16285,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 16,
+      "stale_grader_sources": [
+        "pafitis:hardmath@rhs"
+      ],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-005",
+      "panel": "v3",
+      "source_count": 4,
+      "sources": [
+        "TaskTrove:DCAgent2__nl2bash-tasks-cleaned-oracle-v2",
+        "TaskTrove:smartie-calibforge-rebuilt-v1",
+        "di-zhang-fdu:aime_1983_2024",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.25,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 4381,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 16,
+      "stale_grader_sources": [
+        "pafitis:hardmath@rhs"
+      ],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-006",
+      "panel": "v3",
+      "source_count": 4,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:DCAgent__exp_rpt_unitsyn-python-large-v2",
+        "TaskTrove:tasktrove-codeforces-rebuilt-v1"
+      ],
+      "source_weight": 0.25,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 84690,
+      "minimum_source_tasks": 4949,
+      "window_quota_tasks": 16,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-007",
+      "panel": "v3",
+      "source_count": 4,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_swe_pivot_len40k/nebius/SWE-rebench-V2",
+        "TaskTrove:laion__exp_rpt_taco-v2",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.25,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 24898,
+      "minimum_source_tasks": 918,
+      "window_quota_tasks": 16,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-008",
+      "panel": "v3",
+      "source_count": 4,
+      "sources": [
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_swe_pivot_len40k/SWE-Gym/SWE-Gym",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:DCAgent__exp_rpt_curriculum-easy",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.25,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 54858,
+      "minimum_source_tasks": 502,
+      "window_quota_tasks": 16,
+      "stale_grader_sources": [
+        "pafitis:hardmath@rhs"
+      ],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-009",
+      "panel": "v3",
+      "source_count": 4,
+      "sources": [
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_swe_pivot_len40k/SWE-Gym/SWE-Gym",
+        "RST:laion/rts-1k-rootless-apptainer",
+        "di-zhang-fdu:aime_1983_2024",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.25,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 2727,
+      "minimum_source_tasks": 502,
+      "window_quota_tasks": 16,
+      "stale_grader_sources": [
+        "pafitis:hardmath@rhs"
+      ],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-010",
+      "panel": "v3",
+      "source_count": 4,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:DCAgent__exp_rpt_multifile-v3",
+        "TaskTrove:tasktrove-curriculum-easy-rebuilt-v1"
+      ],
+      "source_weight": 0.25,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 75415,
+      "minimum_source_tasks": 505,
+      "window_quota_tasks": 16,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-011",
+      "panel": "v3",
+      "source_count": 4,
+      "sources": [
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:DCAgent__exp_rpt_pymethods2test-large-v2",
+        "TaskTrove:tasktrove-e2egit-large-rebuilt-v1",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.25,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 64029,
+      "minimum_source_tasks": 918,
+      "window_quota_tasks": 16,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-012",
+      "panel": "v3",
+      "source_count": 4,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:nemotron_ultra_mopd/agent:swe_pivot_single_step_tool_use_with_argument_comparison_agent/nebius/SWE-rebench-V2",
+        "TaskTrove:laion__nemotron-gym-competitive-coding-v2",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.25,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 33394,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 16,
+      "stale_grader_sources": [
+        "pafitis:hardmath@rhs"
+      ],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-013",
+      "panel": "v3",
+      "source_count": 4,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_swe_pivot_len40k/nebius/SWE-rebench-V2",
+        "TaskTrove:DCAgent__exp_rpt_pymethods2test-large-v2@repaired-20261118",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.25,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 23355,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 16,
+      "stale_grader_sources": [
+        "pafitis:hardmath@rhs"
+      ],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-014",
+      "panel": "v3",
+      "source_count": 5,
+      "sources": [
+        "FWeindel:validated-tasks/fineenvs_v2",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:laion__nemotron-gym-structured-outputs-v4",
+        "TaskTrove:smartie-calibforge-rebuilt-v1",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.2,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 111790,
+      "minimum_source_tasks": 918,
+      "window_quota_tasks": 13,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-015",
+      "panel": "v3",
+      "source_count": 5,
+      "sources": [
+        "Nemotron:Nemotron-RL-knowledge-mcqa",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_swe_pivot_len40k/SWE-Gym/SWE-Gym",
+        "Nemotron:nvidia/Nemotron-RL-Agentic-Terminal-Pivot-v1",
+        "di-zhang-fdu:aime_1983_2024",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.2,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 645490,
+      "minimum_source_tasks": 502,
+      "window_quota_tasks": 13,
+      "stale_grader_sources": [
+        "pafitis:hardmath@rhs"
+      ],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-016",
+      "panel": "v3",
+      "source_count": 5,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:DCAgent__exp_rpt_e2egit-large",
+        "TaskTrove:laion__nemotron-gym-structured-outputs-v4",
+        "TaskTrove:tasktrove-curriculum-easy-rebuilt-v1"
+      ],
+      "source_weight": 0.2,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 129332,
+      "minimum_source_tasks": 505,
+      "window_quota_tasks": 13,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-017",
+      "panel": "v3",
+      "source_count": 5,
+      "sources": [
+        "AllenAI:Dolci-Think-SFT-Clean-v2/precise-if",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_swe_pivot_len40k/SWE-Gym/SWE-Gym",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:DCAgent__exp_rpt_curriculum-easy",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.2,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 187251,
+      "minimum_source_tasks": 502,
+      "window_quota_tasks": 13,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-018",
+      "panel": "v3",
+      "source_count": 5,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Lego-X:Terminal-Lego-15k",
+        "TaskTrove:laion__exp_rpt_taco-v2",
+        "TaskTrove:laion__nemotron-gym-structured-outputs-v4",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.2,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 77630,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 13,
+      "stale_grader_sources": [
+        "pafitis:hardmath@rhs"
+      ],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-019",
+      "panel": "v3",
+      "source_count": 5,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:Nemotron-RL-knowledge-mcqa",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_swe_pivot_len40k/nebius/SWE-rebench-V2",
+        "TaskTrove:DCAgent2__nl2bash-tasks-cleaned-oracle-v2",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.2,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 633305,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 13,
+      "stale_grader_sources": [
+        "pafitis:hardmath@rhs"
+      ],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-020",
+      "panel": "v3",
+      "source_count": 5,
+      "sources": [
+        "AllenAI:Dolci-Think-SFT-Clean-v2/precise-if",
+        "SWE-rebench:ibragim-bad/SWE-rebench-V2.1@repaired-20261119",
+        "TaskTrove:swesmith-verifier-repaired-v5",
+        "di-zhang-fdu:aime_1983_2024",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.2,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 162049,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 13,
+      "stale_grader_sources": [
+        "pafitis:hardmath@rhs"
+      ],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-021",
+      "panel": "v3",
+      "source_count": 5,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_comp_coding",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_swe_pivot_len40k/nebius/SWE-rebench-V2",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:DCAgent__exp_rpt_pymethods2test-large-v2@repaired-20261118"
+      ],
+      "source_weight": 0.2,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 83766,
+      "minimum_source_tasks": 2016,
+      "window_quota_tasks": 13,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-022",
+      "panel": "v3",
+      "source_count": 5,
+      "sources": [
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_structured_outputs_v2",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:DCAgent__exp_rpt_pymethods2test-large-v2",
+        "TaskTrove:tasktrove-multifile-rebuilt-v1",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.2,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 64560,
+      "minimum_source_tasks": 682,
+      "window_quota_tasks": 13,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-023",
+      "panel": "v3",
+      "source_count": 5,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_tau_pivot",
+        "TaskTrove:DCAgent__exp_rpt_unitsyn-python-large-v2",
+        "TaskTrove:tasktrove-e2egit-large-rebuilt-v1",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.2,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 47796,
+      "minimum_source_tasks": 918,
+      "window_quota_tasks": 13,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-024",
+      "panel": "v3",
+      "source_count": 6,
+      "sources": [
+        "Nemotron:nemotron_ultra_mopd/agent:swe_pivot_single_step_tool_use_with_argument_comparison_agent/nebius/SWE-rebench-V2",
+        "OpenAthena:structure-closure",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "RST:laion/rts-1k-rootless-apptainer",
+        "TaskTrove:tasktrove-safety-qa",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.16666666666666666,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 158565,
+      "minimum_source_tasks": 623,
+      "window_quota_tasks": 11,
+      "stale_grader_sources": [
+        "pafitis:hardmath@rhs"
+      ],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-025",
+      "panel": "v3",
+      "source_count": 6,
+      "sources": [
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_multichallenge_len40k",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:DCAgent__exp_rpt_multifile-v3",
+        "TaskTrove:laion__nemotron-gym-competitive-coding-v2",
+        "TaskTrove:tasktrove-math_stack-qa",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.16666666666666666,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 184446,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 11,
+      "stale_grader_sources": [
+        "pafitis:hardmath@rhs"
+      ],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-026",
+      "panel": "v3",
+      "source_count": 6,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "TaskTrove:laion__codeforces-v3",
+        "TaskTrove:laion__nemo-prism-math-v3",
+        "TaskTrove:laion__nemotron-gym-instruction-following-structured-v3",
+        "TaskTrove:tasktrove-curriculum-easy-rebuilt-v1",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.16666666666666666,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 39243,
+      "minimum_source_tasks": 505,
+      "window_quota_tasks": 11,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-027",
+      "panel": "v3",
+      "source_count": 6,
+      "sources": [
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_math_cot",
+        "TaskTrove:DCAgent__exp_rpt_multifile-v3",
+        "TaskTrove:laion__nemotron-gym-instruction-following-v3",
+        "TaskTrove:tasktrove-codeforces-rebuilt-v1",
+        "di-zhang-fdu:aime_1983_2024",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.16666666666666666,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 66758,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 11,
+      "stale_grader_sources": [
+        "pafitis:hardmath@rhs"
+      ],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-028",
+      "panel": "v3",
+      "source_count": 6,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_calendar_v2",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_swe_pivot_len40k/nebius/SWE-rebench-V2",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_toolcall_schema",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:smartie-calibforge-rebuilt-v1"
+      ],
+      "source_weight": 0.16666666666666666,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 76615,
+      "minimum_source_tasks": 910,
+      "window_quota_tasks": 11,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-029",
+      "panel": "v3",
+      "source_count": 6,
+      "sources": [
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_tau_pivot",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:DCAgent__exp_rpt_curriculum-easy",
+        "TaskTrove:SankalpKJ__nemotron-math-oracle-filtered-v2",
+        "TaskTrove:laion__codeforces-v3",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.16666666666666666,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 141734,
+      "minimum_source_tasks": 505,
+      "window_quota_tasks": 11,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-030",
+      "panel": "v3",
+      "source_count": 6,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_calendar_v2",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_comp_coding",
+        "Nemotron:nvidia/Nemotron-RL-Agentic-Terminal-Pivot-v1",
+        "TaskTrove:DCAgent2__nl2bash-tasks-cleaned-oracle-v2",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.16666666666666666,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 58950,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 11,
+      "stale_grader_sources": [
+        "pafitis:hardmath@rhs"
+      ],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-031",
+      "panel": "v3",
+      "source_count": 6,
+      "sources": [
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_jailbreak",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_swe_pivot_len40k/SWE-Gym/SWE-Gym",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:laion__nemotron-gym-science-so-openq-v3",
+        "TaskTrove:tasktrove-e2egit-large-rebuilt-v1",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.16666666666666666,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 211345,
+      "minimum_source_tasks": 502,
+      "window_quota_tasks": 11,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-032",
+      "panel": "v3",
+      "source_count": 6,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Lego-X:Terminal-Lego-15k",
+        "Nemotron:nemotron_ultra_rlvr1/language_mixing_hs3_ultra_genrm_fmt",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_swe_pivot_len40k/SWE-Gym/SWE-Gym",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_stem_mcqa_cot_rima_new",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.16666666666666666,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 25979,
+      "minimum_source_tasks": 502,
+      "window_quota_tasks": 11,
+      "stale_grader_sources": [
+        "pafitis:hardmath@rhs"
+      ],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-033",
+      "panel": "v3",
+      "source_count": 7,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_stem_mcqa_cot_rima_new",
+        "Nemotron:nemotron_ultra_rlvr2/language_mixing_hs3_ultra_genrm_fmt",
+        "SWE-rebench:ibragim-bad/SWE-rebench-V2.1@repaired-20261119",
+        "TaskTrove:tasktrove-codeforces-rebuilt-v1",
+        "TaskTrove:tasktrove-math_prism-qa",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.14285714285714285,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 57394,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 10,
+      "stale_grader_sources": [
+        "pafitis:hardmath@rhs"
+      ],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-034",
+      "panel": "v3",
+      "source_count": 7,
+      "sources": [
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_jailbreak",
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_math_tir",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_nvarc_inductive",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "RST:laion/rts-1k-rootless-apptainer",
+        "TaskTrove:tasktrove-multifile-rebuilt-v1",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.14285714285714285,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 68558,
+      "minimum_source_tasks": 623,
+      "window_quota_tasks": 10,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-035",
+      "panel": "v3",
+      "source_count": 7,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:nemotron_ultra_mopd/agent:swe_pivot_single_step_tool_use_with_argument_comparison_agent/nebius/SWE-rebench-V2",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_nvarc_transductive",
+        "TaskTrove:laion__nemotron-gym-agent-calendar-v2",
+        "TaskTrove:swesmith-verifier-repaired-v5",
+        "TaskTrove:tasktrove-math_oracle-qa",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.14285714285714285,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 88862,
+      "minimum_source_tasks": 918,
+      "window_quota_tasks": 10,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-036",
+      "panel": "v3",
+      "source_count": 7,
+      "sources": [
+        "FWeindel:validated-tasks/fineenvs_v2",
+        "Nemotron:Nemotron-Cascade-2-RL-data/MOPD",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_nvarc_inductive",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_math_cot",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:DCAgent__exp_rpt_e2egit-large",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.14285714285714285,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 71621,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 10,
+      "stale_grader_sources": [
+        "pafitis:hardmath@rhs"
+      ],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-037",
+      "panel": "v3",
+      "source_count": 7,
+      "sources": [
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_abstention",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_swe_pivot_len40k/nebius/SWE-rebench-V2",
+        "OpenAI:gsm8k",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:laion__exp_rpt_taco-v2",
+        "TaskTrove:laion__nemotron-gym-arc-agi-transductive-v3",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.14285714285714285,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 80702,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 10,
+      "stale_grader_sources": [
+        "pafitis:hardmath@rhs"
+      ],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-038",
+      "panel": "v3",
+      "source_count": 7,
+      "sources": [
+        "Gretel:gretel_text_to_sql",
+        "Nemotron:Nemotron-Cascade-2-RL-data/multi-domain-RL",
+        "TaskTrove:DCAgent__exp_rpt_pymethods2test-large-v2",
+        "TaskTrove:laion__nemotron-gym-competitive-coding-v2",
+        "TaskTrove:laion__nemotron-gym-math-openmathreasoning-v2",
+        "di-zhang-fdu:aime_1983_2024",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.14285714285714285,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 131359,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 10,
+      "stale_grader_sources": [
+        "pafitis:hardmath@rhs"
+      ],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-039",
+      "panel": "v3",
+      "source_count": 7,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_abstention",
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_calendar_v2",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:DCAgent__exp_rpt_unitsyn-python-large-v2",
+        "TaskTrove:laion__codeforces-v3",
+        "TaskTrove:laion__nemotron-gym-math-stack-overflow-v3"
+      ],
+      "source_weight": 0.14285714285714285,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 198516,
+      "minimum_source_tasks": 910,
+      "window_quota_tasks": 10,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-040",
+      "panel": "v3",
+      "source_count": 7,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_multichallenge_len40k",
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_reasoning_gym",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_stem_mcqa",
+        "SWE-rebench:ibragim-bad/SWE-rebench-V2.1@repaired-20261119",
+        "TaskTrove:DCAgent__exp_rpt_pymethods2test-large-v2@repaired-20261118",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.14285714285714285,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 47509,
+      "minimum_source_tasks": 918,
+      "window_quota_tasks": 10,
+      "stale_grader_sources": [
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_reasoning_gym"
+      ],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-041",
+      "panel": "v3",
+      "source_count": 7,
+      "sources": [
+        "Nemotron:Nemotron-RL-instruction_following-structured_outputs",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:DCAgent__exp_rpt_multifile-v3",
+        "TaskTrove:laion__nemotron-gym-reasoning-gym-v2",
+        "TaskTrove:laion__nemotron-gym-safety-v3",
+        "TaskTrove:tasktrove-e2egit-large-rebuilt-v1",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.14285714285714285,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 176458,
+      "minimum_source_tasks": 918,
+      "window_quota_tasks": 10,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-042",
+      "panel": "v3",
+      "source_count": 8,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_nvarc_inductive",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_structured_outputs_v2",
+        "TaskTrove:DCAgent__exp_rpt_pymethods2test-large-v2",
+        "TaskTrove:laion__nemotron-gym-multichallenge-advanced-v4",
+        "TaskTrove:tasktrove-codeforces-rebuilt-v1",
+        "TaskTrove:tasktrove-science-openqa-qa",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.125,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 188098,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 8,
+      "stale_grader_sources": [
+        "pafitis:hardmath@rhs"
+      ],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-043",
+      "panel": "v3",
+      "source_count": 8,
+      "sources": [
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_jailbreak",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_nvarc_transductive",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_ds2_freeform",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:laion__nemotron-gym-competitive-coding-v2",
+        "TaskTrove:swesmith-verifier-repaired-v5",
+        "TaskTrove:tasktrove-knowledge-openqa-qa",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.125,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 201732,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 8,
+      "stale_grader_sources": [
+        "pafitis:hardmath@rhs"
+      ],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-044",
+      "panel": "v3",
+      "source_count": 8,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Lego-X:Terminal-Lego-15k",
+        "Nemotron:nemotron_ultra_mopd/ultra_v3_agentic_rl_step73_structured_outputs_v2",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_swe_pivot_len40k/nebius/SWE-rebench-V2",
+        "TaskTrove:laion__all-puzzles-v2",
+        "TaskTrove:laion__nemotron-gym-arc-agi-python-inductive-v2",
+        "TaskTrove:laion__nemotron-gym-knowledge-mcqa-v2",
+        "di-zhang-fdu:aime_1983_2024"
+      ],
+      "source_weight": 0.125,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 658053,
+      "minimum_source_tasks": 918,
+      "window_quota_tasks": 8,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-045",
+      "panel": "v3",
+      "source_count": 8,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Marin:forge-main-20261117",
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_structured_outputs_v2",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_reasoning_gym",
+        "TaskTrove:DCAgent__exp_rpt_unitsyn-python-large-v2",
+        "TaskTrove:smartie-calibforge-rebuilt-v1",
+        "agentica-org:deepscaler",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.125,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 69927,
+      "minimum_source_tasks": 682,
+      "window_quota_tasks": 8,
+      "stale_grader_sources": [
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_reasoning_gym",
+        "pafitis:hardmath@rhs"
+      ],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-046",
+      "panel": "v3",
+      "source_count": 8,
+      "sources": [
+        "EleutherAI:hendrycks_math",
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_toolcall_schema",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_multichallenge_len40k",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_reasoning_gym",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "RST:laion/rts-1k-rootless-apptainer",
+        "TaskTrove:DCAgent2__nl2bash-tasks-cleaned-oracle-v2",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.125,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 62434,
+      "minimum_source_tasks": 623,
+      "window_quota_tasks": 8,
+      "stale_grader_sources": [
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_reasoning_gym",
+        "pafitis:hardmath@rhs"
+      ],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-047",
+      "panel": "v3",
+      "source_count": 8,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "CodeParrot:apps",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_stem_mcqa_cot_rima_new",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_swe_pivot_len40k/SWE-Gym/SWE-Gym",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_ds3_citation",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_swe_pivot_len40k/nebius/SWE-rebench-V2",
+        "TaskTrove:tasktrove-math_openreasoning-qa",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.125,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 70648,
+      "minimum_source_tasks": 502,
+      "window_quota_tasks": 8,
+      "stale_grader_sources": [
+        "pafitis:hardmath@rhs"
+      ],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-048",
+      "panel": "v3",
+      "source_count": 8,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_comp_coding",
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_stem_mcqa",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_abstention",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:DCAgent__exp_rpt_e2egit-large",
+        "TaskTrove:swesmith-verifier-repaired-v5",
+        "TaskTrove:tasktrove-math_gym-qa"
+      ],
+      "source_weight": 0.125,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 98322,
+      "minimum_source_tasks": 2095,
+      "window_quota_tasks": 8,
+      "stale_grader_sources": [],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-049",
+      "panel": "v3",
+      "source_count": 8,
+      "sources": [
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_math_tir",
+        "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_toolcall_schema",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_instruction_following",
+        "POLARIS-Project:Polaris-Dataset-53K",
+        "TaskTrove:laion__exp_rpt_taco-v2",
+        "TaskTrove:laion__nemotron-gym-knowledge-openqa-v4",
+        "TaskTrove:tasktrove-curriculum-easy-rebuilt-v1",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.125,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 200854,
+      "minimum_source_tasks": 505,
+      "window_quota_tasks": 8,
+      "stale_grader_sources": [
+        "pafitis:hardmath@rhs"
+      ],
+      "feasible": true
+    },
+    {
+      "candidate_id": "v3-mix-050",
+      "panel": "v3",
+      "source_count": 8,
+      "sources": [
+        "BytedTsinghua-SIA:dapo_math",
+        "FWeindel:validated-tasks/fineenvs_v2",
+        "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_math_cot",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_math_tir",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_stem_mcqa",
+        "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_structured_outputs_v3",
+        "TaskTrove:laion__codeforces-v3",
+        "pafitis:hardmath@rhs"
+      ],
+      "source_weight": 0.125,
+      "agentic_source_count": 2,
+      "competition_math_source_count": 2,
+      "total_measured_tasks": 43357,
+      "minimum_source_tasks": 684,
+      "window_quota_tasks": 8,
+      "stale_grader_sources": [
+        "pafitis:hardmath@rhs"
+      ],
+      "feasible": true
+    }
+  ]
+}
+

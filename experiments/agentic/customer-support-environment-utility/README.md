@@ -71,6 +71,73 @@ would support prediction within this source, agent, learning operator, and cost
 profile. It would not establish transfer to private workflows, other agent
 families, voice interaction, or parameter-updating training.
 
+## Interaction quality
+
+Task completion is necessary, but it does not establish that an interaction was
+good for the customer. An agent can reach the required state while forcing the
+user to correct its interpretation, acting before approval, or describing the
+final outcome inaccurately. The starting-agent measurement therefore retains
+STATE-Bench user control, user effort, and response density as separate
+dimensions rather than only reporting their weighted average. It also counts
+task-complete attempts that remain below the benchmark rubric's boundary for
+good experience. A deterministic sequencing diagnostic separately measures
+whether confirmed actions follow a matching preview and an intervening user
+turn. It does not treat the user turn itself as proof of valid consent.
+
+[`EXPERIENCE_QUALITY_PROTOCOL.json`](EXPERIENCE_QUALITY_PROTOCOL.json) defines
+the broader validation path. Deterministic state and tool evidence remain the
+first diagnostic layer. Benchmark experience scores provide a separate view,
+while blind human preference is required before making a claim about perceived
+interaction quality. Completion and experience will be reported as distinct
+outcomes so an apparent gain cannot hide a regression in user control, effort,
+repair, or trust.
+
+[`PREFERENCE_EVALUATION_PROTOCOL.json`](PREFERENCE_EVALUATION_PROTOCOL.json)
+specifies that human endpoint. Reviewers compare two complete interactions for
+the same task and starting state without seeing the model, environment, or
+benchmark outcome labels. They first record overall customer preference, then
+identify whether understanding, resolution, control, effort, repair,
+communication, or trust affected the choice. Ties and unresolved comparisons
+remain valid outcomes. Automated judges remain locked until they are calibrated
+against this panel in both presentation orders.
+
+The development panel can be rendered from repeated training-side trajectories
+without opening held-out tasks:
+
+```bash
+python scripts/build_preference_panel.py \
+  /path/to/training-side-trajectories \
+  --measurement-plan /path/to/MEASUREMENT_PLAN.json \
+  --panel-output /tmp/customer-support-preference-panel.json \
+  --manifest-output /tmp/customer-support-preference-manifest.json
+```
+
+The builder selects within-task pairs by content hash, separately for pairs
+with the same completion outcome and pairs with different completion outcomes.
+Benchmark UX scores do not select the comparisons. By default, a deterministic
+10% subset is repeated with left and right reversed and re-interleaved, allowing
+the same reviewer's order sensitivity to be measured without exposing which
+comparisons repeat. The blinded panel contains the conversation and observed
+state changes, while the separate manifest keeps the hashes, repeat mapping,
+and completion labels needed for analysis.
+
+Score completed reviews with the analysis frozen before annotation:
+
+```bash
+python scripts/score_preference_panel.py \
+  --panel /tmp/customer-support-preference-panel.json \
+  --manifest /tmp/customer-support-preference-manifest.json \
+  --review /path/to/reviewer-one.json \
+  --review /path/to/reviewer-two.json \
+  --review /path/to/reviewer-three.json \
+  --output /tmp/customer-support-preference-results.json
+```
+
+The scorer preserves reviewer-level choices and reports pairwise agreement,
+nominal Fleiss kappa, order-reversal consistency, completion-control alignment,
+length association, and diagnostic-reason frequencies. These checks describe
+the frozen human panel; they do not by themselves authorize an automated judge.
+
 ## External completed-run risk check
 
 The [tau2-bench hidden-run audit](external-checks/tau2-hidden-run-risk/README.md)
@@ -164,15 +231,21 @@ The preflight prints only whether required fields are present; it never prints
 credential values. A scientific run remains blocked until the protocol-locked
 GPT-5.4 simulator and judge route and one starting-agent route are both ready.
 
-An OpenAI-compatible Chat Completions gateway can provide both routes without
-changing the benchmark contract. Keep credentials outside the repository and
-set the following variables in the process that launches the run:
+An OpenAI-compatible Chat Completions gateway can provide the agent,
+development simulator, and development judge routes while preserving their
+separate identities. Keep credentials outside the repository and set the
+following variables in the process that launches the run:
 
 ```bash
 export ANARRES_GATEWAY_BASE_URL=https://gateway.example/v1
 export ANARRES_GATEWAY_API_KEY=<secret>
 export ANARRES_GATEWAY_AGENT_MODEL=<starting-agent-model>
-export ANARRES_GATEWAY_EVALUATOR_MODEL=gpt-5.4
+export ANARRES_GATEWAY_ZERO_COST_MODELS_JSON='["<starting-agent-model>"]'
+export ANARRES_GATEWAY_SIMULATOR_MODEL=<qualified-simulator-model>
+export ANARRES_GATEWAY_SIMULATOR_GUARDRAILS_FILE=/path/to/frozen-control.md
+export ANARRES_GATEWAY_EVALUATOR_MODEL=<qualified-development-judge>
+export ANARRES_GATEWAY_JUDGE_REASONING_EFFORT=<low-medium-or-high>
+export ANARRES_GATEWAY_INCREMENTAL_COST_CAP_USD=<run-cost-cap>
 
 python scripts/preflight_execution.py \
   --checkout /path/to/STATE-Bench \
@@ -180,16 +253,22 @@ python scripts/preflight_execution.py \
   --agent-model-name "$ANARRES_GATEWAY_AGENT_MODEL"
 ```
 
-This route uses the gateway for the starting agent, locked simulator, and
-judges. The runner records every completed request, its provider-reported token
+This route uses the gateway for the starting agent, a separately qualified
+development simulator, and a separately qualified development judge. The
+result is not an official STATE-Bench score. The runner records every completed request, its provider-reported token
 counts, and any LiteLLM response-cost, key-spend, and key-budget headers in
 `REQUEST_USAGE.jsonl`. Set `ANARRES_GATEWAY_SOFT_STOP_USD` to stop later calls
 in the process after the gateway reports that threshold. Dollar spend must
 still be reconciled against the gateway's own usage report because provider
 rates are not interchangeable. The repository does not infer cost from public
-list prices. Every request is attributed to its task and run. A failed job also
-writes a structured `.failure.json` record, keeping policy execution limits
-separate from provider or runtime failures without replacing the failed run.
+list prices. The incremental cap stops later requests after the current process
+reaches its declared response-cost limit and fails closed if a completed
+response has no cost header. The only exception is an exact model identity
+listed in `ANARRES_GATEWAY_ZERO_COST_MODELS_JSON`; that declaration is stored
+in the frozen measurement plan. Every request is attributed to its task and run.
+A failed job also writes a structured `.failure.json` record, keeping policy
+execution limits separate from provider or runtime failures without replacing
+the failed run.
 
 Once they are configured, run the eight train-side smoke tasks twice with
 `AnarresEpisodicMemoryAgent`, no learning artifact, retrieval top-k 3, and one
@@ -229,6 +308,52 @@ python scripts/run_model_smoke.py \
 Review the printed plan, then add `--execute`. The canary fixes one task, one
 run, one worker, and one attempt. Inspect its trajectory, request ledger, and
 gateway-reported spend before running the eight-task smoke without `--canary`.
+
+After the repeated smoke is complete, freeze the full train-side measurement
+and open it in 25-trajectory batches:
+
+```bash
+python scripts/run_starting_agent_measurement.py \
+  --checkout /path/to/STATE-Bench \
+  --output-dir /path/to/customer-support-starting-measurement \
+  --agent-model-name "$ANARRES_GATEWAY_AGENT_MODEL" \
+  --batch-index 1 \
+  --batch-cost-cap-usd 3
+```
+
+The command prints the selected five training tasks without making a model
+call. Add `--execute` only after reviewing that plan. Each batch runs those five
+tasks five times with one worker, producing 25 trajectories under the same
+agent, simulator, judge, and retrieval contract. The first execution writes a
+content-addressed 500-trajectory plan. Later batches refuse to run unless every
+earlier ledger is complete and bound to that plan.
+
+Every batch keeps raw trajectories, request accounting, process logs, and a
+separate ledger. It fails closed on missing response-cost headers, a batch cost
+above the declared cap, incomplete scoring, infrastructure errors, or an
+internally contradictory task-requirements judgment. The command never repairs
+a judge output and never opens a held-out task. Increase `--batch-index` only
+after reviewing the preceding ledger.
+
+A fixed-contract policy that reaches its execution-round limit is a terminal
+task failure rather than an infrastructure failure. It contributes a zero to
+completion but receives no invented state, UX, or judge score. Provider,
+environment, and scoring failures remain invalid attempts. The original batch
+ledger stays unchanged; a separate sidecar records the reviewed classification:
+
+```bash
+python scripts/adjudicate_policy_failures.py \
+  --measurement-plan /path/to/MEASUREMENT_PLAN.json \
+  --batch-ledger /path/to/batch-01/BATCH_LEDGER.json \
+  --trajectories /path/to/trajectories \
+  --output /path/to/batch-01/BATCH_ADJUDICATION.json
+```
+
+[`POLICY_FAILURE_ADJUDICATION_PROTOCOL.json`](POLICY_FAILURE_ADJUDICATION_PROTOCOL.json)
+freezes this rule after the first development batch exposed the failure class
+and before the second batch. A later batch opens only when every earlier attempt
+has either a complete scored trajectory or a content-addressed accepted policy
+failure, request accounting is complete, and no invalid attempt remains.
 
 ## Score development traces with a local judge
 
@@ -291,6 +416,11 @@ rejects held-out task IDs, records local token usage and latency, and binds each
 score to the source trajectory, task definition, benchmark prompts, model
 revision, seed, and decoding settings. It can safely resume when existing
 sidecars are byte-identical and refuses to replace different results.
+Before writing a sidecar, it also checks that every requirement decision is a
+boolean, the aggregate score agrees with those decisions, and no rationale
+explicitly states the opposite of its serialized decision. A contradictory
+record fails closed and remains an incomplete score; the scorer never repairs
+or silently reinterprets a judge result.
 Each request disables Qwen's thinking mode through vLLM's versioned chat-template
 arguments, and the setting is included in the recorded judge contract. Other
 open models can use an empty JSON object for

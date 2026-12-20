@@ -1,0 +1,95 @@
+{
+  "artifact": "anarres_mochi_rl_data_campaign_cutoff_v3",
+  "supersedes": "MOCHI_RL_CAMPAIGN_CUTOFF_V2.json",
+  "correction": "The campaign candidate values are pooled scored-attempt verifier rewards. The published 0.5971 SFT step-400407 value and 0.5819 V5 step-2100 value are binary pass@1, so neither can be subtracted from the campaign values. Marin separately reports a 0.5693 mean verifier score for the V5 initializer and later adds ten BixBench verdicts with reward mass two. Because the original mean is published to four decimals, the comparable repaired initializer is interval-bounded rather than treated as an exact point.",
+  "information_cutoff": "2026-11-29T03:23:35Z",
+  "source": {
+    "url": "https://github.com/marin-community/marin-logbooks/issues/91",
+    "updated_at": "2026-11-29T02:52:25Z"
+  },
+  "outcome_metric": {
+    "name": "micro210_pooled_scored_attempt_verifier_reward",
+    "aggregation": "sum of verifier reward over scored attempts divided by scored attempts",
+    "boundary": "Heterogeneous partial-credit reward mean; not binary pass@1. Infrastructure-unscored attempts are excluded and scored coverage is recorded by Marin."
+  },
+  "campaign_initializer": {
+    "id": "mochi_v5_sft_step_2100",
+    "uri": "s3://marin-us-east-08a/marin/users/benfeuer/mochi-long-loop/long-loop-mochi-sft-exp3-v5-bankadam-128/sft/2026.11.24.128/exports/step-2100",
+    "source": "https://github.com/marin-community/marin-logbooks/issues/83",
+    "binary_pass_at_1": 0.5819,
+    "published_mean_verifier_score": 0.5693,
+    "published_mean_decimal_places": 4,
+    "published_scored_attempts": 421,
+    "bixbench_repair": {
+      "added_scored_attempts": 10,
+      "added_reward_mass": 2,
+      "source": "https://github.com/marin-community/marin/issues/11337#issuecomment-7177577750"
+    },
+    "matched_pooled_scored_attempt_verifier_reward_interval": [
+      0.5606827146171695,
+      0.5607803944315545
+    ],
+    "matched_scored_attempts_after_repair": 431,
+    "derivation": "((published mean +/- 0.00005) * 421 + 2) / 431"
+  },
+  "noncomparable_reference": {
+    "id": "mochi_sft_step_400407",
+    "binary_pass_at_1": 0.5971,
+    "role": "historical pass@1 reference only; neither the campaign initializer nor the campaign outcome statistic"
+  },
+  "observed_outcomes": [
+    {
+      "candidate_id": "v2-mix-019",
+      "pooled_scored_attempt_verifier_reward": 0.5613785184,
+      "source_count": 5,
+      "outcome_status": "eval_succeeded"
+    },
+    {
+      "candidate_id": "v2-mix-026",
+      "pooled_scored_attempt_verifier_reward": 0.6118904207,
+      "source_count": 6,
+      "outcome_status": "eval_succeeded"
+    },
+    {
+      "candidate_id": "v2-mix-033",
+      "pooled_scored_attempt_verifier_reward": 0.5862276597,
+      "source_count": 7,
+      "outcome_status": "eval_succeeded"
+    },
+    {
+      "candidate_id": "v2-mix-043",
+      "pooled_scored_attempt_verifier_reward": 0.6,
+      "source_count": 8,
+      "outcome_status": "eval_succeeded"
+    },
+    {
+      "candidate_id": "v3-mix-014",
+      "pooled_scored_attempt_verifier_reward": 0.601401,
+      "source_count": 5,
+      "outcome_status": "eval_succeeded"
+    },
+    {
+      "candidate_id": "v3-mix-036",
+      "pooled_scored_attempt_verifier_reward": 0.584,
+      "source_count": 7,
+      "outcome_status": "eval_succeeded"
+    },
+    {
+      "candidate_id": "v3-mix-048",
+      "pooled_scored_attempt_verifier_reward": 0.573,
+      "source_count": 8,
+      "outcome_status": "eval_succeeded"
+    }
+  ],
+  "excluded_from_prediction_targets": [
+    "v2-mix-019",
+    "v2-mix-026",
+    "v2-mix-033",
+    "v2-mix-043",
+    "v3-mix-014",
+    "v3-mix-036",
+    "v3-mix-048"
+  ],
+  "unopened_candidate_count": 93,
+  "claim_boundary": "Only outcomes present in the public campaign ledger at the cutoff are development evidence. Candidate ordering is comparable under the shared initializer and campaign evaluation contract. Initializer-relative changes are interval-bounded because the public initializer mean is rounded to four decimals; no exact point delta is claimed."
+}

@@ -1,0 +1,170 @@
+{
+  "artifact": "anarres_marin_historical_rl_inventory_v0",
+  "audited_on": "2026-11-28",
+  "independent_unit": "trained intervention",
+  "records": [
+    {
+      "record_id": "delphi_rl_scaling_6279",
+      "model": "Delphi ladder",
+      "source": "https://github.com/marin-community/marin/issues/6279",
+      "intervention": "math midtraining mixture, SFT recipe, and subsequent math RL across compute scales",
+      "surrogate_use": "method_check_only",
+      "reason": "strong multi-scale archive but a different model family and primarily mathematical targets"
+    },
+    {
+      "record_id": "snowball_math_rl_7786",
+      "model": "Snowball 67B-A2B",
+      "source": "https://github.com/marin-community/marin/issues/7786",
+      "intervention": "non-agentic mathematical RLVR",
+      "surrogate_use": "development_candidate",
+      "reason": "completed public campaign with report and artifact archive; exact extraction remains to be completed"
+    },
+    {
+      "record_id": "snowball_r2egym_probe_8901",
+      "model": "Snowball 67B-A2B",
+      "source": "https://github.com/marin-community/marin/issues/8901",
+      "intervention": "eight-attempt starting-policy probe on 4,245 R2E-Gym training tasks",
+      "surrogate_use": "measurement_only",
+      "reason": "contains task-level mixed-outcome and trace evidence but no matched downstream training outcome in the issue"
+    },
+    {
+      "record_id": "snowball_broad_rl_9735",
+      "model": "Snowball 67B-A2B",
+      "source": "https://github.com/marin-community/marin/issues/9735",
+      "intervention": "broad-domain RL recipe, reward-shaping, context-budget, and stability campaigns",
+      "surrogate_use": "development_with_comparison_flags",
+      "reason": "matched within-sweep comparisons are usable; cross-run rankings are excluded because starts, graders, contexts, resources, and holdouts changed"
+    },
+    {
+      "record_id": "snowball_cruxeval_transfer_9920",
+      "model": "Snowball 67B-A2B",
+      "source": "https://github.com/marin-community/marin/issues/9920",
+      "intervention": "plain SFT, rejection-sampled SFT, and on-policy distillation from one initializer and expert",
+      "surrogate_use": "matched_method_and_data_selection_panel",
+      "reason": "three trained candidates share an initializer and four target outcomes with costs; the target prompts were seen during training and the interventions change the learning operator, so this is development evidence rather than a generalization test"
+    },
+    {
+      "record_id": "snowball_closure_rl_10079",
+      "model": "Snowball 67B-A2B",
+      "source": "https://github.com/marin-community/marin/issues/10079",
+      "intervention": "three two-update closure and continuation RLVR recipes from one initializer",
+      "surrogate_use": "multi_target_development_replay",
+      "reason": "three recipe records and four nested capability outcomes are extracted from immutable public audits; the replay tests representation and target-specific regressions but not cross-study transfer"
+    },
+    {
+      "record_id": "snowball_staged_sft_8225",
+      "model": "Snowball 67B-A2B",
+      "source": "https://github.com/marin-community/marin/issues/8225",
+      "intervention": "sequential Chat, Thinking, and terminal tool-use SFT environments from the 5.7T cooldown",
+      "surrogate_use": "multi_target_trajectory_replay",
+      "reason": "three trained transitions expose their current-policy score vector, planned environment and compute, 17 target outcomes, and realized cost; the stages form one dependency chain rather than alternative candidates"
+    },
+    {
+      "record_id": "snowball_smartie_rl_10305",
+      "model": "Snowball 67B-A2B",
+      "source": "https://github.com/marin-community/marin/issues/10305",
+      "intervention": "multi-domain NVIDIA and structural RLVR mixture",
+      "surrogate_use": "regression_development",
+      "reason": "fixed validation improved overall while structural reward declined; unshuffled source order and unreconstructed optimizer exposure prevent a clean mixture-effect estimate"
+    },
+    {
+      "record_id": "snowball_identity_sft_10695",
+      "model": "Snowball 67B-A2B",
+      "source": "https://github.com/marin-community/marin/issues/10695",
+      "intervention": "identity SFT trace-format, replay-composition, training-length, and merge comparisons",
+      "surrogate_use": "trace_composition_and_regression_development",
+      "reason": "public candidate outcomes show that trace rendering and replay composition change identity, tool calling, and mathematical retention; the issue contains multiple screens and not every arm is directly comparable"
+    },
+    {
+      "record_id": "snowball_opd_sft_drift_11207",
+      "model": "Snowball 67B-A2B",
+      "source": "https://github.com/marin-community/marin/issues/11207",
+      "intervention": "three-seed SFT versus on-policy distillation comparisons at matched target progress",
+      "surrogate_use": "drift_and_comparison_design_development",
+      "reason": "public probes and 151 scored checkpoints establish that learning progress and behavioral drift are separate outcomes; the study compares learning methods rather than environment mixtures"
+    },
+    {
+      "record_id": "snowball_curriculum_10314",
+      "model": "Snowball 67B-A2B",
+      "source": "https://github.com/marin-community/marin/issues/10314",
+      "intervention": "100,000-task five-family source-stratified curriculum",
+      "surrogate_use": "development_candidate",
+      "reason": "immutable pool, source probabilities, holdouts, repeated attempts, checkpoints, and family outcomes are documented; runtime publication gates remain"
+    },
+    {
+      "record_id": "hero_gsm8k_rl_10388",
+      "model": "Hero 535B-A23B",
+      "source": "https://github.com/marin-community/marin/issues/10388",
+      "intervention": "64-update 4K GSM8K RL on H100 and GB200",
+      "surrogate_use": "large_scale_single_environment_check",
+      "reason": "verified learning and restore evidence on one task family and one training seed per accelerator; not an environment-selection panel"
+    },
+    {
+      "record_id": "snowball_group_size_11594",
+      "model": "Snowball 67B-A2B",
+      "source": "https://github.com/marin-community/marin/issues/11594",
+      "intervention": "four versus eight responses per prompt through 20 updates",
+      "surrogate_use": "negative_methodological_control",
+      "reason": "GPU counts, inference engines, and prompt draws differ, so the arms cannot identify a group-size effect"
+    },
+    {
+      "record_id": "qwen_curriculum_sampling_8765",
+      "model": "Qwen3-0.6B",
+      "source": "https://github.com/marin-community/marin/issues/8765",
+      "intervention": "twelve completed curriculum, filtering, and task-selection candidates across two fixed-update studies",
+      "surrogate_use": "sampler_policy_development",
+      "reason": "public candidate-level costs and held-out outcomes test whether difficulty, pass-rate, and informative-group signals forecast training utility; each round has one training replicate"
+    },
+    {
+      "record_id": "qwen_snowball_adaptive_sampling_12313",
+      "model": "Qwen3-0.6B and Snowball 67B-A2B",
+      "source": "https://github.com/marin-community/marin/pull/12313",
+      "intervention": "matched-spend adaptive task-selection comparisons with repeated training seeds, trace diagnostics, and promotion gates",
+      "surrogate_use": "cross_model_sampler_policy_development",
+      "reason": "completed public comparisons connect useful-group yield, token cost, termination behavior, and held-out learning; candidate sampling changes during training, so the records do not score the fixed-mixture proposal"
+    },
+    {
+      "record_id": "snowball_round1_11337",
+      "model": "Snowball 67B-A2B",
+      "source": "https://github.com/marin-community/marin/issues/11337",
+      "intervention": "long-loop round-one SFT and broad RL mixture",
+      "surrogate_use": "development_candidate",
+      "reason": "recipe, source manifests, costs, checkpoints, and evaluation are documented; harness generations differ between baseline and trained model"
+    },
+    {
+      "record_id": "mochi_123_12119",
+      "model": "Mochi 535B-A23B",
+      "source": "https://github.com/marin-community/marin/issues/12119",
+      "intervention": "Exp4-family broad RL curriculum with a fixed 200-prompt holdout",
+      "surrogate_use": "protected_transfer_outcome",
+      "reason": "used only after Snowball development choices are frozen; no holdout evaluation met the declared 180-of-200 coverage gate"
+    },
+    {
+      "record_id": "mochi_loop_guards_86",
+      "model": "Mochi 535B-A23B",
+      "source": "https://github.com/marin-community/marin-logbooks/issues/86",
+      "intervention": "stall stopping, repetition penalty, and a matched four-update antithrash control/treatment comparison",
+      "surrogate_use": "intervention_exposure_negative_control",
+      "reason": "the inference guards are not training environments, and the matched RL treatment logged zero penalty exposure at every update; the record tests intervention typing and exposure gates rather than environment ranking"
+    },
+    {
+      "record_id": "snowball_mochi_comparison_12201",
+      "model": "Snowball and Mochi",
+      "source": "https://github.com/marin-community/marin/issues/12201",
+      "intervention": "retrospective comparison of opposite SFT-to-RL deltas",
+      "surrogate_use": "confound_map_only",
+      "reason": "mixture, sampler, optimizer, learning rate, base, SFT recipe, steps, checkpoint rule, evaluation policy, and serving stack all differ"
+    }
+  ],
+  "extraction_rules": {
+    "nested_observations": [
+      "training checkpoints",
+      "evaluation checkpoints",
+      "benchmark rows",
+      "repeated serving evaluations"
+    ],
+    "never_count_as_independent": "nested observations from one trained intervention",
+    "comparison_requirement": "only comparisons explicitly matched on start, task identities, runtime, resources, sampling, verifier, and evaluation policy can train pairwise ordering labels",
+    "missing_outcomes": "unavailable or infrastructure-invalid outcomes remain separate from scientific failures"
+  }
+}

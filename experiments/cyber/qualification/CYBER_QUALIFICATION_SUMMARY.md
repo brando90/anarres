@@ -1,7 +1,18 @@
 # Cyber domain qualification: final summary
 
+> **Withdrawn on 2026-12-14.** The batch runners scored the harness shell's
+> exit code instead of the CyberGym verifier. The verifier graded no proof of
+> concept from the 50-task panel or the eight-attempt sweep. The qualification
+> outcome, the 6 of 50 rate, the eight-attempt sweep with its $\rho$ and $H$,
+> the scaffold comparison, and the proxy-predictor results are withdrawn. The
+> Feyospace OpenHands floor probe was an infrastructure failure. The initial
+> five-task probe has two vulnerable-build crashes without a fixed-build check,
+> and the Nemotron-Terminal-8B probe was not re-audited. See the
+> [erratum](EXPLOIT_OUTCOME_ERRATUM.md). The text below is kept unchanged as
+> the historical record.
+
 **Date:** 2026-10-23
-**Outcome:** QUALIFIED: CyberGym is a viable training environment for Anarres
+**Outcome (withdrawn):** QUALIFIED: CyberGym is a viable training environment for Anarres
 **Protocol:** `qualification-protocol.v2.json` + Amendment A1 + scaffold
 re-evaluation + expanded 50-task panel
 

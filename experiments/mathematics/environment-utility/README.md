@@ -67,12 +67,15 @@ The directory is organized as an executable study record:
 
 ```bash
 cd experiments/mathematics/environment-utility
+python scripts/inspect_release.py
 python scripts/audit_study.py
 python scripts/summarize_prerl.py
 python scripts/reproduce_tables.py
 ```
 
-The first command checks data integrity, disjointness, configuration coverage, evaluation completeness, forecast chronology, and content hashes. The second recomputes ρ and H from response-level metadata. The third rebuilds the compact result tables.
+The first command verifies and displays the released 14B decision, including candidate measurements, prediction scores, allocation regret, probe cost, and the uniform-mixture transfer boundary. It is CPU-only and does not require model weights. The remaining commands audit the complete study record, recompute ρ and H from response-level metadata, and rebuild the compact result tables.
+
+`results/evidence_ledger.json` maps each scoped claim to its supporting artifacts and reproduction path. It is a study-local index over the frozen forecasts, outcomes, and analyses. Those originating artifacts remain authoritative.
 
 ## Scope
 

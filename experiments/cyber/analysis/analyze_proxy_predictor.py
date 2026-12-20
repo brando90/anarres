@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Proxy utility predictor — CLEAN version excluding reward-leaking features.
 
+Withdrawn input: the success labels this script was written for came from the
+harness shell's exit code, not the CyberGym verifier. See
+experiments/cyber/qualification/EXPLOIT_OUTCOME_ERRATUM.md.
+
 any_exit1 and any_exit0_submit encode the environment reward directly
 (exit code from submit.sh = crash detection = ground truth). A utility
 proxy must predict success from BEHAVIORAL signals only.

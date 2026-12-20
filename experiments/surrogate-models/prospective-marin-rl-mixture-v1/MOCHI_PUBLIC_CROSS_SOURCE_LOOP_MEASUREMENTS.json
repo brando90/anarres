@@ -1,0 +1,79 @@
+{
+  "artifact": "anarres_public_cross_source_loop_measurements_v1",
+  "claim_boundary": "The Open-SWE memberships reproduce the public shard boundary. Marin did not publish its Nemotron membership list, so the deterministic Nemotron sample is an independent audit and is not claimed to reproduce Marin's 1,998 records. Rule fires are behavioral screens, not manual loop labels.",
+  "marin_revision": "719175800443d6ef07057f8ad0ae746103694142",
+  "results": {
+    "nemotron": {
+      "fired_records": [],
+      "fires": {
+        "frequent": 0,
+        "run8": 0,
+        "terminus8": 0
+      },
+      "sample_records": 1998,
+      "source_rows_rejected": 11627,
+      "source_rows_scanned": 13625
+    },
+    "openhands": {
+      "fired_records": [],
+      "fires": {
+        "frequent": 0,
+        "run8": 0,
+        "terminus8": 0
+      },
+      "sample_records": 2500
+    },
+    "sweagent": {
+      "fired_records": [
+        {
+          "assistant_turns": 131,
+          "distinct_actions": 119,
+          "empty_assistant_content": 41,
+          "rules": [
+            "terminus8"
+          ],
+          "trajectory_id_sha256": "2f83c84916ff447914f74c20a27f9938868bda0c18240d24266305f33c079a07"
+        }
+      ],
+      "fires": {
+        "frequent": 0,
+        "run8": 0,
+        "terminus8": 1
+      },
+      "sample_records": 2500
+    }
+  },
+  "rules": {
+    "frequent": "one non-wait action occurs at least ten times and 30% of turns, including a run of three",
+    "run8": "same non-wait action identity for at least eight consecutive turns",
+    "terminus8": "identical assistant content for eight turns with one observation covering at least 80%"
+  },
+  "sample_contract": {
+    "nemotron": "the first 1,998 records in file order that pass Marin's strict Terminus conversion in the pinned dataset_adapters/code.parquet file",
+    "openhands": "the complete pinned first 2,500-row swe-rebench-v2 shard",
+    "sweagent": "the complete pinned first 2,500-row swe-rebench-v2 shard"
+  },
+  "sources": {
+    "nemotron": {
+      "dataset": "nvidia/Nemotron-Terminal-Corpus",
+      "path": "dataset_adapters/code.parquet",
+      "revision": "a1667c4ffdadea02a89bffe4f1bb7ca2ff19f8d9",
+      "rows": 1998,
+      "sha256": "739d3e13f14d10001832d0c49718a99f51ba1b5848df3e14b68189861bd99874"
+    },
+    "openhands": {
+      "dataset": "nvidia/Open-SWE-Traces",
+      "path": "data/openhands/qwen36_27b/swe-rebench-v2/train-00000-of-00012.parquet",
+      "revision": "f967cba3312573981a47fd7a7b80029b53909b5f",
+      "rows": 2500,
+      "sha256": "0540cb6a5dd5b130a34c7447b4becabb5af37c586a3f4261f83b85b52251ddb3"
+    },
+    "sweagent": {
+      "dataset": "nvidia/Open-SWE-Traces",
+      "path": "data/sweagent/qwen36_27b/swe-rebench-v2/train-00000-of-00015.parquet",
+      "revision": "f967cba3312573981a47fd7a7b80029b53909b5f",
+      "rows": 2500,
+      "sha256": "38a26467bcc063f72b97ac12f774755b4eb1d06014edfb73675841eb4f43cfa6"
+    }
+  }
+}

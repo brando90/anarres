@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "study_id": "clinical_documentation_environment_selection_v1",
+  "references": [
+    {
+      "id": "moramarco_2022_human_evaluation",
+      "url": "https://aclanthology.org/2022.acl-long.394/",
+      "use": "clinician review, incorrect-statement and omission analysis, post-edit burden, and automatic-metric correlation",
+      "study_boundary": "human evaluation remains the reference; automatic metrics require demonstrated correlation"
+    },
+    {
+      "id": "ben_abacha_2023_metric_evaluation",
+      "url": "https://aclanthology.org/2023.findings-acl.161/",
+      "use": "factual precision and recall, hallucination, omission, correction distance, and the released 400-summary MTS correlation study",
+      "study_boundary": "metric performance is endpoint- and dataset-specific"
+    },
+    {
+      "id": "wang_2025_ambient_scribe_framework",
+      "url": "https://doi.org/10.1038/s41746-025-01622-1",
+      "use": "separate transcription, diarization, note quality, simulation, human review, and calibrated automatic evaluation",
+      "study_boundary": "LLM evaluators require human calibration and do not replace clinical review"
+    },
+    {
+      "id": "asgari_2025_clinical_safety",
+      "url": "https://doi.org/10.1038/s41746-025-01670-7",
+      "use": "clinical error taxonomy, omission and hallucination review, and severity-aware safety analysis",
+      "study_boundary": "surface similarity does not capture clinical error severity"
+    },
+    {
+      "id": "fox_2026_omission_blindness",
+      "url": "https://arxiv.org/abs/2608.31016",
+      "use": "paired omission and commission testing, clean-note false-alarm measurement, and fact-enumeration evaluator design",
+      "study_boundary": "benchmark qualification measures evaluator behavior on verified synthetic and public-derived pairs; it does not establish clinical validity"
+    },
+    {
+      "id": "vafa_2025_feedback_to_checklists",
+      "url": "https://aclanthology.org/2025.emnlp-industry.104/",
+      "use": "structured criteria derived from clinician feedback and criterion-level evaluator comparison",
+      "study_boundary": "checklists improve review structure but still require representative clinician validation"
+    },
+    {
+      "id": "zeschick_2026_cross_paradigm_audit",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13737126/",
+      "use": "criterion-level agreement, evaluator bias checks, and decision-impact analysis when automatic judges replace expert panels",
+      "study_boundary": "agreement on one corpus or evaluation format does not transfer across clinical tasks or judging paradigms"
+    },
+    {
+      "id": "primock57_released_human_evaluation",
+      "url": "https://aclanthology.org/2022.acl-long.394/",
+      "use": "five-clinician post-edit records, correction time, critical omissions, and incorrect statements across 57 mock encounters",
+      "study_boundary": "mock primary-care encounters do not establish clinical effectiveness or specialty generalization"
+    },
+    {
+      "id": "qwen3_8_27b_model_card",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "use": "claim-bearing starting-model identity, license, non-thinking mode, sampling parameters, and tokenizer contract",
+      "study_boundary": "model-card guidance does not establish clinical capability or benchmark decontamination"
+    },
+    {
+      "id": "qwen3_4b_model_card",
+      "url": "https://huggingface.co/Qwen/Qwen3-4B",
+      "use": "development-only renderer, evaluator, and execution smoke tests",
+      "study_boundary": "development-model results cannot support the claim-bearing prospective conclusion"
+    }
+  ]
+}

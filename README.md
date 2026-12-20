@@ -24,6 +24,7 @@ Anarres is Brando's priority project (with VeriBench, VeriBench private and corr
   <a href="#quick-start">Quick start</a> ·
   <a href="docs/cli.md">Documentation</a> ·
   <a href="#research-program">Research</a> ·
+  <a href="WORKSTREAMS.md">Workstreams</a> ·
   <a href="https://github.com/anarres-organization/anarres/releases">Releases</a> ·
   <a href="https://github.com/anarres-organization/anarres/issues">Issues</a>
 </p>
@@ -110,9 +111,10 @@ domain-defined form of training experience.
 
 Keep each source in its native format. Homebrew and the standalone installer
 provide the core CLI; `uv` installs only the domain adapter you need from a
-tagged Anarres release. The maintained adapter names are `formal`, `robotics`,
-`legal`, `materials`, `molecular`, `finance`, and `vulnerability`. Follow the
-[adapter installation guide](docs/adapters.md) before connecting a source:
+tagged Anarres release. The available adapter names are `formal`, `robotics`,
+`legal`, `materials`, `molecular`, `finance`, `coding`, and `vulnerability`.
+Follow the [adapter installation guide](docs/adapters.md) before connecting a
+source:
 
 ```bash
 anarres init ./candidate-a \
@@ -121,9 +123,11 @@ anarres init ./candidate-a \
   --license <SPDX-identifier>
 ```
 
-`inspect` reports what the installed adapter can do with that format. Every
-maintained adapter can qualify its native source. Adapters that can execute a
-starting policy also expose `probe`:
+`inspect` reports what the installed adapter can do with that format. Adapters
+that accept raw environments can qualify their declared native source. The
+coding evidence adapter instead exports released profiles and audits public
+Marin validation records without claiming a native runtime. Adapters that can
+execute a starting policy also expose `probe`:
 
 ```bash
 anarres inspect ./candidate-a
@@ -153,7 +157,7 @@ portable records and do not require a domain runtime:
 | Connect a native environment to an adapter | `anarres init <directory> ...` | A pinned `anarres.toml` source manifest |
 | Inspect a native environment and its adapter | `anarres inspect <environment>` | Native format, source identity, adapter readiness, and missing requirements |
 | Measure a source under the starting policy | `anarres probe <environment> ...` | A shared probe-run or domain-native profile input |
-| Find invalid, unusable, or comparison-ready measurements | `anarres qualify <environment-or-probe>` | Source checks or measurement status counts |
+| Find invalid, unusable, or comparison-ready evidence | `anarres qualify <environment-or-evidence>` | Source checks, measurement status counts, or behavioral-pressure diagnostics |
 | Create a portable environment record | `anarres measure <input> --output <record>` | Coordinates, provenance, costs, and a content digest |
 | Compare a candidate panel | `anarres design <record-a> <record-b>` | Compatibility checks and candidate coordinate ranges |
 | Check a record before using it | `anarres validate <record>` | Structural, semantic, and integrity results |
@@ -172,6 +176,12 @@ The adapter preserves each study's measurements, units, failure states, and
 costs rather than replacing them with one universal model. See
 [Install domain workflows](docs/adapters.md) for the supported adapters and
 their first useful commands.
+
+Qualification can also audit whether reinforcement favors a monitored behavior
+under the current policy. The [behavioral-pressure guide](docs/behavioral-pressure.md)
+shows how to pin and validate trait detectors, condition on context, retain
+negative controls, and keep these diagnostics separate from predictions of
+post-training behavior.
 
 ## How it works
 
@@ -201,10 +211,22 @@ become ordinary unsuccessful attempts.
 | [Robotics](experiments/robotics/README.md) | Which environments help robots improve across diverse embodied tasks? | Prospective evidence released |
 | [Legal reasoning](experiments/legal/README.md) | Can policy-relative measurements guide legal training-mixture selection? | Evidence and source qualification released |
 | [Agentic finance](experiments/finance/README.md) | Which finance-task distributions improve held-out work under fixed training and control budgets? | Retrospective evidence and source qualification released |
+| [Healthcare](experiments/healthcare/README.md) | Which clinical-documentation environments improve held-out note quality while preserving clinically important facts? | Source and evaluation-data qualification; prospective protocol |
 
 Statuses describe released evidence, not a uniform claim of predictive support.
 The [domain support matrix](docs/domain-support.md) separates public protocols,
 runnable adapters, and downstream validation.
+
+The flagship mathematics release also provides a compact, CPU-only view of one
+prospective decision and its full evidence boundary:
+
+```bash
+python experiments/mathematics/environment-utility/scripts/inspect_release.py
+```
+
+The report traces candidate measurements to frozen predictions, observed
+decisions, allocation regret, probe cost, and the failed composition-transfer
+test without rerunning training.
 
 ## Develop
 
@@ -258,7 +280,7 @@ Anarres takes its name from the moon in Ursula K. Le Guin's [*The Dispossessed*]
 
 ## Contributing
 
-Contributions to source adapters, qualification checks, shared measurements, evaluation, documentation, and scientific experiments are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Consequential changes to shared schemas or maintained interfaces begin with an RFC. Ordinary fixes and experiment-local improvements can proceed through a pull request.
+Contributions to source adapters, qualification checks, shared measurements, evaluation, documentation, and scientific experiments are welcome. Use the [workstream registry](WORKSTREAMS.md) to find the relevant repository path, issue queue, and discussion channel, then read [CONTRIBUTING.md](CONTRIBUTING.md). Consequential changes to shared schemas or maintained interfaces begin with an RFC. Ordinary fixes and experiment-local improvements can proceed through a pull request.
 
 ## Citation
 

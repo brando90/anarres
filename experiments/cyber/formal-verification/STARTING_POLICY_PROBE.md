@@ -56,6 +56,36 @@ found zero strict successes across 2,776 specification trials. This result
 measures support under the frozen policy and interaction contract. It leaves
 the behavior of other policies and interaction budgets unresolved.
 
+## Scope of the negative result
+
+The v5 record and its calibration results remain frozen. They reject Leanstral
+for this contract. Four properties of the contract limit what the rejection
+shows about the model:
+
+- **Interaction budget.** The protocol allowed at most 50 agent turns and
+  stopped an attempt once cumulative exported input and output tokens passed
+  50,000. Every attempt reached the threshold after four to six controller
+  steps. Input tokens count against it and grow with each call because the
+  conversation is resent. In the 1-million-token calibration attempt, input
+  made up over 97% of exported tokens. The later GPT-5.6 Sol
+  measurement allowed 100 turns and counted only output tokens against a
+  200,000-token threshold.
+- **Tools.** The controller disabled MCP, so no Lean language-server tools
+  were available. The agent saw compiler output only through shell commands.
+- **Budget ladder.** Each calibration budget received one PrimePy attempt. The
+  two 200,000-token attempts ended at the wall-clock deadline. The
+  1-million-token attempt removed required slot markers and never produced a
+  compiling proof.
+- **Repositories.** The calibration ladder used only PrimePy, which GPT-5.6 Sol
+  later solved in every attempt. A single attempt there cannot distinguish a
+  weak policy from an unlucky one.
+
+The result therefore does not show that Leanstral cannot produce verified Vero
+proofs under a larger budget, with Lean language-server tools, or on the other
+development repositories. Testing that requires a new protocol version that
+freezes the budget, tools, and serving receipts before any attempt. The v5
+measurement stays unchanged.
+
 ## Containment gate
 
 Vero's fresh re-render protects the score from edits outside expected marker

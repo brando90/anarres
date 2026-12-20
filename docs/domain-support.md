@@ -76,8 +76,8 @@ the authoritative adapter-level check.
 
 - **Interface:** Installable CyberGym adapter
 - **Native sources:** Sanitized level 0--2 panel qualification
-- **Validation:** Policy-relative scaffold measurement. No environment
-  comparison has been released.
+- **Validation:** None released. Earlier exploit outcomes were
+  [withdrawn](https://github.com/anarres-organization/anarres/blob/main/experiments/cyber/qualification/EXPLOIT_OUTCOME_ERRATUM.md).
 
 ### Agentic finance
 
@@ -86,12 +86,29 @@ the authoritative adapter-level check.
 - **Validation:** Retrospective source tests. No prospective environment outcome
   has been released.
 
+### Agentic coding
+
+- **Interface:** Installable study-local coding adapter
+- **Native sources:** Outcome-free profile export and Marin fixed-validation evidence audit
+- **Validation:** One prospective source panel, six source-separated external decisions,
+  a seven-source retrospective bridge, and a repository-held-out regression audit.
+  Native policy probing remains unreleased.
+
 ### Customer-support agents
 
 - **Interface:** Versioned public protocol and pinned source qualifier
 - **Native sources:** STATE-Bench customer-support learning track
 - **Validation:** Source qualification only. No candidate-learning or
   post-training outcome has been released.
+
+### Healthcare
+
+- **Interface:** Study-local clinical-documentation workflow
+- **Native sources:** Pinned MTS-Dialog and ACI-Bench qualification, with
+  OmissionBench qualified as evaluator-test data
+- **Validation:** Starting-model measurement, evaluator calibration,
+  prediction-freezing, and prospective scoring paths. No candidate-training
+  outcome or evidence of clinical effectiveness has been released.
 
 The profile schema can transport additional namespaced coordinates without a
 Rust change. That extensibility is not evidence that an unlisted adapter works

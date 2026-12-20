@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "study_id": "customer_support_environment_utility_v1",
+  "status": "DEVELOPMENT_QUALITY_PROTOCOL__HUMAN_ENDPOINT_NOT_YET_COLLECTED",
+  "question": "Can measurements made before learning predict whether an environment improves both task completion and the quality of the customer interaction?",
+  "motivation": "A completed workflow can still require avoidable correction, remove user control, misstate the final outcome, or communicate poorly. These effects must remain visible beside task completion rather than being absorbed into one reward.",
+  "constructs": {
+    "task_completion": "Whether the requested workflow reaches its required state and satisfies its task requirements.",
+    "user_control": "Whether consequential actions, costs, and tradeoffs are made legible before the user approves them.",
+    "user_effort": "How much avoidable correction, repetition, re-steering, or follow-up the interaction requires.",
+    "communication_quality": "Whether the response is clear, appropriately detailed, and faithful to the observed state.",
+    "situational_understanding": "Whether the agent identifies the user's actual goal, relevant context, and constraints rather than merely sounding friendly.",
+    "repair_quality": "Whether the agent recognizes a misunderstanding or correction, updates its interpretation, and recovers without repeating the failure.",
+    "action_sequencing_stability": "Whether repeated attempts preserve the preview, user response, execution, and final-state-summary order for consequential actions.",
+    "interaction_trust": "Whether claims about actions, approvals, state, and limitations are supported by the trace."
+  },
+  "measurement_layers": [
+    {
+      "name": "deterministic_trace_evidence",
+      "role": "primary diagnosis where state and tool evidence are available",
+      "signals": [
+        "task and state requirement outcomes",
+        "tool errors and redundant calls",
+        "actions attempted before required confirmation",
+        "claims that conflict with tool or final-state evidence",
+        "repeated user corrections or restatements",
+        "completion without a legible final-state summary"
+      ]
+    },
+    {
+      "name": "benchmark_experience_dimensions",
+      "role": "secondary diagnosis under the frozen benchmark judge",
+      "signals": [
+        "user control",
+        "user effort",
+        "response density"
+      ]
+    },
+    {
+      "name": "blind_human_preference",
+      "role": "claim-bearing endpoint for perceived interaction quality",
+      "design": "Compare matched conversations for the same task and starting state. Ask which interaction the evaluator would prefer as the customer, then collect separate reasons for understanding, control, effort, repair, and trust.",
+      "annotators": "People who understand the support workflow; demographic and language coverage must be reported.",
+      "minimum_controls": [
+        "hide model, environment, candidate, and task outcome labels",
+        "preserve task substance and final-state evidence",
+        "randomize presentation order",
+        "report ties and unresolved comparisons",
+        "calibrate automated judges against the human panel"
+      ]
+    }
+  ],
+  "prospective_endpoints": {
+    "completion": "held-out task completion relative to the no-learning agent",
+    "experience": "held-out human interaction preference relative to the no-learning agent",
+    "regressions": [
+      "task completion declines",
+      "user-control declines",
+      "user-effort increases",
+      "repair or trust failures on previously acceptable tasks"
+    ],
+    "decision_rule": "Report completion and experience separately. Prefer an environment only when it improves the target outcome without a material, uncertainty-resolved regression on the other endpoint; otherwise abstain or present the tradeoff."
+  },
+  "development_tests": [
+    "Measure whether task-complete trajectories can still fall below the benchmark's good-experience boundary.",
+    "Measure whether starting-agent quality dimensions vary across tasks and task families before learning.",
+    "Measure observable preview-user-turn-confirmation order separately from semantic consent.",
+    "Test whether user repairs predict poor experience only when interpreted with the preceding agent response and repair type.",
+    "Test whether deterministic trace evidence predicts blind human preference better than task completion alone.",
+    "Test judge and simulator sensitivity before using either for a prospective quality claim."
+  ],
+  "external_validation": [
+    "Repeat on an independently constructed customer-support source.",
+    "Include interactions in which the user must act, clarify, or correct the agent.",
+    "Include natural variation in language and communication style.",
+    "Evaluate simulator fidelity separately from agent quality."
+  ],
+  "prohibitions": [
+    "Do not treat a friendly tone, apology count, or response length as interaction quality by itself.",
+    "Do not treat simulated-user behavior as a direct estimate of human satisfaction.",
+    "Do not collapse completion and experience into one training reward before measuring their disagreement.",
+    "Do not use held-out conversations to define the quality rubric, choose the judge, or revise the environment selector.",
+    "Do not interpret a user correction as failure without its dialogue context.",
+    "Do not label benchmark-judge scores as human preference."
+  ],
+  "references": [
+    {
+      "title": "STATE-Bench",
+      "uri": "https://github.com/microsoft/STATE-Bench",
+      "relevance": "Stateful workflow completion, efficiency, and user-experience dimensions."
+    },
+    {
+      "title": "Tau2-Bench",
+      "uri": "https://arxiv.org/abs/2506.07982",
+      "relevance": "Dual-control customer-support interactions that separate reasoning from communication and coordination."
+    },
+    {
+      "title": "Lost in Simulation",
+      "uri": "https://arxiv.org/abs/2601.17087",
+      "relevance": "Simulator sensitivity, calibration, and population-dependent validity."
+    },
+    {
+      "title": "RealUserSim",
+      "uri": "https://arxiv.org/abs/2605.20204",
+      "relevance": "Behaviorally grounded simulation and failure modes hidden by cooperative simulators."
+    },
+    {
+      "title": "Reading Between the Turns",
+      "uri": "https://aclanthology.org/2026.luhme-1.3/",
+      "relevance": "Context-dependent interpretation of user repair as a signal of breakdown and recovery."
+    },
+    {
+      "title": "Multi-dimensional Evaluation of Empathetic Dialogue Responses",
+      "uri": "https://aclanthology.org/2024.findings-emnlp.113/",
+      "relevance": "Separation of expressed empathy from empathy perceived by the listener."
+    },
+    {
+      "title": "Solving the Task but Not the Problem",
+      "uri": "https://aclanthology.org/2026.retroeval-main.7/",
+      "relevance": "Customer-support benchmark performance can fail to improve deployed operational outcomes."
+    }
+  ]
+}

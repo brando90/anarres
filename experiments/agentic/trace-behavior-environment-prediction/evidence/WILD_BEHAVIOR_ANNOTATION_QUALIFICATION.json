@@ -1,0 +1,33 @@
+{
+  "annotated_span_count": 121529,
+  "annotation_step_count": 60272,
+  "annotation_without_turn_count": 0,
+  "claim_boundary": "Qualification establishes complete prefix-safe joins to the released functional annotations. It does not establish predictive value or annotation correctness.",
+  "duplicate_annotation_key_count": 0,
+  "evidence_tier": "annotation_source_qualification",
+  "expected_step_count": 60272,
+  "files": [
+    {
+      "name": "wild-trajectory-annotations.jsonl",
+      "sha256": "7cadecec9d2b8e54bd414e646a500cb1e930e8ff6298c8b6280328535ab91ff6",
+      "size_bytes": 466078208
+    },
+    {
+      "name": "wild-trajectory-turns.parquet",
+      "sha256": "bcca40b086e361bf26f48269d4a8313aec3a4a0d1e2895572de04c2323a67816",
+      "size_bytes": 334663311
+    }
+  ],
+  "invalid_groups": {},
+  "invalid_span_record_count": 0,
+  "landmark_step": 8,
+  "missing_annotation_step_count": 0,
+  "missing_turn_step_count": 0,
+  "qualification_passed": true,
+  "schema_version": 1,
+  "source_id": "wild_trajectory_annotations",
+  "source_revision": "89f5888230b402f0cb4fbd1a9edb51962d960d39",
+  "study_id": "agent_trace_behavior_environment_prediction_v1",
+  "trajectory_count": 7534,
+  "turn_step_count": 60272
+}

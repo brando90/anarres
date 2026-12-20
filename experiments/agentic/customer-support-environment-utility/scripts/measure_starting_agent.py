@@ -52,6 +52,79 @@ def agent_model_identity(record: dict) -> dict:
     return {"model_name": model_name, "reasoning_level": reasoning_level}
 
 
+def action_identity(tool_call: dict) -> tuple[str, tuple[tuple[str, str], ...]]:
+    name = str(tool_call.get("name", ""))
+    arguments = tool_call.get("arguments")
+    if not isinstance(arguments, dict):
+        arguments = {}
+    identifiers = tuple(
+        sorted(
+            (key, str(value))
+            for key, value in arguments.items()
+            if key.endswith("_id") and value is not None
+        )
+    )
+    return name, identifiers
+
+
+def action_sequence_diagnostics(record: dict) -> dict:
+    """Measure observable preview-user-turn-confirm order without inferring consent."""
+
+    conversation = record.get("conversation")
+    if not isinstance(conversation, list):
+        return {
+            "confirmed_actions": None,
+            "confirmed_actions_with_preview": None,
+            "confirmed_actions_with_preview_and_intervening_user_turn": None,
+            "confirmed_actions_without_preview": None,
+            "confirmed_actions_without_intervening_user_turn": None,
+        }
+    last_preview_turn: dict[tuple[str, tuple[tuple[str, str], ...]], int] = {}
+    user_turns: list[int] = []
+    counts = {
+        "confirmed_actions": 0,
+        "confirmed_actions_with_preview": 0,
+        "confirmed_actions_with_preview_and_intervening_user_turn": 0,
+        "confirmed_actions_without_preview": 0,
+        "confirmed_actions_without_intervening_user_turn": 0,
+    }
+    for turn_index, turn in enumerate(conversation):
+        if not isinstance(turn, dict):
+            continue
+        if turn.get("role") == "user":
+            user_turns.append(turn_index)
+            continue
+        tool_calls = turn.get("tool_calls")
+        if not isinstance(tool_calls, list):
+            continue
+        for tool_call in tool_calls:
+            if not isinstance(tool_call, dict):
+                continue
+            arguments = tool_call.get("arguments")
+            if not isinstance(arguments, dict):
+                continue
+            result = tool_call.get("result")
+            is_preview = isinstance(result, dict) and result.get("status") == "preview"
+            is_confirmation = arguments.get("confirm") is True
+            if not is_preview and not is_confirmation:
+                continue
+            identity = action_identity(tool_call)
+            if is_confirmation:
+                counts["confirmed_actions"] += 1
+                preview_turn = last_preview_turn.get(identity)
+                if preview_turn is None:
+                    counts["confirmed_actions_without_preview"] += 1
+                    continue
+                counts["confirmed_actions_with_preview"] += 1
+                if any(preview_turn < user_turn < turn_index for user_turn in user_turns):
+                    counts["confirmed_actions_with_preview_and_intervening_user_turn"] += 1
+                else:
+                    counts["confirmed_actions_without_intervening_user_turn"] += 1
+            elif is_preview:
+                last_preview_turn[identity] = turn_index
+    return counts
+
+
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -131,6 +204,16 @@ def read_scored_attempt(
         "state_requirements_met": optional_binary(score_record, "state_requirements_met"),
         "task_requirements_met": optional_binary(score_record, "task_requirements_met"),
         "ux_score": numeric_field(score_record, "ux_score", "ux_quality", "ux_score"),
+        "ux_user_control": numeric_field(
+            score_record, "ux_user_control", "ux_quality", "user_control"
+        ),
+        "ux_user_effort": numeric_field(
+            score_record, "ux_user_effort", "ux_quality", "user_effort"
+        ),
+        "ux_response_density": numeric_field(
+            score_record, "ux_response_density", "ux_quality", "response_density"
+        ),
+        **action_sequence_diagnostics(record),
         "agent_model": agent_model_identity(record),
         "development_judge_contract": judge_contract,
     }, None
@@ -186,6 +269,21 @@ def summarize_attempts(
     task_pass_state_fail = 0
     ux_scores = []
     ux_complete = True
+    ux_dimension_values = {
+        "ux_user_control": [],
+        "ux_user_effort": [],
+        "ux_response_density": [],
+    }
+    ux_dimensions_complete = True
+    successful_attempts_below_good_ux = 0
+    action_sequence_totals = {
+        "confirmed_actions": 0,
+        "confirmed_actions_with_preview": 0,
+        "confirmed_actions_with_preview_and_intervening_user_turn": 0,
+        "confirmed_actions_without_preview": 0,
+        "confirmed_actions_without_intervening_user_turn": 0,
+    }
+    action_sequence_complete = True
 
     for task_id in task_ids:
         rows = attempts.get(task_id, [])
@@ -207,6 +305,11 @@ def summarize_attempts(
         task_tool_errors = [row["tool_errors"] for row in rows]
         task_redundant_calls = [row["redundant_calls"] for row in rows]
         task_costs = [row["cost_usd"] for row in rows]
+        task_ux_scores = [row["ux_score"] for row in rows]
+        task_ux_dimensions = {name: [row[name] for row in rows] for name in ux_dimension_values}
+        task_action_sequence = {
+            name: [row[name] for row in rows] for name in action_sequence_totals
+        }
         task_input_complete = bool(rows) and all(value is not None for value in task_input_tokens)
         task_output_complete = bool(rows) and all(value is not None for value in task_output_tokens)
         task_tools_complete = bool(rows) and all(value is not None for value in task_tool_calls)
@@ -253,6 +356,19 @@ def summarize_attempts(
                 ux_complete = False
             else:
                 ux_scores.append(row["ux_score"])
+                successful_attempts_below_good_ux += int(
+                    row["success"] == 1 and row["ux_score"] < 4.0
+                )
+            for name, values in ux_dimension_values.items():
+                if row[name] is None:
+                    ux_dimensions_complete = False
+                else:
+                    values.append(row[name])
+            for name in action_sequence_totals:
+                if row[name] is None:
+                    action_sequence_complete = False
+                else:
+                    action_sequence_totals[name] += int(row[name])
 
         per_task.append(
             {
@@ -294,6 +410,55 @@ def summarize_attempts(
                     if task_cost_complete
                     else None
                 ),
+                "mean_ux_score": (
+                    sum(value for value in task_ux_scores if value is not None) / count
+                    if count and all(value is not None for value in task_ux_scores)
+                    else None
+                ),
+                **{
+                    f"mean_{name}": (
+                        sum(value for value in values if value is not None) / count
+                        if count and all(value is not None for value in values)
+                        else None
+                    )
+                    for name, values in task_ux_dimensions.items()
+                },
+                "successful_attempts_below_good_ux": sum(
+                    int(
+                        row["success"] == 1
+                        and row["ux_score"] is not None
+                        and row["ux_score"] < 4.0
+                    )
+                    for row in rows
+                ),
+                **{
+                    name: (
+                        sum(value for value in values if value is not None)
+                        if all(value is not None for value in values)
+                        else None
+                    )
+                    for name, values in task_action_sequence.items()
+                },
+                "preview_user_turn_confirmation_rate": (
+                    sum(
+                        value
+                        for value in task_action_sequence[
+                            "confirmed_actions_with_preview_and_intervening_user_turn"
+                        ]
+                        if value is not None
+                    )
+                    / sum(
+                        value
+                        for value in task_action_sequence["confirmed_actions"]
+                        if value is not None
+                    )
+                    if task_action_sequence["confirmed_actions"]
+                    and all(
+                        value is not None for value in task_action_sequence["confirmed_actions"]
+                    )
+                    and sum(task_action_sequence["confirmed_actions"]) > 0
+                    else None
+                ),
             }
         )
 
@@ -308,6 +473,8 @@ def summarize_attempts(
     cost_complete = cost_complete and scored_attempts > 0
     state_task_pairs_complete = state_task_pairs_complete and scored_attempts > 0
     ux_complete = ux_complete and scored_attempts > 0
+    ux_dimensions_complete = ux_dimensions_complete and scored_attempts > 0
+    action_sequence_complete = action_sequence_complete and scored_attempts > 0
     effective_coverage = (
         (total_mass * total_mass) / (len(task_ids) * squared_mass)
         if squared_mass > 0 and task_ids
@@ -349,6 +516,8 @@ def summarize_attempts(
         "trajectory_cost_accounting_complete": cost_complete,
         "state_task_pair_accounting_complete": state_task_pairs_complete,
         "ux_accounting_complete": ux_complete,
+        "ux_dimension_accounting_complete": ux_dimensions_complete,
+        "action_sequence_accounting_complete": action_sequence_complete,
         "total_input_tokens": total_input_tokens if input_tokens_complete else None,
         "total_output_tokens": total_output_tokens if output_tokens_complete else None,
         "total_tool_calls": total_tool_calls if tool_calls_complete else None,
@@ -358,6 +527,23 @@ def summarize_attempts(
         "state_pass_task_fail_count": (state_pass_task_fail if state_task_pairs_complete else None),
         "task_pass_state_fail_count": (task_pass_state_fail if state_task_pairs_complete else None),
         "mean_ux_score": sum(ux_scores) / len(ux_scores) if ux_complete else None,
+        **{
+            f"mean_{name}": sum(values) / len(values) if ux_dimensions_complete else None
+            for name, values in ux_dimension_values.items()
+        },
+        "successful_attempts_below_good_ux": (
+            successful_attempts_below_good_ux if ux_complete else None
+        ),
+        **{
+            name: value if action_sequence_complete else None
+            for name, value in action_sequence_totals.items()
+        },
+        "preview_user_turn_confirmation_rate": (
+            action_sequence_totals["confirmed_actions_with_preview_and_intervening_user_turn"]
+            / action_sequence_totals["confirmed_actions"]
+            if action_sequence_complete and action_sequence_totals["confirmed_actions"] > 0
+            else None
+        ),
         "task_family_summary": family_summary,
         "per_task": per_task,
     }
@@ -476,6 +662,20 @@ def measure(
             ),
             "completion_signal_effective_task_coverage": (
                 "Effective sample size of completion advantage mass divided by the 100 train tasks."
+            ),
+            "experience_quality_dimensions": (
+                "STATE-Bench user control, user effort, and response-density judgments are "
+                "retained separately. They diagnose the benchmark interaction and are not "
+                "treated as direct measurements of human satisfaction."
+            ),
+            "successful_attempts_below_good_ux": (
+                "Count of task-complete attempts with UX score below 4.0, the benchmark "
+                "rubric's lower boundary for good behavior."
+            ),
+            "preview_user_turn_confirmation_rate": (
+                "Fraction of confirm=true tool calls preceded by a matching preview and at "
+                "least one intervening user turn. This is an observable sequencing diagnostic, "
+                "not a claim that the intervening turn expressed valid consent."
             ),
         },
         "summary": summary,

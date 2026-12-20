@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "study_id": "agent_trace_behavior_environment_prediction_v1",
+  "status": "CROSS_SOURCE_BEHAVIOR_BASELINE_RELEASED__ENVIRONMENT_BRIDGE_AUDITED",
+  "questions": {
+    "trace_level": "Do behavior features from an outcome-blind trace prefix improve held-out outcome prediction beyond surface and possible leakage features?",
+    "environment_level": "Do aggregates of qualified trace behaviors improve prediction of post-training utility and localized regressions for unseen candidate environments?"
+  },
+  "independent_units": {
+    "trace_level": "one agent attempt, grouped by task, scaffold, model, source, and endpoint cohort",
+    "environment_level": "one independently trained intervention; repeated attempts, targets, seeds, and checkpoints remain nested"
+  },
+  "prediction_landmarks": [
+    "after_1_observed_step",
+    "after_2_observed_steps",
+    "after_4_observed_steps",
+    "after_8_observed_steps",
+    "after_16_observed_steps"
+  ],
+  "prediction_regimes": {
+    "new_task": "No outcome-labeled attempts from the held-out task are available to the predictor.",
+    "task_supported": "Outcome-labeled attempts from the held-out task may be used only inside an explicit support split.",
+    "reporting_rule": "Results from these regimes remain separate because they answer different deployment questions."
+  },
+  "landmark_population": "attempts still active at the declared observed-step landmark",
+  "post_hoc_sensitivity_analysis": "fractions of final trajectory length may be reported only as retrospective diagnostics because final length is unavailable during execution",
+  "development_conditions": [
+    "prevalence_only",
+    "surface_and_possible_leakage_features",
+    "predefined_structural_behavior_features",
+    "paper_aligned_boosted_tree_process_features",
+    "paper_aligned_boosted_tree_process_and_text_features",
+    "task_supported_process_classifier",
+    "paper_based_state_transition_features",
+    "surface_plus_sparse_state_transition_features",
+    "discovered_behavior_features",
+    "surface_plus_structural_plus_discovered_behavior_features"
+  ],
+  "surface_features": [
+    "prefix_position",
+    "step_count",
+    "text_and_output_volume",
+    "nonempty_output_rate",
+    "error_output_rate",
+    "outcome_marker_rate"
+  ],
+  "protected_fields": [
+    "final_outcome",
+    "grader_output",
+    "final_reward",
+    "post_prefix_events",
+    "source_identity",
+    "model_identity",
+    "scaffold_identity",
+    "harness_identity",
+    "task_family_identity"
+  ],
+  "protected_field_use": "grouped evaluation, audit, and scoring only",
+  "behavior_process": [
+    "propose named behaviors from development traces without outcome fields",
+    "deduplicate behaviors and freeze one definition per concept",
+    "score behavior presence on outcome-blind prefixes",
+    "measure scorer reliability on a stratified human-reviewed sample",
+    "fit the outcome predictor without access to protected identities",
+    "evaluate on complete held-out groups",
+    "audit whether behavior scores predict protected source identities"
+  ],
+  "trace_splits": [
+    "complete_task_holdout",
+    "complete_scaffold_holdout",
+    "complete_model_holdout",
+    "complete_source_holdout",
+    "complete_endpoint_cohort_holdout"
+  ],
+  "primary_trace_endpoint": "held_out_log_loss_reduction_over_surface_condition",
+  "outcome_contract": {
+    "binary": "evaluate normalized outcomes equal to zero or one with log loss, Brier score, AUROC, and calibration",
+    "continuous": "retain normalized outcomes strictly between zero and one and evaluate them separately with proper continuous-score metrics; never threshold them into pass or fail",
+    "cross_source_primary": "complete-source holdout on the binary panel",
+    "cross_source_secondary": "complete-source holdout on the continuous panel when at least two eligible sources remain in both train and test comparisons"
+  },
+  "secondary_trace_endpoints": [
+    "brier_score_reduction",
+    "roc_auc_increase",
+    "calibration_error",
+    "interval_coverage",
+    "abstention_coverage",
+    "behavior_scorer_agreement",
+    "source_identity_leakage"
+  ],
+  "trace_advancement_gate": [
+    "positive log-loss reduction on complete-task holdout",
+    "positive log-loss reduction on at least one of complete-model or complete-scaffold holdout",
+    "no material calibration degradation",
+    "behavior score reliability meets the frozen human-agreement threshold",
+    "the result is not explained by source or outcome identity leakage"
+  ],
+  "environment_conditions": [
+    "existing_anarres_measurements",
+    "trace_measurements_only",
+    "existing_plus_trace_measurements"
+  ],
+  "environment_endpoints": [
+    "candidate_pairwise_ordering",
+    "allocation_regret",
+    "localized_regression_calibration",
+    "uncertainty_coverage",
+    "measurement_cost",
+    "abstention_value"
+  ],
+  "environment_advancement_gate": "Trace measurements must improve a decision endpoint on an unseen independently trained intervention after measurement cost is charged.",
+  "environment_entry_rule": "A frozen qualified trace feature family may enter an exploratory environment-level comparison even if it fails attempt-outcome transfer. That comparison cannot support a general trace-representation claim; only the unseen-intervention result can establish environment-selection value.",
+  "first_environment_bridge": {
+    "panel": "Marin Snowball turn-budget sweep",
+    "result": "not qualified for an incremental trace-feature test",
+    "reason": "The public panel contains one matched training decision, and its only additional public trace field is nonzero for one of 299 step-zero records.",
+    "next_panel": "customer-support utility after candidate-learning outcomes are released, or another matched intervention with candidate-specific prediction-time traces"
+  },
+  "causal_boundary": "Trace behavior is observational unless a replay, restart, environment edit, or training intervention changes the behavior and measures the resulting outcome.",
+  "prohibitions": [
+    "using final outcomes to propose or score behaviors for the same evaluation fold",
+    "splitting prefixes from one attempt across training and evaluation",
+    "using final trajectory length to define a claim-bearing live prefix",
+    "using source, model, scaffold, harness, or task identity as predictor inputs",
+    "treating infrastructure failure as scientific failure",
+    "calling a retrospective comparison prospective",
+    "using a trace-level result as evidence of post-training utility",
+    "using an inferred reward as an observed objective"
+  ]
+}

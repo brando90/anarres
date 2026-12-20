@@ -1,0 +1,565 @@
+{
+  "binary": {
+    "record_count": 6584,
+    "splits": {
+      "harness": {
+        "fold_mean": {
+          "brier": 0.25073439192348607,
+          "log_loss": 0.6946162374506303,
+          "record_count": 6584,
+          "roc_auc": 0.4227934961384175
+        },
+        "incremental_value": {
+          "abd_plus_structural_reduction_over_surface": -0.008373070086021062,
+          "abd_reduction_over_surface": -0.005409855457630175,
+          "group_bootstrap_95_percent_abd_plus_structural_reduction_interval": [
+            -0.028834196370662042,
+            0.012703865122860042
+          ],
+          "group_bootstrap_95_percent_abd_reduction_interval": [
+            -0.01993978886459747,
+            0.009380784939771111
+          ],
+          "group_bootstrap_95_percent_structural_reduction_interval": [
+            -0.020144903057391982,
+            0.011553040564712846
+          ],
+          "structural_reduction_over_surface": -0.004954393863922935,
+          "surface_reduction_over_fold_mean": -0.006294096927967452
+        },
+        "surface": {
+          "brier": 0.25240181754882574,
+          "log_loss": 0.7009103343785977,
+          "record_count": 6584,
+          "roc_auc": 0.49503972867787865
+        },
+        "surface_plus_abd_functional": {
+          "brier": 0.2540332204086501,
+          "log_loss": 0.7063201898362279,
+          "record_count": 6584,
+          "roc_auc": 0.5408230758895813
+        },
+        "surface_plus_structural": {
+          "brier": 0.25486775225433583,
+          "log_loss": 0.7058647282425207,
+          "record_count": 6584,
+          "roc_auc": 0.537727064518177
+        },
+        "surface_plus_structural_plus_abd_functional": {
+          "brier": 0.25386664258317004,
+          "log_loss": 0.7092834044646188,
+          "record_count": 6584,
+          "roc_auc": 0.5566875100581268
+        }
+      },
+      "model": {
+        "fold_mean": {
+          "brier": 0.2505362726162685,
+          "log_loss": 0.6942197736648484,
+          "record_count": 6584,
+          "roc_auc": 0.4039741412020735
+        },
+        "incremental_value": {
+          "abd_plus_structural_reduction_over_surface": 0.008343680293365963,
+          "abd_reduction_over_surface": 0.00321362497609079,
+          "group_bootstrap_95_percent_abd_plus_structural_reduction_interval": [
+            0.0015754285697808096,
+            0.016148016587654877
+          ],
+          "group_bootstrap_95_percent_abd_reduction_interval": [
+            -0.001964958860992677,
+            0.008305316997262351
+          ],
+          "group_bootstrap_95_percent_structural_reduction_interval": [
+            -0.0027515116930509924,
+            0.012541222081867996
+          ],
+          "structural_reduction_over_surface": 0.004750613728280451,
+          "surface_reduction_over_fold_mean": 0.002397215479877368
+        },
+        "surface": {
+          "brier": 0.2491059648141099,
+          "log_loss": 0.6918225581849711,
+          "record_count": 6584,
+          "roc_auc": 0.5278987059896976
+        },
+        "surface_plus_abd_functional": {
+          "brier": 0.24721103568086925,
+          "log_loss": 0.6886089332088803,
+          "record_count": 6584,
+          "roc_auc": 0.571304275128338
+        },
+        "surface_plus_structural": {
+          "brier": 0.24659659397128067,
+          "log_loss": 0.6870719444566906,
+          "record_count": 6584,
+          "roc_auc": 0.5713263291860632
+        },
+        "surface_plus_structural_plus_abd_functional": {
+          "brier": 0.24454305913823154,
+          "log_loss": 0.6834788778916051,
+          "record_count": 6584,
+          "roc_auc": 0.5939905184161532
+        }
+      },
+      "source": {
+        "fold_mean": {
+          "brier": 0.2529876719459022,
+          "log_loss": 0.6991343229234407,
+          "record_count": 6584,
+          "roc_auc": 0.4396401202250658
+        },
+        "incremental_value": {
+          "abd_plus_structural_reduction_over_surface": -0.002072937282672327,
+          "abd_reduction_over_surface": -0.007629923621411128,
+          "group_bootstrap_95_percent_abd_plus_structural_reduction_interval": [
+            -0.033826981651856575,
+            0.01839693320135063
+          ],
+          "group_bootstrap_95_percent_abd_reduction_interval": [
+            -0.030528818831327974,
+            0.007776874026569516
+          ],
+          "group_bootstrap_95_percent_structural_reduction_interval": [
+            -0.008603569020298744,
+            0.01965617780868707
+          ],
+          "structural_reduction_over_surface": 0.002197059155333303,
+          "surface_reduction_over_fold_mean": -0.00880065817621467
+        },
+        "surface": {
+          "brier": 0.2559288033029914,
+          "log_loss": 0.7079349810996554,
+          "record_count": 6584,
+          "roc_auc": 0.4851492681374785
+        },
+        "surface_plus_abd_functional": {
+          "brier": 0.25843410373136516,
+          "log_loss": 0.7155649047210665,
+          "record_count": 6584,
+          "roc_auc": 0.5166791424348861
+        },
+        "surface_plus_structural": {
+          "brier": 0.2554941416910581,
+          "log_loss": 0.705737921944322,
+          "record_count": 6584,
+          "roc_auc": 0.5376689765293151
+        },
+        "surface_plus_structural_plus_abd_functional": {
+          "brier": 0.25456456813863915,
+          "log_loss": 0.7100079183823277,
+          "record_count": 6584,
+          "roc_auc": 0.5487612448011481
+        }
+      },
+      "task_type": {
+        "fold_mean": {
+          "brier": 0.25081785743169505,
+          "log_loss": 0.6947830379064882,
+          "record_count": 6584,
+          "roc_auc": 0.42904863593346065
+        },
+        "incremental_value": {
+          "abd_plus_structural_reduction_over_surface": -0.002870444748215739,
+          "abd_reduction_over_surface": -0.005050013628819516,
+          "group_bootstrap_95_percent_abd_plus_structural_reduction_interval": [
+            -0.01637330407944974,
+            0.01611994634111068
+          ],
+          "group_bootstrap_95_percent_abd_reduction_interval": [
+            -0.012441884948658721,
+            0.004328512276583319
+          ],
+          "group_bootstrap_95_percent_structural_reduction_interval": [
+            -0.007133506865178768,
+            0.014449725494253407
+          ],
+          "structural_reduction_over_surface": 0.002113806058756329,
+          "surface_reduction_over_fold_mean": -0.013781751451171664
+        },
+        "surface": {
+          "brier": 0.25218026346775707,
+          "log_loss": 0.7085647893576599,
+          "record_count": 6584,
+          "roc_auc": 0.5067114465542519
+        },
+        "surface_plus_abd_functional": {
+          "brier": 0.25493898428594103,
+          "log_loss": 0.7136148029864794,
+          "record_count": 6584,
+          "roc_auc": 0.5423744265944992
+        },
+        "surface_plus_structural": {
+          "brier": 0.25118929663741296,
+          "log_loss": 0.7064509832989035,
+          "record_count": 6584,
+          "roc_auc": 0.567473097740631
+        },
+        "surface_plus_structural_plus_abd_functional": {
+          "brier": 0.2520571960525446,
+          "log_loss": 0.7114352341058756,
+          "record_count": 6584,
+          "roc_auc": 0.572354195918283
+        }
+      }
+    }
+  },
+  "claim_boundary": "The source and representations were selected after outcomes were public. The result tests transfer baselines and is not prospective evidence.",
+  "conditions": {
+    "abd_functional": [
+      "abd_group_rate:Grounding",
+      "abd_group_rate:Retrieval",
+      "abd_group_rate:Reasoning",
+      "abd_group_rate:Planning",
+      "abd_group_rate:Evaluate",
+      "abd_group_rate:Deciding",
+      "abd_group_rate:Executing",
+      "abd_group_rate:Reflection",
+      "abd_group_rate:Learning",
+      "abd_group_rate:Memory",
+      "abd_span_density",
+      "abd_group_entropy",
+      "abd_transition:Grounding>Grounding",
+      "abd_transition:Grounding>Retrieval",
+      "abd_transition:Grounding>Reasoning",
+      "abd_transition:Grounding>Planning",
+      "abd_transition:Grounding>Evaluate",
+      "abd_transition:Grounding>Deciding",
+      "abd_transition:Grounding>Executing",
+      "abd_transition:Grounding>Reflection",
+      "abd_transition:Grounding>Learning",
+      "abd_transition:Grounding>Memory",
+      "abd_transition:Retrieval>Grounding",
+      "abd_transition:Retrieval>Retrieval",
+      "abd_transition:Retrieval>Reasoning",
+      "abd_transition:Retrieval>Planning",
+      "abd_transition:Retrieval>Evaluate",
+      "abd_transition:Retrieval>Deciding",
+      "abd_transition:Retrieval>Executing",
+      "abd_transition:Retrieval>Reflection",
+      "abd_transition:Retrieval>Learning",
+      "abd_transition:Retrieval>Memory",
+      "abd_transition:Reasoning>Grounding",
+      "abd_transition:Reasoning>Retrieval",
+      "abd_transition:Reasoning>Reasoning",
+      "abd_transition:Reasoning>Planning",
+      "abd_transition:Reasoning>Evaluate",
+      "abd_transition:Reasoning>Deciding",
+      "abd_transition:Reasoning>Executing",
+      "abd_transition:Reasoning>Reflection",
+      "abd_transition:Reasoning>Learning",
+      "abd_transition:Reasoning>Memory",
+      "abd_transition:Planning>Grounding",
+      "abd_transition:Planning>Retrieval",
+      "abd_transition:Planning>Reasoning",
+      "abd_transition:Planning>Planning",
+      "abd_transition:Planning>Evaluate",
+      "abd_transition:Planning>Deciding",
+      "abd_transition:Planning>Executing",
+      "abd_transition:Planning>Reflection",
+      "abd_transition:Planning>Learning",
+      "abd_transition:Planning>Memory",
+      "abd_transition:Evaluate>Grounding",
+      "abd_transition:Evaluate>Retrieval",
+      "abd_transition:Evaluate>Reasoning",
+      "abd_transition:Evaluate>Planning",
+      "abd_transition:Evaluate>Evaluate",
+      "abd_transition:Evaluate>Deciding",
+      "abd_transition:Evaluate>Executing",
+      "abd_transition:Evaluate>Reflection",
+      "abd_transition:Evaluate>Learning",
+      "abd_transition:Evaluate>Memory",
+      "abd_transition:Deciding>Grounding",
+      "abd_transition:Deciding>Retrieval",
+      "abd_transition:Deciding>Reasoning",
+      "abd_transition:Deciding>Planning",
+      "abd_transition:Deciding>Evaluate",
+      "abd_transition:Deciding>Deciding",
+      "abd_transition:Deciding>Executing",
+      "abd_transition:Deciding>Reflection",
+      "abd_transition:Deciding>Learning",
+      "abd_transition:Deciding>Memory",
+      "abd_transition:Executing>Grounding",
+      "abd_transition:Executing>Retrieval",
+      "abd_transition:Executing>Reasoning",
+      "abd_transition:Executing>Planning",
+      "abd_transition:Executing>Evaluate",
+      "abd_transition:Executing>Deciding",
+      "abd_transition:Executing>Executing",
+      "abd_transition:Executing>Reflection",
+      "abd_transition:Executing>Learning",
+      "abd_transition:Executing>Memory",
+      "abd_transition:Reflection>Grounding",
+      "abd_transition:Reflection>Retrieval",
+      "abd_transition:Reflection>Reasoning",
+      "abd_transition:Reflection>Planning",
+      "abd_transition:Reflection>Evaluate",
+      "abd_transition:Reflection>Deciding",
+      "abd_transition:Reflection>Executing",
+      "abd_transition:Reflection>Reflection",
+      "abd_transition:Reflection>Learning",
+      "abd_transition:Reflection>Memory",
+      "abd_transition:Learning>Grounding",
+      "abd_transition:Learning>Retrieval",
+      "abd_transition:Learning>Reasoning",
+      "abd_transition:Learning>Planning",
+      "abd_transition:Learning>Evaluate",
+      "abd_transition:Learning>Deciding",
+      "abd_transition:Learning>Executing",
+      "abd_transition:Learning>Reflection",
+      "abd_transition:Learning>Learning",
+      "abd_transition:Learning>Memory",
+      "abd_transition:Memory>Grounding",
+      "abd_transition:Memory>Retrieval",
+      "abd_transition:Memory>Reasoning",
+      "abd_transition:Memory>Planning",
+      "abd_transition:Memory>Evaluate",
+      "abd_transition:Memory>Deciding",
+      "abd_transition:Memory>Executing",
+      "abd_transition:Memory>Reflection",
+      "abd_transition:Memory>Learning",
+      "abd_transition:Memory>Memory",
+      "abd_self_loop_rate",
+      "abd_step_jaccard"
+    ],
+    "structural": [
+      "distinct_activity_rate",
+      "immediate_repeat_rate",
+      "two_cycle_rate",
+      "activity_entropy",
+      "self_loop_rate",
+      "transition_diversity_rate",
+      "error_then_change_rate",
+      "error_then_repeat_rate",
+      "multi_tool_step_rate",
+      "reasoning_step_rate",
+      "message_step_rate",
+      "activity_rate:search",
+      "activity_rate:read",
+      "activity_rate:write",
+      "activity_rate:test",
+      "activity_rate:execute",
+      "activity_rate:navigate",
+      "activity_rate:communicate",
+      "activity_rate:other"
+    ],
+    "surface": [
+      "message_chars_per_step",
+      "reasoning_chars_per_step",
+      "observation_chars_per_step",
+      "tool_calls_per_step",
+      "nonempty_observation_rate",
+      "error_observation_rate",
+      "outcome_marker_rate"
+    ]
+  },
+  "continuous": {
+    "record_count": 950,
+    "splits": {
+      "harness": {
+        "fold_mean": {
+          "mean_absolute_error": 0.2870183141314208,
+          "mean_squared_error": 0.10852422096334804,
+          "record_count": 950,
+          "spearman": -0.34494993749194164
+        },
+        "incremental_value": {
+          "abd_plus_structural_reduction_over_surface": -0.03773404607592559,
+          "abd_reduction_over_surface": -0.058931028273845026,
+          "group_bootstrap_95_percent_abd_plus_structural_reduction_interval": [
+            -0.045408509764551096,
+            0.02779176229068734
+          ],
+          "group_bootstrap_95_percent_abd_reduction_interval": [
+            -0.07114477201997818,
+            0.022904428036588743
+          ],
+          "group_bootstrap_95_percent_structural_reduction_interval": [
+            -0.00031786368082145405,
+            0.038080705926404654
+          ],
+          "structural_reduction_over_surface": 0.02705849127535888,
+          "surface_reduction_over_fold_mean": -0.020086289447180605
+        },
+        "surface": {
+          "mean_absolute_error": 0.30927101285335024,
+          "mean_squared_error": 0.12861051041052865,
+          "record_count": 950,
+          "spearman": -0.32784353083283746
+        },
+        "surface_plus_abd_functional": {
+          "mean_absolute_error": 0.3557391953729376,
+          "mean_squared_error": 0.18754153868437368,
+          "record_count": 950,
+          "spearman": -0.08356136413319053
+        },
+        "surface_plus_structural": {
+          "mean_absolute_error": 0.2671345435536635,
+          "mean_squared_error": 0.10155201913516977,
+          "record_count": 950,
+          "spearman": 0.15509438467347675
+        },
+        "surface_plus_structural_plus_abd_functional": {
+          "mean_absolute_error": 0.3399724680587518,
+          "mean_squared_error": 0.16634455648645424,
+          "record_count": 950,
+          "spearman": 0.16258928242264242
+        }
+      },
+      "model": {
+        "fold_mean": {
+          "mean_absolute_error": 0.2081492150541052,
+          "mean_squared_error": 0.06069694217883032,
+          "record_count": 950,
+          "spearman": -0.3192160641462862
+        },
+        "incremental_value": {
+          "abd_plus_structural_reduction_over_surface": 0.00019518359778496197,
+          "abd_reduction_over_surface": -0.002353462512739289,
+          "group_bootstrap_95_percent_abd_plus_structural_reduction_interval": [
+            -0.003610434079727673,
+            0.005316820767485564
+          ],
+          "group_bootstrap_95_percent_abd_reduction_interval": [
+            -0.005484193637919401,
+            0.0020083713260091256
+          ],
+          "group_bootstrap_95_percent_structural_reduction_interval": [
+            0.0012584053412430561,
+            0.009572700463570262
+          ],
+          "structural_reduction_over_surface": 0.0048196818392824,
+          "surface_reduction_over_fold_mean": 0.0017282063995616992
+        },
+        "surface": {
+          "mean_absolute_error": 0.1992261174708613,
+          "mean_squared_error": 0.05896873577926862,
+          "record_count": 950,
+          "spearman": 0.2407659133926768
+        },
+        "surface_plus_abd_functional": {
+          "mean_absolute_error": 0.1994385517276918,
+          "mean_squared_error": 0.06132219829200791,
+          "record_count": 950,
+          "spearman": 0.2839389787402114
+        },
+        "surface_plus_structural": {
+          "mean_absolute_error": 0.18726205348397906,
+          "mean_squared_error": 0.05414905393998622,
+          "record_count": 950,
+          "spearman": 0.3428857726029284
+        },
+        "surface_plus_structural_plus_abd_functional": {
+          "mean_absolute_error": 0.1953755496516147,
+          "mean_squared_error": 0.05877355218148366,
+          "record_count": 950,
+          "spearman": 0.325029463355018
+        }
+      },
+      "source": {
+        "fold_mean": {
+          "mean_absolute_error": 0.2874649292156172,
+          "mean_squared_error": 0.10884776939879151,
+          "record_count": 950,
+          "spearman": -0.34472900782656335
+        },
+        "incremental_value": {
+          "abd_plus_structural_reduction_over_surface": -0.03680704065161261,
+          "abd_reduction_over_surface": -0.05982857345840159,
+          "group_bootstrap_95_percent_abd_plus_structural_reduction_interval": [
+            -0.045824616807198265,
+            0.03284592533183969
+          ],
+          "group_bootstrap_95_percent_abd_reduction_interval": [
+            -0.07190009054935448,
+            0.024578971443496245
+          ],
+          "group_bootstrap_95_percent_structural_reduction_interval": [
+            0.0056603635635600336,
+            0.04354905416469486
+          ],
+          "structural_reduction_over_surface": 0.027605970092074023,
+          "surface_reduction_over_fold_mean": -0.020629735904228896
+        },
+        "surface": {
+          "mean_absolute_error": 0.3105346265799743,
+          "mean_squared_error": 0.1294775053030204,
+          "record_count": 950,
+          "spearman": -0.3277331583962055
+        },
+        "surface_plus_abd_functional": {
+          "mean_absolute_error": 0.35856008533430084,
+          "mean_squared_error": 0.189306078761422,
+          "record_count": 950,
+          "spearman": -0.09952435152938542
+        },
+        "surface_plus_structural": {
+          "mean_absolute_error": 0.2671987975054943,
+          "mean_squared_error": 0.10187153521094638,
+          "record_count": 950,
+          "spearman": 0.14801068006520604
+        },
+        "surface_plus_structural_plus_abd_functional": {
+          "mean_absolute_error": 0.33978729566848354,
+          "mean_squared_error": 0.16628454595463302,
+          "record_count": 950,
+          "spearman": 0.16061923712296555
+        }
+      },
+      "task_type": {
+        "fold_mean": {
+          "mean_absolute_error": 0.21573375754551594,
+          "mean_squared_error": 0.0646957885756955,
+          "record_count": 950,
+          "spearman": -0.41643526613961857
+        },
+        "incremental_value": {
+          "abd_plus_structural_reduction_over_surface": -0.02424071578031041,
+          "abd_reduction_over_surface": -0.015089624626309597,
+          "group_bootstrap_95_percent_abd_plus_structural_reduction_interval": [
+            -0.04007081535408003,
+            0.0036151142392037827
+          ],
+          "group_bootstrap_95_percent_abd_reduction_interval": [
+            -0.026540011576139107,
+            0.0018942716838709797
+          ],
+          "group_bootstrap_95_percent_structural_reduction_interval": [
+            -0.024591605076848766,
+            0.008871875794597167
+          ],
+          "structural_reduction_over_surface": -0.011910223833623557,
+          "surface_reduction_over_fold_mean": -0.0012638229144507213
+        },
+        "surface": {
+          "mean_absolute_error": 0.2118894793670383,
+          "mean_squared_error": 0.06595961149014622,
+          "record_count": 950,
+          "spearman": -0.03126459549940416
+        },
+        "surface_plus_abd_functional": {
+          "mean_absolute_error": 0.22961206429643746,
+          "mean_squared_error": 0.08104923611645581,
+          "record_count": 950,
+          "spearman": 0.06007138159064414
+        },
+        "surface_plus_structural": {
+          "mean_absolute_error": 0.22869917858984573,
+          "mean_squared_error": 0.07786983532376977,
+          "record_count": 950,
+          "spearman": 0.07614985270055069
+        },
+        "surface_plus_structural_plus_abd_functional": {
+          "mean_absolute_error": 0.24286871560653575,
+          "mean_squared_error": 0.09020032727045663,
+          "record_count": 950,
+          "spearman": 0.08711603398332869
+        }
+      }
+    }
+  },
+  "evidence_tier": "exploratory_cross_source_development",
+  "input_digest": "b945c48b0560d0c5a648662f61b929755f17b26dee45265715cc1b904faac595",
+  "schema_version": 1,
+  "study_id": "agent_trace_behavior_environment_prediction_v1"
+}

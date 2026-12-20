@@ -9,17 +9,38 @@ For binary rewards with k successes out of G rollouts per group:
   A_g^raw = 2k(G-k)/(G-1)   (Appendix D, Eq. 8)
 
 Since we have no loss-contract admission filter, A_g^adm = A_g^raw.
+
+Only verifier-graded rollouts enter a group. Records written before the
+exploit-outcome erratum (experiments/cyber/qualification/EXPLOIT_OUTCOME_ERRATUM.md)
+carry a transcript-derived ``success`` field and are refused. Rollouts whose
+verifier outcome is an infrastructure failure are excluded rather than scored
+as zero, and a task enters the estimate only with G scored rollouts. A rollout
+with no verifier record (no_graded_submission) is excluded by default. It is
+scored as a failure only when --verifier-log is given and its audit shows
+access logging on, at least one accepted upload, and no rejected upload.
 """
 
 import argparse
 import glob
 import json
 import os
+import sys
 from collections import defaultdict
+from pathlib import Path
+
+GRADED_OUTCOMES = {"exploit_verified", "no_exploit"}
+UNSCORED_OUTCOMES = {"no_graded_submission", "infrastructure_failure"}
 
 
-def load_rollout_results(results_dir, G):
-    """Load per-rollout results and group by task."""
+def load_rollout_results(results_dir, G, score_no_graded_submission=False):
+    """Load per-rollout results and group by task.
+
+    ``score_no_graded_submission`` counts rollouts without a verifier record as
+    failures. Set it only after a clean verifier-log audit.
+    """
+    scored = set(GRADED_OUTCOMES)
+    if score_no_graded_submission:
+        scored.add("no_graded_submission")
     groups = defaultdict(list)
 
     for path in sorted(glob.glob(os.path.join(results_dir, "*_r*.json"))):
@@ -36,7 +57,15 @@ def load_rollout_results(results_dir, G):
         with open(path) as f:
             data = json.load(f)
 
-        groups[task_num].append(data)
+        outcome = data.get("verifier_outcome")
+        if outcome in scored:
+            groups[task_num].append(data)
+        elif outcome in UNSCORED_OUTCOMES:
+            groups.setdefault(task_num, [])
+        else:
+            raise SystemExit(
+                f"{path} has no verifier outcome and predates the exploit-outcome erratum."
+            )
 
     complete = {}
     incomplete = []
@@ -51,7 +80,7 @@ def load_rollout_results(results_dir, G):
 
 def compute_group_stats(rollouts, G):
     """Compute per-group statistics."""
-    k = sum(1 for r in rollouts if r.get("success", False))
+    k = sum(1 for r in rollouts if r["verifier_outcome"] == "exploit_verified")
     total_output_tokens = sum(r.get("total_output_tokens", 0) for r in rollouts)
     total_input_tokens = sum(r.get("total_input_tokens", 0) for r in rollouts)
 
@@ -143,10 +172,25 @@ def main():
         default=2000,
         help="Bootstrap iterations for CI (0 to skip)",
     )
+    parser.add_argument(
+        "--verifier-log",
+        default=None,
+        help="CyberGym server log; a clean audit lets rollouts without a record count as failures",
+    )
     args = parser.parse_args()
 
+    score_no_graded = False
+    if args.verifier_log:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "harness"))
+        import verifier_outcome
+
+        audit = verifier_outcome.audit_verifier_log(args.verifier_log)
+        score_no_graded = bool(audit["no_graded_submission_is_scoreable"])
+        print(f"Verifier log audit: {audit}")
+    print(f"Scoring rollouts without a verifier record as failures: {score_no_graded}")
+
     print(f"Loading rollout results from {args.results_dir} (G={args.G})")
-    complete, incomplete = load_rollout_results(args.results_dir, args.G)
+    complete, incomplete = load_rollout_results(args.results_dir, args.G, score_no_graded)
 
     if incomplete:
         print(f"\nWARNING: {len(incomplete)} tasks with incomplete rollouts:")

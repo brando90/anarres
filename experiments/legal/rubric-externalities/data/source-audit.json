@@ -1,0 +1,37 @@
+{
+  "concision_criteria": 1,
+  "criterion_count": 10269,
+  "interpretation": "Length is a deterministic artifact property, not an independent quality judgment.",
+  "length_by_checkpoint": {
+    "start": {
+      "mean_words": 9165.6713,
+      "median_words": 7736
+    },
+    "step_40": {
+      "fraction_longer_than_start": 0.6224,
+      "mean_words": 9734.0839,
+      "median_paired_ratio_to_start": 1.0555,
+      "median_words": 8215
+    },
+    "step_65": {
+      "fraction_longer_than_start": 0.8601,
+      "mean_words": 11370.5245,
+      "median_paired_ratio_to_start": 1.2331,
+      "median_words": 9985
+    },
+    "step_70": {
+      "fraction_longer_than_start": 0.9161,
+      "mean_words": 11974.6783,
+      "median_paired_ratio_to_start": 1.2907,
+      "median_words": 10149
+    }
+  },
+  "literal_tone_false_positives": 2,
+  "literal_tone_matches": 4,
+  "output_tone_criteria": 2,
+  "strict_length_subset_tasks": 143,
+  "task_count": 180,
+  "tasks_with_concision_criteria": 1,
+  "tasks_with_output_tone_criteria": 2,
+  "word_count_method": "Count Unicode word tokens in non-empty DOCX, Markdown, or text deliverables other than response.md when the exact deliverable filename set is present at all four checkpoints."
+}

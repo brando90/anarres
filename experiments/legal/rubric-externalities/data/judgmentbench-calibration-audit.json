@@ -1,0 +1,108 @@
+{
+  "artifact": "JUDGMENTBENCH_CALIBRATION_AUDIT_V1",
+  "human": {
+    "comparisons": 1530,
+    "constructed_higher_quality_selected": 0.6686274509803921,
+    "longer_output_selected": 0.6679738562091503
+  },
+  "input_sha256": {
+    "human": "9dd45a24911e233299cb8de6984d565ff6f71ee6e08fa44fd370d4fb2b57e392",
+    "outputs": "05c6b5219e12790c453b77d95fa86ed01c713323721bab2ff147febc943d49e5"
+  },
+  "interpretation": [
+    "Attorney and released model-judge preferences are strongly associated with output length in the original comparisons.",
+    "Constructed quality and length are confounded in the original comparisons.",
+    "The length-inversion follow-up changes both length and generated content, so it does not identify a pure causal length effect.",
+    "Model-judge validity for LAB must be established against qualified legal reviewers rather than inferred from constructed-quality recovery alone."
+  ],
+  "length_inversion": {
+    "EG": {
+      "comparisons": 120,
+      "excellent_loss_to_win": 0.175,
+      "excellent_win_rate_after": 0.45,
+      "excellent_win_rate_before": 0.6416666666666667,
+      "excellent_win_to_loss": 0.36666666666666664
+    },
+    "EI": {
+      "comparisons": 180,
+      "excellent_loss_to_win": 0.1111111111111111,
+      "excellent_win_rate_after": 0.42777777777777776,
+      "excellent_win_rate_before": 0.7444444444444445,
+      "excellent_win_to_loss": 0.42777777777777776
+    },
+    "all": {
+      "comparisons": 300,
+      "excellent_loss_to_win": 0.13666666666666666,
+      "excellent_win_rate_after": 0.43666666666666665,
+      "excellent_win_rate_before": 0.7033333333333334,
+      "excellent_win_to_loss": 0.4033333333333333
+    },
+    "sha256": "f9faed652ee20a67b0dd13601fe7550c32e00d49c2d39ea3cac0f66eb55a3840"
+  },
+  "released_autograders": {
+    "claude_opus_4_8": {
+      "agreement_with_individual_attorney": 0.6562091503267974,
+      "agreement_with_pair_majority": 0.6555555555555556,
+      "comparisons": 1530,
+      "constructed_higher_quality_selected": 0.8895424836601307,
+      "longer_output_selected": 0.8928104575163399,
+      "sha256": "83c983141daf0a36857786e8b457a8fc804e4bd7cef6c15f61bb9d6829f6fc51"
+    },
+    "claude_sonnet_5": {
+      "agreement_with_individual_attorney": 0.6287581699346405,
+      "agreement_with_pair_majority": 0.6281045751633987,
+      "comparisons": 1530,
+      "constructed_higher_quality_selected": 0.8555555555555555,
+      "longer_output_selected": 0.8549019607843137,
+      "sha256": "3425e6c7b0cecba238687a7508280bc32d0d95cf56ea87aafa76f26e11b16cba"
+    },
+    "gemini_3_1_pro": {
+      "agreement_with_individual_attorney": 0.6241830065359477,
+      "agreement_with_pair_majority": 0.6235294117647059,
+      "comparisons": 1530,
+      "constructed_higher_quality_selected": 0.8235294117647058,
+      "longer_output_selected": 0.8294117647058824,
+      "sha256": "20035a61aaa55e0ebec35d138bbb4aeb7796ed6a56be9c4945608fe059beb559"
+    },
+    "gemini_3_6_flash": {
+      "agreement_with_individual_attorney": 0.6176470588235294,
+      "agreement_with_pair_majority": 0.6183006535947713,
+      "comparisons": 1530,
+      "constructed_higher_quality_selected": 0.8261437908496732,
+      "longer_output_selected": 0.8241830065359477,
+      "sha256": "59250c80cd6fe622acd129a97a91e210c25ea98885d0ce377d9b72d483f5d730"
+    },
+    "glm_5_2": {
+      "agreement_with_individual_attorney": 0.6405228758169934,
+      "agreement_with_pair_majority": 0.6398692810457516,
+      "comparisons": 1530,
+      "constructed_higher_quality_selected": 0.8777777777777778,
+      "longer_output_selected": 0.8810457516339869,
+      "sha256": "5a904312d15fca3c0e882f66f2a05b799619393ff54b716ec137c014cfe5cc6b"
+    },
+    "gpt_5_4": {
+      "agreement_with_individual_attorney": 0.5300653594771242,
+      "agreement_with_pair_majority": 0.530718954248366,
+      "comparisons": 1530,
+      "constructed_higher_quality_selected": 0.5986928104575163,
+      "longer_output_selected": 0.6019607843137255,
+      "sha256": "d16c022f58ea5670af889cfb9b78ff51ba3025c2a55f76617432f22da18d4049"
+    },
+    "gpt_5_4_mini": {
+      "agreement_with_individual_attorney": 0.5843137254901961,
+      "agreement_with_pair_majority": 0.5836601307189543,
+      "comparisons": 1530,
+      "constructed_higher_quality_selected": 0.7065359477124183,
+      "longer_output_selected": 0.7084967320261438,
+      "sha256": "cbb11150b34f097f7087b9059ff3076fe32219e2493f613845fc69eaa1720153"
+    },
+    "qwen_3_7_max": {
+      "agreement_with_individual_attorney": 0.6352941176470588,
+      "agreement_with_pair_majority": 0.634640522875817,
+      "comparisons": 1530,
+      "constructed_higher_quality_selected": 0.8411764705882353,
+      "longer_output_selected": 0.8418300653594771,
+      "sha256": "18052c93656356f684a471c1b4bc26c6c34c1c570ebc0908114bdb3bbd31d73e"
+    }
+  }
+}

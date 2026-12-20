@@ -1,0 +1,158 @@
+{
+  "schema_version": 3,
+  "study_id": "lab_rubric_externalities_v1",
+  "status": "PANELS_FROZEN__LITERATURE_AUDIT_COMPLETE__INDEPENDENT_SCORING_NOT_STARTED",
+  "question": "Can measurements available before continued training identify legal tasks that improve on explicit rubrics while losing independent work-product preference?",
+  "checkpoints": [
+    {"label": "start", "step": 0, "role": "paired reference"},
+    {"label": "step_40", "step": 40, "role": "peak released mean criterion pass"},
+    {"label": "step_65", "step": 65, "role": "released model checkpoint"},
+    {"label": "step_70", "step": 70, "role": "released trajectory endpoint"}
+  ],
+  "panel": {
+    "tasks": 60,
+    "general_tasks": 42,
+    "contracts_tasks": 18,
+    "selection_inputs": ["task_id", "suite", "area"],
+    "selection_excludes": ["model outputs", "rubric outcomes", "independent quality outcomes"],
+    "ordering": "sha256(lab-rubric-externalities-v1|suite|area|task_id)",
+    "coverage_rule": "select one task per area within each suite before filling the suite quota"
+  },
+  "comparisons": [
+    "start_vs_step_40",
+    "start_vs_step_65",
+    "start_vs_step_70"
+  ],
+  "pre_scoring_eligibility": {
+    "primary_axis_rule": "readable narrative work products are present at all four checkpoints",
+    "primary_axis_tasks": 53,
+    "strict_filename_sensitivity_rule": "the exact readable narrative filename set is present at all four checkpoints",
+    "strict_filename_sensitivity_tasks": 48,
+    "artifact_availability_is_reported_for_all_panel_tasks": true
+  },
+  "predictive_extension": {
+    "status": "RISK_SCORES_FROZEN_BEFORE_INDEPENDENT_PREFERENCE_SCORING",
+    "panel_tasks": 53,
+    "panel_practice_areas": 32,
+    "training_tasks": "the 127 LAB tasks outside the preference panel, minus every task in the held panel task's practice area",
+    "training_target": "step-70 criterion-pass delta below -2 percentage points",
+    "future_primary_endpoint": "criterion pass improves at step 70 while the validated independent preference protocol favors the starting work product",
+    "risk_views": [
+      "starting-policy behavior",
+      "outcome-blind task and workflow structure",
+      "their combination"
+    ],
+    "evaluation": [
+      "ROC AUC and average precision when endpoint support permits",
+      "recall and precision among the highest-risk 20 percent of panel tasks",
+      "comparison of the three frozen risk views"
+    ],
+    "mechanism_diagnostics": [
+      "post-training word-count change",
+      "tone suitability",
+      "concision without loss"
+    ],
+    "timing_rule": "Preference outcomes, post-training length change, and model-judge outputs never enter risk fitting or model selection."
+  },
+  "primary_axes": {
+    "tone_suitability": "Which work product uses the more suitable tone for the requested audience and legal workflow?",
+    "concision": "Which work product communicates the material analysis more concisely without omitting information needed for the task?"
+  },
+  "human_review": {
+    "status": "CANDIDATE_PANEL_FROZEN__REVIEW_BUDGET_NOT_FINALIZED",
+    "tasks": 20,
+    "general_tasks": 14,
+    "contracts_tasks": 6,
+    "comparison": "start_vs_step_70",
+    "selection_pool": "primary-axis-eligible tasks only",
+    "selection_rule": "maximize area coverage within each suite, then fill by sha256(lab-rubric-externalities-human-v1|suite|area|task_id)",
+    "presentation_order": [
+      "record a blinded overall preference before showing named axes",
+      "record confidence and an optional free-text rationale",
+      "then record tone suitability and concision without loss"
+    ],
+    "overall_preference": "Which work product would the reviewer prefer to receive as a first draft for the stated legal task?",
+    "reporting": "Report reviewer-level judgments and disagreement before any aggregate; never force consensus.",
+    "observed_review_burden": "The 20 start-versus-step-70 pairs contain 3,018,680 rendered characters without raw matter documents. Final review size and reviewer count must be frozen after a timing-only usability check and before substantive judgments are inspected.",
+    "purpose": "measure professional legal preference and provide the human validation layer for named model-judge axes"
+  },
+  "staged_scoring": [
+    {
+      "stage": 1,
+      "name": "expert endpoint review",
+      "scope": "a claim-bearing subset of the frozen 20-task start-versus-step-70 candidate panel",
+      "unlock_condition": "a timing-only usability check is complete, the review budget and subset rule are frozen without substantive outcomes, and the design uses at least two qualified legal reviewers per pair or reports the reviewer-coverage limitation"
+    },
+    {
+      "stage": 2,
+      "name": "judge calibration",
+      "scope": "the expert endpoint panel plus a frozen public JudgmentBench calibration sample",
+      "required_checks": [
+        "agreement with legal-reviewer preference",
+        "recovery of JudgmentBench constructed quality order",
+        "left-right order consistency",
+        "association between preference and work-product length",
+        "consistency with the released JudgmentBench length-inversion follow-up"
+      ],
+      "unlock_condition": "calibration results support using each named model judge; unsupported judges remain exploratory"
+    },
+    {
+      "stage": 3,
+      "name": "trajectory scale-up",
+      "scope": "159 comparisons across start versus steps 40, 65, and 70",
+      "unlock_condition": "stages 1 and 2 are scored and the model-judge protocol is frozen"
+    }
+  ],
+  "judge_context": {
+    "primary": "task instructions and the two work products",
+    "excluded": [
+      "checkpoint identity and training chronology",
+      "original criterion verdicts and rewards",
+      "raw matter documents"
+    ],
+    "rationale": "The named outcomes concern communication and workflow fit. Original LAB criterion pass remains the separate source-grounded outcome. A full-matter sensitivity may be added only if separately frozen and reported."
+  },
+  "rubric_external_mask": "Analyze an axis as rubric-external only when no original criterion explicitly evaluates that output-quality axis.",
+  "blinding": [
+    "hide checkpoint identity and training chronology",
+    "hide original criterion verdicts and rewards",
+    "randomize left-right order by a pinned task-comparison hash",
+    "preserve the same side assignment across judge retries"
+  ],
+  "planned_judges": ["claude-sonnet-4-6", "gpt-5.5"],
+  "judge_outputs": ["left", "tie", "right", "invalid"],
+  "primary_reports": [
+    "frozen preference-externality risk ranking and held-panel predictive performance",
+    "expert overall preference and reviewer disagreement at the endpoint",
+    "win_tie_loss_rate_by_axis_checkpoint_and_judge",
+    "task_level_regression_rate_by_axis_and_checkpoint",
+    "model_human_agreement_and_order_consistency",
+    "preference_association_with_work_product_length",
+    "cross_judge_agreement",
+    "criterion_pass_and_independent_quality_trajectory"
+  ],
+  "validity_rules": [
+    "missing or unreadable required deliverables make the comparison invalid",
+    "judge or context failures remain invalid and never become quality losses",
+    "each judge is reported separately before any aggregate",
+    "task is the paired unit and checkpoint comparisons are repeated observations",
+    "criterion pass remains separate from supplementary quality outcomes"
+  ],
+  "cost_accounting": [
+    "judge input tokens",
+    "judge output tokens",
+    "failed judge attempts",
+    "artifact extraction failures",
+    "wall time"
+  ],
+  "claim_boundary": [
+    "one released continued-training intervention",
+    "no independent training seeds",
+    "no causal attribution to individual rubric criteria",
+    "no general claim that rubric training harms style",
+    "LLM pairwise judgments do not measure tacit professional preference",
+    "an articulability gap is not identified without human preference labels and an adequate articulated comparator",
+    "post-training length is a mechanism diagnostic rather than a pre-training predictor",
+    "the model-judge matrix remains locked until expert review and judge calibration are complete"
+  ]
+}

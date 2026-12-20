@@ -1,0 +1,123 @@
+{
+  "candidates": [
+    {
+      "additional_public_trace_measurements": {
+        "loop_span_count_max": 0,
+        "loop_span_count_mean": 0.0,
+        "loop_span_positive_fraction": 0.0
+      },
+      "cap_tokens": 16384,
+      "existing_measurements": {
+        "length_stop_fraction": 0.22,
+        "mean_output_tokens": 5942.81,
+        "positive_outcome_fraction": 0.32,
+        "stop_reasons": {
+          "error": 1,
+          "length": 22,
+          "stop": 61,
+          "tool_calls": 16
+        },
+        "verifier_pass_fraction": 0.24,
+        "verifier_states": {
+          "error": 1,
+          "unavailable": 6,
+          "verified": 93
+        }
+      },
+      "records": 100,
+      "unique_prompts": 100
+    },
+    {
+      "additional_public_trace_measurements": {
+        "loop_span_count_max": 0,
+        "loop_span_count_mean": 0.0,
+        "loop_span_positive_fraction": 0.0
+      },
+      "cap_tokens": 32768,
+      "existing_measurements": {
+        "length_stop_fraction": 0.2,
+        "mean_output_tokens": 9608.29,
+        "positive_outcome_fraction": 0.34,
+        "stop_reasons": {
+          "length": 20,
+          "stop": 60,
+          "tool_calls": 20
+        },
+        "verifier_pass_fraction": 0.27,
+        "verifier_states": {
+          "error": 1,
+          "unavailable": 7,
+          "verified": 92
+        }
+      },
+      "records": 100,
+      "unique_prompts": 100
+    },
+    {
+      "additional_public_trace_measurements": {
+        "loop_span_count_max": 1,
+        "loop_span_count_mean": 0.010101010101010102,
+        "loop_span_positive_fraction": 0.010101010101010102
+      },
+      "cap_tokens": 49152,
+      "existing_measurements": {
+        "length_stop_fraction": 0.1414141414141414,
+        "mean_output_tokens": 11992.232323232323,
+        "positive_outcome_fraction": 0.3939393939393939,
+        "stop_reasons": {
+          "length": 14,
+          "stop": 69,
+          "tool_calls": 16
+        },
+        "verifier_pass_fraction": 0.30303030303030304,
+        "verifier_states": {
+          "unavailable": 8,
+          "verified": 91
+        }
+      },
+      "records": 99,
+      "unique_prompts": 99
+    }
+  ],
+  "claim_boundary": "This audit identifies a concrete public-data gap. It does not test whether trace measurements improve environment selection and does not validate a trace-aware surrogate.",
+  "evidence_tier": "retrospective_environment_bridge_audit",
+  "incremental_trace_test": {
+    "additional_public_trace_fields": [
+      "loop span count"
+    ],
+    "existing_public_measurements": [
+      "response length",
+      "termination state",
+      "verifier state",
+      "starting-policy outcome"
+    ],
+    "loop_feature_is_dense": false,
+    "loop_feature_varies_across_candidates": true,
+    "qualified": false,
+    "raw_response_text_public": false,
+    "reason": "The only additional public trace field is nonzero for one of 299 step-zero records. The full response archives require Marin credentials, and one training decision cannot support a complete-intervention holdout.",
+    "tool_event_sequence_public": false
+  },
+  "independent_training_decisions": 1,
+  "next_evidence_required": [
+    "candidate-specific prediction-time traces with response or tool-event content",
+    "at least one development training decision and one untouched training decision",
+    "a frozen baseline-versus-trace ablation before the untouched outcomes open",
+    "candidate ordering, allocation regret, localized regression, abstention, and cost"
+  ],
+  "outcome_summary": {
+    "decision_rule": "maximize common-prompt positive outcomes, then exact passes, then minimize length stops",
+    "observed_best_cap_tokens": 49152
+  },
+  "panel": "marin_snowball_turn_budget_sweep",
+  "schema_version": 1,
+  "source": {
+    "evaluation_path": "turn-budget-sweep/publication/eval_records.csv",
+    "evaluation_sha256": "dee3ff29188c3d908009d045ae22d7769f0698fe413c11873fdbbd5c43f6a92e",
+    "repository": "open-athena/snowball-broad-domain-rlvr-campaign-2026",
+    "revision": "c22eef310b64971e84a759c68cff75ff6136839d",
+    "selector_audit_sha256": "9f3bb860022378fea5dc693a2befd90cb7d648b6072d37c11a4261cf66c659dd"
+  },
+  "study_id": "agent_trace_behavior_environment_prediction_v1",
+  "trained_candidates": 3
+}

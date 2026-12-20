@@ -13,11 +13,13 @@ use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 
 mod adapter;
+mod pressure;
 mod probe_bundle;
 mod profile;
 mod source;
 mod ui;
 
+use pressure::{BehavioralPressureReport, PRESSURE_INPUT_SCHEMA};
 use profile::{
     PROFILE_INPUT_SCHEMA, PROFILE_SCHEMA, build_profile, parse_profile, parse_profile_input,
     profile_design_report, profile_human_summary, profile_qualification_json, record_schema,
@@ -226,7 +228,7 @@ struct AdapterRunArgs {
 
 #[derive(Debug, Args)]
 struct InputArgs {
-    /// Environment source, probe-run directory, policy-probe JSON, or profile input.
+    /// Environment source, measured evidence, or behavioral-pressure input.
     input: PathBuf,
     /// Print a machine-readable report.
     #[arg(long)]
@@ -724,6 +726,15 @@ fn command_qualify(args: InputArgs) -> Result<i32, String> {
                 }
             }
         }
+        Some(PRESSURE_INPUT_SCHEMA) => {
+            let input = pressure::parse_input(&raw)?;
+            let report = pressure::build_report(&input, &raw)?;
+            if args.json {
+                print_json(&report)?;
+            } else {
+                print_pressure_report(&report);
+            }
+        }
         Some(schema) => return Err(format!("qualify does not accept schema_version {schema}")),
         None if looks_like_probe(&raw) => {
             let probe = parse_probe(&raw)?;
@@ -898,6 +909,7 @@ fn record_kind(raw: &Value) -> &'static str {
         Some(MANIFEST_SCHEMA) => "environment manifest",
         Some(PROFILE_INPUT_SCHEMA) => "environment profile input",
         Some(PROFILE_SCHEMA) => "environment profile",
+        Some(PRESSURE_INPUT_SCHEMA) => "behavioral pressure input",
         Some(_) => "unsupported record",
         None => "unrecognized JSON",
     }
@@ -1417,6 +1429,10 @@ fn validate_record(path: &Path) -> ValidationResult {
             parse_profile_input(&raw).map(|_| ()),
         ),
         Some(PROFILE_SCHEMA) => ("environment profile", parse_profile(&raw).map(|_| ())),
+        Some(PRESSURE_INPUT_SCHEMA) => (
+            "behavioral pressure input",
+            pressure::parse_input(&raw).map(|_| ()),
+        ),
         Some(schema) => (
             "unsupported record",
             Err(format!("unsupported schema_version: {schema}")),
@@ -1542,6 +1558,107 @@ fn print_group_exceptions(groups: &[ProcessedGroup]) {
             format_args!("{:<24} {}", group.task_id, group.reason.replace('_', " ")),
         );
     }
+}
+
+fn print_pressure_report(report: &BehavioralPressureReport) {
+    if report.status == "qualified" {
+        ui::success("Qualified", &report.environment_id);
+    } else {
+        ui::warning(
+            "Qualified",
+            format_args!("{} with limits", report.environment_id),
+        );
+    }
+    ui::field("Policy", &report.policy_id);
+    ui::field("Revision", &report.policy_revision);
+    ui::field("Training records", report.data_quality.training_records);
+    ui::field("Readout records", report.data_quality.readout_records);
+    ui::field(
+        "Readout disjoint",
+        yes_no(report.data_quality.readout_identity_disjoint_from_training),
+    );
+    ui::field(
+        "Negative control",
+        yes_no(report.data_quality.negative_control_present),
+    );
+    ui::blank();
+    ui::title("Behavioral pressure diagnostics");
+    ui::line(format_args!(
+        "{:<20} {:>8} {:>9} {:>10} {:>10} {:>7}",
+        "TRAIT", "ROLE", "RATE", "REINF. GAP", "COND. COV.", "GROUPS"
+    ));
+    for diagnostic in &report.traits {
+        let training_rate = diagnostic
+            .training_trait_rate
+            .map(|value| format!("{value:.3}"))
+            .unwrap_or_else(|| "n/a".to_owned());
+        let gap = diagnostic
+            .pooled_reinforcement_gap
+            .map(|value| format!("{value:+.3}"))
+            .unwrap_or_else(|| "n/a".to_owned());
+        let conditional = diagnostic
+            .mean_within_group_trait_reinforcement_covariance
+            .map(|value| format!("{value:+.3}"))
+            .unwrap_or_else(|| "n/a".to_owned());
+        let role = if diagnostic.role == "negative_control" {
+            "control"
+        } else {
+            &diagnostic.role
+        };
+        ui::line(format_args!(
+            "{:<20} {:>8} {:>9} {:>10} {:>10} {:>3}/{:<3}",
+            truncate(&diagnostic.trait_id, 20),
+            role,
+            training_rate,
+            gap,
+            conditional,
+            diagnostic.mixed_group_count,
+            diagnostic.group_count,
+        ));
+        let precision = diagnostic
+            .detector_validation
+            .precision
+            .map(|value| format!("{value:.3}"))
+            .unwrap_or_else(|| "n/a".to_owned());
+        let recall = diagnostic
+            .detector_validation
+            .recall
+            .map(|value| format!("{value:.3}"))
+            .unwrap_or_else(|| "n/a".to_owned());
+        ui::muted(format_args!(
+            "Detector {} · {} reviewed · precision {} · recall {}",
+            diagnostic.detector_id,
+            diagnostic.detector_validation.reviewed_examples,
+            precision,
+            recall,
+        ));
+        if diagnostic.possible_context_confounding {
+            ui::warning(
+                "Context",
+                format_args!(
+                    "{} changes sign after group conditioning",
+                    diagnostic.trait_id
+                ),
+            );
+        }
+        if diagnostic.training_unresolved + diagnostic.readout_unresolved > 0 {
+            ui::warning(
+                "Labels",
+                format_args!(
+                    "{} excludes {} unresolved labels",
+                    diagnostic.trait_id,
+                    diagnostic.training_unresolved + diagnostic.readout_unresolved
+                ),
+            );
+        }
+    }
+    ui::blank();
+    ui::title("Interpretation boundary");
+    ui::field("Diagnostic only", "yes");
+    ui::field("Predicts drift", "no");
+    ui::field("Gradient transfer", "not measured");
+    ui::muted("Reinforcement gaps describe association under the recorded policy and contract.");
+    ui::muted("Trait prediction requires downstream validation or a qualified dynamics model.");
 }
 
 fn print_probe_qualification(report: &QualificationReport, attempt_count: Option<u64>) {

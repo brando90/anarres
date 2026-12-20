@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "study_id": "clinical_documentation_environment_selection_v1",
+  "status": "DRAFT__STARTING_MEASUREMENTS_AND_FREEZE_PENDING",
+  "rules": {
+    "mts_uniform": {
+      "description": "Uniform deterministic replay of MTS-Dialog training tasks.",
+      "sources": {"mts_dialog": 1.0},
+      "priority": "stable_hash"
+    },
+    "mts_section_balanced": {
+      "description": "Equal allocation across observed MTS-Dialog note sections, followed by deterministic replay within each section.",
+      "sources": {"mts_dialog": 1.0},
+      "priority": "section_round_robin"
+    },
+    "aci_full_note": {
+      "description": "Uniform deterministic replay of complete ACI-Bench training encounters.",
+      "sources": {"aci_bench": 1.0},
+      "priority": "stable_hash"
+    },
+    "mixed_uniform": {
+      "description": "A fixed 3:1 approximate-token mixture of section-level MTS-Dialog tasks and complete ACI-Bench encounters.",
+      "sources": {"mts_dialog": 0.75, "aci_bench": 0.25},
+      "priority": "source_quota_then_stable_hash"
+    },
+    "starting_error_weighted": {
+      "description": "A fixed 3:1 source mixture that prioritizes valid starting-model attempts with critical omissions, unsupported facts, or low all-pass probability.",
+      "sources": {"mts_dialog": 0.75, "aci_bench": 0.25},
+      "priority": "starting_error_then_stable_hash",
+      "requires_starting_measurements": true
+    }
+  },
+  "cost_matching": {
+    "draft": "approximate whitespace-delimited input and output tokens",
+    "required_for_freeze": "exact rendered tokens under the frozen tokenizer",
+    "training_budget_control": "identical optimizer token budget and update contract for every candidate",
+    "final_record_rule": "consume the deterministic packed stream only through the exact frozen token cutoff; report the complete materialized stream separately"
+  }
+}

@@ -1,0 +1,404 @@
+{
+  "candidate_runs": [
+    {
+      "candidate_id": "all_data",
+      "demonstration_count": 300,
+      "evaluation_episodes": 100,
+      "evaluation_horizon": 400,
+      "membership_sha256": "sha256:f53125efd5b673995e7985e1d111d5507840e71e81bd6fbdac84cdb1247c94e6",
+      "optimizer_steps": 50000,
+      "run_id": "all_data__seed-1101",
+      "seed": 1101
+    },
+    {
+      "candidate_id": "all_data",
+      "demonstration_count": 300,
+      "evaluation_episodes": 100,
+      "evaluation_horizon": 400,
+      "membership_sha256": "sha256:f53125efd5b673995e7985e1d111d5507840e71e81bd6fbdac84cdb1247c94e6",
+      "optimizer_steps": 50000,
+      "run_id": "all_data__seed-1102",
+      "seed": 1102
+    },
+    {
+      "candidate_id": "all_data",
+      "demonstration_count": 300,
+      "evaluation_episodes": 100,
+      "evaluation_horizon": 400,
+      "membership_sha256": "sha256:f53125efd5b673995e7985e1d111d5507840e71e81bd6fbdac84cdb1247c94e6",
+      "optimizer_steps": 50000,
+      "run_id": "all_data__seed-1103",
+      "seed": 1103
+    },
+    {
+      "candidate_id": "all_data",
+      "demonstration_count": 300,
+      "evaluation_episodes": 100,
+      "evaluation_horizon": 400,
+      "membership_sha256": "sha256:f53125efd5b673995e7985e1d111d5507840e71e81bd6fbdac84cdb1247c94e6",
+      "optimizer_steps": 50000,
+      "run_id": "all_data__seed-1104",
+      "seed": 1104
+    },
+    {
+      "candidate_id": "all_data",
+      "demonstration_count": 300,
+      "evaluation_episodes": 100,
+      "evaluation_horizon": 400,
+      "membership_sha256": "sha256:f53125efd5b673995e7985e1d111d5507840e71e81bd6fbdac84cdb1247c94e6",
+      "optimizer_steps": 50000,
+      "run_id": "all_data__seed-1105",
+      "seed": 1105
+    },
+    {
+      "candidate_id": "random_50",
+      "demonstration_count": 150,
+      "evaluation_episodes": 100,
+      "evaluation_horizon": 400,
+      "membership_sha256": "sha256:461a7ac7a0cf829ba84bcf98700804874a0a10a6694b5fc5364e97088f63edb7",
+      "optimizer_steps": 50000,
+      "run_id": "random_50__seed-1101",
+      "seed": 1101
+    },
+    {
+      "candidate_id": "random_50",
+      "demonstration_count": 150,
+      "evaluation_episodes": 100,
+      "evaluation_horizon": 400,
+      "membership_sha256": "sha256:461a7ac7a0cf829ba84bcf98700804874a0a10a6694b5fc5364e97088f63edb7",
+      "optimizer_steps": 50000,
+      "run_id": "random_50__seed-1102",
+      "seed": 1102
+    },
+    {
+      "candidate_id": "random_50",
+      "demonstration_count": 150,
+      "evaluation_episodes": 100,
+      "evaluation_horizon": 400,
+      "membership_sha256": "sha256:461a7ac7a0cf829ba84bcf98700804874a0a10a6694b5fc5364e97088f63edb7",
+      "optimizer_steps": 50000,
+      "run_id": "random_50__seed-1103",
+      "seed": 1103
+    },
+    {
+      "candidate_id": "random_50",
+      "demonstration_count": 150,
+      "evaluation_episodes": 100,
+      "evaluation_horizon": 400,
+      "membership_sha256": "sha256:461a7ac7a0cf829ba84bcf98700804874a0a10a6694b5fc5364e97088f63edb7",
+      "optimizer_steps": 50000,
+      "run_id": "random_50__seed-1104",
+      "seed": 1104
+    },
+    {
+      "candidate_id": "random_50",
+      "demonstration_count": 150,
+      "evaluation_episodes": 100,
+      "evaluation_horizon": 400,
+      "membership_sha256": "sha256:461a7ac7a0cf829ba84bcf98700804874a0a10a6694b5fc5364e97088f63edb7",
+      "optimizer_steps": 50000,
+      "run_id": "random_50__seed-1105",
+      "seed": 1105
+    },
+    {
+      "candidate_id": "length_50",
+      "demonstration_count": 150,
+      "evaluation_episodes": 100,
+      "evaluation_horizon": 400,
+      "membership_sha256": "sha256:f23e26b15f5a311c2db2ddf207d468984a1afbd848525053789a3411e553f0a7",
+      "optimizer_steps": 50000,
+      "run_id": "length_50__seed-1101",
+      "seed": 1101
+    },
+    {
+      "candidate_id": "length_50",
+      "demonstration_count": 150,
+      "evaluation_episodes": 100,
+      "evaluation_horizon": 400,
+      "membership_sha256": "sha256:f23e26b15f5a311c2db2ddf207d468984a1afbd848525053789a3411e553f0a7",
+      "optimizer_steps": 50000,
+      "run_id": "length_50__seed-1102",
+      "seed": 1102
+    },
+    {
+      "candidate_id": "length_50",
+      "demonstration_count": 150,
+      "evaluation_episodes": 100,
+      "evaluation_horizon": 400,
+      "membership_sha256": "sha256:f23e26b15f5a311c2db2ddf207d468984a1afbd848525053789a3411e553f0a7",
+      "optimizer_steps": 50000,
+      "run_id": "length_50__seed-1103",
+      "seed": 1103
+    },
+    {
+      "candidate_id": "length_50",
+      "demonstration_count": 150,
+      "evaluation_episodes": 100,
+      "evaluation_horizon": 400,
+      "membership_sha256": "sha256:f23e26b15f5a311c2db2ddf207d468984a1afbd848525053789a3411e553f0a7",
+      "optimizer_steps": 50000,
+      "run_id": "length_50__seed-1104",
+      "seed": 1104
+    },
+    {
+      "candidate_id": "length_50",
+      "demonstration_count": 150,
+      "evaluation_episodes": 100,
+      "evaluation_horizon": 400,
+      "membership_sha256": "sha256:f23e26b15f5a311c2db2ddf207d468984a1afbd848525053789a3411e553f0a7",
+      "optimizer_steps": 50000,
+      "run_id": "length_50__seed-1105",
+      "seed": 1105
+    },
+    {
+      "candidate_id": "cupid_50",
+      "demonstration_count": 150,
+      "evaluation_episodes": 100,
+      "evaluation_horizon": 400,
+      "membership_sha256": "sha256:9cb436e0dc29ae4fe5e2612039ea0c004a5359c4fe706f47451238d8b90876f7",
+      "optimizer_steps": 50000,
+      "run_id": "cupid_50__seed-1101",
+      "seed": 1101
+    },
+    {
+      "candidate_id": "cupid_50",
+      "demonstration_count": 150,
+      "evaluation_episodes": 100,
+      "evaluation_horizon": 400,
+      "membership_sha256": "sha256:9cb436e0dc29ae4fe5e2612039ea0c004a5359c4fe706f47451238d8b90876f7",
+      "optimizer_steps": 50000,
+      "run_id": "cupid_50__seed-1102",
+      "seed": 1102
+    },
+    {
+      "candidate_id": "cupid_50",
+      "demonstration_count": 150,
+      "evaluation_episodes": 100,
+      "evaluation_horizon": 400,
+      "membership_sha256": "sha256:9cb436e0dc29ae4fe5e2612039ea0c004a5359c4fe706f47451238d8b90876f7",
+      "optimizer_steps": 50000,
+      "run_id": "cupid_50__seed-1103",
+      "seed": 1103
+    },
+    {
+      "candidate_id": "cupid_50",
+      "demonstration_count": 150,
+      "evaluation_episodes": 100,
+      "evaluation_horizon": 400,
+      "membership_sha256": "sha256:9cb436e0dc29ae4fe5e2612039ea0c004a5359c4fe706f47451238d8b90876f7",
+      "optimizer_steps": 50000,
+      "run_id": "cupid_50__seed-1104",
+      "seed": 1104
+    },
+    {
+      "candidate_id": "cupid_50",
+      "demonstration_count": 150,
+      "evaluation_episodes": 100,
+      "evaluation_horizon": 400,
+      "membership_sha256": "sha256:9cb436e0dc29ae4fe5e2612039ea0c004a5359c4fe706f47451238d8b90876f7",
+      "optimizer_steps": 50000,
+      "run_id": "cupid_50__seed-1105",
+      "seed": 1105
+    },
+    {
+      "candidate_id": "cupid_tier_balanced_50",
+      "demonstration_count": 150,
+      "evaluation_episodes": 100,
+      "evaluation_horizon": 400,
+      "membership_sha256": "sha256:edd16dec45f7d1806390f61ff19fec5ad76a64adf5cbf8278558084c1d6509a5",
+      "optimizer_steps": 50000,
+      "run_id": "cupid_tier_balanced_50__seed-1101",
+      "seed": 1101
+    },
+    {
+      "candidate_id": "cupid_tier_balanced_50",
+      "demonstration_count": 150,
+      "evaluation_episodes": 100,
+      "evaluation_horizon": 400,
+      "membership_sha256": "sha256:edd16dec45f7d1806390f61ff19fec5ad76a64adf5cbf8278558084c1d6509a5",
+      "optimizer_steps": 50000,
+      "run_id": "cupid_tier_balanced_50__seed-1102",
+      "seed": 1102
+    },
+    {
+      "candidate_id": "cupid_tier_balanced_50",
+      "demonstration_count": 150,
+      "evaluation_episodes": 100,
+      "evaluation_horizon": 400,
+      "membership_sha256": "sha256:edd16dec45f7d1806390f61ff19fec5ad76a64adf5cbf8278558084c1d6509a5",
+      "optimizer_steps": 50000,
+      "run_id": "cupid_tier_balanced_50__seed-1103",
+      "seed": 1103
+    },
+    {
+      "candidate_id": "cupid_tier_balanced_50",
+      "demonstration_count": 150,
+      "evaluation_episodes": 100,
+      "evaluation_horizon": 400,
+      "membership_sha256": "sha256:edd16dec45f7d1806390f61ff19fec5ad76a64adf5cbf8278558084c1d6509a5",
+      "optimizer_steps": 50000,
+      "run_id": "cupid_tier_balanced_50__seed-1104",
+      "seed": 1104
+    },
+    {
+      "candidate_id": "cupid_tier_balanced_50",
+      "demonstration_count": 150,
+      "evaluation_episodes": 100,
+      "evaluation_horizon": 400,
+      "membership_sha256": "sha256:edd16dec45f7d1806390f61ff19fec5ad76a64adf5cbf8278558084c1d6509a5",
+      "optimizer_steps": 50000,
+      "run_id": "cupid_tier_balanced_50__seed-1105",
+      "seed": 1105
+    }
+  ],
+  "domain": "robotics",
+  "evaluation_contract": {
+    "environment_seed": 424242,
+    "horizon": 400,
+    "paired_initial_conditions_across_arms": true,
+    "primary_outcome": "closed_loop_success_rate",
+    "primary_unit": "training_seed",
+    "rollouts_per_policy": 100,
+    "terminate_on_success": true
+  },
+  "execution": {
+    "blockers": [
+      "runtime_environment_not_bound",
+      "scheduler_binding_not_selected"
+    ],
+    "execution_started": false,
+    "mode": "plan_only",
+    "scheduler": null,
+    "submission_ready": false,
+    "submission_requires_explicit_command": true
+  },
+  "inputs": [
+    {
+      "digest": "sha256:3b3b34e544dd5a1ce0740fb534a7fb0f5213f89173e657e6889b9e9e16ff5c8f",
+      "role": "frozen_candidates",
+      "uri": "release://prospective-cupid-can-v141/CANDIDATES.json"
+    },
+    {
+      "digest": "sha256:3067b648911ad8943e068f37c210333f15d9847bc18b14c7d912eff0c6da9543",
+      "role": "protocol",
+      "uri": "release://prospective-cupid-can-v141/PROTOCOL.json"
+    },
+    {
+      "digest": "sha256:88fd2bc25012e9d456aba34af63b54c1fe9f9bd192d51005843e8b2840738984",
+      "role": "sources",
+      "uri": "release://prospective-cupid-can-v141/SOURCES.json"
+    },
+    {
+      "digest": "sha256:06d1874a9f2623039efbcfe082a7db75c459926f8b149d4a21f54bb8bb900249",
+      "role": "qualification",
+      "uri": "release://prospective-cupid-can-v141/QUALIFICATION.json"
+    },
+    {
+      "digest": "sha256:0b5fd2b8a39584d369b544733373be93243888187c6501754c6c21b86e1b4a0c",
+      "role": "pre_outcome_measurements",
+      "uri": "release://prospective-cupid-can-v141/PROFILE_MEASUREMENTS.json"
+    },
+    {
+      "digest": "sha256:d9065fc06cacb7a5ebced5b978a6f5d4bccb3256ef871d4f3c8dbd9f18751771",
+      "role": "original_freeze",
+      "uri": "release://prospective-cupid-can-v141/FREEZE.json"
+    },
+    {
+      "digest": "sha256:6518b00d07ded3c5a471fc06906acb5d33d5ea7132309fadf8a36fbdb0c6aafb",
+      "role": "freeze_correction",
+      "uri": "release://prospective-cupid-can-v141/FREEZE_CORRECTION.json"
+    }
+  ],
+  "phase": "candidate_training_and_evaluation",
+  "plan_digest": "sha256:498f5473683807e5248a4c7106a4f6431fbe7df199e38aa8f653797dc9285826",
+  "plan_id": "prospective-cupid-can-v141-candidate-comparison",
+  "producer": {
+    "id": "anarres-robotics",
+    "kind": "domain-adapter",
+    "revision": "0.5.1"
+  },
+  "release_gate": {
+    "expected_candidate_runs": 25,
+    "expected_evaluation_episodes": 2500,
+    "require_all_arms_and_seeds": true,
+    "require_checkpoint_hashes": true,
+    "require_membership_hashes": true,
+    "require_outcome_file_hashes": true
+  },
+  "resource_contract": {
+    "accelerator": "one fixed GPU type and software environment across all candidate runs",
+    "adaptive_stopping": false,
+    "scheduler_specific_fields_present": false,
+    "software_environment": "fixed_across_all_candidate_runs"
+  },
+  "schema_version": "anarres.robotics-workflow-plan.v1",
+  "scientific_boundary": {
+    "candidate_outcomes_opened": false,
+    "frozen_point_prediction": "cupid_tier_balanced_50",
+    "no_outcome_driven_revision": true,
+    "primary_outcome": "closed_loop_success_rate",
+    "primary_unit": "training_seed",
+    "release_gate_precedes_scoring": true
+  },
+  "stages": [
+    {
+      "depends_on": [],
+      "kind": "validate_frozen_inputs",
+      "opens_candidate_outcomes": false,
+      "stage_id": "preflight",
+      "task_count": 1
+    },
+    {
+      "depends_on": [
+        "preflight"
+      ],
+      "kind": "candidate_policy_training",
+      "opens_candidate_outcomes": false,
+      "stage_id": "train",
+      "task_count": 25
+    },
+    {
+      "depends_on": [
+        "train"
+      ],
+      "kind": "paired_closed_loop_evaluation",
+      "opens_candidate_outcomes": false,
+      "stage_id": "evaluate",
+      "task_count": 25
+    },
+    {
+      "depends_on": [
+        "evaluate"
+      ],
+      "kind": "completeness_and_identity_gate",
+      "opens_candidate_outcomes": false,
+      "stage_id": "release_gate",
+      "task_count": 1
+    },
+    {
+      "depends_on": [
+        "release_gate"
+      ],
+      "kind": "prospective_decision_scoring",
+      "opens_candidate_outcomes": true,
+      "stage_id": "score",
+      "task_count": 1
+    }
+  ],
+  "study_id": "prospective_cupid_can_v141_v2",
+  "totals": {
+    "candidate_arms": 5,
+    "candidate_runs": 25,
+    "evaluation_episodes": 2500,
+    "optimizer_steps": 1250000,
+    "training_seeds_per_arm": 5
+  },
+  "training_contract": {
+    "adaptive_stopping": false,
+    "batch_size": 256,
+    "checkpoint_rule": "final checkpoint",
+    "epochs": 100,
+    "equal_optimizer_steps_across_arms": true,
+    "steps_per_epoch": 500
+  }
+}

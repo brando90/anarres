@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "study_id": "clinical_documentation_environment_selection_v1",
+  "status": "FROZEN_BEFORE_STARTING_MODEL_MEASUREMENT",
+  "model_contract": "STARTING_MODEL_CONTRACT.json",
+  "partition": "development",
+  "minimum_valid_runs_per_task": 3,
+  "gates": {
+    "minimum_infrastructure_valid_rate": 0.98,
+    "minimum_evaluator_valid_rate": 0.98,
+    "maximum_truncation_rate": 0.01,
+    "minimum_overall_all_pass_rate": 0.05,
+    "maximum_overall_all_pass_rate": 0.95,
+    "minimum_passing_task_fraction": 0.05,
+    "minimum_failing_task_fraction": 0.05
+  },
+  "passing_task_rule": "all_pass_probability greater than or equal to 0.5",
+  "failing_task_rule": "all_pass_probability less than 0.5",
+  "decision_rule": "The claim-bearing starting model qualifies only if every identity, completeness, reliability, truncation, and outcome-variation gate passes.",
+  "failure_rule": "A failed model remains recorded. Qualify another current open-weight model without inspecting prospective candidate-training outcomes.",
+  "outcome_boundary": {
+    "candidate_training_started": false,
+    "candidate_training_outcomes_opened": false,
+    "prospective_outcomes_read": false
+  }
+}
