@@ -1,0 +1,137 @@
+{
+  "curve": [
+    {
+      "draws": 10000,
+      "groups_per_cell": 16,
+      "matches_full_choice": 8499,
+      "mean_allocation_regret_pp": 0.6290349794341656,
+      "mean_probe_token_fraction": 0.0624830533229394,
+      "mean_worst_budget_regret_pp": 1.4633978487087518,
+      "panel_fraction": 0.0625,
+      "success_rate": 0.8499,
+      "successes_within_1pp": 8499
+    },
+    {
+      "draws": 10000,
+      "groups_per_cell": 32,
+      "matches_full_choice": 9477,
+      "mean_allocation_regret_pp": 0.37834385222711325,
+      "mean_probe_token_fraction": 0.12500317225996757,
+      "mean_worst_budget_regret_pp": 1.0460471019840116,
+      "panel_fraction": 0.125,
+      "success_rate": 0.9477,
+      "successes_within_1pp": 9477
+    },
+    {
+      "draws": 10000,
+      "groups_per_cell": 48,
+      "matches_full_choice": 9845,
+      "mean_allocation_regret_pp": 0.311126705427867,
+      "mean_probe_token_fraction": 0.18746798044957017,
+      "mean_worst_budget_regret_pp": 0.9141400583784536,
+      "panel_fraction": 0.1875,
+      "success_rate": 0.9845,
+      "successes_within_1pp": 9845
+    },
+    {
+      "draws": 10000,
+      "groups_per_cell": 64,
+      "matches_full_choice": 9956,
+      "mean_allocation_regret_pp": 0.29295932721022394,
+      "mean_probe_token_fraction": 0.24999898913419583,
+      "mean_worst_budget_regret_pp": 0.8762155410661872,
+      "panel_fraction": 0.25,
+      "success_rate": 0.9956,
+      "successes_within_1pp": 9956
+    },
+    {
+      "draws": 10000,
+      "groups_per_cell": 128,
+      "matches_full_choice": 10000,
+      "mean_allocation_regret_pp": 0.28763655007229083,
+      "mean_probe_token_fraction": 0.5000078601656142,
+      "mean_worst_budget_regret_pp": 0.8629096502166138,
+      "panel_fraction": 0.5,
+      "success_rate": 1.0,
+      "successes_within_1pp": 10000
+    },
+    {
+      "draws": 10000,
+      "groups_per_cell": 256,
+      "matches_full_choice": 10000,
+      "mean_allocation_regret_pp": 0.28763655007229083,
+      "mean_probe_token_fraction": 1.0,
+      "mean_worst_budget_regret_pp": 0.8629096502166138,
+      "panel_fraction": 1.0,
+      "success_rate": 1.0,
+      "successes_within_1pp": 10000
+    }
+  ],
+  "draws": 10000,
+  "evidence_tier": "retrospective",
+  "external_reference": {
+    "claim": "Probing 48 of 256 prompt groups per environment kept allocation regret within 1 percentage point at all three budgets in 9,840 of 10,000 test draws.",
+    "draws": 10000,
+    "source": "brando90/sublinear-scalable-oversight experiment 06, 14 Dec 2026",
+    "success_rate": 0.984,
+    "successes": 9840,
+    "url": "https://github.com/brando90/sublinear-scalable-oversight/blob/main/experiments/06_sublinear_audit_of_anarres_environment_utility_start_14Dec2026/results.md"
+  },
+  "primary_48_of_256": {
+    "draws": 10000,
+    "groups_per_cell": 48,
+    "matches_full_choice": 9845,
+    "mean_allocation_regret_pp": 0.311126705427867,
+    "mean_probe_token_fraction": 0.18746798044957017,
+    "mean_worst_budget_regret_pp": 0.9141400583784536,
+    "panel_fraction": 0.1875,
+    "success_rate": 0.9845,
+    "successes_within_1pp": 9845
+  },
+  "regret_tolerance_pp": 1.0,
+  "release_check": {
+    "candidate_measurements": [
+      {
+        "H": 0.7433527851915547,
+        "cell": "HH",
+        "probe_generated_tokens": 17534016,
+        "rho": 29.127057127944088
+      },
+      {
+        "H": 0.7759352296087745,
+        "cell": "HL",
+        "probe_generated_tokens": 21388031,
+        "rho": 18.628576488811497
+      },
+      {
+        "H": 0.18310197910940076,
+        "cell": "LH",
+        "probe_generated_tokens": 15906631,
+        "rho": 5.24489261293428
+      },
+      {
+        "H": 0.1489454094292804,
+        "cell": "LL",
+        "probe_generated_tokens": 19057984,
+        "rho": 2.938401039690242
+      }
+    ],
+    "full_panel_choice": "HL",
+    "full_panel_mean_regret_pp": 0.28763655007226596,
+    "full_panel_regret_pp": [
+      0.0,
+      0.8629096502167979,
+      0.0
+    ],
+    "full_probe_generated_tokens": 73886662,
+    "heldout_prompts": 1000,
+    "max_H_delta": 1.1102230246251565e-16,
+    "max_forecast_delta_pp": 1.7208456881689926e-15,
+    "max_rho_delta": 3.552713678800501e-15,
+    "training_eval_overlap": 0
+  },
+  "sampling": "independent prompt-group permutations within each 14B cell, nested prefixes",
+  "schema": "mathematics-allocation-audit-note-v1",
+  "seed": 20261214,
+  "study_root": "experiments/mathematics/environment-utility"
+}
