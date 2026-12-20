@@ -1,0 +1,15 @@
+{
+  "cells": [
+    "HH",
+    "HL",
+    "LH",
+    "LL"
+  ],
+  "held_out_excluded": true,
+  "n_seed_checkpoints": 144,
+  "scales": [
+    "1p7",
+    "4b",
+    "8b"
+  ]
+}

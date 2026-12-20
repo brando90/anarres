@@ -1,0 +1,641 @@
+{
+  "cell_fits": {
+    "HH": {
+      "budget_scale_laws": {
+        "16000000": {
+          "n_distinct": 3,
+          "one_term_N": {
+            "E": 0.060546776238177454,
+            "family": "one_term_N",
+            "n_points": 3,
+            "params": {
+              "A": 0.8511263796446268,
+              "alpha": 0.3,
+              "xref": 1000000000.0
+            },
+            "rss": 1.5148486493012755e-05
+          },
+          "two_term_N": null,
+          "two_term_N_error": "two-term fit needs at least five distinct abscissa values"
+        },
+        "24000000": {
+          "n_distinct": 3,
+          "one_term_N": {
+            "E": 0.4847490520757781,
+            "family": "one_term_N",
+            "n_points": 3,
+            "params": {
+              "A": 0.5953761923201342,
+              "alpha": 1.2,
+              "xref": 1000000000.0
+            },
+            "rss": 8.98256074822028e-09
+          },
+          "two_term_N": null,
+          "two_term_N_error": "two-term fit needs at least five distinct abscissa values"
+        },
+        "8000000": {
+          "n_distinct": 3,
+          "one_term_N": {
+            "E": 0.290397067706108,
+            "family": "one_term_N",
+            "n_points": 3,
+            "params": {
+              "A": 0.639281250437646,
+              "alpha": 0.44999999999999996,
+              "xref": 1000000000.0
+            },
+            "rss": 4.1118487235162434e-07
+          },
+          "two_term_N": null,
+          "two_term_N_error": "two-term fit needs at least five distinct abscissa values"
+        }
+      },
+      "cell": "HH",
+      "in_sample_rmse_error": {
+        "joint_N_D": 0.016328757707837066,
+        "nested_joint_fast_N": 0.016322350434425474
+      },
+      "joint_N_D": {
+        "E": 0.34885795569433964,
+        "family": "joint_N_D",
+        "n_points": 36,
+        "params": {
+          "A": 0.6014237714031669,
+          "B": 0.07285387891958406,
+          "alpha": 0.6,
+          "beta": 0.9
+        },
+        "rss": 0.009598619818124944
+      },
+      "n_points": 36,
+      "nested_joint_fast_N": {
+        "E": 0.12019769455450878,
+        "family": "nested_joint_fast_N",
+        "n_points": 36,
+        "params": {
+          "A": 0.6579656263792028,
+          "B": 0.07043063787619717,
+          "C": 0.19469749294028588,
+          "alpha": 0.25,
+          "beta": 0.85,
+          "gamma": 1.4760000000000002
+        },
+        "rss": 0.009591088453350802
+      },
+      "one_term_D": {
+        "E": 0.28530902320037743,
+        "family": "one_term_D",
+        "n_points": 36,
+        "params": {
+          "A": 0.4108139666722048,
+          "alpha": 0.05,
+          "xref": 1000000.0
+        },
+        "rss": 0.4432305828926367
+      },
+      "two_term_D": {
+        "E": 0.28530902320037715,
+        "family": "two_term_D",
+        "n_points": 36,
+        "params": {
+          "A": 0.0,
+          "B": 0.41081396667220516,
+          "alpha": 1.08,
+          "beta": 0.05,
+          "xref": 1000000.0
+        },
+        "rss": 0.44323058289263667
+      },
+      "two_term_D_error": null
+    },
+    "HL": {
+      "budget_scale_laws": {
+        "16000000": {
+          "n_distinct": 3,
+          "one_term_N": {
+            "E": 0.5125000776107405,
+            "family": "one_term_N",
+            "n_points": 3,
+            "params": {
+              "A": 0.8148610431106893,
+              "alpha": 2.0,
+              "xref": 1000000000.0
+            },
+            "rss": 1.472924157525022e-07
+          },
+          "two_term_N": null,
+          "two_term_N_error": "two-term fit needs at least five distinct abscissa values"
+        },
+        "24000000": {
+          "n_distinct": 3,
+          "one_term_N": {
+            "E": 0.5073834513006183,
+            "family": "one_term_N",
+            "n_points": 3,
+            "params": {
+              "A": 0.6382013222766654,
+              "alpha": 1.5499999999999998,
+              "xref": 1000000000.0
+            },
+            "rss": 3.609878762710831e-07
+          },
+          "two_term_N": null,
+          "two_term_N_error": "two-term fit needs at least five distinct abscissa values"
+        },
+        "8000000": {
+          "n_distinct": 3,
+          "one_term_N": {
+            "E": 0.4681969413149364,
+            "family": "one_term_N",
+            "n_points": 3,
+            "params": {
+              "A": 0.592324012823041,
+              "alpha": 1.0499999999999998,
+              "xref": 1000000000.0
+            },
+            "rss": 5.811457108301177e-07
+          },
+          "two_term_N": null,
+          "two_term_N_error": "two-term fit needs at least five distinct abscissa values"
+        }
+      },
+      "cell": "HL",
+      "in_sample_rmse_error": {
+        "joint_N_D": 0.01505333824313083,
+        "nested_joint_fast_N": 0.015051022777598153
+      },
+      "joint_N_D": {
+        "E": 0.16411699611034394,
+        "family": "joint_N_D",
+        "n_points": 36,
+        "params": {
+          "A": 0.6499569353848854,
+          "B": 0.3831208337376211,
+          "alpha": 1.5,
+          "beta": 0.05
+        },
+        "rss": 0.008157707721435798
+      },
+      "n_points": 36,
+      "nested_joint_fast_N": {
+        "E": 0.16212918164530182,
+        "family": "nested_joint_fast_N",
+        "n_points": 36,
+        "params": {
+          "A": 0.6190818504890776,
+          "B": 0.38310711503286976,
+          "C": 0.04037471721890072,
+          "alpha": 1.45,
+          "beta": 0.05,
+          "gamma": 2.9699999999999998
+        },
+        "rss": 0.00815519831946401
+      },
+      "one_term_D": {
+        "E": 0.4322820706311128,
+        "family": "one_term_D",
+        "n_points": 36,
+        "params": {
+          "A": 0.2303995430825687,
+          "alpha": 0.05,
+          "xref": 1000000.0
+        },
+        "rss": 0.4781051374802089
+      },
+      "two_term_D": {
+        "E": 0.4322820706311128,
+        "family": "two_term_D",
+        "n_points": 36,
+        "params": {
+          "A": 0.0,
+          "B": 0.2303995430825687,
+          "alpha": 1.1780000000000002,
+          "beta": 0.05,
+          "xref": 1000000.0
+        },
+        "rss": 0.47810513748020894
+      },
+      "two_term_D_error": null
+    },
+    "LH": {
+      "budget_scale_laws": {
+        "16000000": {
+          "n_distinct": 3,
+          "one_term_N": {
+            "E": 0.3840615569718618,
+            "family": "one_term_N",
+            "n_points": 3,
+            "params": {
+              "A": 0.6013599518516842,
+              "alpha": 0.6,
+              "xref": 1000000000.0
+            },
+            "rss": 5.323473849083845e-07
+          },
+          "two_term_N": null,
+          "two_term_N_error": "two-term fit needs at least five distinct abscissa values"
+        },
+        "24000000": {
+          "n_distinct": 3,
+          "one_term_N": {
+            "E": 0.1309153899656652,
+            "family": "one_term_N",
+            "n_points": 3,
+            "params": {
+              "A": 0.8198601128057985,
+              "alpha": 0.3,
+              "xref": 1000000000.0
+            },
+            "rss": 1.0202263866426066e-08
+          },
+          "two_term_N": null,
+          "two_term_N_error": "two-term fit needs at least five distinct abscissa values"
+        },
+        "8000000": {
+          "n_distinct": 3,
+          "one_term_N": {
+            "E": 0.5164970875138221,
+            "family": "one_term_N",
+            "n_points": 3,
+            "params": {
+              "A": 0.5794957597177541,
+              "alpha": 1.3,
+              "xref": 1000000000.0
+            },
+            "rss": 4.0951748619838866e-08
+          },
+          "two_term_N": null,
+          "two_term_N_error": "two-term fit needs at least five distinct abscissa values"
+        }
+      },
+      "cell": "LH",
+      "in_sample_rmse_error": {
+        "joint_N_D": 0.030000096959750613,
+        "nested_joint_fast_N": 0.02999795517722524
+      },
+      "joint_N_D": {
+        "E": 0.4527238761580093,
+        "family": "joint_N_D",
+        "n_points": 36,
+        "params": {
+          "A": 0.5591084955523133,
+          "B": 0.0,
+          "alpha": 0.7999999999999999,
+          "beta": 0.05
+        },
+        "rss": 0.03240020943339977
+      },
+      "n_points": 36,
+      "nested_joint_fast_N": {
+        "E": 0.3078886652272415,
+        "family": "nested_joint_fast_N",
+        "n_points": 36,
+        "params": {
+          "A": 0.38139202782427506,
+          "B": 0.0,
+          "C": 0.34847662552025094,
+          "alpha": 0.25,
+          "beta": 0.05,
+          "gamma": 1.28
+        },
+        "rss": 0.032395583333333325
+      },
+      "one_term_D": {
+        "E": 0.6714166666666669,
+        "family": "one_term_D",
+        "n_points": 36,
+        "params": {
+          "A": 0.0,
+          "alpha": 0.05,
+          "xref": 1000000.0
+        },
+        "rss": 0.45843275000000006
+      },
+      "two_term_D": {
+        "E": 0.6714166666666669,
+        "family": "two_term_D",
+        "n_points": 36,
+        "params": {
+          "A": 0.0,
+          "B": 0.0,
+          "alpha": 0.1,
+          "beta": 0.05,
+          "xref": 1000000.0
+        },
+        "rss": 0.45843275000000006
+      },
+      "two_term_D_error": null
+    },
+    "LL": {
+      "budget_scale_laws": {
+        "16000000": {
+          "n_distinct": 3,
+          "one_term_N": {
+            "E": 0.5294490786586675,
+            "family": "one_term_N",
+            "n_points": 3,
+            "params": {
+              "A": 0.7770394460455551,
+              "alpha": 1.95,
+              "xref": 1000000000.0
+            },
+            "rss": 1.5646418568498284e-07
+          },
+          "two_term_N": null,
+          "two_term_N_error": "two-term fit needs at least five distinct abscissa values"
+        },
+        "24000000": {
+          "n_distinct": 3,
+          "one_term_N": {
+            "E": 0.49969356777867496,
+            "family": "one_term_N",
+            "n_points": 3,
+            "params": {
+              "A": 0.6670402597629005,
+              "alpha": 1.5,
+              "xref": 1000000000.0
+            },
+            "rss": 2.7811095773350165e-07
+          },
+          "two_term_N": null,
+          "two_term_N_error": "two-term fit needs at least five distinct abscissa values"
+        },
+        "8000000": {
+          "n_distinct": 3,
+          "one_term_N": {
+            "E": 0.46444364351765405,
+            "family": "one_term_N",
+            "n_points": 3,
+            "params": {
+              "A": 0.625626578568177,
+              "alpha": 1.0999999999999999,
+              "xref": 1000000000.0
+            },
+            "rss": 2.922688308818294e-08
+          },
+          "two_term_N": null,
+          "two_term_N_error": "two-term fit needs at least five distinct abscissa values"
+        }
+      },
+      "cell": "LL",
+      "in_sample_rmse_error": {
+        "joint_N_D": 0.014476242210607136,
+        "nested_joint_fast_N": 0.014476190475573065
+      },
+      "joint_N_D": {
+        "E": 0.25040514825667,
+        "family": "joint_N_D",
+        "n_points": 36,
+        "params": {
+          "A": 0.6332095245380586,
+          "B": 0.2782370378115807,
+          "alpha": 1.3499999999999999,
+          "beta": 0.05
+        },
+        "rss": 0.007544217187445902
+      },
+      "n_points": 36,
+      "nested_joint_fast_N": {
+        "E": 0.0967039085019032,
+        "family": "nested_joint_fast_N",
+        "n_points": 36,
+        "params": {
+          "A": 0.35181063449957284,
+          "B": 0.2782322052352466,
+          "C": 0.6161633585785606,
+          "alpha": 0.3,
+          "beta": 0.05,
+          "gamma": 2.506
+        },
+        "rss": 0.007544163264662606
+      },
+      "one_term_D": {
+        "E": 0.6419722222222223,
+        "family": "one_term_D",
+        "n_points": 36,
+        "params": {
+          "A": 0.0,
+          "alpha": 0.05,
+          "xref": 1000000.0
+        },
+        "rss": 0.49127897222222244
+      },
+      "two_term_D": {
+        "E": 0.6419722222222223,
+        "family": "two_term_D",
+        "n_points": 36,
+        "params": {
+          "A": 0.0,
+          "B": 0.0,
+          "alpha": 0.1,
+          "beta": 0.05,
+          "xref": 1000000.0
+        },
+        "rss": 0.49127897222222244
+      },
+      "two_term_D_error": null
+    }
+  },
+  "eight_b_utility_persistence": [
+    {
+      "cell": "HH",
+      "generated_action_tokens": 8000000,
+      "predicted_utility_pp": -0.9511316133580199
+    },
+    {
+      "cell": "HH",
+      "generated_action_tokens": 16000000,
+      "predicted_utility_pp": 1.726661935378915
+    },
+    {
+      "cell": "HH",
+      "generated_action_tokens": 24000000,
+      "predicted_utility_pp": -0.17929264425870617
+    },
+    {
+      "cell": "HL",
+      "generated_action_tokens": 8000000,
+      "predicted_utility_pp": -0.3368879466127198
+    },
+    {
+      "cell": "HL",
+      "generated_action_tokens": 16000000,
+      "predicted_utility_pp": 0.6519224709132931
+    },
+    {
+      "cell": "HL",
+      "generated_action_tokens": 24000000,
+      "predicted_utility_pp": -0.04296335557803729
+    },
+    {
+      "cell": "LH",
+      "generated_action_tokens": 8000000,
+      "predicted_utility_pp": -2.319309043612332
+    },
+    {
+      "cell": "LH",
+      "generated_action_tokens": 16000000,
+      "predicted_utility_pp": -2.4368433416716426
+    },
+    {
+      "cell": "LH",
+      "generated_action_tokens": 24000000,
+      "predicted_utility_pp": -3.8217699977259167
+    },
+    {
+      "cell": "LL",
+      "generated_action_tokens": 8000000,
+      "predicted_utility_pp": 0.41356430867601157
+    },
+    {
+      "cell": "LL",
+      "generated_action_tokens": 16000000,
+      "predicted_utility_pp": -1.1175764015088754
+    },
+    {
+      "cell": "LL",
+      "generated_action_tokens": 24000000,
+      "predicted_utility_pp": 0.2501225709356021
+    }
+  ],
+  "fit_scale_mean_utility": [
+    {
+      "cell": "HH",
+      "generated_action_tokens": 8000000,
+      "predicted_utility_pp": 0.18546497274003873
+    },
+    {
+      "cell": "HH",
+      "generated_action_tokens": 16000000,
+      "predicted_utility_pp": 0.18546497274003873
+    },
+    {
+      "cell": "HH",
+      "generated_action_tokens": 24000000,
+      "predicted_utility_pp": 0.18546497274003873
+    },
+    {
+      "cell": "HL",
+      "generated_action_tokens": 8000000,
+      "predicted_utility_pp": 1.185555646433853
+    },
+    {
+      "cell": "HL",
+      "generated_action_tokens": 16000000,
+      "predicted_utility_pp": 1.185555646433853
+    },
+    {
+      "cell": "HL",
+      "generated_action_tokens": 24000000,
+      "predicted_utility_pp": 1.185555646433853
+    },
+    {
+      "cell": "LH",
+      "generated_action_tokens": 8000000,
+      "predicted_utility_pp": -2.553760519409628
+    },
+    {
+      "cell": "LH",
+      "generated_action_tokens": 16000000,
+      "predicted_utility_pp": -2.553760519409628
+    },
+    {
+      "cell": "LH",
+      "generated_action_tokens": 24000000,
+      "predicted_utility_pp": -2.553760519409628
+    },
+    {
+      "cell": "LL",
+      "generated_action_tokens": 8000000,
+      "predicted_utility_pp": 0.6238022569893361
+    },
+    {
+      "cell": "LL",
+      "generated_action_tokens": 16000000,
+      "predicted_utility_pp": 0.6238022569893361
+    },
+    {
+      "cell": "LL",
+      "generated_action_tokens": 24000000,
+      "predicted_utility_pp": 0.6238022569893361
+    }
+  ],
+  "selected_family": "joint_N_D",
+  "selected_predictions": [
+    {
+      "cell": "HH",
+      "generated_action_tokens": 8000000,
+      "model": "joint_N_D",
+      "predicted_error": 0.4835232641397012
+    },
+    {
+      "cell": "HH",
+      "generated_action_tokens": 16000000,
+      "model": "joint_N_D",
+      "predicted_error": 0.4783197627347122
+    },
+    {
+      "cell": "HH",
+      "generated_action_tokens": 24000000,
+      "model": "joint_N_D",
+      "predicted_error": 0.476482773257288
+    },
+    {
+      "cell": "HL",
+      "generated_action_tokens": 8000000,
+      "model": "joint_N_D",
+      "predicted_error": 0.5218125603051189
+    },
+    {
+      "cell": "HL",
+      "generated_action_tokens": 16000000,
+      "model": "joint_N_D",
+      "predicted_error": 0.5100507892840077
+    },
+    {
+      "cell": "HL",
+      "generated_action_tokens": 24000000,
+      "model": "joint_N_D",
+      "predicted_error": 0.5033572099118448
+    },
+    {
+      "cell": "LH",
+      "generated_action_tokens": 8000000,
+      "model": "joint_N_D",
+      "predicted_error": 0.5204246546689183
+    },
+    {
+      "cell": "LH",
+      "generated_action_tokens": 16000000,
+      "model": "joint_N_D",
+      "predicted_error": 0.5204246546689183
+    },
+    {
+      "cell": "LH",
+      "generated_action_tokens": 24000000,
+      "model": "joint_N_D",
+      "predicted_error": 0.5204246546689183
+    },
+    {
+      "cell": "LL",
+      "generated_action_tokens": 8000000,
+      "model": "joint_N_D",
+      "predicted_error": 0.5191250946864167
+    },
+    {
+      "cell": "LL",
+      "generated_action_tokens": 16000000,
+      "model": "joint_N_D",
+      "predicted_error": 0.510583245639979
+    },
+    {
+      "cell": "LL",
+      "generated_action_tokens": 24000000,
+      "model": "joint_N_D",
+      "predicted_error": 0.5057221116768422
+    }
+  ],
+  "status": "FROZEN_BEFORE_HELD_OUT_14B_SCORING",
+  "uses_14b_rl_outcomes": false
+}
