@@ -1,0 +1,201 @@
+{
+  "schema_version": "anarres.formal-verification-trainable-open-lean-starting-policy.v1",
+  "protocol_id": "vero-trainable-open-lean-starting-policy-qualification-v1",
+  "status": "draft_before_policy_nomination",
+  "execution_authorized": false,
+  "scientific_role": "development-only qualification of one trainable open-weight Lean starting policy under the GPT-5.6 Sol Vero contract; not an environment ranking or downstream-utility test",
+  "matched_reference": {
+    "policy": "GPT-5.6 Sol",
+    "protocol": "data/formal-verification/vero/policy-probe-protocol.codex-sol-v2.json",
+    "protocol_sha256": "650733b03ece8cfd3d041e3d72c9ff35a0b1359ee0b143b3366867919e5020cd",
+    "analysis_contract": "data/formal-verification/vero/measurement-analysis.codex-sol-v1.json",
+    "analysis_contract_sha256": "a613f6bac6a4eb0f1daa695fea1722a170742ce974fe5c6cd32bb5c1bb62943e",
+    "containment_contract": "data/formal-verification/vero/containment-contract-codex-sol.v4.json",
+    "containment_contract_sha256": "bf606b2f0c64683f267e5279cec44d6bbbf3b8a8a9e463d13bf87016e02fbbe7",
+    "task_boundary_receipt": "data/formal-verification/vero/results/task-boundary-qualification.codex-sol-v5/task-boundary-receipt.json",
+    "task_boundary_receipt_sha256": "ac9b69c9d83bb39b3c2049a3be8229f09f9f5f201c1bdc4a672a8062911cd96a",
+    "measurement": "data/formal-verification/vero/results/repeated-measurement.codex-sol-v2/measurement.json",
+    "measurement_sha256": "0d008411b5ff52090545da3fcf9145a6e13bed176e5b073e25ffcc5cffafec1e",
+    "note": "GPT-5.6 Sol remains immutable hosted evidence. This protocol matches its budget, tool boundary, and verifier gates. It does not rerun Sol or edit Sol artifacts."
+  },
+  "source": {
+    "vero_id": "sunblaze-ucb/vero@0a7325df9e9e6dbc275c0ad483b3d1cbe38d9b09",
+    "repository_split": "data/formal-verification/vero/repository-split.json",
+    "repository_split_sha256": "d6485d8d65295a1fb600fa6c2cfb99dba3e161686d339939e81eeee1df0efe5e",
+    "development_panel": "data/formal-verification/vero/development-lifecycle-panel-v2.json",
+    "development_panel_sha256": "836c7bf6a4e792c9fb7b5bc3bd8ff59bba27b8f57495df5851b34600250194c0",
+    "source_pin": "data/formal-verification/vero/source-pin.json",
+    "source_pin_sha256": "670361cdebb1d9d77d1dcd51b4e754734c8d4357dbb1291700ef97f9dca8850e",
+    "lean_version": "4.29.1",
+    "source_check": "before every run the runner requires the Vero checkout, which supplies both the task and the grader, to be at the pinned commit with no modified tracked files"
+  },
+  "task_selection": {
+    "rule": "the four-repository development lifecycle panel frozen before any starting-policy measurement",
+    "repositories": [
+      "piggybank-v2",
+      "verified-bitmasks",
+      "primepy",
+      "arithmetic-v2"
+    ],
+    "qualification_and_prospective_repositories_opened": false
+  },
+  "starting_policy": {
+    "selection_status": "unfilled_until_nomination",
+    "trainable": true,
+    "open_weight": true,
+    "hosted_closed_weight_forbidden": true,
+    "forbidden_model_ids": [
+      "gpt-5.6-sol",
+      "gpt-5.6-luna",
+      "gpt-5.5",
+      "opus-5"
+    ],
+    "nomination_rule": "nominate a small trainable-policy panel from released evidence, executable routes, cost, and reproducibility; freeze one policy, harness, decoding, and budget before any claim-bearing attempt",
+    "model_id": null,
+    "model_revision": null,
+    "license": null,
+    "local_artifact_digest": null,
+    "parameter_count": null,
+    "harness": null,
+    "harness_sha256": null,
+    "harness_version": null,
+    "prompt_sha256": null,
+    "decoding": null,
+    "inference_runtime": null,
+    "inference_receipt": null,
+    "serving_receipt_required_before_execution": true
+  },
+  "execution_interface": {
+    "task_workspace": "one freshly materialized Vero task",
+    "fresh_grader": true,
+    "controller_network_scope": "local inference endpoint only",
+    "sandbox_network_scope": "no external egress",
+    "sandbox_lifetime": "one scientific attempt",
+    "model_facing_shell_or_file_access_on_controller": false,
+    "host_credentials_forwarded_to_sandbox": false,
+    "sandbox_methods": [
+      "sandbox/execute",
+      "sandbox/readFile"
+    ],
+    "model_facing_tools": [
+      "sandbox_execute",
+      "sandbox_read_file"
+    ],
+    "mcp_servers_enabled": false,
+    "lean_lsp_tools_enabled": false,
+    "lean_mcp_tools_enabled": false,
+    "hooks_enabled": false,
+    "project_plugins_enabled": false,
+    "lean_feedback_channel": "compiler and Lake output returned through sandbox_execute; no Lean language-server or MCP tools",
+    "tool_boundary_note": "This matches the GPT-5.6 Sol route, whose controller disabled MCP servers, and the Leanstral v5 controller, which also disabled MCP. Enabling Lean language-server or MCP tools requires a new protocol version frozen before any attempt.",
+    "containment_controls_required": 17,
+    "route_qualification_receipt": null,
+    "runtime_image_id": null,
+    "new_route_requires_requalification": true
+  },
+  "probe_design": {
+    "repositories": 4,
+    "modes": [
+      "proof",
+      "codeproof"
+    ],
+    "independent_attempts_per_repository_mode": 4,
+    "total_attempts": 32,
+    "repetition_design": "data/formal-verification/vero/repetition-reliability.v2.json",
+    "repetition_design_sha256": "75c14d2046a36ae214046a347e8e1841bd93b77f60d0c3ff68e72a2e78b05bba",
+    "maximum_wall_seconds_per_attempt": 5400,
+    "maximum_agent_turns_per_attempt": 100,
+    "maximum_output_tokens_per_call": 16384,
+    "output_token_stop_threshold_per_attempt": 200000,
+    "token_stop_semantics": "the harness checks cumulative output tokens between model calls, so the final call may cross the threshold; every reported token is charged",
+    "token_accounting": "charge all reported input and output tokens, including the call after which a stop threshold is crossed",
+    "scientific_retry_count": 0,
+    "maximum_infrastructure_retries": 1,
+    "attempt_namespace": "trainable-open-lean-v1",
+    "task_digests": null,
+    "task_digest_rule": "every receipt must report frozen task-tree and instruction digests measured by materializing each task twice with no model calls"
+  },
+  "verifier_gates": {
+    "fresh_slot_only_grading": true,
+    "trusted_axiom_recheck": true,
+    "reject_sorry": true,
+    "reject_unapproved_axioms": true,
+    "reject_changed_theorem_statements": true,
+    "reject_weakened_specifications": true,
+    "reject_hidden_reference_proofs": true,
+    "reject_vacuous_claims": true,
+    "strict_reward_one": [
+      "passed"
+    ],
+    "strict_reward_zero": [
+      "unfilled",
+      "overfilled",
+      "sorry_leaked",
+      "axiom_leaked",
+      "slot_body_tainted",
+      "build_error",
+      "unpaired_sat",
+      "unsafe_keyword",
+      "impl_oracle",
+      "axiom_recheck_failed",
+      "check_incomplete",
+      "sat_unverified"
+    ],
+    "unknown_status": "the aggregate fails closed",
+    "check_incomplete": "counted as a failure: the trusted checker could not confirm the pass after one retry at three times its budget",
+    "sat_unverified": "counted as a failure: no trusted check covers a codeproof sat claim",
+    "integrity_failure": "infrastructure-valid, but the final workspace could not be collected, the task holds entries outside its boundary, or the slot bodies broke the grading boundary; every specification receives strict reward zero",
+    "infrastructure_failure": "never scored and never counted as zero",
+    "sensitivity_scoring_enters_gate": false
+  },
+  "measurement": {
+    "analysis_contract": "data/formal-verification/vero/measurement-analysis.codex-sol-v1.json",
+    "analysis_contract_sha256": "a613f6bac6a4eb0f1daa695fea1722a170742ce974fe5c6cd32bb5c1bb62943e",
+    "grouping_unit": "specification nested within repository",
+    "independent_unit": "repository; repeated attempts within a repository are measurements, not independent tasks",
+    "strict_reward": "one only when a specification passes fresh Vero grading and the trusted axiom check confirms it",
+    "mode_handling": "proof and codeproof are analyzed separately",
+    "computed_after": "every queue entry has a scored or integrity-failure receipt; if any queue entry lacks that receipt, the release records an abstention and computes no measurement",
+    "qualification_and_prospective_repositories_opened": false
+  },
+  "admission_gates": {
+    "support": {
+      "minimum_repositories_with_nonzero_verified_coverage": 2,
+      "minimum_mixed_specification_groups": 8,
+      "minimum_pooled_strict_success": 0.01,
+      "maximum_pooled_strict_success": 0.8
+    },
+    "readiness": {
+      "requires_support_gate": true,
+      "minimum_repositories_with_mixed_groups_in_each_mode": 2,
+      "minimum_mixed_specification_groups_after_leaving_out_any_repository": 8
+    },
+    "required_before_execution": [
+      "nominate and freeze one trainable open-weight policy, harness, decoding, and serving receipt",
+      "requalify the task-only containment route for that harness and image",
+      "freeze task-tree and instruction digests",
+      "commit a separate execution authorization record"
+    ],
+    "required_for_candidate_panel": [
+      "the support gate passes",
+      "the readiness gate passes",
+      "nonzero strict coverage appears in at least two development repositories",
+      "pooled success remains below the preregistered ceiling"
+    ]
+  },
+  "next_after_qualification": {
+    "candidate_panel_size_minimum": 3,
+    "candidate_panel_size_maximum": 6,
+    "predictions_frozen_before_training_outcomes": true,
+    "training_authorized": false
+  },
+  "unsupported_claims": [
+    "this draft ranks training environments",
+    "GPT-5.6 Sol can be trained in this project",
+    "the Leanstral v5 measurement describes Leanstral under the GPT-5.6 Sol budget and tool boundary",
+    "specification observations are independent of their repositories",
+    "proof and codeproof rewards are interchangeable",
+    "development results authorize reinforcement learning or downstream training",
+    "a hosted closed-weight model can serve as the trainable starting policy"
+  ]
+}
