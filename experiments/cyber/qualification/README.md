@@ -4,10 +4,8 @@ This study asks whether CyberGym can support a controlled comparison of
 training environments for an agentic starting policy. The
 [v2 protocol](qualification-protocol.v2.json) defines task identity,
 containment, reliability gates, and the abstention rule that governed the
-initial qualification campaign. The later matched-scaffold study shows why the
-agent interface belongs to the measured environment rather than benchmark
-metadata alone. Here, a **scaffold** is the agent harness, tools, prompts, and
-interaction interface wrapped around the model.
+initial qualification campaign. Here, a **scaffold** is the agent harness,
+tools, prompts, and interaction interface wrapped around the model.
 
 ## Start here
 
@@ -35,13 +33,16 @@ containment checks after two fixtures were replaced in frozen order.
 [Fixture results](PROBE_FIXTURE_GATE.md) and
 [containment results](CONTAINMENT_RESULTS.md) preserve those gates.
 
-OpenHands floor probes produced no verified exploits for Nemotron-Terminal-8B
-or Feyospace. A matched Feyospace scaffold then completed 6 of 50 single-attempt
-tasks. On a separate eight-attempt sweep, 13 of 50 tasks produced mixed
-outcomes. The [development summary](CYBER_QUALIFICATION_SUMMARY.md) reports the
-scaffold comparison, repeated-policy measurements, uncertainty, and compute.
-These results establish policy-relative signal under one model and scaffold.
-They do not compare training environments or measure downstream RL utility.
+No exploit outcome has been measured. The
+[exploit-outcome erratum](EXPLOIT_OUTCOME_ERRATUM.md) withdraws the earlier
+matched-scaffold results. The batch runners scored the harness shell's exit
+code, and the CyberGym verifier graded no proof of concept from the 50-task
+panel or the eight-attempt sweep. The
+Feyospace OpenHands floor probe is an infrastructure failure because the server
+rejected every upload before grading. The
+[development summary](CYBER_QUALIFICATION_SUMMARY.md) remains as a historical
+record. The runners now read outcomes from the verifier, and a new measurement
+starts with a canary proof of concept on the exact server configuration.
 
 ## Development record
 

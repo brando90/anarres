@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "study_id": "clinical_documentation_environment_selection_v1",
+  "status": "QUALIFIED_FOR_EVALUATOR_TESTING",
+  "dataset": {
+    "repository": "https://huggingface.co/datasets/ComposoAI/OmissionBench",
+    "revision": "d49793ee333db3c879377741c992db489c75acd2",
+    "version": "factorial-v1",
+    "artifact": "pairs/dataset_v2.json",
+    "artifact_sha256": "4f72e78802336f00f12ee4d48e47f9e20980498e4dd711172db7e4b6f414f99f"
+  },
+  "harness": {
+    "repository": "https://github.com/composo-ai/omission-bench.git",
+    "revision": "bd64b4e09fc5e84d6fb920c53ecda9f9874a45b9"
+  },
+  "pairs": 500,
+  "evaluation_pairs": 495,
+  "evaluation_omissions": 293,
+  "evaluation_commissions": 202,
+  "clean_twin_consultations": 112,
+  "candidate_training_source": false,
+  "candidate_outcomes_opened": false,
+  "boundary": "This qualifies the released benchmark for testing an automatic evaluator. It does not qualify any evaluator or establish clinical validity."
+}

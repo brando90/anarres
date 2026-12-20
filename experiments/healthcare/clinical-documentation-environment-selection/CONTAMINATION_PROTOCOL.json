@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "study_id": "clinical_documentation_environment_selection_v1",
+  "status": "REQUIRED_BEFORE_STARTING_MODEL_FREEZE",
+  "risk": "MTS-Dialog and ACI-Bench have been publicly available since 2023 and may appear in modern model training corpora.",
+  "checks": [
+    "record the model release date, data statement, and any declared benchmark decontamination",
+    "search exact candidate and target content within every local source before materialization",
+    "run source-ablated controls that preserve the task instruction but remove encounter content",
+    "report exact-reference reproduction and long matching spans under source-ablated controls",
+    "repeat final evaluation on PriMock57 after its source layout and license are qualified",
+    "report public-benchmark and external-target results separately"
+  ],
+  "interpretation": [
+    "a negative control does not prove that a model never saw the benchmark",
+    "suspicious source-ablated reproduction blocks a clean prospective claim for that task",
+    "public benchmark performance alone does not establish deployment performance",
+    "candidate selection may still be studied if contamination risk is disclosed and sensitivity analyses agree"
+  ]
+}

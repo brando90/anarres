@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "study_id": "clinical_documentation_environment_selection_v1",
+  "status": "DESIGN_FROZEN__EVALUATOR_IDENTITY_PENDING",
+  "purpose": "measure starting-policy outputs and candidate outcomes without replacing clinician review",
+  "requirements": {
+    "independent_from_starting_policy": true,
+    "immutable_model_revision": true,
+    "immutable_prompt_and_decoding": true,
+    "source_grounded_fact_enumeration": true,
+    "separate_omission_and_commission_decisions": true,
+    "evidence_spans_required": true,
+    "candidate_identity_hidden": true,
+    "training_identity_hidden": true
+  },
+  "qualification_sequence": [
+    "verified omission and commission pairs",
+    "released clinician annotations",
+    "blinded clinician agreement panel"
+  ],
+  "prohibitions": [
+    "using evaluator-qualification records for candidate training",
+    "selecting an evaluator after viewing candidate-training outcomes",
+    "replacing clinician review with an automatic score",
+    "combining omission and commission performance into one safety claim"
+  ],
+  "boundary": "automatic evaluation supports repeatable measurement; clinical validity requires clinician review"
+}

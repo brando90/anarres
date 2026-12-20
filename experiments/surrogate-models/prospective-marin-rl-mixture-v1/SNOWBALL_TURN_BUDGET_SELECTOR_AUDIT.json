@@ -1,0 +1,99 @@
+{
+  "artifact": "anarres_snowball_turn_budget_selector_audit_v1",
+  "boundary": "The rule and readout were defined after the public outcomes were available. One panel cannot validate a selector or support a general rollout-budget claim.",
+  "candidates": [
+    {
+      "cap_tokens": 16384,
+      "prediction_time": {
+        "informative_group_fraction": 0.787109375,
+        "informative_groups_per_million_response_tokens": 9.747243102338022,
+        "length_stop_fraction": 0.184326171875,
+        "starting_positive_outcomes": 32
+      },
+      "protected_final": {
+        "exact_passes": 22,
+        "length_stops": 14,
+        "positive_outcomes": 28,
+        "records": 99
+      },
+      "record_key": "intervention-38ff03c6b3707a887ed5a243"
+    },
+    {
+      "cap_tokens": 32768,
+      "prediction_time": {
+        "informative_group_fraction": 0.806640625,
+        "informative_groups_per_million_response_tokens": 6.93562237756225,
+        "length_stop_fraction": 0.126708984375,
+        "starting_positive_outcomes": 34
+      },
+      "protected_final": {
+        "exact_passes": 27,
+        "length_stops": 13,
+        "positive_outcomes": 35,
+        "records": 99
+      },
+      "record_key": "intervention-65bac24148093948abde3ee4"
+    },
+    {
+      "cap_tokens": 49152,
+      "prediction_time": {
+        "informative_group_fraction": 0.82421875,
+        "informative_groups_per_million_response_tokens": 6.011631681059634,
+        "length_stop_fraction": 0.0968017578125,
+        "starting_positive_outcomes": 39
+      },
+      "protected_final": {
+        "exact_passes": 28,
+        "length_stops": 10,
+        "positive_outcomes": 35,
+        "records": 99
+      },
+      "record_key": "intervention-88f68cea89b68b71a1375b13"
+    }
+  ],
+  "conclusion": "Informative-group density per generated token selects the shortest cap and incurs regret. Coverage and termination-aware selectors choose the observed winner on this panel.",
+  "decision_rule": "maximize common-prompt positive outcomes, then exact passes, then minimize length stops",
+  "selectors": [
+    {
+      "observed_best_cap_tokens": 49152,
+      "regret": {
+        "exact_passes": 0,
+        "excess_length_stops": 0,
+        "positive_outcomes": 0
+      },
+      "selected_cap_tokens": 49152,
+      "selector": "informative_group_fraction"
+    },
+    {
+      "observed_best_cap_tokens": 49152,
+      "regret": {
+        "exact_passes": 6,
+        "excess_length_stops": 4,
+        "positive_outcomes": 7
+      },
+      "selected_cap_tokens": 16384,
+      "selector": "informative_groups_per_million_response_tokens"
+    },
+    {
+      "observed_best_cap_tokens": 49152,
+      "regret": {
+        "exact_passes": 0,
+        "excess_length_stops": 0,
+        "positive_outcomes": 0
+      },
+      "selected_cap_tokens": 49152,
+      "selector": "lowest_length_stop_fraction"
+    },
+    {
+      "observed_best_cap_tokens": 49152,
+      "regret": {
+        "exact_passes": 0,
+        "excess_length_stops": 0,
+        "positive_outcomes": 0
+      },
+      "selected_cap_tokens": 49152,
+      "selector": "starting_positive_outcomes"
+    }
+  ],
+  "status": "retrospective one-panel diagnostic"
+}

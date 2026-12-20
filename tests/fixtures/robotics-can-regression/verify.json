@@ -1,0 +1,11 @@
+{
+  "candidate_outcomes_opened": true,
+  "deterministic_plan": true,
+  "deterministic_profiles": true,
+  "nonempty_profiles": true,
+  "planned_candidate_runs": 25,
+  "profile_count": 5,
+  "released_result_recomputed": true,
+  "status": "pass",
+  "submission_ready": false
+}

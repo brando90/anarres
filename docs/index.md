@@ -18,7 +18,8 @@ how much performance will improve and where it may regress at fixed compute.
 ## Highlights
 
 - Covers mathematical reasoning, cyber, robotics, legal reasoning, molecular
-  design, materials science, and agentic finance through native formats.
+  design, materials science, healthcare, and agentic finance through native
+  formats and study protocols.
 - Separates task qualification, starting-policy measurement, and validation
   against later training outcomes, while keeping infrastructure failures
   distinct from ordinary failures.
@@ -122,6 +123,7 @@ exhaustive list of supported tasks or datasets.
 | [Molecular design](https://github.com/anarres-organization/anarres/tree/main/experiments/ai-for-science/molecular-design) | Molecular experience, target-specific acquisition, and finite oracle budgets |
 | [Vulnerability exploitation](https://github.com/anarres-organization/anarres/tree/main/experiments/cyber/qualification) | Authorized tasks, agent scaffolds, containment, and exploit verification |
 | [Agentic finance](https://github.com/anarres-organization/anarres/tree/main/experiments/finance) | Finance tasks, tool use, operational controls, and evidence trails |
+| [Healthcare](https://github.com/anarres-organization/anarres/tree/main/experiments/healthcare) | Clinical-documentation tasks, clinically important facts, correction burden, and regression risk |
 
 The [domain support guide](domain-support.md) reports the native formats,
 runnable interfaces, and validation currently released for each domain.

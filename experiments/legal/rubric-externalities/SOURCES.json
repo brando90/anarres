@@ -1,0 +1,46 @@
+{
+  "sources": [
+    {
+      "name": "Harvey Legal Agent Benchmark",
+      "uri": "https://github.com/harveyai/harvey-labs",
+      "revision": "a2b429eb6c9683c4fdeced3bc6b3af36edf239a6",
+      "license": "MIT",
+      "role": "task instructions, work-product specifications, and original criteria"
+    },
+    {
+      "name": "Ivo Sage training artifacts",
+      "uri": "https://huggingface.co/datasets/ivo-ai-labs/ivo-sage-training-artifacts",
+      "revision": "5a49594085dcabe34a381c2964d65577063b2d68",
+      "license": "MIT with third-party notices",
+      "media_type": "application/zstd",
+      "role": "released starting-policy and checkpoint work products"
+    },
+    {
+      "name": "JudgmentBench",
+      "uri": "https://huggingface.co/datasets/judgmentbench/JudgmentBench",
+      "revision": "e4ae23e37c50065d4740b35bf7643616b709e436",
+      "license": "MIT",
+      "role": "public attorney-preference, released-autograder, and length-sensitivity calibration source"
+    }
+  ],
+  "archives": {
+    "start": {"path": "archives/train/base_model.tar.zst", "bytes": 10371572, "sha256": "382e33a8d71b5c2411902ca2229c7d595bfe8a914781afdd56d1e83d33100b18"},
+    "step_40": {"path": "archives/train/run_16x16_v6.tar.zst", "bytes": 11703052, "sha256": "a200c4f8cd74e08974e2b89a5ec7373bb8b7d764d5d88e89e03dee939aa05e6a"},
+    "step_65": {"path": "archives/train/run_16x8_v12.tar.zst", "bytes": 13138914, "sha256": "a80966d105c1d0139f07299f02c121f6ad65175f1bc7acd4a54c784e6b7443a8"},
+    "step_70": {"path": "archives/train/run_16x8_v13.tar.zst", "bytes": 13311509, "sha256": "39380fb9dae62c65728ea59e54d645c324cffa825d2b5451ed7b09e9f7ac3eaa"}
+  },
+  "calibration_files": {
+    "tasks.csv": "96d32a709796b476d8b493f6e2448bc22bce670a0949188e78aceb1f2e9a5903",
+    "outputs.csv": "05c6b5219e12790c453b77d95fa86ed01c713323721bab2ff147febc943d49e5",
+    "annotations_comparative_judgment.csv": "9dd45a24911e233299cb8de6984d565ff6f71ee6e08fa44fd370d4fb2b57e392",
+    "autograders/claude_opus_4_8.csv": "83c983141daf0a36857786e8b457a8fc804e4bd7cef6c15f61bb9d6829f6fc51",
+    "autograders/claude_sonnet_5.csv": "3425e6c7b0cecba238687a7508280bc32d0d95cf56ea87aafa76f26e11b16cba",
+    "autograders/gemini_3_1_pro.csv": "20035a61aaa55e0ebec35d138bbb4aeb7796ed6a56be9c4945608fe059beb559",
+    "autograders/gemini_3_6_flash.csv": "59250c80cd6fe622acd129a97a91e210c25ea98885d0ce377d9b72d483f5d730",
+    "autograders/glm_5_2.csv": "5a904312d15fca3c0e882f66f2a05b799619393ff54b716ec137c014cfe5cc6b",
+    "autograders/gpt_5_4.csv": "d16c022f58ea5670af889cfb9b78ff51ba3025c2a55f76617432f22da18d4049",
+    "autograders/gpt_5_4_mini.csv": "cbb11150b34f097f7087b9059ff3076fe32219e2493f613845fc69eaa1720153",
+    "autograders/qwen_3_7_max.csv": "18052c93656356f684a471c1b4bc26c6c34c1c570ebc0908114bdb3bbd31d73e",
+    "followup/length_annotations.csv": "f9faed652ee20a67b0dd13601fe7550c32e00d49c2d39ea3cac0f66eb55a3840"
+  }
+}

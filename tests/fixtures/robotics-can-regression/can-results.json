@@ -1,0 +1,26 @@
+{
+  "allocation_regret_pp": 1.3999999999999901,
+  "artifacts": {
+    "CANDIDATES.json": "sha256:3b3b34e544dd5a1ce0740fb534a7fb0f5213f89173e657e6889b9e9e16ff5c8f",
+    "OUTCOMES.json": "sha256:90d37426a959513ba5ff4562c79ba8b3eebeec88a7591790b65273285904829e",
+    "RELEASE_GATE.json": "sha256:c837a5ef69dd93f09a406b58dcefc367b34261380c97c9713307a0ad73cfa27c",
+    "RESULTS.json": "sha256:ce3af5c079cef6006419e4de924bacb911fed39e138f7c9afa7ff149a3751c9d"
+  },
+  "candidate_outcomes_opened": true,
+  "claim_boundary": "The frozen recommendation achieved low regret in one Can panel; the shortest-data baseline had the highest mean success rate.",
+  "domain": "robotics",
+  "frozen_prediction": "cupid_tier_balanced_50",
+  "mean_success_rate": {
+    "all_data": 0.976,
+    "cupid_50": 0.976,
+    "cupid_tier_balanced_50": 0.974,
+    "length_50": 0.9879999999999999,
+    "random_50": 0.938
+  },
+  "observed_best": [
+    "length_50"
+  ],
+  "status": "released_prospective_result",
+  "study": "prospective-cupid-can-v141",
+  "study_id": "prospective_cupid_can_v141_v2"
+}

@@ -1,0 +1,337 @@
+{
+  "advanced": false,
+  "advancement_gate": {
+    "cost_reported": true,
+    "d512_direction_included": true,
+    "higher_direction_accuracy_than_existing_baseline": false,
+    "higher_direction_accuracy_than_source_identity_control": false,
+    "no_worse_regret_than_existing_baseline": false
+  },
+  "artifact": "anarres_representation_compatibility_utility_ablation_v1",
+  "boundary": "The three target scales reuse one released pretraining intervention and the d512 schedule differs from the larger ladder. This result cannot establish prospective Mochi transfer or a universal shared representation.",
+  "conclusion": "Representation compatibility does not pass the frozen utility gate. Do not add activation capture to the Mochi probe on this evidence.",
+  "cost": {
+    "activation_extraction": {
+      "accelerator": "one NVIDIA B200",
+      "gpu_hours": 0.19166666666666668,
+      "wall_seconds_including_canaries": 690
+    },
+    "compatibility_feature_build": {
+      "maximum_resident_memory_kb": 1140344,
+      "wall_seconds": 53.91
+    },
+    "training_runs": 0
+  },
+  "evaluation": {
+    "candidate_features": [
+      "d512_direction",
+      "log2_width",
+      "retrieval_accuracy",
+      "median_cosine_similarity",
+      "median_normalized_reconstruction_error",
+      "donor_depth",
+      "recipient_depth",
+      "log2_rank"
+    ],
+    "decision_threshold": 0.5,
+    "folds": [
+      "d768",
+      "d1024",
+      "d1536"
+    ],
+    "independent_unit": "complete target scale",
+    "model": "standardized ridge linear probability model",
+    "ridge_alpha": 1.0,
+    "sources_per_scale": 16
+  },
+  "inputs": {
+    "compatibility_features_sha256": "a258c88f4e929922e99ae56cb5eb372e9e22341e72f6a7f6cc2f4274a6e42baa",
+    "point_results_sha256": "f3511561c956fd93990d9f67fed98cb7a53620660634a0ffaad3c1375762eb91",
+    "scale_transfer_sha256": "f7f6dbd82ea9953dad700c34403b2fc21ef2589f95c6b5868848c7d16ea80d51"
+  },
+  "regularization_sensitivity": {
+    "0.01": {
+      "candidate": {
+        "mean_bpb_allocation_regret": 0.0012088057895501454,
+        "per_scale": {
+          "d1024": {
+            "direction_accuracy": 0.75,
+            "mean_bpb_allocation_regret": 0.0007239654660224915
+          },
+          "d1536": {
+            "direction_accuracy": 0.875,
+            "mean_bpb_allocation_regret": 0.0012339018285274506
+          },
+          "d768": {
+            "direction_accuracy": 0.6875,
+            "mean_bpb_allocation_regret": 0.0016685500741004944
+          }
+        },
+        "source_macro_direction_accuracy": 0.7708333333333334
+      },
+      "existing_baseline": {
+        "mean_bpb_allocation_regret": 0.0008724344273408254,
+        "per_scale": {
+          "d1024": {
+            "direction_accuracy": 0.75,
+            "mean_bpb_allocation_regret": 0.0007239654660224915
+          },
+          "d1536": {
+            "direction_accuracy": 0.9375,
+            "mean_bpb_allocation_regret": 0.00022478774189949036
+          },
+          "d768": {
+            "direction_accuracy": 0.6875,
+            "mean_bpb_allocation_regret": 0.0016685500741004944
+          }
+        },
+        "source_macro_direction_accuracy": 0.7916666666666666
+      }
+    },
+    "0.1": {
+      "candidate": {
+        "mean_bpb_allocation_regret": 0.0012088057895501454,
+        "per_scale": {
+          "d1024": {
+            "direction_accuracy": 0.75,
+            "mean_bpb_allocation_regret": 0.0007239654660224915
+          },
+          "d1536": {
+            "direction_accuracy": 0.875,
+            "mean_bpb_allocation_regret": 0.0012339018285274506
+          },
+          "d768": {
+            "direction_accuracy": 0.6875,
+            "mean_bpb_allocation_regret": 0.0016685500741004944
+          }
+        },
+        "source_macro_direction_accuracy": 0.7708333333333334
+      },
+      "existing_baseline": {
+        "mean_bpb_allocation_regret": 0.0008724344273408254,
+        "per_scale": {
+          "d1024": {
+            "direction_accuracy": 0.75,
+            "mean_bpb_allocation_regret": 0.0007239654660224915
+          },
+          "d1536": {
+            "direction_accuracy": 0.9375,
+            "mean_bpb_allocation_regret": 0.00022478774189949036
+          },
+          "d768": {
+            "direction_accuracy": 0.6875,
+            "mean_bpb_allocation_regret": 0.0016685500741004944
+          }
+        },
+        "source_macro_direction_accuracy": 0.7916666666666666
+      }
+    },
+    "1.0": {
+      "candidate": {
+        "mean_bpb_allocation_regret": 0.0012088057895501454,
+        "per_scale": {
+          "d1024": {
+            "direction_accuracy": 0.75,
+            "mean_bpb_allocation_regret": 0.0007239654660224915
+          },
+          "d1536": {
+            "direction_accuracy": 0.875,
+            "mean_bpb_allocation_regret": 0.0012339018285274506
+          },
+          "d768": {
+            "direction_accuracy": 0.6875,
+            "mean_bpb_allocation_regret": 0.0016685500741004944
+          }
+        },
+        "source_macro_direction_accuracy": 0.7708333333333334
+      },
+      "existing_baseline": {
+        "mean_bpb_allocation_regret": 0.0008724344273408254,
+        "per_scale": {
+          "d1024": {
+            "direction_accuracy": 0.75,
+            "mean_bpb_allocation_regret": 0.0007239654660224915
+          },
+          "d1536": {
+            "direction_accuracy": 0.9375,
+            "mean_bpb_allocation_regret": 0.00022478774189949036
+          },
+          "d768": {
+            "direction_accuracy": 0.6875,
+            "mean_bpb_allocation_regret": 0.0016685500741004944
+          }
+        },
+        "source_macro_direction_accuracy": 0.7916666666666666
+      }
+    },
+    "10.0": {
+      "candidate": {
+        "mean_bpb_allocation_regret": 0.0012088057895501454,
+        "per_scale": {
+          "d1024": {
+            "direction_accuracy": 0.75,
+            "mean_bpb_allocation_regret": 0.0007239654660224915
+          },
+          "d1536": {
+            "direction_accuracy": 0.875,
+            "mean_bpb_allocation_regret": 0.0012339018285274506
+          },
+          "d768": {
+            "direction_accuracy": 0.6875,
+            "mean_bpb_allocation_regret": 0.0016685500741004944
+          }
+        },
+        "source_macro_direction_accuracy": 0.7708333333333334
+      },
+      "existing_baseline": {
+        "mean_bpb_allocation_regret": 0.0008724344273408254,
+        "per_scale": {
+          "d1024": {
+            "direction_accuracy": 0.75,
+            "mean_bpb_allocation_regret": 0.0007239654660224915
+          },
+          "d1536": {
+            "direction_accuracy": 0.9375,
+            "mean_bpb_allocation_regret": 0.00022478774189949036
+          },
+          "d768": {
+            "direction_accuracy": 0.6875,
+            "mean_bpb_allocation_regret": 0.0016685500741004944
+          }
+        },
+        "source_macro_direction_accuracy": 0.7916666666666666
+      }
+    },
+    "100.0": {
+      "candidate": {
+        "mean_bpb_allocation_regret": 0.0012088057895501454,
+        "per_scale": {
+          "d1024": {
+            "direction_accuracy": 0.75,
+            "mean_bpb_allocation_regret": 0.0007239654660224915
+          },
+          "d1536": {
+            "direction_accuracy": 0.875,
+            "mean_bpb_allocation_regret": 0.0012339018285274506
+          },
+          "d768": {
+            "direction_accuracy": 0.6875,
+            "mean_bpb_allocation_regret": 0.0016685500741004944
+          }
+        },
+        "source_macro_direction_accuracy": 0.7708333333333334
+      },
+      "existing_baseline": {
+        "mean_bpb_allocation_regret": 0.0008724344273408254,
+        "per_scale": {
+          "d1024": {
+            "direction_accuracy": 0.75,
+            "mean_bpb_allocation_regret": 0.0007239654660224915
+          },
+          "d1536": {
+            "direction_accuracy": 0.9375,
+            "mean_bpb_allocation_regret": 0.00022478774189949036
+          },
+          "d768": {
+            "direction_accuracy": 0.6875,
+            "mean_bpb_allocation_regret": 0.0016685500741004944
+          }
+        },
+        "source_macro_direction_accuracy": 0.7916666666666666
+      }
+    }
+  },
+  "scores": {
+    "always_variant": {
+      "mean_bpb_allocation_regret": 0.0008724344273408254,
+      "per_scale": {
+        "d1024": {
+          "direction_accuracy": 0.75,
+          "mean_bpb_allocation_regret": 0.0007239654660224915
+        },
+        "d1536": {
+          "direction_accuracy": 0.9375,
+          "mean_bpb_allocation_regret": 0.00022478774189949036
+        },
+        "d768": {
+          "direction_accuracy": 0.6875,
+          "mean_bpb_allocation_regret": 0.0016685500741004944
+        }
+      },
+      "source_macro_direction_accuracy": 0.7916666666666666
+    },
+    "candidate": {
+      "mean_bpb_allocation_regret": 0.0012088057895501454,
+      "per_scale": {
+        "d1024": {
+          "direction_accuracy": 0.75,
+          "mean_bpb_allocation_regret": 0.0007239654660224915
+        },
+        "d1536": {
+          "direction_accuracy": 0.875,
+          "mean_bpb_allocation_regret": 0.0012339018285274506
+        },
+        "d768": {
+          "direction_accuracy": 0.6875,
+          "mean_bpb_allocation_regret": 0.0016685500741004944
+        }
+      },
+      "source_macro_direction_accuracy": 0.7708333333333334
+    },
+    "existing_baseline": {
+      "mean_bpb_allocation_regret": 0.0008724344273408254,
+      "per_scale": {
+        "d1024": {
+          "direction_accuracy": 0.75,
+          "mean_bpb_allocation_regret": 0.0007239654660224915
+        },
+        "d1536": {
+          "direction_accuracy": 0.9375,
+          "mean_bpb_allocation_regret": 0.00022478774189949036
+        },
+        "d768": {
+          "direction_accuracy": 0.6875,
+          "mean_bpb_allocation_regret": 0.0016685500741004944
+        }
+      },
+      "source_macro_direction_accuracy": 0.7916666666666666
+    },
+    "source_control": {
+      "mean_bpb_allocation_regret": 0.0003970836599667867,
+      "per_scale": {
+        "d1024": {
+          "direction_accuracy": 0.9375,
+          "mean_bpb_allocation_regret": 3.397837281227112e-05
+        },
+        "d1536": {
+          "direction_accuracy": 0.8125,
+          "mean_bpb_allocation_regret": 0.0006520487368106842
+        },
+        "d768": {
+          "direction_accuracy": 0.9375,
+          "mean_bpb_allocation_regret": 0.0005052238702774048
+        }
+      },
+      "source_macro_direction_accuracy": 0.8958333333333334
+    },
+    "unchanged": {
+      "mean_bpb_allocation_regret": 0.006868808219830186,
+      "per_scale": {
+        "d1024": {
+          "direction_accuracy": 0.25,
+          "mean_bpb_allocation_regret": 0.0076967552304267745
+        },
+        "d1536": {
+          "direction_accuracy": 0.0625,
+          "mean_bpb_allocation_regret": 0.006850887089967735
+        },
+        "d768": {
+          "direction_accuracy": 0.3125,
+          "mean_bpb_allocation_regret": 0.0060587823390960485
+        }
+      },
+      "source_macro_direction_accuracy": 0.20833333333333334
+    }
+  },
+  "status": "retrospective development result; not a prospective Mochi prediction"
+}

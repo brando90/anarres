@@ -1,0 +1,326 @@
+{
+  "artifact": "anarres_marin_public_source_audit_v1",
+  "audited_on": "2026-11-28",
+  "information_cutoff": "2026-11-28T13:20:38Z",
+  "code_sources": [
+    {
+      "path": "experiments/post_training/long_loop/specs/rl.yaml",
+      "repository": "https://github.com/marin-community/marin",
+      "revision": "0c1e81ca93635ac157db90ff786a8f8fba65b13c",
+      "use": "historical Snowball round-one rollout, trainer, optimizer, sampler, placement, and trace-retention contract"
+    },
+    {
+      "path": "experiments/post_training/task_curation/exp4_curriculum.py",
+      "repository": "https://github.com/marin-community/marin",
+      "revision": "d2788fa9c24819f16eaf4ddbc64f3ab844e56d55",
+      "use": "current public Exp4 source shares, deterministic 200-prompt holdout, and curriculum semantics at the audit cutoff"
+    }
+  ],
+  "records": [
+    {
+      "id": "marin_11191",
+      "role": "mochi_post_training_plan",
+      "status": "target_contract_incomplete",
+      "title": "Mochi end-to-end post-training run 1",
+      "url": "https://github.com/marin-community/marin/issues/11191",
+      "use": "identifies the Mochi decision while leaving the initial checkpoint, RL task mixture, compute ceiling, and acceptance evaluations to be fixed"
+    },
+    {
+      "id": "marin_6279",
+      "role": "separate_scaling_method_check",
+      "status": "development_only_different_family",
+      "title": "Delphi RL scaling laws",
+      "url": "https://github.com/marin-community/marin/issues/6279",
+      "use": "tests scale-aware archive extraction and scoring without supplying Grug-family transfer evidence"
+    },
+    {
+      "id": "marin_7786",
+      "role": "historical_rl_campaign",
+      "status": "development_only",
+      "title": "Non-agentic RLVR on Snowball 67B-A2B",
+      "url": "https://github.com/marin-community/marin/issues/7786",
+      "use": "completed public mathematical RL campaign with a report and artifact archive"
+    },
+    {
+      "id": "marin_8435",
+      "role": "model_family_ladder",
+      "status": "public_pretraining_ladder",
+      "title": "Hero Run: 535B-A23B on 18T tokens",
+      "url": "https://github.com/marin-community/marin/issues/8435",
+      "use": "pins the five-rung same-recipe Grug pretraining ladder and the completed Hero lineage"
+    },
+    {
+      "id": "marin_8765",
+      "role": "historical_sampler_candidate_panel",
+      "status": "development_only",
+      "title": "Fixed-budget value of dynamic environment sampling curricula in SkyRL",
+      "url": "https://github.com/marin-community/marin/issues/8765",
+      "use": "provides twelve completed Qwen curriculum and task-selection candidates across two studies, including generated-token cost and held-out outcomes"
+    },
+    {
+      "id": "marin_8901",
+      "role": "starting_policy_measurement",
+      "status": "development_only",
+      "title": "Pre-RL Snowball probe on R2E-Gym",
+      "url": "https://github.com/marin-community/marin/issues/8901",
+      "use": "supplies task-level repeated-attempt and trace evidence without a matched downstream intervention in the issue"
+    },
+    {
+      "id": "marin_8225",
+      "role": "historical_sft_trajectory",
+      "status": "development_only",
+      "title": "Run three-stage SFT on the second Snowball cooldown",
+      "url": "https://github.com/marin-community/marin/issues/8225",
+      "use": "provides three sequential SFT transitions with pinned environments, current-policy measurements, compute, and 17 target outcomes; stages are not sibling candidate environments"
+    },
+    {
+      "id": "marin_9126",
+      "role": "pretraining_environment_transfer_check",
+      "status": "development_only",
+      "title": "Compare the mixture-swap scaling ladder",
+      "url": "https://github.com/marin-community/marin/issues/9126",
+      "use": "provides matched old-versus-new Grug data-mixture outcomes at d768, d1024, and d1536 plus a three-seed d512 development comparison; it tests cross-scale environment representation but not post-training transfer"
+    },
+    {
+      "id": "marin_9735",
+      "role": "historical_rl_campaign",
+      "status": "development_with_comparison_flags",
+      "title": "Snowball broad-domain RLVR across cooldown variants",
+      "url": "https://github.com/marin-community/marin/issues/9735",
+      "use": "supplies matched within-sweep comparisons and documents why cross-run rankings are invalid"
+    },
+    {
+      "id": "marin_9691",
+      "role": "historical_ftpo_reference",
+      "status": "completed_public_campaign",
+      "title": "Reduce long exact loops in Grug with FTPO",
+      "url": "https://github.com/marin-community/marin/issues/9691",
+      "use": "supplies sealed successful and unstable FTPO regimes used to check whether the Mochi update lies inside prior support"
+    },
+    {
+      "id": "marin_10079",
+      "role": "historical_rl_candidate_panel",
+      "status": "development_only",
+      "title": "Resolving complex closure failures with multi-domain RLVR",
+      "url": "https://github.com/marin-community/marin/issues/10079",
+      "use": "provides same-initializer candidate interventions with capability gains and regressions"
+    },
+    {
+      "id": "marin_closure_artifact_archive",
+      "role": "trace_modality_source",
+      "status": "public_content_addressed_archive",
+      "title": "Complex Closure RLVR Snowball experiment artifacts",
+      "url": "https://huggingface.co/datasets/open-athena/Complex-Closure-RLVR-Snowball-67B-A2B-Artifacts",
+      "revision": "d62ce3939fa900b2dad9344428bb7ac16917127a",
+      "use": "supplies raw step-zero traces for prediction-time representation development and post-update traces that remain protected for the same intervention"
+    },
+    {
+      "id": "marin_10197",
+      "role": "evaluation_contract",
+      "status": "active_public_policy",
+      "title": "Marin Eval Policy (2026-10-16)",
+      "url": "https://github.com/marin-community/marin/issues/10197",
+      "use": "defines native benchmarks, repetitions, contexts, infrastructure exclusions, and reporting expectations"
+    },
+    {
+      "id": "marin_10305",
+      "role": "historical_rl_regression_record",
+      "status": "development_only",
+      "title": "Smartie multi-domain RLVR revisited on Snowball",
+      "url": "https://github.com/marin-community/marin/issues/10305",
+      "use": "provides an overall improvement with a recorded structural regression and explicit exposure limitations"
+    },
+    {
+      "id": "marin_10388",
+      "role": "large_model_rl_check",
+      "status": "development_only_single_environment",
+      "title": "Prepare Hero for RL",
+      "url": "https://github.com/marin-community/marin/issues/10388",
+      "use": "documents verified large-model 4K GSM8K learning and runtime evidence without an environment-selection panel"
+    },
+    {
+      "id": "marin_10314",
+      "role": "candidate_source",
+      "status": "development_input",
+      "title": "Build a source-stratified Snowball curriculum v0",
+      "url": "https://github.com/marin-community/marin/issues/10314",
+      "use": "documents the public source families, task counts, holdout exclusions, and immutable 100,000-task pool"
+    },
+    {
+      "id": "marin_11337",
+      "role": "historical_recipe_and_result_index",
+      "status": "development_only",
+      "title": "Track run-ready Snowball recipes and Micro eval policy scores",
+      "url": "https://github.com/marin-community/marin/issues/11337",
+      "use": "supplies recipe identities, data pins, costs, evaluation coverage, and known limitations; published outcomes cannot validate the proposed prospective study"
+    },
+    {
+      "id": "marin_11535",
+      "role": "recipe_history",
+      "status": "development_only",
+      "title": "Snowball ablations to choose the Mochi SFT/RL recipe",
+      "url": "https://github.com/marin-community/marin/issues/11535",
+      "use": "identifies prior recipe changes and comparisons that are not isolated environment interventions"
+    },
+    {
+      "id": "marin_11594",
+      "role": "negative_methodological_control",
+      "status": "development_only",
+      "title": "Compare RL group size on Snowball",
+      "url": "https://github.com/marin-community/marin/issues/11594",
+      "use": "shows why prompt identity, training resources, and repeated evaluation must be matched before attributing an effect"
+    },
+    {
+      "id": "marin_11722",
+      "role": "cross_model_measurement_precedent",
+      "status": "development_only",
+      "title": "What is Mochi similar to? NLL and behaviour against open-weight models",
+      "url": "https://github.com/marin-community/marin/issues/11722",
+      "use": "shows matched likelihood and behavior measurements across Snowball and Mochi while explicitly separating similarity from training utility"
+    },
+    {
+      "id": "marin_11723",
+      "role": "target_motivation",
+      "status": "development_only",
+      "title": "Mochi SFT weakness analysis and candidate target skills",
+      "url": "https://github.com/marin-community/marin/issues/11723",
+      "use": "motivates broad capability targets; it cannot select the final scoring weights"
+    },
+    {
+      "id": "marin_11862",
+      "role": "pipeline_prerequisite",
+      "status": "open",
+      "title": "Score an RL run's selected export with Micro210 after RL",
+      "url": "https://github.com/marin-community/marin/issues/11862",
+      "use": "tracks automatic evaluation of the selected exported checkpoint"
+    },
+    {
+      "id": "marin_11863",
+      "role": "pipeline_prerequisite",
+      "status": "open",
+      "title": "Run the Snowball long loop from unified presets",
+      "url": "https://github.com/marin-community/marin/issues/11863",
+      "use": "tracks one-command SFT, RL, and Micro210 execution"
+    },
+    {
+      "id": "marin_12069",
+      "role": "evaluation_prerequisite",
+      "status": "open",
+      "title": "Repair the Micro210 policy",
+      "url": "https://github.com/marin-community/marin/pull/12069",
+      "revision": "11a16bae308be0e676ba652e8da09c8764e5ad70",
+      "use": "stages a new Micro210 policy and specifically shuffles TruthfulQA choices; the final study must pin the complete repaired policy and all referenced evaluator fixes"
+    },
+    {
+      "id": "marin_12103",
+      "role": "recipe_prerequisite",
+      "status": "planned_not_run",
+      "title": "Ablate the RL optimizer and learning rate for Mochi and Snowball",
+      "url": "https://github.com/marin-community/marin/issues/12103",
+      "use": "must be resolved or replaced by an explicit fixed choice; optimizer and learning rate cannot vary with mixture"
+    },
+    {
+      "id": "marin_12119",
+      "role": "measurement_precedent",
+      "status": "development_only",
+      "title": "Mochi .123 train and holdout reward curves",
+      "url": "https://github.com/marin-community/marin/issues/12119",
+      "use": "shows source-stratified held-out measurements and coverage failure; the curriculum holdout is not the sole downstream target"
+    },
+    {
+      "id": "marin_12189",
+      "role": "runtime_prerequisite",
+      "status": "open",
+      "title": "Name the Mochi RL feature gaps between main presets and the long loop",
+      "url": "https://github.com/marin-community/marin/issues/12189",
+      "use": "defines portability gaps that must close before a Mochi transfer run"
+    },
+    {
+      "id": "marin_12199",
+      "role": "mixture_history",
+      "status": "development_only",
+      "title": "Index of every SFT mix used in the long loop",
+      "url": "https://github.com/marin-community/marin/issues/12199",
+      "use": "records source composition and mixture changes; SFT mixtures remain outside the first fixed-recipe RL-mixture intervention"
+    },
+    {
+      "id": "marin_12240",
+      "role": "mochi_retrospective_prediction_replay",
+      "status": "completed_negative_intervention",
+      "title": "Reduce Mochi SFT doom loops with online FTPO",
+      "url": "https://github.com/marin-community/marin/issues/12240",
+      "use": "supplies two ordered runs on one starting checkpoint: S1 provides a prior intervention result and S2 provides a later paired target for retrospective prediction"
+    },
+    {
+      "id": "marin_12264",
+      "role": "future_mochi_candidate_source",
+      "status": "open_candidate_interventions",
+      "title": "Add loop guards for agent traces",
+      "url": "https://github.com/marin-community/marin/issues/12264",
+      "use": "identifies distinct data, rollout, reward, evaluation, and decoding interventions that must be separated into matched candidates before a new forecast"
+    },
+    {
+      "id": "marin_12371",
+      "role": "sft_mixture_registry",
+      "status": "active_public_registry",
+      "title": "Track SFT mixes",
+      "url": "https://github.com/marin-community/marin/issues/12371",
+      "use": "provides canonical identities for the evolving SFT mixtures; registry entries are not matched candidate outcomes by themselves"
+    },
+    {
+      "id": "marin_12201",
+      "role": "problem_statement",
+      "status": "retrospective_confounded",
+      "title": "Opposite SFT to RL Micro210 deltas: Mochi .123 versus Snowball round 1",
+      "url": "https://github.com/marin-community/marin/issues/12201",
+      "use": "establishes the public motivation and enumerates confounds; it is not prospective Anarres evidence"
+    },
+    {
+      "id": "marin_12267",
+      "role": "runtime_prerequisite",
+      "status": "open",
+      "title": "Plain-decoding log-probability mismatch blocks the DSpark Exp4 round",
+      "url": "https://github.com/marin-community/marin/issues/12267",
+      "use": "requires a passed unchanged log-probability gate before the affected runtime is eligible"
+    },
+    {
+      "id": "marin_12313",
+      "role": "historical_cross_model_sampler_panel",
+      "status": "development_only_open_record",
+      "title": "Compare adaptive task sampling on Qwen and Snowball",
+      "url": "https://github.com/marin-community/marin/pull/12313",
+      "revision": "fa5d07349c336a46a6650fbf376d8c5d2199b915",
+      "use": "provides completed matched-spend Qwen and Snowball comparisons with repeated seeds, useful-group measurements, trace diagnostics, and promotion gates; later updates require a new audit"
+    },
+    {
+      "id": "marin_12360",
+      "role": "trace_and_reward_prerequisite",
+      "status": "open",
+      "title": "Turn-deadline expiry discards partial generations as zero-token rollouts",
+      "url": "https://github.com/marin-community/marin/issues/12360",
+      "use": "requires exact partial generations and separate queue, generation, verifier, and infrastructure states"
+    },
+    {
+      "id": "marin_12386",
+      "role": "verifier_prerequisite",
+      "status": "open",
+      "title": "Polaris grader rejects correct Mochi and plain-text answers",
+      "url": "https://github.com/marin-community/marin/issues/12386",
+      "use": "affected source versions are ineligible until the advertised answer contract and verifier agree"
+    },
+    {
+      "id": "hf_snowball_round5_initializer_upload",
+      "role": "starting_policy_artifact_check",
+      "status": "public_incomplete_upload",
+      "title": "Snowball LongLoop Round5 initializer archive attempt",
+      "url": "https://huggingface.co/open-athena/Snowball-LongLoop-Round5-2026.11.23.140",
+      "revision": "1da9b345cb05cc8f9e6972b002b31c2d1b5709a3",
+      "use": "confirms that the public initializer repository is metadata-only and not a loadable substitute for the certified SFT527 checkpoint"
+    }
+  ],
+  "conclusion": {
+    "eligible_now": false,
+    "next_action": "finish public artifact extraction and narrow-rung qualification, then freeze only the future choices and runtime gates that public history cannot supply",
+    "prospective_claim_allowed": false
+  }
+}

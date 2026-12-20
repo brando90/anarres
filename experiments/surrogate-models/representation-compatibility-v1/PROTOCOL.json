@@ -1,0 +1,117 @@
+{
+  "artifact": "anarres_representation_compatibility_protocol_v1",
+  "status": "retrospective_development_complete_gate_not_passed",
+  "question": "Does starting-policy representation compatibility improve cross-scale prediction of environment effects beyond the existing d512 transfer baseline?",
+  "prediction_cutoff": "Before opening the target scale's mixture-swap outcome",
+  "dataset": {
+    "repository": "allenai/paloma",
+    "revision": "65cd6fc59dba021b21db414fa5e8d7765ffbe5e6",
+    "fit_split": "val",
+    "heldout_split": "test",
+    "sources": [
+      "4chan_meta_sep",
+      "c4_100_domains",
+      "c4_en",
+      "dolma-v1_5",
+      "dolma_100_programing_languages",
+      "dolma_100_subreddits",
+      "falcon-refinedweb",
+      "gab",
+      "m2d2_s2orc_unsplit",
+      "m2d2_wikipedia_unsplit",
+      "manosphere_meta_sep",
+      "mc4",
+      "ptb",
+      "redpajama",
+      "twitterAAE_HELM_fixed",
+      "wikitext_103"
+    ],
+    "windows_per_source_per_partition": 64,
+    "tokens_per_window": 256,
+    "selection_rule": "Tokenize documents in stable file and row order, insert the tokenizer EOS token between documents, pack non-overlapping 256-token windows, rank windows by SHA-256(partition seed, source id, stable window id), and take the fixed prefix.",
+    "partition_seeds": {
+      "fit": 2026113001,
+      "layer_selection": 2026113002,
+      "score": 2026113003
+    },
+    "maximum_tokens_per_document": 512
+  },
+  "models": {
+    "d512": {
+      "baseline_repository": "open-athena/Marin-Mochi-Ladder-Base-d512-H100",
+      "baseline_revision": "476e1f7e063fdd0666f816ef2a1a3309c2942f66",
+      "treatment_repository": "open-athena/Marin-Mochi-Ladder-Mix25-d512",
+      "treatment_revision": "7cdc7adca170e5c7cd8242324fcd11395aeb43dc",
+      "role": "historical donor and runtime canary"
+    },
+    "d768": {
+      "baseline_repository": "open-athena/Marin-Mochi-Ladder-Base-d768",
+      "baseline_revision": "e156f9aba0d9c3585a1c1b7c1a9a884a4c78ec9d",
+      "treatment_repository": "open-athena/Marin-Mochi-Ladder-Mix25-d768",
+      "treatment_revision": "ee2c58579e6d738b6170979ea0bc00eda2cd4811",
+      "role": "target scale"
+    },
+    "d1024": {
+      "baseline_repository": "open-athena/Marin-Mochi-Ladder-Base-d1024",
+      "baseline_revision": "95145d4261b24d382f28161c4e47ca053b9a70e2",
+      "treatment_repository": "open-athena/Marin-Mochi-Ladder-Mix25-d1024",
+      "treatment_revision": "d816069fb15bde675edb39ace4a6a50f6d83c849",
+      "role": "target scale"
+    },
+    "d1536": {
+      "baseline_repository": "open-athena/Marin-Mochi-Ladder-Base-d1536",
+      "baseline_revision": "2e3bb879b996d18de043d1ab6b48aa4431c7910f",
+      "treatment_repository": "open-athena/Marin-Mochi-Ladder-Mix25-d1536",
+      "treatment_revision": "6d94e12f91b05e741fed2b8e55fd450e2e9f8b84",
+      "role": "target scale"
+    }
+  },
+  "runtime": {
+    "marin_revision": "11f51b3fad1e9b3d8e71093644db003c6825cac4",
+    "tokenizer_repository": "marin-community/marin-tokenizer",
+    "tokenizer_revision": "a5ca45f2feb6c959bd87b81689aa7279b5bdcaa2",
+    "model_artifact_schema": 3,
+    "required_preflight": [
+      "verify repository revision and model manifest before loading",
+      "verify identical token ids across models",
+      "verify deterministic hidden-state extraction on a repeated batch",
+      "verify baseline model logits against the released serving implementation"
+    ]
+  },
+  "representation": {
+    "token_summary": "mean residual-stream state over the final 32 non-padding tokens",
+    "normalized_depths": [0.25, 0.5, 0.75, 1.0],
+    "shared_pca_dimensions": [64, 128, 256],
+    "map": "centered orthogonal Procrustes with one global scale",
+    "fit_scope": "one global map per model pair and layer pair across all fitting sources",
+    "layer_selection": "maximize source-macro retrieval accuracy on the layer-selection partition",
+    "heldout_features": [
+      "source retrieval accuracy",
+      "source median mapped cosine similarity",
+      "source normalized reconstruction error",
+      "selected donor and recipient depth",
+      "selected shared dimension"
+    ]
+  },
+  "prediction": {
+    "independent_unit": "target scale",
+    "folds": "leave one complete target scale out",
+    "target": "per-source direction of treatment-minus-baseline Paloma BPB at the target scale",
+    "existing_baseline": "d512 observed direction plus target scale",
+    "candidate": "existing baseline plus held-out representation-compatibility features",
+    "protected_labels": "experiments/surrogate-models/prospective-marin-rl-mixture-v1/GRUG_SCALE_TRANSFER_SOURCE.json",
+    "outcome_access_rule": "No target-scale outcome may influence prompt selection, activation extraction, map fitting, layer selection, or feature construction."
+  },
+  "advancement_gate": {
+    "required": [
+      "higher source-macro direction accuracy in leave-one-scale-out evaluation",
+      "no worse mean allocation regret including the unchanged baseline",
+      "improvement is not explained by source identity alone",
+      "the feature remains useful when d512 observed direction is included",
+      "all acquisition and inference cost is reported"
+    ],
+    "failure_disposition": "Retain the negative result and do not add activation capture to the Mochi probe.",
+    "success_disposition": "Freeze a separate Mochi canary extension before collecting any Mochi activations."
+  },
+  "claim_boundary": "This is a retrospective cross-scale development test. It does not establish prospective Mochi prediction or a universal shared representation."
+}

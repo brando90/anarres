@@ -9,7 +9,7 @@
     },
     {
       "name": "Ivo Sage training artifacts",
-      "uri": "https://github.com/ivo-ai-labs/ivo-sage-training-artifacts",
+      "uri": "https://huggingface.co/datasets/ivo-ai-labs/ivo-sage-training-artifacts",
       "revision": "5a49594085dcabe34a381c2964d65577063b2d68",
       "license": "MIT with third-party notices",
       "role": "released training and checkpoint-evaluation trajectory"

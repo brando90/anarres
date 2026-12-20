@@ -1,0 +1,112 @@
+{
+  "artifact": "anarres_mochi_ftpo_chronological_replay_v1",
+  "claim_boundary": "The prediction rule was constructed after both studies completed. The cutoff recreates the information available between S1 reporting and S2 launch; this is chronological retrospective evidence, not a forecast issued at that time.",
+  "conclusion": {
+    "not_supported": "The published prior summary did not predict the localized math regression; full family-level traces are required for that claim.",
+    "supported": "The previous Mochi run predicted the next run's aggregate loop change exactly and its correctness change within one of 128 examples."
+  },
+  "evidence_class": "retrospective_chronological_prediction",
+  "input_digests": {
+    "chronological_inputs_sha256": "d271c16bf932db92376c83f899221441f3789b94a85ac9504c2edcdd5d8e715e",
+    "historical_reference_sha256": "fcb3d731dccb9db620a23dfd4fe752dd3ca236092e1f819d3d6afc9e1419b729",
+    "protected_labels_sha256": "5be8213ed45f56255b75e3976d44dd446c2057d4124f82776a23c474eb1373e1"
+  },
+  "pre_s1_mechanism_warning": {
+    "boundary": "These are direct comparisons of two measured inputs, not a combined dose metric or a calibrated outcome forecast.",
+    "comparison_to_successful_public_references": {
+      "active_signal_sparsity_multiple": {
+        "maximum": 12.333333333333334,
+        "minimum": 3.6666666666666665
+      },
+      "learning_rate_multiple": 15.000000000000002
+    },
+    "reason": "sparse active FTPO signal combined with a high learning rate",
+    "status": "high_regression_risk"
+  },
+  "prediction": {
+    "aggregate": {
+      "predicted_change": {
+        "confirmed_exact_loops": 5,
+        "full_credit_change_pp": -6.25,
+        "full_credit_passes": -8
+      },
+      "prompts": 128
+    },
+    "decision": "retain_starting_policy",
+    "decision_reason": "the intervention is predicted to increase exact loops and reduce full-credit passes",
+    "math": {
+      "predicted_change": {
+        "confirmed_exact_loops": 0,
+        "full_credit_change_pp": 0.0,
+        "full_credit_passes": 0
+      },
+      "prompts": 64
+    },
+    "rule": {
+      "description": "Transfer the count change from the latest completed run sharing the starting checkpoint, learning method, and paired evaluation panel. Do not fit a coefficient or inspect the target outcome.",
+      "known_mismatches": [
+        "S1 used two applied updates while S2 stopped at native step 3",
+        "S1 trained on a mixed-domain batch while S2 trained on math",
+        "S1 evaluated at 32K tokens while S2 evaluated at 16K tokens"
+      ],
+      "name": "nearest_prior_intervention_delta"
+    }
+  },
+  "score": {
+    "aggregate": {
+      "absolute_error": {
+        "confirmed_exact_loop_count": 0,
+        "full_credit_change_pp": 0.78125,
+        "full_credit_pass_count": 1
+      },
+      "direction": {
+        "full_credit": "correct",
+        "loop_objective": "correct"
+      },
+      "observed_change": {
+        "confirmed_exact_loops": 5,
+        "full_credit_change_pp": -7.03125,
+        "full_credit_passes": -9
+      },
+      "predicted_end_after_opening_starting_measurement": {
+        "confirmed_exact_loops": 11,
+        "full_credit_passes": 67
+      }
+    },
+    "decision": {
+      "allocation_regret_full_credit_pp": 0.0,
+      "observed_best_candidate": "retain_starting_policy",
+      "predicted_candidate": "retain_starting_policy"
+    },
+    "math": {
+      "absolute_error": {
+        "confirmed_exact_loop_count": 1,
+        "full_credit_change_pp": 6.25,
+        "full_credit_pass_count": 4
+      },
+      "direction": {
+        "full_credit": "incorrect",
+        "loop_objective": "incorrect"
+      },
+      "observed_change": {
+        "confirmed_exact_loops": 1,
+        "full_credit_change_pp": -6.25,
+        "full_credit_passes": -4
+      },
+      "predicted_end_after_opening_starting_measurement": {
+        "confirmed_exact_loops": 1,
+        "full_credit_passes": 53
+      }
+    },
+    "no_change_baseline": {
+      "absolute_error": {
+        "confirmed_exact_loop_count": 5,
+        "full_credit_pass_count": 9
+      },
+      "forecast_error_reduction": {
+        "confirmed_exact_loop_count": 1.0,
+        "full_credit_pass_count": 0.8888888888888888
+      }
+    }
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "artifact": "anarres_marin_public_intervention_evidence_v1",
+  "created_on": "2026-11-28",
+  "purpose": "Normalize public Marin post-training comparisons with shared initializers, native outcome vectors, regression evidence, and explicit comparison boundaries without rerunning training.",
+  "information_cutoff": "Only information in the cited public issue bodies is included. Candidate outcomes are retrospective development labels and never inputs to the proposed prospective study.",
+  "source_hash_rule": "SHA-256 of the exact UTF-8 GitHub issue body without an added newline",
+  "source_records": [
+    {
+      "record_id": "cruxeval_transfer_methods",
+      "issue": 9920,
+      "url": "https://github.com/marin-community/marin/issues/9920",
+      "updated_at": "2026-11-08T17:37:36Z",
+      "body_sha256": "6186237b07694c4106f62d75f2f3fd01f8cc5dd3a70a9849e2c41e9e4f41c7b5"
+    },
+    {
+      "record_id": "closure_repair_recipes",
+      "issue": 10079,
+      "url": "https://github.com/marin-community/marin/issues/10079",
+      "updated_at": "2026-10-13T14:18:10Z",
+      "body_sha256": "11cd947406badf1d7790970815d4fa447ea4812510be0e14ff65ad09b4e2bac6"
+    },
+    {
+      "record_id": "smartie_multidomain_rlvr",
+      "issue": 10305,
+      "url": "https://github.com/marin-community/marin/issues/10305",
+      "updated_at": "2026-10-20T17:09:43Z",
+      "body_sha256": "95af1578b0669237a3c8098fd1a86f34befe75823b5716e1dfb5b8b39f5f1bf1"
+    },
+    {
+      "record_id": "identity_sft",
+      "issue": 10695,
+      "url": "https://github.com/marin-community/marin/issues/10695",
+      "updated_at": "2026-11-12T20:33:03Z",
+      "body_sha256": "fd8c305f4f79c52f5e2f4913b68ebfdd5d4f6a53482992de228ce26b9687153c"
+    },
+    {
+      "record_id": "opd_sft_drift",
+      "issue": 11207,
+      "url": "https://github.com/marin-community/marin/issues/11207",
+      "updated_at": "2026-11-11T15:33:07Z",
+      "body_sha256": "b2b2f754f37f6232440b9a811c0bc24dee2ac3a1aa95f68f1d7e7641942effcb"
+    },
+    {
+      "record_id": "snowball_mochi_long_loop",
+      "issue": 12201,
+      "url": "https://github.com/marin-community/marin/issues/12201",
+      "updated_at": "2026-11-24T16:55:22Z",
+      "body_sha256": "9a5fb1b4dc98861a2ab1a5d7221db908802f2b86bf647ff73298569461d675dc"
+    }
+  ],
+  "matched_candidate_panels": [
+    {
+      "panel_id": "snowball_cruxeval_transfer",
+      "source_record_id": "cruxeval_transfer_methods",
+      "model": "Snowball 67B-A2B",
+      "shared_initializer": "open-athena/Snowball-67B-A2B-10T-Mixed-RLVR-Sync-Step92@fdc3c3c5fff489d3fb04dcbc2387c179b1bf3fab",
+      "decision": "Choose a method for transferring one expert's CruxEval behavior into the shared student.",
+      "target_contract": {
+        "cruxeval_input": "two-pass pass@1 percentage over 800 seen prompts",
+        "cruxeval_output": "two-pass pass@1 percentage over 800 seen prompts",
+        "gsm8k": "retention percentage",
+        "math500": "retention percentage"
+      },
+      "reference_outcomes_pp": {
+        "cruxeval_input": 55.4,
+        "cruxeval_output": 57.8,
+        "gsm8k": 90.4,
+        "math500": 89.8
+      },
+      "candidates": [
+        {
+          "candidate_id": "plain_sft",
+          "intervention": "SFT on the expert's first sample for every prompt",
+          "selected_updates": 400,
+          "selected_checkpoint_h100_hours": 61.6,
+          "outcomes_pp": {
+            "cruxeval_input": 73.9,
+            "cruxeval_output": 72.0,
+            "gsm8k": 94.0,
+            "math500": 92.6
+          }
+        },
+        {
+          "candidate_id": "rejection_sampled_sft",
+          "intervention": "SFT on the first execution-correct expert sample",
+          "selected_updates": 283,
+          "selected_checkpoint_h100_hours": 57.4,
+          "outcomes_pp": {
+            "cruxeval_input": 80.8,
+            "cruxeval_output": 77.9,
+            "gsm8k": 93.5,
+            "math500": 93.6
+          }
+        },
+        {
+          "candidate_id": "on_policy_distillation",
+          "intervention": "sampled reverse-KL distillation from the expert on student rollouts",
+          "selected_updates": 75,
+          "selected_checkpoint_h100_hours": 286.9,
+          "outcomes_pp": {
+            "cruxeval_input": 79.6,
+            "cruxeval_output": 75.2,
+            "gsm8k": 92.5,
+            "math500": 90.4
+          }
+        }
+      ],
+      "comparison_status": "matched_initializer_development_panel",
+      "limits": [
+        "The target prompts were also used to construct training examples, so the target scores measure transfer on seen prompts rather than generalization.",
+        "The interventions change the learning operator and data-selection rule, not only the training environment.",
+        "There is one training run per candidate; two evaluator passes are nested observations rather than training replicates."
+      ]
+    },
+    {
+      "panel_id": "snowball_closure_recipe",
+      "source_record_id": "closure_repair_recipes",
+      "model": "Snowball 67B-A2B",
+      "shared_initializer": "one common initializer recorded by Marin issue 10079",
+      "decision": "Choose among three separately trained two-update closure recipes.",
+      "target_contract": {
+        "bfcl_parity": "six-repeat mean percentage on 123 tasks",
+        "math500": "six-repeat mean percentage on 500 problems",
+        "humaneval_plus": "six-repeat mean percentage on 164 problems",
+        "ifbench_loose": "six-repeat mean prompt-level percentage on 300 prompts"
+      },
+      "reference_outcomes_pp": {
+        "bfcl_parity": 30.76,
+        "math500": 92.33,
+        "humaneval_plus": 66.87,
+        "ifbench_loose": 27.0
+      },
+      "candidates": [
+        {
+          "candidate_id": "closure_repair_13",
+          "intervention": "closure repair recipe .13 through update 2",
+          "outcomes_pp": {
+            "bfcl_parity": 31.57,
+            "math500": 91.4,
+            "humaneval_plus": 73.88,
+            "ifbench_loose": 25.5
+          }
+        },
+        {
+          "candidate_id": "closure_continuation_16",
+          "intervention": "closure plus continuation recipe .16 through update 2",
+          "outcomes_pp": {
+            "bfcl_parity": 34.42,
+            "math500": 91.63,
+            "humaneval_plus": 76.42,
+            "ifbench_loose": 27.44
+          }
+        },
+        {
+          "candidate_id": "continuation_tool_retention_18",
+          "intervention": "continuation plus tool-retention recipe .18 through update 2",
+          "outcomes_pp": {
+            "bfcl_parity": 36.04,
+            "math500": 91.17,
+            "humaneval_plus": 72.56,
+            "ifbench_loose": 27.17
+          }
+        }
+      ],
+      "comparison_status": "matched_initializer_development_panel",
+      "limits": [
+        "Each candidate is one trained intervention; six serving repeats are nested observations.",
+        "The candidates change multiple recipe components and do not isolate a single causal feature.",
+        "The development subset is not a complete release-policy evaluation."
+      ]
+    }
+  ],
+  "regression_and_method_evidence": [
+    {
+      "evidence_id": "smartie_structural_regression",
+      "source_record_id": "smartie_multidomain_rlvr",
+      "role": "single_intervention_regression_label",
+      "starting_policy_pp": {
+        "combined_native": 41.21,
+        "nvidia_task_mean_reward": 40.59,
+        "structural_task_mean_reward": 39.09
+      },
+      "trained_policy_pp": {
+        "combined_native": 50.22,
+        "nvidia_task_mean_reward": 55.5,
+        "structural_task_mean_reward": 32.92
+      },
+      "lesson": "An aggregate gain can conceal a target-family regression; missing grades and realized optimizer exposure must remain explicit."
+    },
+    {
+      "evidence_id": "identity_trace_format",
+      "source_record_id": "identity_sft",
+      "role": "trace_composition_and_regression_evidence",
+      "observations": {
+        "a13_bfcl_pp": 28.3,
+        "reference_bfcl_pp": 27.6,
+        "a13_bfcl_change_interval_pp": [
+          -3.4,
+          4.4
+        ],
+        "a13_gsm8k_change_pp": -1.1,
+        "a13_gsm8k_change_interval_pp": [
+          -1.9,
+          -0.3
+        ],
+        "a3_bfcl_pp": 31.1,
+        "a3_gsm8k_change_pp": -1.7
+      },
+      "lesson": "Trace rendering and replay composition are prediction-time environment features because thinking-on identity traces changed tool behavior and retention."
+    },
+    {
+      "evidence_id": "opd_matched_progress_drift",
+      "source_record_id": "opd_sft_drift",
+      "role": "comparison_design_evidence",
+      "observations": {
+        "training_seeds_per_method": 3,
+        "matched_reverse_progress": 0.8,
+        "opd_to_sft_chat_and_thinking_drift_ratio": 2.3,
+        "opd_to_sft_top_token_flip_ratio": 1.2
+      },
+      "lesson": "Compare learning methods at matched target progress rather than equal updates, and measure behavioral drift separately from target learning."
+    }
+  ],
+  "transfer_abstention_evidence": [
+    {
+      "evidence_id": "snowball_mochi_opposite_deltas",
+      "source_record_id": "snowball_mochi_long_loop",
+      "snowball_sft_to_rl_change_pp": {
+        "pooled": 5.03,
+        "benchmark_mean": 4.18
+      },
+      "mochi_sft_to_rl_change_pp": {
+        "pooled": -6.82,
+        "benchmark_mean": -9.49,
+        "defect_excluded_17_target_panel": -7.08
+      },
+      "decision": "abstain_from_cross_model_attribution",
+      "reason": "The environment, sampler, optimizer, learning rate, starting model, SFT recipe, run length, checkpoint rule, evaluation policy, harness, and one defective evaluation target differ."
+    }
+  ],
+  "derived_counts": {
+    "matched_candidate_panels": 2,
+    "trained_candidate_lineages": 6,
+    "native_targets_per_panel": 4,
+    "within_panel_target_specific_pairwise_labels": 24,
+    "calculation": "Each three-candidate panel contributes three unordered candidate pairs across four native targets."
+  },
+  "surrogate_lessons": [
+    "Predict a vector of native target outcomes before applying a decision rule; aggregate utility can hide regressions.",
+    "Training data, learning operator, trace format, replay share, and response cost are separate intervention features.",
+    "Target learning and behavioral drift require separate outputs and may require matching candidates by achieved progress rather than optimizer updates.",
+    "Repeated evaluations of one checkpoint are uncertainty observations, not independent trained interventions.",
+    "Cross-model transfer must abstain when the training and evaluation contracts are not matched."
+  ],
+  "compute_decision": {
+    "new_training_required_for_this_reconstruction": false,
+    "new_evaluation_required_for_this_reconstruction": false,
+    "next_action": "Continue extracting immutable public candidate panels and their prediction-time artifacts before considering any new run."
+  },
+  "boundary": "This artifact reconstructs retrospective development evidence. It does not validate the proposed Marin mixture panel, establish cross-model transfer, or replace real prospective training as the final verifier."
+}

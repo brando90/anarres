@@ -1,0 +1,264 @@
+{
+  "artifact": "anarres_next_mochi_sft_panel_proposal_v5",
+  "created_on": "2026-11-28",
+  "status": "public_design_proposal_not_frozen",
+  "question": "Which data environment best reduces repeated agent behavior while preserving broad capability under one fixed Mochi SFT contract?",
+  "claim_boundary": "This is an outcome-blind design proposal based on public Marin records. It does not imply Marin endorsement, a fixed experiment, or authorization to run training.",
+  "starting_policy": {
+    "checkpoint": null,
+    "requirement": "one content-addressed Mochi checkpoint before any candidate-specific measurement"
+  },
+  "validation_path": {
+    "development": {
+      "model": "Snowball",
+      "candidates": "all four candidates",
+      "budgets": [
+        "one-hour matched training budget",
+        "eight-hour matched training budget"
+      ],
+      "purpose": "develop measurements, test short-to-long budget behavior, and reject candidates that fail on the development model without treating Snowball as a direct Mochi forecast"
+    },
+    "prospective": {
+      "model": "Mochi",
+      "minimum_comparison": [
+        "current_mix",
+        "Anarres-selected candidate"
+      ],
+      "preferred_comparison": "all four candidates when the compute budget permits",
+      "purpose": "score a target-conditioned decision on a model whose candidate outcomes were not used to choose the rule"
+    }
+  },
+  "forecast_conditions": [
+    {
+      "condition": "mochi_target_conditioned",
+      "role": "primary",
+      "inputs": [
+        "candidate-independent measurements from the fixed Mochi starting checkpoint",
+        "candidate composition and affinity to Mochi starting-policy failures",
+        "time-ordered results from earlier Mochi interventions available before this panel"
+      ]
+    },
+    {
+      "condition": "mochi_plus_snowball",
+      "role": "gated ablation",
+      "inputs": [
+        "all mochi_target_conditioned inputs",
+        "Snowball candidate outcomes and short-to-long budget behavior"
+      ]
+    }
+  ],
+  "snowball_use_gate": {
+    "default": "exclude Snowball outcomes from the primary Mochi decision",
+    "allow_only_if": [
+      "the Snowball-augmented rule improves complete-intervention validation over the Mochi-target-conditioned rule",
+      "the candidate, learning contract, and target vector lie inside a prespecified transfer-support envelope",
+      "the improvement remains after accounting for abstention and total measurement cost"
+    ],
+    "disallowed": [
+      "selecting a Mochi candidate from Snowball rank alone",
+      "assuming a Snowball effect direction transfers to Mochi",
+      "choosing the history-use rule after Mochi candidate outcomes are opened"
+    ]
+  },
+  "prediction_freezes": [
+    {
+      "stage": "before Snowball training",
+      "precondition": "all four candidate environments pass the construction gates and have frozen memberships",
+      "outputs": "candidate and target predictions at both budgets using only historical evidence and starting-policy measurements"
+    },
+    {
+      "stage": "after Snowball scoring and before Mochi training",
+      "outputs": "separate Mochi-target-conditioned and Snowball-augmented candidate orderings, target ranges, regression risks, support, retain-starting-policy decisions, and the already-fixed Snowball-use gate"
+    }
+  ],
+  "candidate_axis": {
+    "loop_filter": [false, true],
+    "wait_demonstrations": [false, true]
+  },
+  "candidates": [
+    {
+      "candidate_id": "current_mix",
+      "loop_filter": false,
+      "wait_demonstrations": false
+    },
+    {
+      "candidate_id": "loop_filtered_mix",
+      "loop_filter": true,
+      "wait_demonstrations": false
+    },
+    {
+      "candidate_id": "wait_demonstration_mix",
+      "loop_filter": false,
+      "wait_demonstrations": true
+    },
+    {
+      "candidate_id": "loop_filtered_wait_mix",
+      "loop_filter": true,
+      "wait_demonstrations": true
+    }
+  ],
+  "candidate_construction_gates": {
+    "all_candidates": [
+      "content-addressed source memberships and weights",
+      "equal training-token counts after filtering or replacement",
+      "one unchanged packing and serialization path",
+      "source-level exposure and concentration report"
+    ],
+    "loop_filter": [
+      "empty command lists are measured as no-op turns rather than elapsed waits",
+      "genuine polling is kept separate from repeated no-op behavior",
+      "detector recall and false positives are reported by source",
+      "retained memberships are frozen before starting-policy candidate scoring"
+    ],
+    "wait_demonstrations": [
+      "each example records a real elapsed wait or polling action",
+      "empty command lists that wait zero seconds are excluded",
+      "wait duration, changing observation, task outcome, and provenance are recorded"
+    ],
+    "current_status": "blocked_until_candidates_are_materialized_and_qualified"
+  },
+  "must_match_across_candidates": [
+    "starting checkpoint",
+    "base mixture revision",
+    "training tokens",
+    "optimizer and learning-rate schedule",
+    "loss mask",
+    "packing and serialization",
+    "checkpoint selection rule",
+    "replicate seeds",
+    "evaluation policy and decoding settings"
+  ],
+  "starting_policy_measurements": [
+    "assistant-token loss by source and behavior type",
+    "teacher-to-policy loss difference",
+    "exact repeated-action and repeated-observation incidence",
+    "wait-opportunity coverage and policy response",
+    "task and source coverage",
+    "coverage of Mochi failure and retention strata",
+    "behavioral-contract alignment for waiting, abstention, tool use, structured output, and long-context work",
+    "trace outcome, verifier, and reconstruction integrity where those records exist",
+    "duplicate and source concentration",
+    "generated-token and training-token cost",
+    "measurement reliability, missingness, infrastructure, and grader availability"
+  ],
+  "domain_derived_measurement_blocks": [
+    {
+      "block": "model-relative learning signal",
+      "reason": "coding and materials comparisons favor policy-relative signal over source size or method identity"
+    },
+    {
+      "block": "coverage and target affinity",
+      "reason": "robotics and materials results improve when candidate experience covers target-relevant states or structures"
+    },
+    {
+      "block": "behavioral-contract alignment",
+      "reason": "finance results separate content match from whether training demonstrates the action, abstention, and evidence behavior evaluated downstream"
+    },
+    {
+      "block": "trace and feedback integrity",
+      "reason": "coding regression results improve when target shift and execution-audited feedback are measured separately from starting behavior"
+    },
+    {
+      "block": "retention coverage",
+      "reason": "legal learning curves and Mochi's own history show that aggregate improvement can hide later or localized regressions"
+    },
+    {
+      "block": "cost and reliability",
+      "reason": "measurement cost, missingness, and infrastructure failures must remain separate from scientific utility"
+    }
+  ],
+  "model_comparison": {
+    "first": "a fixed-direction score over the six measurement blocks",
+    "second": "a compact Mochi-target-conditioned model fit only on time-ordered development evidence",
+    "third": "a trace-derived or stronger representation only if it improves complete-intervention validation after cost",
+    "required_baselines": [
+      "retain the starting policy",
+      "unchanged current_mix",
+      "starting-performance-only ranking",
+      "Snowball-rank-only transfer",
+      "fixed-direction measurement score"
+    ]
+  },
+  "regression_design": {
+    "predeclared_strata": [
+      "source and task family",
+      "tool-use and structured-output behavior",
+      "waiting and abstention opportunities",
+      "long-context and instruction-following requirements",
+      "starting-policy failure and retention bands"
+    ],
+    "inputs": [
+      "static task and workflow structure",
+      "candidate exposure for each stratum",
+      "target shift",
+      "trace and feedback integrity",
+      "starting-policy behavior"
+    ],
+    "disallowed_shortcut": "starting-policy failure multiplied by representation distance is not sufficient by itself"
+  },
+  "prediction_targets": {
+    "primary": [
+      "paired rollout task success",
+      "repeated-action incidence"
+    ],
+    "regressions": [
+      "source-level task success loss",
+      "tool-schema adherence loss",
+      "instruction-following loss",
+      "long-context task loss",
+      "broad evaluation loss"
+    ],
+    "cost": [
+      "training tokens",
+      "accelerator hours",
+      "failed execution cost",
+      "evaluation cost"
+    ],
+    "learning_dynamics": [
+      "outcomes at prespecified intermediate and final checkpoints",
+      "whether the best prespecified checkpoint occurs before the final checkpoint"
+    ]
+  },
+  "required_outputs_before_training": [
+    "candidate ordering",
+    "target-specific outcome ranges",
+    "target-specific regression probabilities or explicit abstentions",
+    "support distances and reasons",
+    "retain-starting-policy comparison",
+    "content-addressed prediction receipt"
+  ],
+  "scoring": [
+    "pairwise candidate ordering",
+    "allocation regret against the best observed candidate and retaining the starting policy",
+    "target-level absolute error and interval coverage",
+    "regression discrimination and calibration",
+    "incremental decision value of Snowball beyond the Mochi-target-conditioned forecast",
+    "Snowball-to-Mochi transfer error",
+    "measurement, training, failed-run, and evaluation cost"
+  ],
+  "excluded_from_this_panel": [
+    "rollout-engine stall stopping",
+    "RL antithrash penalties",
+    "decoding repetition penalties",
+    "changes to the evaluator or loop detector"
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/marin-community/marin/issues/12264",
+      "role": "public source of the proposed data interventions, sealed Mochi starting-policy measurements, and AgentTrove loop audit"
+    },
+    {
+      "url": "https://github.com/marin-community/marin/issues/11535",
+      "role": "public Snowball development structure with one-hour and eight-hour budgets; not evidence that effects transfer to Mochi"
+    },
+    {
+      "url": "https://github.com/marin-community/marin/issues/12201",
+      "role": "public counterexample to treating Snowball effect direction as a Mochi forecast"
+    },
+    {
+      "url": "https://github.com/marin-community/marin/issues/11381",
+      "role": "public evidence that short same-model extrapolation was more accurate than the much longer cross-scale extrapolation"
+    }
+  ],
+  "execution_authorized": false
+}

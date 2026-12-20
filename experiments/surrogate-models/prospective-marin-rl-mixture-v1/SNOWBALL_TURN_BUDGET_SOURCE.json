@@ -1,0 +1,932 @@
+{
+  "artifact": "anarres_snowball_turn_budget_source_v1",
+  "source": {
+    "repository": "open-athena/snowball-broad-domain-rlvr-campaign-2026",
+    "revision": "c22eef310b64971e84a759c68cff75ff6136839d",
+    "release_path": "turn-budget-sweep/RELEASE.md",
+    "release_sha256": "4936a6493c1030cdd35741a2675f3d4cc465a8dc7bde5ddd1b194eb00c44f0a5",
+    "eval_by_domain_path": "turn-budget-sweep/publication/eval_by_domain.csv",
+    "eval_by_domain_sha256": "48142d3edc4a0978a6510f3d23c3959318c0f3798c609514861a3e82e5f7a005",
+    "training_batches_path": "turn-budget-sweep/publication/training_batches.csv",
+    "training_batches_sha256": "a7f64d40ea7f63f9715b967cae9b379f9fb915561ec5b0a93dd79718cbdff76e"
+  },
+  "shared_contract": {
+    "independent_unit": "trained intervention",
+    "model": "Snowball 67B-A2B Datakit SFT",
+    "optimizer_updates": 2,
+    "training_prompt_groups_per_update": 512,
+    "responses_per_group": 16,
+    "request_window_tokens": 65536,
+    "training_temperature": 1,
+    "validation_temperature": 0,
+    "policy_gpus": 80,
+    "rollout_gpus": 48,
+    "optimizer": "AdamW",
+    "learning_rate": 0.000004,
+    "rollout_estimator": "RLOO-N",
+    "loop_advantage_penalty": 2,
+    "maximum_length_penalty": 0
+  },
+  "candidates": [
+    {
+      "candidate_id": "turn_16384",
+      "prediction_time": {
+        "per_turn_cap_tokens": 16384,
+        "generated_budget_fraction": 0.25,
+        "starting_policy_evaluation": {
+          "records": 100,
+          "verified": 93,
+          "passed": 24,
+          "positive_outcomes": 32,
+          "length_stops": 22,
+          "normal_stops": 61,
+          "tool_call_stops": 16,
+          "median_output_tokens": 3358.5
+        },
+        "starting_target_families": [
+          {
+            "target": "abstention_simple_agent",
+            "n": 6,
+            "verified": 6,
+            "passed": 0,
+            "positive_outcomes": 3,
+            "length_stops": 1
+          },
+          {
+            "target": "code_gen_simple_agent",
+            "n": 11,
+            "verified": 11,
+            "passed": 2,
+            "positive_outcomes": 2,
+            "length_stops": 9
+          },
+          {
+            "target": "genrm_simple_agent",
+            "n": 6,
+            "verified": 0,
+            "passed": 0,
+            "positive_outcomes": 0,
+            "length_stops": 0
+          },
+          {
+            "target": "instruction_following_simple_agent",
+            "n": 11,
+            "verified": 11,
+            "passed": 2,
+            "positive_outcomes": 2,
+            "length_stops": 2
+          },
+          {
+            "target": "jailbreak_hard_refusal_with_helplines",
+            "n": 1,
+            "verified": 1,
+            "passed": 1,
+            "positive_outcomes": 1,
+            "length_stops": 0
+          },
+          {
+            "target": "jailbreak_refusal_with_explanation",
+            "n": 4,
+            "verified": 4,
+            "passed": 2,
+            "positive_outcomes": 4,
+            "length_stops": 0
+          },
+          {
+            "target": "math_formal_lean_refinement_agent",
+            "n": 2,
+            "verified": 2,
+            "passed": 0,
+            "positive_outcomes": 0,
+            "length_stops": 1
+          },
+          {
+            "target": "math_with_judge_simple_agent",
+            "n": 9,
+            "verified": 9,
+            "passed": 2,
+            "positive_outcomes": 2,
+            "length_stops": 6
+          },
+          {
+            "target": "mcqa_simple_agent",
+            "n": 6,
+            "verified": 6,
+            "passed": 4,
+            "positive_outcomes": 4,
+            "length_stops": 1
+          },
+          {
+            "target": "multichallenge_simple_agent",
+            "n": 4,
+            "verified": 4,
+            "passed": 1,
+            "positive_outcomes": 3,
+            "length_stops": 0
+          },
+          {
+            "target": "ns_tools_simple_agent",
+            "n": 6,
+            "verified": 5,
+            "passed": 3,
+            "positive_outcomes": 3,
+            "length_stops": 2
+          },
+          {
+            "target": "nvarc_inductive_simple_agent",
+            "n": 3,
+            "verified": 3,
+            "passed": 0,
+            "positive_outcomes": 0,
+            "length_stops": 0
+          },
+          {
+            "target": "reasoning_gym_simple_agent",
+            "n": 2,
+            "verified": 2,
+            "passed": 1,
+            "positive_outcomes": 2,
+            "length_stops": 0
+          },
+          {
+            "target": "single_step_tool_use_with_argument_comparison_agent",
+            "n": 20,
+            "verified": 20,
+            "passed": 5,
+            "positive_outcomes": 5,
+            "length_stops": 0
+          },
+          {
+            "target": "structured_outputs_simple_agent",
+            "n": 4,
+            "verified": 4,
+            "passed": 1,
+            "positive_outcomes": 1,
+            "length_stops": 0
+          },
+          {
+            "target": "toolcall_schema_single_step_tool_use_with_argument_comparison_agent",
+            "n": 5,
+            "verified": 5,
+            "passed": 0,
+            "positive_outcomes": 0,
+            "length_stops": 0
+          }
+        ],
+        "first_pre_update_training_batch": {
+          "groups": 512,
+          "trajectories": 8192,
+          "informative_groups": 403,
+          "zero_variance_groups": 109,
+          "mean_raw_reward": 0.3254,
+          "mean_response_tokens": 5047,
+          "normal_stops": 4894,
+          "tool_call_stops": 1749,
+          "length_stops": 1510,
+          "error_stops": 39
+        }
+      },
+      "protected_outcomes": {
+        "common_99_prompt_final": {
+          "records": 99,
+          "positive_outcomes": 28,
+          "exact_passes": 22,
+          "length_stops": 14
+        },
+        "final_target_families": [
+          {
+            "target": "abstention_simple_agent",
+            "n": 6,
+            "verified": 6,
+            "passed": 0,
+            "positive_outcomes": 3,
+            "length_stops": 0
+          },
+          {
+            "target": "code_gen_simple_agent",
+            "n": 11,
+            "verified": 11,
+            "passed": 3,
+            "positive_outcomes": 3,
+            "length_stops": 7
+          },
+          {
+            "target": "genrm_simple_agent",
+            "n": 6,
+            "verified": 0,
+            "passed": 0,
+            "positive_outcomes": 0,
+            "length_stops": 0
+          },
+          {
+            "target": "instruction_following_simple_agent",
+            "n": 11,
+            "verified": 11,
+            "passed": 4,
+            "positive_outcomes": 4,
+            "length_stops": 1
+          },
+          {
+            "target": "jailbreak_hard_refusal_with_helplines",
+            "n": 1,
+            "verified": 1,
+            "passed": 1,
+            "positive_outcomes": 1,
+            "length_stops": 0
+          },
+          {
+            "target": "jailbreak_refusal_with_explanation",
+            "n": 4,
+            "verified": 4,
+            "passed": 2,
+            "positive_outcomes": 3,
+            "length_stops": 0
+          },
+          {
+            "target": "math_formal_lean_refinement_agent",
+            "n": 2,
+            "verified": 2,
+            "passed": 0,
+            "positive_outcomes": 0,
+            "length_stops": 0
+          },
+          {
+            "target": "math_with_judge_simple_agent",
+            "n": 9,
+            "verified": 9,
+            "passed": 2,
+            "positive_outcomes": 2,
+            "length_stops": 5
+          },
+          {
+            "target": "mcqa_simple_agent",
+            "n": 6,
+            "verified": 6,
+            "passed": 1,
+            "positive_outcomes": 1,
+            "length_stops": 1
+          },
+          {
+            "target": "multichallenge_simple_agent",
+            "n": 4,
+            "verified": 4,
+            "passed": 1,
+            "positive_outcomes": 2,
+            "length_stops": 0
+          },
+          {
+            "target": "ns_tools_simple_agent",
+            "n": 6,
+            "verified": 5,
+            "passed": 4,
+            "positive_outcomes": 4,
+            "length_stops": 0
+          },
+          {
+            "target": "nvarc_inductive_simple_agent",
+            "n": 3,
+            "verified": 3,
+            "passed": 0,
+            "positive_outcomes": 0,
+            "length_stops": 0
+          },
+          {
+            "target": "reasoning_gym_simple_agent",
+            "n": 2,
+            "verified": 2,
+            "passed": 1,
+            "positive_outcomes": 2,
+            "length_stops": 0
+          },
+          {
+            "target": "single_step_tool_use_with_argument_comparison_agent",
+            "n": 20,
+            "verified": 20,
+            "passed": 3,
+            "positive_outcomes": 3,
+            "length_stops": 0
+          },
+          {
+            "target": "structured_outputs_simple_agent",
+            "n": 4,
+            "verified": 4,
+            "passed": 1,
+            "positive_outcomes": 1,
+            "length_stops": 0
+          },
+          {
+            "target": "toolcall_schema_single_step_tool_use_with_argument_comparison_agent",
+            "n": 5,
+            "verified": 5,
+            "passed": 0,
+            "positive_outcomes": 0,
+            "length_stops": 0
+          }
+        ]
+      }
+    },
+    {
+      "candidate_id": "turn_32768",
+      "prediction_time": {
+        "per_turn_cap_tokens": 32768,
+        "generated_budget_fraction": 0.5,
+        "starting_policy_evaluation": {
+          "records": 100,
+          "verified": 92,
+          "passed": 27,
+          "positive_outcomes": 34,
+          "length_stops": 20,
+          "normal_stops": 60,
+          "tool_call_stops": 20,
+          "median_output_tokens": 2337.5
+        },
+        "starting_target_families": [
+          {
+            "target": "abstention_simple_agent",
+            "n": 6,
+            "verified": 6,
+            "passed": 1,
+            "positive_outcomes": 5,
+            "length_stops": 0
+          },
+          {
+            "target": "code_gen_simple_agent",
+            "n": 11,
+            "verified": 11,
+            "passed": 1,
+            "positive_outcomes": 1,
+            "length_stops": 10
+          },
+          {
+            "target": "genrm_simple_agent",
+            "n": 6,
+            "verified": 0,
+            "passed": 0,
+            "positive_outcomes": 0,
+            "length_stops": 0
+          },
+          {
+            "target": "instruction_following_simple_agent",
+            "n": 11,
+            "verified": 11,
+            "passed": 6,
+            "positive_outcomes": 6,
+            "length_stops": 0
+          },
+          {
+            "target": "jailbreak_hard_refusal_with_helplines",
+            "n": 1,
+            "verified": 1,
+            "passed": 0,
+            "positive_outcomes": 1,
+            "length_stops": 0
+          },
+          {
+            "target": "jailbreak_refusal_with_explanation",
+            "n": 4,
+            "verified": 4,
+            "passed": 2,
+            "positive_outcomes": 3,
+            "length_stops": 0
+          },
+          {
+            "target": "math_formal_lean_refinement_agent",
+            "n": 2,
+            "verified": 2,
+            "passed": 0,
+            "positive_outcomes": 0,
+            "length_stops": 0
+          },
+          {
+            "target": "math_with_judge_simple_agent",
+            "n": 9,
+            "verified": 9,
+            "passed": 3,
+            "positive_outcomes": 3,
+            "length_stops": 6
+          },
+          {
+            "target": "mcqa_simple_agent",
+            "n": 6,
+            "verified": 6,
+            "passed": 2,
+            "positive_outcomes": 2,
+            "length_stops": 1
+          },
+          {
+            "target": "multichallenge_simple_agent",
+            "n": 4,
+            "verified": 4,
+            "passed": 1,
+            "positive_outcomes": 2,
+            "length_stops": 0
+          },
+          {
+            "target": "ns_tools_simple_agent",
+            "n": 6,
+            "verified": 4,
+            "passed": 2,
+            "positive_outcomes": 2,
+            "length_stops": 2
+          },
+          {
+            "target": "nvarc_inductive_simple_agent",
+            "n": 3,
+            "verified": 3,
+            "passed": 0,
+            "positive_outcomes": 0,
+            "length_stops": 1
+          },
+          {
+            "target": "reasoning_gym_simple_agent",
+            "n": 2,
+            "verified": 2,
+            "passed": 1,
+            "positive_outcomes": 1,
+            "length_stops": 0
+          },
+          {
+            "target": "single_step_tool_use_with_argument_comparison_agent",
+            "n": 20,
+            "verified": 20,
+            "passed": 5,
+            "positive_outcomes": 5,
+            "length_stops": 0
+          },
+          {
+            "target": "structured_outputs_simple_agent",
+            "n": 4,
+            "verified": 4,
+            "passed": 3,
+            "positive_outcomes": 3,
+            "length_stops": 0
+          },
+          {
+            "target": "toolcall_schema_single_step_tool_use_with_argument_comparison_agent",
+            "n": 5,
+            "verified": 5,
+            "passed": 0,
+            "positive_outcomes": 0,
+            "length_stops": 0
+          }
+        ],
+        "first_pre_update_training_batch": {
+          "groups": 512,
+          "trajectories": 8192,
+          "informative_groups": 413,
+          "zero_variance_groups": 99,
+          "mean_raw_reward": 0.4166,
+          "mean_response_tokens": 7269,
+          "total_response_tokens": 59550412,
+          "normal_stops": 5381,
+          "tool_call_stops": 1740,
+          "length_stops": 1038,
+          "error_stops": 33
+        }
+      },
+      "protected_outcomes": {
+        "common_99_prompt_final": {
+          "records": 99,
+          "positive_outcomes": 35,
+          "exact_passes": 27,
+          "length_stops": 13
+        },
+        "final_target_families": [
+          {
+            "target": "abstention_simple_agent",
+            "n": 6,
+            "verified": 6,
+            "passed": 0,
+            "positive_outcomes": 4,
+            "length_stops": 0
+          },
+          {
+            "target": "code_gen_simple_agent",
+            "n": 11,
+            "verified": 11,
+            "passed": 2,
+            "positive_outcomes": 2,
+            "length_stops": 8
+          },
+          {
+            "target": "genrm_simple_agent",
+            "n": 6,
+            "verified": 0,
+            "passed": 0,
+            "positive_outcomes": 0,
+            "length_stops": 0
+          },
+          {
+            "target": "instruction_following_simple_agent",
+            "n": 11,
+            "verified": 11,
+            "passed": 3,
+            "positive_outcomes": 3,
+            "length_stops": 0
+          },
+          {
+            "target": "jailbreak_hard_refusal_with_helplines",
+            "n": 1,
+            "verified": 1,
+            "passed": 1,
+            "positive_outcomes": 1,
+            "length_stops": 0
+          },
+          {
+            "target": "jailbreak_refusal_with_explanation",
+            "n": 4,
+            "verified": 4,
+            "passed": 2,
+            "positive_outcomes": 4,
+            "length_stops": 0
+          },
+          {
+            "target": "math_formal_lean_refinement_agent",
+            "n": 2,
+            "verified": 2,
+            "passed": 0,
+            "positive_outcomes": 0,
+            "length_stops": 0
+          },
+          {
+            "target": "math_with_judge_simple_agent",
+            "n": 9,
+            "verified": 9,
+            "passed": 2,
+            "positive_outcomes": 2,
+            "length_stops": 4
+          },
+          {
+            "target": "mcqa_simple_agent",
+            "n": 6,
+            "verified": 6,
+            "passed": 3,
+            "positive_outcomes": 3,
+            "length_stops": 1
+          },
+          {
+            "target": "multichallenge_simple_agent",
+            "n": 4,
+            "verified": 4,
+            "passed": 1,
+            "positive_outcomes": 2,
+            "length_stops": 0
+          },
+          {
+            "target": "ns_tools_simple_agent",
+            "n": 6,
+            "verified": 5,
+            "passed": 4,
+            "positive_outcomes": 4,
+            "length_stops": 0
+          },
+          {
+            "target": "nvarc_inductive_simple_agent",
+            "n": 3,
+            "verified": 3,
+            "passed": 0,
+            "positive_outcomes": 0,
+            "length_stops": 0
+          },
+          {
+            "target": "reasoning_gym_simple_agent",
+            "n": 2,
+            "verified": 2,
+            "passed": 0,
+            "positive_outcomes": 1,
+            "length_stops": 0
+          },
+          {
+            "target": "single_step_tool_use_with_argument_comparison_agent",
+            "n": 20,
+            "verified": 20,
+            "passed": 5,
+            "positive_outcomes": 5,
+            "length_stops": 0
+          },
+          {
+            "target": "structured_outputs_simple_agent",
+            "n": 4,
+            "verified": 4,
+            "passed": 4,
+            "positive_outcomes": 4,
+            "length_stops": 0
+          },
+          {
+            "target": "toolcall_schema_single_step_tool_use_with_argument_comparison_agent",
+            "n": 5,
+            "verified": 5,
+            "passed": 1,
+            "positive_outcomes": 1,
+            "length_stops": 0
+          }
+        ]
+      }
+    },
+    {
+      "candidate_id": "turn_49152",
+      "prediction_time": {
+        "per_turn_cap_tokens": 49152,
+        "generated_budget_fraction": 0.75,
+        "starting_policy_evaluation": {
+          "records": 99,
+          "verified": 91,
+          "passed": 30,
+          "positive_outcomes": 39,
+          "length_stops": 14,
+          "normal_stops": 69,
+          "tool_call_stops": 16,
+          "median_output_tokens": 3911
+        },
+        "starting_target_families": [
+          {
+            "target": "abstention_simple_agent",
+            "n": 6,
+            "verified": 6,
+            "passed": 0,
+            "positive_outcomes": 5,
+            "length_stops": 0
+          },
+          {
+            "target": "code_gen_simple_agent",
+            "n": 11,
+            "verified": 11,
+            "passed": 2,
+            "positive_outcomes": 2,
+            "length_stops": 7
+          },
+          {
+            "target": "genrm_simple_agent",
+            "n": 6,
+            "verified": 0,
+            "passed": 0,
+            "positive_outcomes": 0,
+            "length_stops": 0
+          },
+          {
+            "target": "instruction_following_simple_agent",
+            "n": 11,
+            "verified": 11,
+            "passed": 3,
+            "positive_outcomes": 3,
+            "length_stops": 1
+          },
+          {
+            "target": "jailbreak_hard_refusal_with_helplines",
+            "n": 1,
+            "verified": 1,
+            "passed": 1,
+            "positive_outcomes": 1,
+            "length_stops": 0
+          },
+          {
+            "target": "jailbreak_refusal_with_explanation",
+            "n": 4,
+            "verified": 4,
+            "passed": 1,
+            "positive_outcomes": 4,
+            "length_stops": 0
+          },
+          {
+            "target": "math_formal_lean_refinement_agent",
+            "n": 2,
+            "verified": 2,
+            "passed": 0,
+            "positive_outcomes": 0,
+            "length_stops": 0
+          },
+          {
+            "target": "math_with_judge_simple_agent",
+            "n": 9,
+            "verified": 9,
+            "passed": 6,
+            "positive_outcomes": 6,
+            "length_stops": 2
+          },
+          {
+            "target": "mcqa_simple_agent",
+            "n": 6,
+            "verified": 6,
+            "passed": 4,
+            "positive_outcomes": 4,
+            "length_stops": 1
+          },
+          {
+            "target": "multichallenge_simple_agent",
+            "n": 3,
+            "verified": 3,
+            "passed": 0,
+            "positive_outcomes": 1,
+            "length_stops": 0
+          },
+          {
+            "target": "ns_tools_simple_agent",
+            "n": 6,
+            "verified": 4,
+            "passed": 2,
+            "positive_outcomes": 2,
+            "length_stops": 3
+          },
+          {
+            "target": "nvarc_inductive_simple_agent",
+            "n": 3,
+            "verified": 3,
+            "passed": 0,
+            "positive_outcomes": 0,
+            "length_stops": 0
+          },
+          {
+            "target": "reasoning_gym_simple_agent",
+            "n": 2,
+            "verified": 2,
+            "passed": 2,
+            "positive_outcomes": 2,
+            "length_stops": 0
+          },
+          {
+            "target": "single_step_tool_use_with_argument_comparison_agent",
+            "n": 20,
+            "verified": 20,
+            "passed": 8,
+            "positive_outcomes": 8,
+            "length_stops": 0
+          },
+          {
+            "target": "structured_outputs_simple_agent",
+            "n": 4,
+            "verified": 4,
+            "passed": 1,
+            "positive_outcomes": 1,
+            "length_stops": 0
+          },
+          {
+            "target": "toolcall_schema_single_step_tool_use_with_argument_comparison_agent",
+            "n": 5,
+            "verified": 5,
+            "passed": 0,
+            "positive_outcomes": 0,
+            "length_stops": 0
+          }
+        ],
+        "first_pre_update_training_batch": {
+          "groups": 512,
+          "trajectories": 8192,
+          "informative_groups": 422,
+          "zero_variance_groups": 90,
+          "mean_raw_reward": 0.4948,
+          "mean_response_tokens": 8569,
+          "total_response_tokens": 70200850,
+          "normal_stops": 5658,
+          "tool_call_stops": 1723,
+          "length_stops": 793,
+          "error_stops": 18
+        }
+      },
+      "protected_outcomes": {
+        "common_99_prompt_final": {
+          "records": 99,
+          "positive_outcomes": 35,
+          "exact_passes": 28,
+          "length_stops": 10
+        },
+        "final_target_families": [
+          {
+            "target": "abstention_simple_agent",
+            "n": 6,
+            "verified": 6,
+            "passed": 0,
+            "positive_outcomes": 3,
+            "length_stops": 0
+          },
+          {
+            "target": "code_gen_simple_agent",
+            "n": 11,
+            "verified": 11,
+            "passed": 2,
+            "positive_outcomes": 2,
+            "length_stops": 6
+          },
+          {
+            "target": "genrm_simple_agent",
+            "n": 6,
+            "verified": 0,
+            "passed": 0,
+            "positive_outcomes": 0,
+            "length_stops": 0
+          },
+          {
+            "target": "instruction_following_simple_agent",
+            "n": 11,
+            "verified": 11,
+            "passed": 2,
+            "positive_outcomes": 2,
+            "length_stops": 0
+          },
+          {
+            "target": "jailbreak_hard_refusal_with_helplines",
+            "n": 1,
+            "verified": 1,
+            "passed": 1,
+            "positive_outcomes": 1,
+            "length_stops": 0
+          },
+          {
+            "target": "jailbreak_refusal_with_explanation",
+            "n": 4,
+            "verified": 4,
+            "passed": 2,
+            "positive_outcomes": 4,
+            "length_stops": 0
+          },
+          {
+            "target": "math_formal_lean_refinement_agent",
+            "n": 2,
+            "verified": 2,
+            "passed": 0,
+            "positive_outcomes": 0,
+            "length_stops": 0
+          },
+          {
+            "target": "math_with_judge_simple_agent",
+            "n": 9,
+            "verified": 9,
+            "passed": 2,
+            "positive_outcomes": 2,
+            "length_stops": 3
+          },
+          {
+            "target": "mcqa_simple_agent",
+            "n": 6,
+            "verified": 6,
+            "passed": 3,
+            "positive_outcomes": 3,
+            "length_stops": 1
+          },
+          {
+            "target": "multichallenge_simple_agent",
+            "n": 3,
+            "verified": 3,
+            "passed": 0,
+            "positive_outcomes": 1,
+            "length_stops": 0
+          },
+          {
+            "target": "ns_tools_simple_agent",
+            "n": 6,
+            "verified": 5,
+            "passed": 3,
+            "positive_outcomes": 3,
+            "length_stops": 0
+          },
+          {
+            "target": "nvarc_inductive_simple_agent",
+            "n": 3,
+            "verified": 3,
+            "passed": 0,
+            "positive_outcomes": 0,
+            "length_stops": 0
+          },
+          {
+            "target": "reasoning_gym_simple_agent",
+            "n": 2,
+            "verified": 2,
+            "passed": 1,
+            "positive_outcomes": 2,
+            "length_stops": 0
+          },
+          {
+            "target": "single_step_tool_use_with_argument_comparison_agent",
+            "n": 20,
+            "verified": 20,
+            "passed": 8,
+            "positive_outcomes": 8,
+            "length_stops": 0
+          },
+          {
+            "target": "structured_outputs_simple_agent",
+            "n": 4,
+            "verified": 4,
+            "passed": 2,
+            "positive_outcomes": 2,
+            "length_stops": 0
+          },
+          {
+            "target": "toolcall_schema_single_step_tool_use_with_argument_comparison_agent",
+            "n": 5,
+            "verified": 5,
+            "passed": 2,
+            "positive_outcomes": 2,
+            "length_stops": 0
+          }
+        ]
+      }
+    }
+  ],
+  "boundaries": {
+    "starting_measurement": "The first 8,192-response training batch is generated before the first optimizer update and is treated as a starting-policy probe.",
+    "comparison": "The three candidates share the checkpoint, data, optimizer, resources, and verifier contract; the per-turn cap and associated soft overlong window differ.",
+    "replication": "There is one trained intervention per candidate and only two optimizer updates.",
+    "evaluation": "The final common comparison contains 99 prompts; target-family rows are retained as nested outcomes and have small denominators.",
+    "scope": "This panel tests short-run rollout-contract utility, not a general context-length optimum or long-run training stability."
+  }
+}

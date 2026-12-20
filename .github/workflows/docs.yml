@@ -37,10 +37,10 @@ jobs:
         run: uv run --group docs mkdocs build --strict
       - name: Configure GitHub Pages
         if: github.event_name != 'pull_request' && vars.ANARRES_DOCS_HOST == 'github-pages'
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Upload site
         if: github.event_name != 'pull_request' && vars.ANARRES_DOCS_HOST == 'github-pages'
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site
 
@@ -57,4 +57,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

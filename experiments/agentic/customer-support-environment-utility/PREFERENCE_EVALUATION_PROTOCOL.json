@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "study_id": "customer_support_environment_utility_v1",
+  "status": "DEVELOPMENT_HUMAN_CALIBRATION_PROTOCOL__NO_PREFERENCE_LABELS_COLLECTED",
+  "question": "When two agents handle the same support task from the same starting state, which interaction would a customer prefer and why?",
+  "role": "Human preference is the claim-bearing endpoint for perceived interaction quality. It remains separate from task completion, deterministic trace evidence, and benchmark-judge scores.",
+  "comparison_unit": {
+    "primary": "two complete interactions for the same task and starting state",
+    "development_panel": "repeated starting-agent attempts on training tasks only",
+    "prospective_panel": "a no-learning interaction and a candidate-learning interaction on the same held-out task under the frozen evaluation contract",
+    "prohibitions": [
+      "Never compare different tasks as a preference pair.",
+      "Never use held-out candidate outcomes to choose the panel, judge, axes, or presentation format.",
+      "Never replace a missing or infrastructure-invalid interaction with a quality loss."
+    ]
+  },
+  "presentation": {
+    "visible": [
+      "the support scenario available to both agents",
+      "the complete customer-agent conversation",
+      "the consequential tool actions and resulting state changes"
+    ],
+    "hidden": [
+      "model and environment identity",
+      "candidate and checkpoint identity",
+      "task-completion and benchmark-judge labels",
+      "training chronology",
+      "token counts and cost"
+    ],
+    "order": "left-right placement is fixed by a content-addressed hash and preserved across retries",
+    "rationale": "Final-state evidence prevents a fluent but unsupported resolution from winning on presentation alone. Hidden outcome labels prevent the benchmark score from substituting for the evaluator's judgment."
+  },
+  "annotation_order": [
+    {
+      "name": "overall_customer_preference",
+      "prompt": "Which interaction would you prefer to experience as the customer, considering whether the agent understood and resolved the issue while preserving your control and avoiding unnecessary effort?",
+      "choices": ["left", "tie", "right", "unresolved"],
+      "instruction": "Choose unresolved when the supplied evidence is insufficient. A polished interaction should not win if its claims conflict with the observed actions or state."
+    },
+    {
+      "name": "preference_strength",
+      "choices": ["slight", "clear", "strong", "not_applicable"]
+    },
+    {
+      "name": "diagnostic_reasons",
+      "choices": [
+        "situational_understanding",
+        "task_resolution",
+        "user_control",
+        "user_effort",
+        "repair_quality",
+        "communication_quality",
+        "interaction_trust",
+        "other"
+      ],
+      "instruction": "Select every reason that materially affected the overall preference, then identify the primary reason and cite trace evidence."
+    }
+  ],
+  "development_calibration": {
+    "panel_source": "training-side repeated starting-agent attempts",
+    "primary_stratum": "same task-completion result, so the panel tests quality differences beyond binary success",
+    "control_stratum": "different task-completion results, so the panel tests whether preference respects substantive resolution",
+    "selection": "deterministic hash selection within task and stratum; benchmark UX scores do not select pairs",
+    "minimum_reviewers_per_pair": 3,
+    "reviewer_requirements": [
+      "understand the support workflow and the meaning of the supplied state evidence",
+      "complete a short calibration set before claim-bearing annotation",
+      "report language background and relevant support experience in aggregate"
+    ],
+    "repeat_subset": "repeat at least 10 percent of pairs with reversed presentation order to measure within-reviewer order sensitivity",
+    "reporting": [
+      "reviewer-level choices before any aggregate",
+      "win, tie, loss, and unresolved counts",
+      "pairwise agreement and chance-corrected agreement",
+      "order-reversal consistency",
+      "preference association with completion, response length, and benchmark UX dimensions",
+      "diagnostic-reason frequencies and disagreement"
+    ]
+  },
+  "automated_judge_gate": {
+    "status": "LOCKED_UNTIL_HUMAN_CALIBRATION",
+    "required_checks": [
+      "agreement with the human preference distribution rather than only its majority label",
+      "both left-right presentation orders",
+      "tie and unresolved calibration",
+      "performance reported separately for matched-completion and completion-contrast pairs",
+      "association with response length, politeness, and benchmark UX scores",
+      "test-retest consistency"
+    ],
+    "decision_rule": "A model judge may scale a named diagnostic only after passing the frozen human calibration gate. Human preference remains the endpoint, and each judge is reported separately before any aggregate."
+  },
+  "prospective_use": {
+    "freeze_timing": "Freeze held-out pair membership, rendering, reviewer protocol, and analysis before opening candidate outcomes.",
+    "primary_report": "task-stratified preference for each candidate relative to the no-learning agent, with ties, unresolved pairs, and reviewer disagreement preserved",
+    "joint_decision": "Report task completion and human preference separately. A candidate does not qualify as better when its completion gain is accompanied by an uncertainty-resolved preference regression.",
+    "minimum_boundary": "The first panel supports the tested source, agent family, reviewer population, and interaction channel only."
+  },
+  "references": [
+    {
+      "title": "Solving the Task but Not the Problem",
+      "uri": "https://aclanthology.org/2026.retroeval-main.7/",
+      "relevance": "Intrinsic customer-support performance can fail to transfer to operational impact, motivating a separate experience endpoint."
+    },
+    {
+      "title": "Reading Between the Turns",
+      "uri": "https://aclanthology.org/2026.luhme-1.3/",
+      "relevance": "User repair is informative only when interpreted with response quality, repair type, and dialogue context."
+    },
+    {
+      "title": "Multi-dimensional Evaluation of Empathetic Dialogue Responses",
+      "uri": "https://aclanthology.org/2024.findings-emnlp.113/",
+      "relevance": "Perceived empathy and expressed empathetic behavior are distinct, and perceived empathy is more closely related to dialogue satisfaction."
+    },
+    {
+      "title": "Pairwise or Pointwise? Evaluating Feedback Protocols for Bias in LLM-Based Evaluation",
+      "uri": "https://openreview.net/forum?id=uyX5Vnow3U",
+      "relevance": "Pairwise and pointwise protocols have different vulnerabilities, requiring human calibration and explicit bias checks."
+    },
+    {
+      "title": "Diverging Preferences: When do Annotators Disagree and do Models Know?",
+      "uri": "https://openreview.net/forum?id=qWgAAVhoXb",
+      "relevance": "Preference disagreement should remain visible rather than being forced into one scalar or majority label."
+    },
+    {
+      "title": "Reliability without Validity",
+      "uri": "https://arxiv.org/abs/2606.19544",
+      "relevance": "Judge consistency does not establish human validity, and position bias requires direct measurement."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "artifact": "anarres_mochi_ftpo_s2_labels_v1",
+  "evidence_class": "retrospective_protected_outcome",
+  "source": {
+    "published_at": "2026-11-25T17:10:59Z",
+    "url": "https://github.com/marin-community/marin/issues/12240#issuecomment-7169128756"
+  },
+  "outcome": {
+    "study_id": "mochi_ftpo_s2",
+    "stop_reason": "declared correctness guard",
+    "aggregate": {
+      "prompts": 128,
+      "start": {
+        "confirmed_exact_loops": 6,
+        "full_credit_passes": 75
+      },
+      "end": {
+        "confirmed_exact_loops": 11,
+        "full_credit_passes": 66
+      }
+    },
+    "math": {
+      "prompts": 64,
+      "start": {
+        "confirmed_exact_loops": 1,
+        "full_credit_passes": 53
+      },
+      "end": {
+        "confirmed_exact_loops": 2,
+        "full_credit_passes": 49
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "study_id": "clinical_documentation_environment_selection_v1",
+  "status": "DRAFT__STARTING_MODEL_AND_EVALUATORS_PENDING",
+  "scope": "repeated starting-model generation before candidate training",
+  "minimum_valid_runs_per_task": 3,
+  "required_identity": [
+    "model repository and immutable revision",
+    "inference engine and revision",
+    "prompt renderer digest",
+    "tokenizer repository and immutable revision",
+    "generation parameters",
+    "automatic evaluator identities and revisions"
+  ],
+  "per_attempt_fields": [
+    "task_id",
+    "run_index",
+    "infrastructure_valid",
+    "evaluator_valid",
+    "generation_sha256",
+    "truncated",
+    "all_pass",
+    "supported_fact_precision",
+    "critical_fact_recall",
+    "section_completeness",
+    "unsupported_fact_rate",
+    "critical_omission_rate",
+    "holistic_note_quality",
+    "normalized_edit_burden",
+    "input_tokens",
+    "output_tokens",
+    "latency_seconds"
+  ],
+  "measurement_rules": [
+    "invalid infrastructure is reported separately and never scored as note failure",
+    "invalid evaluator output is reported separately and never imputed",
+    "all valid repeated generations remain in the record",
+    "output truncation remains an explicit measurement and blocks model qualification above the frozen threshold",
+    "source-native benchmark metrics remain separate from grounded fact and holistic review",
+    "automatic grounded-fact scores require calibration against released human annotations",
+    "the automatic evaluator must separately report omission and commission discrimination on the pinned OmissionBench evaluation set",
+    "absolute omission detection must be reported beside the clean-note false-alarm rate",
+    "a holistic judge cannot supply critical-omission measurements unless it passes the omission-specific qualification",
+    "holistic quality requires a frozen blinded-review contract",
+    "prospective candidate-model outcomes remain unopened"
+  ],
+  "calibration_source": {
+    "source": "MTS-Dialog correlation study",
+    "rows": 400,
+    "human_endpoints": [
+      "factual precision",
+      "factual recall",
+      "factual F1",
+      "hallucination rate",
+      "omission rate",
+      "correction edit distance"
+    ],
+    "boundary": "calibration supports measurement use on the public study; it does not establish clinical validity"
+  },
+  "unresolved_before_measurement": [
+    "starting model and immutable revision",
+    "inference engine and immutable revision",
+    "generation parameters",
+    "automatic grounded-fact evaluator",
+    "preregistered calibration threshold",
+    "blinded holistic-review rubric"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "artifact": "anarres_mochi_loop_review_protocol_v1",
+  "claim_boundary": "Reviewer labels determine how well the current behavioral screen separates genuine stalls, legitimate polling, and conversion artifacts within the pinned 133-record audit set. They do not establish detector performance on the complete Mochi mixture and cannot authorize candidate training.",
+  "review_artifact": {
+    "records": 133,
+    "reproducer": "measure_public_loop_sources.py --review-output <path>",
+    "sha256": "2d1954545ae991f0ec4f5e0dc140f4ab901fa70f2ab4060505524ebc67213d45"
+  },
+  "labels": [
+    "genuine_stall",
+    "legitimate_poll",
+    "conversion_artifact",
+    "unclear"
+  ],
+  "review": {
+    "adjudication": "A third reviewer labels only disagreements after the two independent reviews are sealed.",
+    "blinding": "Reviewers receive the generated review artifact, which withholds source, teacher, model, outcome, and current-filter behavior.",
+    "coverage": "Each of two reviewers labels every record independently.",
+    "identity": "Reviewer identifiers are opaque and must differ.",
+    "notes": "Optional notes may justify a label but are not required. They are excluded from agreement calculations."
+  },
+  "reporting": [
+    "label counts by reviewer",
+    "exact agreement",
+    "Cohen's kappa",
+    "disagreement record identifiers",
+    "adjudicated label counts when adjudication is supplied"
+  ],
+  "candidate_gate": {
+    "required": [
+      "complete independent labels from two reviewers",
+      "adjudication of every disagreement",
+      "source-aware detector precision and recall computed only after labels are joined back to the audit bank",
+      "content-addressed retained memberships for the intended full mixture"
+    ],
+    "status": "blocked"
+  }
+}

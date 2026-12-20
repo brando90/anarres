@@ -1,0 +1,45 @@
+{
+  "artifact": "anarres_dr_doom_ftpo_reference_v1",
+  "evidence_class": "public_historical_reference",
+  "sources": [
+    {
+      "url": "https://github.com/marin-community/marin/issues/9691",
+      "role": "campaign chronology and conclusions"
+    },
+    {
+      "url": "https://huggingface.co/open-athena/Grug-67B-A2B-Datakit-SFT-262K-2026.09.21-dr-doom/resolve/main/experiment-tracker.json",
+      "sha256": "b8ceadf0388501c394c29b1a6e8907078096600328b1b4e5c07d6d85e64e68e1",
+      "role": "sealed configurations and measurements"
+    }
+  ],
+  "successful_two_update_references": [
+    {
+      "study_id": "mixed-long-smoke-v2",
+      "learning_rate": 2e-7,
+      "training_responses": 129,
+      "active_loop_examples": 26,
+      "active_fraction": 0.2015503876
+    },
+    {
+      "study_id": "broad-long-smoke-v1",
+      "learning_rate": 2e-7,
+      "training_responses": 128,
+      "active_loop_examples": 37,
+      "active_fraction": 0.2890625
+    },
+    {
+      "study_id": "genrm-long-smoke-v2",
+      "learning_rate": 2e-7,
+      "training_responses": 128,
+      "active_loop_examples": 11,
+      "active_fraction": 0.0859375
+    }
+  ],
+  "mochi_pre_s1": {
+    "learning_rate": 3e-6,
+    "training_batch_responses": 64,
+    "starting_policy_loop_rate": 0.0234375,
+    "expected_active_loop_examples_per_batch": 1.5
+  },
+  "interpretation": "This comparison is a mechanism warning rather than a calibrated outcome model: Mochi combines a lower prevalence of active FTPO examples with a higher learning rate than the successful public references."
+}

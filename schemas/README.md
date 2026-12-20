@@ -19,3 +19,9 @@ Domain decision schemas retain the inputs needed by evidence-bound adapters.
 [`finance-candidate-panel.v1.schema.json`](finance-candidate-panel.v1.schema.json)
 describes complete finance candidate panels for ranking, baseline comparison,
 and abstention.
+
+Evaluation schemas preserve portable diagnostic inputs without replacing
+domain-native evidence. The behavioral-pressure input pins trait definitions,
+detectors, reference-set validation, context, missingness, reinforcement, and
+readout identity while keeping descriptive pressure separate from downstream
+trait prediction.

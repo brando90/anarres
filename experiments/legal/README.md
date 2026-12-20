@@ -15,6 +15,7 @@ This program asks:
 | --- | --- | --- |
 | Select a training mixture | [Prospective SylloGym panel](environment-selection/README.md) | A frozen policy-response rule selected the observed best of three mixtures. Its advantage was too small and uncertain to justify replacing the controls, so the rule abstained. |
 | Flag regression risk | [LAB learning dynamics](lab-learning-dynamics/README.md) | Task and workflow structure predicted later regressions in held-out practice areas with 0.648 ROC AUC and captured 37.0% of regressions in the highest-risk 20% of tasks. |
+| Audit rubric externalities | [LAB rubric externalities](rubric-externalities/README.md) | Source qualification finds that tone and concision are almost absent from the released LAB criteria. A frozen blinded-comparison protocol is prepared to test whether those qualities change across continued training. Independent scoring has not started. |
 | Qualify a frontier legal workflow | [LAB workflow intake](lab-workflow-intake/README.md) | A model-agnostic intake validates practice areas, matter documents, deliverables, and criterion-level review structure before model responses or outcomes are read. |
 | Pin a LAB runtime | [LAB execution contract](lab-workflow-intake/EXECUTION_CONTRACT.md) | A versioned record binds the starting policy, agent harness, judge harness, outcome semantics, accounting, and protected outcomes without starting execution. |
 
