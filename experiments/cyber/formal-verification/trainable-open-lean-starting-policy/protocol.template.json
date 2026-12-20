@@ -155,7 +155,7 @@
     "independent_unit": "repository; repeated attempts within a repository are measurements, not independent tasks",
     "strict_reward": "one only when a specification passes fresh Vero grading and the trusted axiom check confirms it",
     "mode_handling": "proof and codeproof are analyzed separately",
-    "computed_after": "every queue entry has a receipt",
+    "computed_after": "every queue entry has a scored or integrity-failure receipt; if any queue entry lacks that receipt, the release records an abstention and computes no measurement",
     "qualification_and_prospective_repositories_opened": false
   },
   "admission_gates": {

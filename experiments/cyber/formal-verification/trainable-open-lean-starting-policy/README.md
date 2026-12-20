@@ -88,6 +88,10 @@ An infrastructure failure stays unscored. Unknown statuses fail the aggregate
 closed. Sensitivity scoring that counts unconfirmed passes remains an upper
 bound beside the primary estimate.
 
+Measurement is computed only after every queue entry has a scored or
+integrity-failure receipt. If any queue entry lacks that receipt, the release
+records an abstention and computes no measurement.
+
 Support requires nonzero strict coverage in at least two development
 repositories, at least eight mixed specification groups, and pooled strict
 success between 0.01 and 0.8. Readiness further requires mixed groups in at

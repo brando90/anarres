@@ -28,6 +28,27 @@ SOL_BUDGET = {
 }
 SOL_TOOLS = ("sandbox_execute", "sandbox_read_file")
 SOL_SANDBOX_METHODS = ("sandbox/execute", "sandbox/readFile")
+DEVELOPMENT_REPOSITORIES = (
+    "piggybank-v2",
+    "verified-bitmasks",
+    "primepy",
+    "arithmetic-v2",
+)
+REQUIRED_TRUE_VERIFIER_GATES = (
+    "fresh_slot_only_grading",
+    "trusted_axiom_recheck",
+    "reject_sorry",
+    "reject_unapproved_axioms",
+    "reject_changed_theorem_statements",
+    "reject_weakened_specifications",
+    "reject_hidden_reference_proofs",
+    "reject_vacuous_claims",
+)
+COMPUTED_AFTER = (
+    "every queue entry has a scored or integrity-failure receipt; "
+    "if any queue entry lacks that receipt, the release records an abstention "
+    "and computes no measurement"
+)
 STRICT_REWARD_ZERO = (
     "unfilled",
     "overfilled",
@@ -214,6 +235,11 @@ def validate_sol_match(contract: dict[str, Any], repository_root: Path) -> None:
 
     gates = contract["verifier_gates"]
     scoring = analysis["specification_scoring"]
+    for field in REQUIRED_TRUE_VERIFIER_GATES:
+        require(gates.get(field) is True, f"verifier_gates.{field} must be true")
+    for field, value in gates.items():
+        if field.startswith("reject_"):
+            require(value is True, f"verifier_gates.{field} must be true")
     require(gates["strict_reward_one"] == ["passed"] == scoring["strict_reward_one"], "strict pass")
     require(
         tuple(gates["strict_reward_zero"])
@@ -266,6 +292,38 @@ def validate_sol_match(contract: dict[str, Any], repository_root: Path) -> None:
         ]
         == readiness["minimum_mixed_specification_groups_after_leaving_out_any_repository"],
         "leave-one-repository-out mixed-group gate",
+    )
+    require(
+        "scored or integrity-failure receipt" in analysis["incomplete_queue"],
+        "the Sol analysis contract must require a scored or integrity-failure receipt",
+    )
+    require(
+        "abstention" in analysis["incomplete_queue"],
+        "the Sol analysis contract must abstain on an incomplete queue",
+    )
+    require(
+        contract["measurement"]["computed_after"] == COMPUTED_AFTER,
+        "measurement.computed_after must require a scored or integrity-failure receipt",
+    )
+
+
+def validate_task_selection(contract: dict[str, Any], repository_root: Path) -> None:
+    panel = json.loads(
+        (repository_root / contract["source"]["development_panel"]).read_text(encoding="utf-8")
+    )
+    panel_repositories = tuple(record["benchmark_id"] for record in panel["repositories"])
+    require(
+        panel_repositories == DEVELOPMENT_REPOSITORIES,
+        "the frozen development panel repository names changed",
+    )
+    selected = contract["task_selection"]["repositories"]
+    require(
+        isinstance(selected, list) and tuple(selected) == DEVELOPMENT_REPOSITORIES,
+        "task_selection.repositories must name the four frozen development-panel repositories",
+    )
+    require(
+        contract["probe_design"]["repositories"] == len(DEVELOPMENT_REPOSITORIES),
+        "probe_design.repositories must match the frozen development panel",
     )
 
 
@@ -355,6 +413,7 @@ def validate(contract: dict[str, Any], repository_root: Path = REPOSITORY_ROOT) 
     )
     require(contract["source"]["lean_version"] == "4.29.1", "Lean version")
     validate_hashes(contract, repository_root)
+    validate_task_selection(contract, repository_root)
     validate_sol_match(contract, repository_root)
     validate_policy(contract)
 

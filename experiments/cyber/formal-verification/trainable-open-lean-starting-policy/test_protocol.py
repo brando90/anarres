@@ -110,6 +110,54 @@ class TrainableOpenLeanProtocolTest(unittest.TestCase):
         with self.assertRaises(MODULE.ProtocolError):
             MODULE.validate(contract)
 
+    def test_rejects_disabled_verifier_gate_flags(self) -> None:
+        flags = [
+            field
+            for field in self.contract["verifier_gates"]
+            if field in MODULE.REQUIRED_TRUE_VERIFIER_GATES or field.startswith("reject_")
+        ]
+        self.assertGreaterEqual(len(flags), 8)
+        for field in flags:
+            with self.subTest(field=field):
+                contract = copy.deepcopy(self.contract)
+                contract["verifier_gates"][field] = False
+                with self.assertRaises(MODULE.ProtocolError):
+                    MODULE.validate(contract)
+
+    def test_rejects_empty_or_wrong_development_repositories(self) -> None:
+        for repositories in (
+            [],
+            ["primepy"],
+            ["piggybank-v2", "verified-bitmasks", "primepy", "unicode-v2"],
+            ["arithmetic-v2", "primepy", "verified-bitmasks", "piggybank-v2"],
+        ):
+            with self.subTest(repositories=repositories):
+                contract = copy.deepcopy(self.contract)
+                contract["task_selection"]["repositories"] = repositories
+                with self.assertRaises(MODULE.ProtocolError):
+                    MODULE.validate(contract)
+
+    def test_rejects_weakened_computed_after(self) -> None:
+        for value in (
+            "every queue entry has a receipt",
+            "every queue entry has a scored receipt",
+            "measurement may proceed with incomplete receipts",
+        ):
+            with self.subTest(computed_after=value):
+                contract = copy.deepcopy(self.contract)
+                contract["measurement"]["computed_after"] = value
+                with self.assertRaises(MODULE.ProtocolError):
+                    MODULE.validate(contract)
+
+    def test_computed_after_requires_scored_or_integrity_failure_receipt(self) -> None:
+        self.assertEqual(self.contract["measurement"]["computed_after"], MODULE.COMPUTED_AFTER)
+        self.assertIn("scored or integrity-failure receipt", MODULE.COMPUTED_AFTER)
+        self.assertIn("abstention", MODULE.COMPUTED_AFTER)
+        self.assertEqual(
+            self.contract["task_selection"]["repositories"],
+            list(MODULE.DEVELOPMENT_REPOSITORIES),
+        )
+
     def test_checklist_lists_remaining_freeze_work(self) -> None:
         remaining = MODULE.remaining_checklist(self.contract)
         self.assertGreaterEqual(len(remaining), 6)
