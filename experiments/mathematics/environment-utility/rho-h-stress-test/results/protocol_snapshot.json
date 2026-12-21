@@ -72,7 +72,7 @@
         256
       ],
       "n_draws": 400,
-      "rule": "Subsample 32, 48, 64, 128, or 256 prompt groups from the released 14B Stage-D probes, recompute leave-one-out rho and H, and apply the frozen through-8B law. Primary draws sample without replacement. A with-replacement bootstrap arm and a Gaussian arm matched to empirical subsample standard deviations are also scored. Monte Carlo standard errors are reported.",
+      "rule": "Subsample 32, 48, 64, 128, or 256 prompt groups from the released 14B Stage-D probes, recompute leave-one-out rho and H, and apply the frozen through-8B law. Primary draws sample without replacement. Invalid draws are rejected and redrawn at the exact requested group size and sampling mode. A with-replacement bootstrap arm and a Gaussian arm matched to empirical subsample standard deviations are also scored. Monte Carlo standard errors and rejection counts are reported.",
       "seed": 20261221
     },
     "scale_ladder": {

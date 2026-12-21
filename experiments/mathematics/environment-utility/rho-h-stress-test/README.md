@@ -79,38 +79,42 @@ The short ladder fits on 1.7B and 4B only. The through-8B panel fits on 1.7B, 4B
 | Through-8B to 14B | Starting-policy zero utility | 2.34 |  |  |
 | Through-8B to 14B | Always HL | 2.06 | 0.29 | 0.67 |
 
-Each curve score uses 12 correlated cell-by-budget points from two seeds. On held-out 8B, the starting-policy zero-utility RMSE is 1.75 and the `(rho, H)` RMSE is 2.16, and `(rho, H)` selects the observed best cell at 0 of 3 budgets. Always-HL matches that 0.63-point 8B regret. On 14B, compact through-8B `(rho, H)` RMSE is 2.27 and starting-policy RMSE is 2.34. That 0.07-point gap sits inside two-seed uncertainty. Always-HL 14B RMSE is 2.06, and always-HL 14B regret is 0.29, the same regret as `(rho, H)`. The 1.7B+4B fit scores 1.81-point 14B RMSE. The through-8B compact refit scores 2.27. Adding 8B does not lower this retrospective 14B curve score.
+Each curve score uses 12 correlated cell-by-budget points from two seeds. Across those 12 points, the mean absolute seed-to-seed utility difference is 2.39 points and the maximum is 5.24 points. Frozen-law seed RMSE is 2.26 on seed 9001 and 3.11 on seed 9002. Starting-policy seed RMSE is 2.66 on seed 9001 and 2.86 on seed 9002. The two-seed mean compact through-8B RMSE is 2.27 and the two-seed mean starting-policy RMSE is 2.34. That 0.07-point difference is smaller than the observed seed spread. Exact figures are in [`results/seed_spread.json`](results/seed_spread.json).
+
+On held-out 8B, the starting-policy zero-utility RMSE is 1.75 and the `(rho, H)` RMSE is 2.16, and `(rho, H)` selects the observed best cell at 0 of 3 budgets. The 1.7B+4B fit scores 1.81-point 14B RMSE. The through-8B compact refit scores 2.27.
+
+Always-HL is a trivial constant-decision baseline. It always selects HL. Its regret depends only on that fixed choice: 0.63 points on 8B and 0.29 points on 14B. The 2.06-point always-HL 14B curve RMSE comes from the dummy scoring convention that assigns `+1` percentage point to HL and `0` to the other quadrants. That dummy RMSE is a ranking artifact. The informative always-HL number is the regret.
 
 `rho`-only 14B ranking regret is 4.43 points. `H`-only 14B ranking regret is 0.29 points, with top-1 accuracy 0.67. On this panel the ranking statistic is carried mainly by `H`, and always-HL already attains the same 14B regret.
 
 ## Label-permutation nulls
 
-The primary null enumerates all `4! = 24` labelings of 14B `(rho, H)` and applies the frozen through-8B law. The exact p-value is the share of those 24 statistics that are less than or equal to the observed statistic. With four quadrants, the minimum attainable exact p-value is `1/24 ≈ 0.0417`. This is an underpowered 4-quadrant test. The secondary null permutes labels within every scale, refits the compact through-8B law, and scores 14B with seed `20261221` and 1,000 Monte Carlo shuffles. Exact figures are in [`results/permutation_summary.csv`](results/permutation_summary.csv).
+The primary null enumerates all `4! = 24` labelings of 14B `(rho, H)` and applies the frozen through-8B law. The exact p-value is the share of those 24 statistics that are less than or equal to the observed statistic. RMSE takes 24 distinct values, so the minimum attainable exact RMSE p-value is `1/24 ≈ 0.0417`. Regret takes 4 distinct values, each appearing 6 times, so the minimum attainable exact regret p-value on this panel is `6/24 = 0.250`. This is an underpowered 4-quadrant test. The secondary null permutes labels within every scale, refits the compact through-8B law, and scores 14B with seed `20261221` and 1,000 Monte Carlo shuffles. Exact figures are in [`results/permutation_summary.csv`](results/permutation_summary.csv).
 
 | Null panel | Observed RMSE | Null mean RMSE | RMSE p | Observed regret | Null mean regret | Regret p |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Frozen law | 2.29 | 3.15 | 0.125 | 0.29 | 2.72 | 0.250 |
 | Compact refit | 2.27 | 2.61 | 0.168 | 0.29 | 2.73 | 0.247 |
 
-The frozen-law exact RMSE p-value is 0.125, which is 3 of 24 labelings. The frozen-law exact regret p-value is 0.250, which is 6 of 24 labelings. Neither exact p-value reaches the 0.0417 floor. Always-HL already attains the observed 0.29-point regret, so the regret statistic has little room to separate the law from a labeling that still selects HL.
+The frozen-law exact RMSE p-value is 0.125, which is 3 of 24 labelings, above the RMSE floor of 0.0417. The frozen-law exact regret p-value is 0.250, which is 6 of 24 labelings and sits on the regret floor of 0.250. The observed 0.29-point regret is already the minimum regret in the 24-labeling null. Always-HL already attains that same regret.
 
 ## Probe-noise injection
 
-Each draw uses 32, 48, 64, 128, or 256 prompt groups from the released 14B Stage-D probes, recomputes leave-one-out `rho` and `H`, and applies the frozen through-8B law. Primary draws sample without replacement from 256 groups. The finite-population factor `sqrt((256-n)/(256-1))` is reported for each size. A with-replacement bootstrap arm and a Gaussian arm matched to the empirical subsample standard deviations are also scored. Draws: 400. Seed: `20261221`. Monte Carlo standard errors are in [`results/probe_noise.csv`](results/probe_noise.csv).
+Each draw uses 32, 48, 64, 128, or 256 prompt groups from the released 14B Stage-D probes, recomputes leave-one-out `rho` and `H`, and applies the frozen through-8B law. Primary draws sample without replacement from 256 groups. Invalid draws are rejected and redrawn at the exact requested group size and sampling mode. The finite-population factor `sqrt((256-n)/(256-1))` is reported for each size. A with-replacement bootstrap arm and a Gaussian arm matched to the empirical subsample standard deviations are also scored. Draws: 400. Seed: `20261221`. Monte Carlo standard errors and rejection counts are in [`results/probe_noise.csv`](results/probe_noise.csv).
 
 | Groups per cell | Subsample mean RMSE | Subsample RMSE SE | Bootstrap mean RMSE | Gaussian mean RMSE | Subsample mean top-1 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 32 | 2.31 | 0.01 | 2.32 | 2.87 | 0.65 |
-| 48 | 2.29 | 0.01 | 2.28 | 2.52 | 0.66 |
-| 64 | 2.29 | 0.01 | 2.27 | 2.42 | 0.67 |
-| 128 | 2.29 | 0.01 | 2.31 | 2.35 | 0.67 |
+| 32 | 2.31 | 0.01 | 2.32 | 2.87 | 0.64 |
+| 48 | 2.26 | 0.01 | 2.28 | 2.52 | 0.66 |
+| 64 | 2.28 | 0.01 | 2.27 | 2.43 | 0.67 |
+| 128 | 2.28 | 0.01 | 2.31 | 2.35 | 0.67 |
 | 256 | 2.29 | 0.00 | 2.29 | 2.29 | 0.67 |
 
-The full 256-group reconstruction matches the released 2.29-point RMSE and 0.67 top-1 accuracy. A 32-of-256-group without-replacement probe has mean RMSE 2.31 with Monte Carlo SE 0.01. The matching with-replacement bootstrap mean RMSE is 2.32. Independent Gaussian noise matched to the 32-group standard deviations has mean RMSE 2.87 and mean top-1 accuracy 0.57.
+The full 256-group reconstruction matches the released 2.29-point RMSE and 0.67 top-1 accuracy. A 32-of-256-group without-replacement probe has mean RMSE 2.31 with Monte Carlo SE 0.01. That arm rejected 1 invalid cell sample and redrew it. The with-replacement bootstrap rejected 3 invalid cell samples across the five group sizes, all at 32 groups. No draw changed group size or sampling mode. Independent Gaussian noise matched to the 32-group standard deviations has mean RMSE 2.87 and mean top-1 accuracy 0.57.
 
 ## Verdict
 
-The frozen law still reproduces the released 14B curve score. A 32-of-256-group probe leaves that curve score nearly unchanged. On this opened panel, pooled leave-one-quadrant-out RMSE is 2.92 points, always-HL matches 14B regret, the 8B short ladder has higher RMSE than the starting-policy baseline, and the exact 24-labeling test is underpowered. Compact-record OLS also does not recover the frozen coefficients from the released scoring grid alone.
+The frozen law still reproduces the released 14B curve score. A 32-of-256-group probe leaves that curve score nearly unchanged. On this opened panel, pooled leave-one-quadrant-out RMSE is 2.92 points, always-HL matches 14B regret, the 8B short ladder has higher RMSE than the starting-policy baseline, and the exact 24-labeling regret p-value sits on its 0.250 floor. Compact-record OLS also does not recover the frozen coefficients from the released scoring grid alone.
 
 ## Scope
 
@@ -120,6 +124,7 @@ This study covers one dense model family, four controlled OpenR1-Math quadrants,
 
 - [`protocol.json`](protocol.json): splits, baselines, seeds, and leakage rules
 - [`results/data_prep_audit.json`](results/data_prep_audit.json): starting-policy constancy, budget-reference check, and clamp audit
+- [`results/seed_spread.json`](results/seed_spread.json): 14B two-seed utility spread and seed-level RMSE
 - [`results/baseline_reproduction.json`](results/baseline_reproduction.json): frozen-law reconstruction
 - [`results/loqo_scores.csv`](results/loqo_scores.csv): leave-one-quadrant-out scores
 - [`results/scale_ladder.csv`](results/scale_ladder.csv): scale-ladder and baseline scores

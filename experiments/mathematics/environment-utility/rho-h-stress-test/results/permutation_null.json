@@ -16,7 +16,9 @@
   },
   "frozen_law": {
     "method": "exact_enumeration_of_4_factorial_labelings",
-    "minimum_attainable_p": 0.041666666666666664,
+    "minimum_attainable_regret_p": 0.25,
+    "minimum_attainable_rmse_p": 0.041666666666666664,
+    "n_distinct_regret_values": 4,
     "n_null_regret_le_observed": 6,
     "n_null_rmse_le_observed": 3,
     "n_permutations": 24,
@@ -26,8 +28,9 @@
     "null_rmse_min_pp": 2.110995969990605,
     "observed_mean_regret_pp": 0.28763655007226596,
     "observed_rmse_pp": 2.291916141277437,
-    "power_note": "With four quadrants, 4! = 24 labelings. The minimum attainable exact p-value is 1/24 \u2248 0.0417. This is an underpowered 4-quadrant test.",
+    "power_note": "With four quadrants, 4! = 24 labelings. RMSE takes 24 distinct values, so the minimum attainable exact RMSE p-value is 1/24 \u2248 0.0417. Regret takes 4 distinct values, each appearing 6 times, so the minimum attainable exact regret p-value on this panel is 6/24 = 0.250. This is an underpowered 4-quadrant test.",
     "regret_exact_p": 0.25,
+    "regret_multiplicity": 6,
     "rmse_exact_p": 0.125
   },
   "schema": "mathematics-rho-h-permutation-null-v1"

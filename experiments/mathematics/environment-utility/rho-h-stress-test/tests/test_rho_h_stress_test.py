@@ -223,23 +223,57 @@ def test_data_prep_invariants() -> None:
     assert round(gap, 4) == 0.0074
 
 
+def _assert_close(left, right) -> None:
+    if isinstance(left, float) or isinstance(right, float):
+        assert float(left) == pytest.approx(float(right), abs=1e-12, rel=0)
+        return
+    if isinstance(left, dict) and isinstance(right, dict):
+        assert set(left) == set(right)
+        for key in left:
+            _assert_close(left[key], right[key])
+        return
+    if isinstance(left, list) and isinstance(right, list):
+        assert len(left) == len(right)
+        for left_item, right_item in zip(left, right, strict=True):
+            _assert_close(left_item, right_item)
+        return
+    assert left == right
+
+
+def _csv_value(value: str):
+    if value == "":
+        return ""
+    try:
+        return float(value)
+    except ValueError:
+        return value
+
+
 def test_fresh_run_matches_tracked_results(tmp_path: Path) -> None:
     tracked_before = {path.name: path.read_bytes() for path in RESULTS.glob("*") if path.is_file()}
-    summary = run(tmp_path)
-    tracked_summary = json.loads((RESULTS / "stress_summary.json").read_text())
-    for key, value in tracked_summary.items():
-        if isinstance(value, float):
-            assert summary[key] == pytest.approx(value, abs=1e-12)
-        else:
-            assert summary[key] == value
-    fresh_loqo = json.loads((tmp_path / "loqo.json").read_text())
-    tracked_loqo = json.loads((RESULTS / "loqo.json").read_text())
-    assert fresh_loqo["pooled_12_point_ood_rmse_pp"] == pytest.approx(
-        tracked_loqo["pooled_12_point_ood_rmse_pp"], abs=1e-12
-    )
-    assert fresh_loqo["pooled_12_point_in_quadrant_rmse_pp"] == pytest.approx(
-        tracked_loqo["pooled_12_point_in_quadrant_rmse_pp"], abs=1e-12
-    )
+    run(tmp_path)
+    tracked_names = {path.name for path in RESULTS.glob("*") if path.is_file()}
+    fresh_names = {path.name for path in tmp_path.glob("*") if path.is_file()}
+    assert fresh_names == tracked_names
+    for name in sorted(tracked_names):
+        tracked_path = RESULTS / name
+        fresh_path = tmp_path / name
+        if name.endswith(".json"):
+            _assert_close(
+                json.loads(fresh_path.read_text()),
+                json.loads(tracked_path.read_text()),
+            )
+            continue
+        if name.endswith(".csv"):
+            fresh_rows = _read_csv(fresh_path)
+            tracked_rows = _read_csv(tracked_path)
+            assert len(fresh_rows) == len(tracked_rows)
+            for fresh_row, tracked_row in zip(fresh_rows, tracked_rows, strict=True):
+                assert set(fresh_row) == set(tracked_row)
+                for key in tracked_row:
+                    _assert_close(_csv_value(fresh_row[key]), _csv_value(tracked_row[key]))
+            continue
+        assert fresh_path.read_bytes() == tracked_path.read_bytes()
     tracked_after = {path.name: path.read_bytes() for path in RESULTS.glob("*") if path.is_file()}
     assert tracked_before == tracked_after
 
@@ -275,7 +309,10 @@ def test_always_hl_matches_law_regret_on_tracked_ladder() -> None:
 def test_exact_frozen_permutation_enumerates_24_labelings() -> None:
     payload = json.loads((RESULTS / "permutation_null.json").read_text())
     assert payload["frozen_law"]["n_permutations"] == 24
-    assert payload["frozen_law"]["minimum_attainable_p"] == pytest.approx(1 / 24, abs=1e-15)
+    assert payload["frozen_law"]["minimum_attainable_rmse_p"] == pytest.approx(1 / 24, abs=1e-15)
+    assert payload["frozen_law"]["minimum_attainable_regret_p"] == pytest.approx(0.25, abs=1e-15)
+    assert payload["frozen_law"]["n_distinct_regret_values"] == 4
+    assert payload["frozen_law"]["regret_exact_p"] == pytest.approx(0.25, abs=1e-15)
     assert payload["frozen_law"]["rmse_exact_p"] * 24 == pytest.approx(
         payload["frozen_law"]["n_null_rmse_le_observed"], abs=1e-12
     )
@@ -347,6 +384,8 @@ def test_readme_tables_match_csv() -> None:
         assert float(row[5]) == pytest.approx(
             round(float(match["subsample_mean_top1_accuracy"]), 2), abs=1e-9
         )
+        assert int(match["subsample_rejection_count"]) >= 0
+        assert int(match["bootstrap_rejection_count"]) >= 0
 
     perm_table = next(table for table in tables if table[0][0] == "Null panel")
     panel_ids_perm = {"Frozen law": "frozen_law", "Compact refit": "compact_refit"}

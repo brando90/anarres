@@ -12,6 +12,7 @@ from itertools import permutations
 from pathlib import Path
 
 from stress_data import (
+    BUDGETS,
     CELLS,
     FIT_SCALES_THROUGH_8B,
     PANEL_SIZE,
@@ -20,6 +21,7 @@ from stress_data import (
     STRESS_ROOT,
     all_coordinates,
     coordinates_from_groups,
+    fourteen_b_seed_spread,
     interpolation_clamp_audit,
     load_probe_panels,
     load_protocol,
@@ -471,7 +473,19 @@ def run_permutations(
         "frozen_law": {
             "method": "exact_enumeration_of_4_factorial_labelings",
             "n_permutations": EXACT_FROZEN_LABELINGS,
-            "minimum_attainable_p": 1.0 / EXACT_FROZEN_LABELINGS,
+            "minimum_attainable_rmse_p": 1.0 / EXACT_FROZEN_LABELINGS,
+            "n_distinct_regret_values": len({round(value, 12) for value in frozen_null_regret}),
+            "regret_multiplicity": min(
+                sum(1 for value in frozen_null_regret if abs(value - target) <= 1e-12)
+                for target in {round(item, 12) for item in frozen_null_regret}
+            ),
+            "minimum_attainable_regret_p": (
+                min(
+                    sum(1 for value in frozen_null_regret if abs(value - target) <= 1e-12)
+                    for target in {round(item, 12) for item in frozen_null_regret}
+                )
+                / EXACT_FROZEN_LABELINGS
+            ),
             "observed_rmse_pp": frozen_rmse,
             "observed_mean_regret_pp": frozen_regret,
             "null_rmse_mean_pp": sum(frozen_null_rmse) / len(frozen_null_rmse),
@@ -487,8 +501,11 @@ def run_permutations(
                 value <= frozen_regret + 1e-15 for value in frozen_null_regret
             ),
             "power_note": (
-                "With four quadrants, 4! = 24 labelings. The minimum attainable exact "
-                "p-value is 1/24 ≈ 0.0417. This is an underpowered 4-quadrant test."
+                "With four quadrants, 4! = 24 labelings. RMSE takes 24 distinct values, "
+                "so the minimum attainable exact RMSE p-value is 1/24 ≈ 0.0417. "
+                "Regret takes 4 distinct values, each appearing 6 times, so the minimum "
+                "attainable exact regret p-value on this panel is 6/24 = 0.250. "
+                "This is an underpowered 4-quadrant test."
             ),
         },
         "compact_refit": {
@@ -554,21 +571,23 @@ def run_probe_noise(frozen_law: dict) -> dict:
         bootstrap_top1 = []
         rho_samples = {cell: [] for cell in CELLS}
         h_samples = {cell: [] for cell in CELLS}
-        expanded_draws = 0
-        used_group_counts = []
+        subsample_rejections = 0
+        bootstrap_rejections = 0
         for _ in range(N_PROBE_DRAWS):
             noisy = {key: dict(value) for key, value in base_coords.items()}
-            draw_used = []
             for cell in CELLS:
-                rho, coverage, used = subsample_coordinates(panels["14b"][cell], group_count, rng)
+                rho, coverage, used, rejected = subsample_coordinates(
+                    panels["14b"][cell], group_count, rng
+                )
+                if used != group_count:
+                    raise AssertionError(
+                        "without-replacement draw changed the requested group size"
+                    )
+                subsample_rejections += rejected
                 noisy[("14b", cell)]["rho"] = rho
                 noisy[("14b", cell)]["H"] = coverage
                 rho_samples[cell].append(rho)
                 h_samples[cell].append(coverage)
-                draw_used.append(used)
-            used_group_counts.append(sum(draw_used) / len(draw_used))
-            if any(used > group_count for used in draw_used):
-                expanded_draws += 1
             scored = _score_noisy_14b(frozen_law, noisy, outcomes)
             subsample_rmse.append(scored["curve_rmse_pp"])
             subsample_regret.append(scored["mean_allocation_regret_pp"])
@@ -577,9 +596,12 @@ def run_probe_noise(frozen_law: dict) -> dict:
         for _ in range(N_PROBE_DRAWS):
             noisy = {key: dict(value) for key, value in base_coords.items()}
             for cell in CELLS:
-                rho, coverage, _used = subsample_coordinates(
+                rho, coverage, used, rejected = subsample_coordinates(
                     panels["14b"][cell], group_count, boot_rng, with_replacement=True
                 )
+                if used != group_count:
+                    raise AssertionError("bootstrap draw changed the requested group size")
+                bootstrap_rejections += rejected
                 noisy[("14b", cell)]["rho"] = rho
                 noisy[("14b", cell)]["H"] = coverage
             scored = _score_noisy_14b(frozen_law, noisy, outcomes)
@@ -637,8 +659,8 @@ def run_probe_noise(frozen_law: dict) -> dict:
             ),
             "empirical_rho_sd": rho_sd,
             "empirical_H_sd": h_sd,
-            "expanded_draws": expanded_draws,
-            "mean_groups_used": sum(used_group_counts) / len(used_group_counts),
+            "subsample_rejection_count": subsample_rejections,
+            "bootstrap_rejection_count": bootstrap_rejections,
         }
         by_count[str(group_count)] = summary
         rows.append(
@@ -657,6 +679,8 @@ def run_probe_noise(frozen_law: dict) -> dict:
                 "gaussian_mean_top1_accuracy": summary["gaussian_mean_top1_accuracy"],
                 "rmse_degradation_vs_full_pp": summary["rmse_degradation_vs_full_pp"],
                 "top1_degradation_vs_full": summary["top1_degradation_vs_full"],
+                "subsample_rejection_count": summary["subsample_rejection_count"],
+                "bootstrap_rejection_count": summary["bootstrap_rejection_count"],
             }
         )
     return {
@@ -668,7 +692,8 @@ def run_probe_noise(frozen_law: dict) -> dict:
             "Primary draws sample without replacement from 256 prompt groups. "
             "The finite-population factor sqrt((256-n)/(256-1)) scales a with-replacement "
             "standard deviation down to the without-replacement scale. A with-replacement "
-            "bootstrap arm is also reported."
+            "bootstrap arm is also reported. Invalid draws are rejected and redrawn "
+            "at the exact requested group size and sampling mode."
         ),
         "full_probe_14b_rmse_pp": full_score["curve_rmse_pp"],
         "full_probe_14b_mean_regret_pp": full_score["mean_allocation_regret_pp"],
@@ -693,6 +718,7 @@ def build_summary(
     permutation: dict,
     probe: dict,
     audit: dict,
+    seed_spread: dict,
 ) -> dict:
     short_14 = ladder["panels"]["short_ladder_to_14b"]["scores"]
     through_14 = ladder["panels"]["through_8b_to_14b"]["scores"]
@@ -722,7 +748,27 @@ def build_summary(
         "through_8b_rho_H_mean_regret_pp": through_14["rho_H"]["mean_allocation_regret_pp"],
         "frozen_exact_rmse_p": permutation["frozen_law"]["rmse_exact_p"],
         "frozen_exact_regret_p": permutation["frozen_law"]["regret_exact_p"],
-        "frozen_minimum_attainable_p": permutation["frozen_law"]["minimum_attainable_p"],
+        "frozen_minimum_attainable_rmse_p": permutation["frozen_law"]["minimum_attainable_rmse_p"],
+        "frozen_minimum_attainable_regret_p": permutation["frozen_law"][
+            "minimum_attainable_regret_p"
+        ],
+        "fourteen_b_mean_abs_seed_difference_pp": seed_spread["mean_abs_seed_difference_pp"],
+        "fourteen_b_max_abs_seed_difference_pp": seed_spread["max_abs_seed_difference_pp"],
+        "fourteen_b_seed_9001_frozen_rmse_pp": seed_spread["seed_9001_frozen_rmse_pp"],
+        "fourteen_b_seed_9002_frozen_rmse_pp": seed_spread["seed_9002_frozen_rmse_pp"],
+        "fourteen_b_seed_9001_starting_policy_rmse_pp": seed_spread[
+            "seed_9001_starting_policy_rmse_pp"
+        ],
+        "fourteen_b_seed_9002_starting_policy_rmse_pp": seed_spread[
+            "seed_9002_starting_policy_rmse_pp"
+        ],
+        "probe_32_subsample_rejection_count": probe["by_group_count"]["32"][
+            "subsample_rejection_count"
+        ],
+        "probe_bootstrap_rejection_count_total": sum(
+            probe["by_group_count"][str(count)]["bootstrap_rejection_count"]
+            for count in GROUP_COUNTS
+        ),
         "compact_permutation_rmse_p": permutation["compact_refit"]["rmse_empirical_p"],
         "compact_permutation_regret_p": permutation["compact_refit"]["regret_empirical_p"],
         "probe_32_subsample_rmse_pp": probe["by_group_count"]["32"]["subsample_mean_rmse_pp"],
@@ -770,6 +816,7 @@ def run(output_dir: Path | None = None) -> dict:
     out.mkdir(parents=True, exist_ok=True)
 
     audit = data_prep_audit()
+    seed_spread = fourteen_b_seed_spread()
     baseline = reproduce_released_baseline()
     compact = compact_through_8b_refit()
     loqo = run_loqo()
@@ -783,9 +830,22 @@ def run(output_dir: Path | None = None) -> dict:
         frozen_law,
     )
     probe = run_probe_noise(frozen_law)
-    summary = build_summary(baseline, compact, loqo, ladder, permutation, probe, audit)
+    frozen_law_for_seeds = frozen_law_from_forecast(load_through_8b_forecast())
+    seed_preds = predict_panel(frozen_law_for_seeds, "14b", CELLS)
+    predicted = [seed_preds[(cell, budget)] for cell in CELLS for budget in BUDGETS]
+    seed_spread["seed_9001_frozen_rmse_pp"] = rmse_pp(seed_spread["seed_curves"][9001], predicted)
+    seed_spread["seed_9002_frozen_rmse_pp"] = rmse_pp(seed_spread["seed_curves"][9002], predicted)
+    seed_spread["seed_9001_starting_policy_rmse_pp"] = rmse_pp(
+        seed_spread["seed_curves"][9001], [0.0] * 12
+    )
+    seed_spread["seed_9002_starting_policy_rmse_pp"] = rmse_pp(
+        seed_spread["seed_curves"][9002], [0.0] * 12
+    )
+    seed_spread_public = {k: v for k, v in seed_spread.items() if k != "seed_curves"}
+    summary = build_summary(baseline, compact, loqo, ladder, permutation, probe, audit, seed_spread)
 
     write_json(out / "data_prep_audit.json", audit)
+    write_json(out / "seed_spread.json", seed_spread_public)
     write_json(
         out / "baseline_reproduction.json", {k: v for k, v in baseline.items() if k != "score"}
     )
@@ -870,6 +930,8 @@ def run(output_dir: Path | None = None) -> dict:
             "gaussian_mean_top1_accuracy",
             "rmse_degradation_vs_full_pp",
             "top1_degradation_vs_full",
+            "subsample_rejection_count",
+            "bootstrap_rejection_count",
         ],
     )
     write_csv(
@@ -886,7 +948,10 @@ def run(output_dir: Path | None = None) -> dict:
                 "null_regret_mean_pp": permutation["frozen_law"]["null_regret_mean_pp"],
                 "rmse_p": permutation["frozen_law"]["rmse_exact_p"],
                 "regret_p": permutation["frozen_law"]["regret_exact_p"],
-                "minimum_attainable_p": permutation["frozen_law"]["minimum_attainable_p"],
+                "minimum_attainable_p": permutation["frozen_law"]["minimum_attainable_rmse_p"],
+                "minimum_attainable_regret_p": permutation["frozen_law"][
+                    "minimum_attainable_regret_p"
+                ],
             },
             {
                 "panel": "compact_refit",
@@ -900,6 +965,7 @@ def run(output_dir: Path | None = None) -> dict:
                 "rmse_p": permutation["compact_refit"]["rmse_empirical_p"],
                 "regret_p": permutation["compact_refit"]["regret_empirical_p"],
                 "minimum_attainable_p": 1.0 / (1 + N_PERMUTATIONS),
+                "minimum_attainable_regret_p": 1.0 / (1 + N_PERMUTATIONS),
             },
         ],
         [
@@ -914,6 +980,7 @@ def run(output_dir: Path | None = None) -> dict:
             "rmse_p",
             "regret_p",
             "minimum_attainable_p",
+            "minimum_attainable_regret_p",
         ],
     )
     return summary

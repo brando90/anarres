@@ -28,9 +28,9 @@ The frozen law still reproduces 2.2919-point 14B RMSE. Several attacks weaken th
 
 - Pooled 12-point leave-one-quadrant-out RMSE is 2.92 points, against 2.27 points for in-quadrant scale extrapolation. Holding LL out of the fit raises 14B LL RMSE from 3.57 to 5.40 points.
 - On held-out 8B, the starting-policy zero-utility baseline scores 1.75-point RMSE, and `(rho, H)` selects the observed best cell at 0 of 3 budgets.
-- Always-HL attains the same 0.29-point 14B regret as `(rho, H)`, and its 14B curve RMSE is 2.06 points.
-- The compact through-8B 14B RMSE of 2.27 points and the starting-policy RMSE of 2.34 points differ by 0.07 points on 12 correlated points from two seeds.
-- Exact frozen-law permutation p-values are 0.125 for RMSE and 0.250 for allocation regret. With four quadrants the minimum attainable exact p-value is 0.0417, so this is an underpowered 4-quadrant test.
+- Always-HL is a trivial constant-decision baseline. It always selects HL. Its 0.29-point 14B regret depends only on that fixed choice. Its 2.06-point 14B curve RMSE comes from the dummy scoring convention that assigns `+1` percentage point to HL and `0` to the other quadrants.
+- The compact through-8B 14B RMSE of 2.27 points and the starting-policy RMSE of 2.34 points differ by 0.07 points. Across the 12 scoring points, the mean absolute seed-to-seed utility difference is 2.39 points and the maximum is 5.24 points. Frozen-law seed RMSE is 2.26 on seed 9001 and 3.11 on seed 9002.
+- Exact frozen-law permutation p-values are 0.125 for RMSE and 0.250 for allocation regret. The RMSE floor is `1/24 ≈ 0.0417`. Regret takes 4 distinct values, each appearing 6 times, so the regret floor is `6/24 = 0.250`. The observed regret p-value sits on that floor. This is an underpowered 4-quadrant test.
 - `H`-only ranking matches the joint-law 14B regret. `rho`-only ranking regret is 4.43 points.
 
 A later prospective claim needs a new frozen panel. The released 14B forecast, ledger, and checksums remain the authoritative single-cell record.

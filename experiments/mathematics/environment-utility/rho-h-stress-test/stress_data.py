@@ -288,34 +288,64 @@ def subsample_coordinates(
     rng,
     *,
     with_replacement: bool = False,
-) -> tuple[float, float, int]:
-    """Sample prompt groups and expand until admitted mass is positive.
+    max_attempts: int = 10_000,
+) -> tuple[float, float, int, int]:
+    """Rejection-sample an exact group count in the requested sampling mode.
 
-    Returns rho, H, and the number of groups actually used.
-    Without-replacement draws use a finite population of 256 groups.
+    Returns rho, H, the exact group count, and the number of rejected draws.
+    Invalid samples are discarded and redrawn. The sampler never changes the
+    requested group size or switches sampling mode.
     """
-    if group_count >= len(groups) and not with_replacement:
-        coords = coordinates_from_groups(groups)
-        if coords is None:
-            raise ValueError("full panel produced non-positive admitted mass")
-        return coords[0], coords[1], len(groups)
-    if with_replacement:
-        chosen = [groups[rng.randrange(len(groups))] for _ in range(group_count)]
-        coords = coordinates_from_groups(chosen, allow_empty=True)
-        if coords is None:
-            # Fall back to a without-replacement expansion if the bootstrap draw is empty.
-            return subsample_coordinates(groups, group_count, rng, with_replacement=False)
-        return coords[0], coords[1], group_count
-    order = list(range(len(groups)))
-    rng.shuffle(order)
-    used = group_count
-    while used <= len(groups):
-        chosen = [groups[index] for index in order[:used]]
+    if group_count > len(groups) and not with_replacement:
+        raise ValueError("without-replacement sample cannot exceed the panel size")
+    for attempt in range(max_attempts):
+        if with_replacement:
+            chosen = [groups[rng.randrange(len(groups))] for _ in range(group_count)]
+        elif group_count == len(groups):
+            chosen = list(groups)
+        else:
+            order = list(range(len(groups)))
+            rng.shuffle(order)
+            chosen = [groups[index] for index in order[:group_count]]
         coords = coordinates_from_groups(chosen, allow_empty=True)
         if coords is not None:
-            return coords[0], coords[1], used
-        used += 1
-    raise ValueError("panel exhausted without positive admitted mass")
+            return coords[0], coords[1], group_count, attempt
+    raise ValueError("rejection sampler exhausted without a valid exact-size draw")
+
+
+def fourteen_b_seed_spread() -> dict:
+    """Report seed-level 14B utility spread on the 12-point scoring grid."""
+    score = load_through_8b_score()
+    seeds = {
+        (row["cell"], int(row["seed"]), int(row["generated_action_tokens"])): 100.0
+        * float(row["observed_utility_fraction"])
+        for row in score["observed_seed_trajectories"]
+    }
+    diffs = []
+    for cell in CELLS:
+        for budget in BUDGETS:
+            diffs.append(abs(seeds[(cell, 9001, budget)] - seeds[(cell, 9002, budget)]))
+    return {
+        "schema": "mathematics-rho-h-14b-seed-spread-v1",
+        "n_points": len(diffs),
+        "mean_abs_seed_difference_pp": sum(diffs) / len(diffs),
+        "max_abs_seed_difference_pp": max(diffs),
+        "seed_utilities_pp": [
+            {
+                "cell": cell,
+                "generated_action_tokens": budget,
+                "seed_9001_utility_pp": seeds[(cell, 9001, budget)],
+                "seed_9002_utility_pp": seeds[(cell, 9002, budget)],
+                "abs_difference_pp": abs(seeds[(cell, 9001, budget)] - seeds[(cell, 9002, budget)]),
+            }
+            for cell in CELLS
+            for budget in BUDGETS
+        ],
+        "seed_curves": {
+            9001: [seeds[(cell, 9001, budget)] for cell in CELLS for budget in BUDGETS],
+            9002: [seeds[(cell, 9002, budget)] for cell in CELLS for budget in BUDGETS],
+        },
+    }
 
 
 def load_probe_panels(scale: str) -> dict[str, list[tuple[int, int]]]:
