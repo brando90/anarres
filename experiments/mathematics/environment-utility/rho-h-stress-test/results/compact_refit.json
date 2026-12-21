@@ -1,0 +1,129 @@
+{
+  "coefficient_gaps_vs_frozen": [
+    0.005148923056538525,
+    0.000787501297647368,
+    0.0074340843169717445,
+    0.002576656998748192,
+    0.0062577997972094734
+  ],
+  "coefficient_linf_gap_vs_frozen": 0.0074340843169717445,
+  "heldout_14b": {
+    "cells": [
+      "HH",
+      "HL",
+      "LH",
+      "LL"
+    ],
+    "curve_mae_pp": 1.8576034377947999,
+    "curve_rmse_pp": 2.268261270785,
+    "max_allocation_regret_pp": 0.8629096502167979,
+    "mean_allocation_regret_pp": 0.28763655007226596,
+    "n_points": 12,
+    "pairwise_rank_accuracy": 0.7777777777777778,
+    "per_budget_decisions": [
+      {
+        "allocation_regret_pp": 0.0,
+        "generated_action_tokens": 8000000,
+        "observed_best": "HL",
+        "observed_order": [
+          "HL",
+          "LL",
+          "HH",
+          "LH"
+        ],
+        "predicted_best": "HL",
+        "predicted_order": [
+          "HL",
+          "HH",
+          "LL",
+          "LH"
+        ]
+      },
+      {
+        "allocation_regret_pp": 0.8629096502167979,
+        "generated_action_tokens": 16000000,
+        "observed_best": "LL",
+        "observed_order": [
+          "LL",
+          "HL",
+          "LH",
+          "HH"
+        ],
+        "predicted_best": "HL",
+        "predicted_order": [
+          "HL",
+          "HH",
+          "LL",
+          "LH"
+        ]
+      },
+      {
+        "allocation_regret_pp": 0.0,
+        "generated_action_tokens": 24000000,
+        "observed_best": "HL",
+        "observed_order": [
+          "HL",
+          "HH",
+          "LL",
+          "LH"
+        ],
+        "predicted_best": "HL",
+        "predicted_order": [
+          "HL",
+          "HH",
+          "LL",
+          "LH"
+        ]
+      }
+    ],
+    "predicted_best_trials": 3,
+    "predicted_best_wins": 2,
+    "scale": "14b",
+    "top1_accuracy": 0.6666666666666666
+  },
+  "law": {
+    "budget_reference_tokens": 14366510.0,
+    "coefficients": [
+      -0.0010721230006942501,
+      -0.008911651290624687,
+      0.01605458815083966,
+      -0.07409634556286294,
+      0.08705612048966169
+    ],
+    "feature_names": [
+      "intercept",
+      "x_scale",
+      "saturating_budget",
+      "saturating_budget_x_log_rho",
+      "saturating_budget_x_H"
+    ],
+    "fit_cells": [
+      "HH",
+      "HL",
+      "LH",
+      "LL"
+    ],
+    "fit_scales": [
+      "1p7",
+      "4b",
+      "8b"
+    ],
+    "label": "compact_record_ols",
+    "n_fit_points": 36,
+    "standardizers": {
+      "log_joint_signal_density": {
+        "mean": 2.280466502020188,
+        "sd": 0.9759341849671563
+      },
+      "signal_coverage": {
+        "mean": 0.42991292694589905,
+        "sd": 0.29034172976953354
+      }
+    },
+    "terms": [
+      "rho",
+      "H"
+    ],
+    "uses_14b_rl_outcomes": false
+  }
+}

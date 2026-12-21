@@ -1,0 +1,140 @@
+{
+  "by_group_count": {
+    "128": {
+      "empirical_H_sd": {
+        "HH": 0.022807551357945738,
+        "HL": 0.02119269493671135,
+        "LH": 0.02432726718528537,
+        "LL": 0.02096166720275638
+      },
+      "empirical_rho_sd": {
+        "HH": 1.3452897036888638,
+        "HL": 0.7362079041224665,
+        "LH": 0.7655809087474366,
+        "LL": 0.43875906405246173
+      },
+      "expanded_draws": 0,
+      "gaussian_mean_regret_pp": 0.28763655007226596,
+      "gaussian_mean_rmse_pp": 2.346138685403287,
+      "gaussian_mean_top1_accuracy": 0.6666666666666665,
+      "groups_per_cell": 128,
+      "mean_groups_used": 128.0,
+      "probe_share": 0.5,
+      "rmse_degradation_vs_full_pp": -0.00412541308503922,
+      "subsample_mean_regret_pp": 0.28763655007226596,
+      "subsample_mean_rmse_pp": 2.2877907281923977,
+      "subsample_mean_top1_accuracy": 0.6666666666666665,
+      "top1_degradation_vs_full": 1.1102230246251565e-16
+    },
+    "256": {
+      "empirical_H_sd": {
+        "HH": 0.0,
+        "HL": 0.0,
+        "LH": 0.0,
+        "LL": 0.0
+      },
+      "empirical_rho_sd": {
+        "HH": 3.557162914956953e-15,
+        "HL": 0.0,
+        "LH": 0.0,
+        "LL": 0.0
+      },
+      "expanded_draws": 0,
+      "gaussian_mean_regret_pp": 0.28763655007226596,
+      "gaussian_mean_rmse_pp": 2.291916141277437,
+      "gaussian_mean_top1_accuracy": 0.6666666666666665,
+      "groups_per_cell": 256,
+      "mean_groups_used": 256.0,
+      "probe_share": 1.0,
+      "rmse_degradation_vs_full_pp": 0.0,
+      "subsample_mean_regret_pp": 0.28763655007226596,
+      "subsample_mean_rmse_pp": 2.291916141277437,
+      "subsample_mean_top1_accuracy": 0.6666666666666665,
+      "top1_degradation_vs_full": 1.1102230246251565e-16
+    },
+    "32": {
+      "empirical_H_sd": {
+        "HH": 0.061733413168044954,
+        "HL": 0.0600777806743266,
+        "LH": 0.06110525687226871,
+        "LL": 0.053022311063745574
+      },
+      "empirical_rho_sd": {
+        "HH": 3.772253260091492,
+        "HL": 2.0335043523655107,
+        "LH": 1.963043444677622,
+        "LL": 1.1136170422257972
+      },
+      "expanded_draws": 1,
+      "gaussian_mean_regret_pp": 0.8134609901327882,
+      "gaussian_mean_rmse_pp": 2.8650265408702102,
+      "gaussian_mean_top1_accuracy": 0.5691666666666666,
+      "groups_per_cell": 32,
+      "mean_groups_used": 32.00875,
+      "probe_share": 0.125,
+      "rmse_degradation_vs_full_pp": 0.018324224906449693,
+      "subsample_mean_regret_pp": 0.39715606625905553,
+      "subsample_mean_rmse_pp": 2.3102403661838866,
+      "subsample_mean_top1_accuracy": 0.645,
+      "top1_degradation_vs_full": 0.021666666666666612
+    },
+    "48": {
+      "empirical_H_sd": {
+        "HH": 0.046490952656267015,
+        "HL": 0.04643912520083617,
+        "LH": 0.05180781073133558,
+        "LL": 0.042559161707204134
+      },
+      "empirical_rho_sd": {
+        "HH": 2.886177389497474,
+        "HL": 1.517579498748171,
+        "LH": 1.484079733137523,
+        "LL": 0.9026558020609959
+      },
+      "expanded_draws": 0,
+      "gaussian_mean_regret_pp": 0.5299762950583858,
+      "gaussian_mean_rmse_pp": 2.5230394328730874,
+      "gaussian_mean_top1_accuracy": 0.6166666666666667,
+      "groups_per_cell": 48,
+      "mean_groups_used": 48.0,
+      "probe_share": 0.1875,
+      "rmse_degradation_vs_full_pp": -0.005199395488402203,
+      "subsample_mean_regret_pp": 0.3243813259013803,
+      "subsample_mean_rmse_pp": 2.2867167457890347,
+      "subsample_mean_top1_accuracy": 0.6583333333333333,
+      "top1_degradation_vs_full": 0.008333333333333304
+    },
+    "64": {
+      "empirical_H_sd": {
+        "HH": 0.037281486140985025,
+        "HL": 0.03868589635812728,
+        "LH": 0.041370689285925764,
+        "LL": 0.036532332187013926
+      },
+      "empirical_rho_sd": {
+        "HH": 2.3510750231537054,
+        "HL": 1.267737001160639,
+        "LH": 1.237054499782289,
+        "LL": 0.7526346542404118
+      },
+      "expanded_draws": 0,
+      "gaussian_mean_regret_pp": 0.36302133598322534,
+      "gaussian_mean_rmse_pp": 2.424347977793093,
+      "gaussian_mean_top1_accuracy": 0.65,
+      "groups_per_cell": 64,
+      "mean_groups_used": 64.0,
+      "probe_share": 0.25,
+      "rmse_degradation_vs_full_pp": -0.0055483578596193794,
+      "subsample_mean_regret_pp": 0.2903122348672422,
+      "subsample_mean_rmse_pp": 2.2863677834178175,
+      "subsample_mean_top1_accuracy": 0.6658333333333333,
+      "top1_degradation_vs_full": 0.0008333333333333526
+    }
+  },
+  "full_probe_14b_mean_regret_pp": 0.28763655007226596,
+  "full_probe_14b_rmse_pp": 2.291916141277437,
+  "full_probe_14b_top1_accuracy": 0.6666666666666666,
+  "n_draws": 400,
+  "schema": "mathematics-rho-h-probe-noise-v1",
+  "seed": 20261221
+}

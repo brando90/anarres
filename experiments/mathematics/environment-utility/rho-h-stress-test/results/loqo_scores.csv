@@ -1,0 +1,9 @@
+test,model,held_out_quadrant,comparison,fit_cells,fit_scales,held_out_scale,scale,cells,n_points,curve_rmse_pp,curve_mae_pp,mean_allocation_regret_pp,top1_accuracy,pairwise_rank_accuracy,predicted_best_wins
+loqo_ood_quadrant,hold_out_HH,HH,ood_quadrant_extrapolation,"HL,LH,LL",,,14b,HH,3,1.5514986242321016,1.5155155193668406,,,,
+loqo_in_quadrant_scale,in_quadrant_HH,HH,in_quadrant_scale_extrapolation,"HH,HL,LH,LL",,,14b,HH,3,1.4181900375618155,1.2441838195491932,,,,
+loqo_ood_quadrant,hold_out_HL,HL,ood_quadrant_extrapolation,"HH,LH,LL",,,14b,HL,3,0.9340769800157611,0.6608000152765648,,,,
+loqo_in_quadrant_scale,in_quadrant_HL,HL,in_quadrant_scale_extrapolation,"HH,HL,LH,LL",,,14b,HL,3,1.809083577125665,1.7549318047686793,,,,
+loqo_ood_quadrant,hold_out_LH,LH,ood_quadrant_extrapolation,"HH,HL,LL",,,14b,LH,3,1.261453366006816,1.0100674119492739,,,,
+loqo_in_quadrant_scale,in_quadrant_LH,LH,in_quadrant_scale_extrapolation,"HH,HL,LH,LL",,,14b,LH,3,1.5968839448123684,1.3415813636220355,,,,
+loqo_ood_quadrant,hold_out_LL,LL,ood_quadrant_extrapolation,"HH,HL,LH",,,14b,LL,3,5.40189094187379,5.177507616454564,,,,
+loqo_in_quadrant_scale,in_quadrant_LL,LL,in_quadrant_scale_extrapolation,"HH,HL,LH,LL",,,14b,LL,3,3.5701473450416366,3.089716763239292,,,,

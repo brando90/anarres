@@ -1,0 +1,29 @@
+{
+  "compact_refit": {
+    "n_null_regret_le_observed": 246,
+    "n_null_rmse_le_observed": 167,
+    "null_regret_mean_pp": 2.733276215986736,
+    "null_regret_min_pp": 0.28763655007226596,
+    "null_rmse_mean_pp": 2.609960645187085,
+    "null_rmse_min_pp": 1.4556735904047857,
+    "observed_mean_regret_pp": 0.28763655007226596,
+    "observed_rmse_pp": 2.268261270785,
+    "regret_empirical_p": 0.24675324675324675,
+    "rmse_empirical_p": 0.16783216783216784
+  },
+  "frozen_law": {
+    "n_null_regret_le_observed": 244,
+    "n_null_rmse_le_observed": 132,
+    "null_regret_mean_pp": 2.763785592968557,
+    "null_regret_min_pp": 0.28763655007226596,
+    "null_rmse_mean_pp": 3.1715259909286404,
+    "null_rmse_min_pp": 2.110995969990605,
+    "observed_mean_regret_pp": 0.28763655007226596,
+    "observed_rmse_pp": 2.291916141277437,
+    "regret_empirical_p": 0.24475524475524477,
+    "rmse_empirical_p": 0.13286713286713286
+  },
+  "n_permutations": 1000,
+  "schema": "mathematics-rho-h-permutation-null-v1",
+  "seed": 20261221
+}

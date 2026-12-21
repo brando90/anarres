@@ -1,0 +1,103 @@
+{
+  "compact_record_refit": {
+    "coordinates": "../results/sensitivity/prerl_coordinate_table.csv",
+    "reason": "The compact release does not include the original fitter or 8B/14B checkpoint-token tables. Refits in this folder use a declared ordinary-least-squares protocol on the released 8/16/24 million-token grid.",
+    "utility_sources": {
+      "14b": "../results/prospective/14b_final_frozen_forecast_score.json observed two-seed means",
+      "1p7_4b": "seed-level linear interpolation on results/mechanism/1p7b_4b_training_checkpoint_budgets.csv, then two-seed mean",
+      "8b": "../results/prospective/8b_frozen_forecast_score.json observed two-seed means"
+    }
+  },
+  "compute": "cpu_only",
+  "evidence_tier": "retrospective_exploratory",
+  "law": {
+    "budget_reference_tokens": 14366510.0,
+    "fitter": "ordinary least squares on two-seed mean utility fractions",
+    "formula": "b0 + bN*x_scale + bC*s(C) + bR*s(C)*z(log(rho)) + bH*s(C)*z(H)",
+    "s_budget": "generated_action_tokens / (generated_action_tokens + budget_reference_tokens)",
+    "standardizers": "population mean and sd of log(rho) and H on the fit partition only",
+    "x_scale": "log(model_parameters_billions/1.7) / log(4.0/1.7)"
+  },
+  "leakage_rules": [
+    "Fit outcomes and fit coordinates come only from the declared fit scales and fit quadrants.",
+    "Held-out 14B RL outcomes are used only for scoring.",
+    "Held-out starting-policy (rho, H) measurements may be used at prediction time.",
+    "Standardizers are computed on the fit partition only."
+  ],
+  "outcome": {
+    "primary_metrics": [
+      "curve_rmse_pp",
+      "mean_allocation_regret_pp",
+      "top1_accuracy"
+    ],
+    "scoring_unit": "two-seed mean utility at 8, 16, and 24 million generated action tokens",
+    "utility_definition": "100 * (held-out pass@1 - scale-matched starting-policy pass@1)"
+  },
+  "question": "Does the released (rho, H) law survive leave-one-quadrant-out transfer, a short scale ladder, label-permutation nulls, and finite-sample probe noise?",
+  "released_baseline": {
+    "held_out_14b_curve_rmse_pp_rounded": 2.29,
+    "law": "frozen through-8B joint_signal_density_coverage forecast",
+    "score_source": "../results/prospective/14b_final_frozen_forecast_score.json",
+    "source": "../results/prospective/14b_final_frozen_forecast.json"
+  },
+  "schema": "mathematics-rho-h-stress-test-protocol-v1",
+  "source_revision_note": "Reads the released mathematics environment-utility record. Does not modify released files, ledgers, or checksums.",
+  "status": "FIXED_BEFORE_RUNNING_THIS_SCRIPT",
+  "tests": {
+    "label_permutation": {
+      "n_permutations": 1000,
+      "p_value": "(1 + count of null statistics at least as extreme as observed) / (1 + n_permutations), lower RMSE and lower regret are more extreme",
+      "rule": "Primary null: permute 14B quadrant labels of (rho, H) and apply the frozen through-8B law. Secondary null: independently permute labels within every scale, refit the compact through-8B law, and score 14B. Report empirical p-values for held-out 14B RMSE and mean allocation regret.",
+      "seed": 20261221
+    },
+    "leave_one_quadrant_out": {
+      "fit_scales": [
+        "1p7",
+        "4b",
+        "8b"
+      ],
+      "held_out_scale": "14b",
+      "rule": "Fit on three quadrants across the fit scales. Predict the held-out quadrant at 14B. Compare with in-quadrant scale extrapolation of the same 14B quadrant after fitting all four quadrants."
+    },
+    "probe_noise": {
+      "group_counts": [
+        32,
+        48,
+        64,
+        128,
+        256
+      ],
+      "n_draws": 400,
+      "rule": "Subsample prompt groups from the released Stage-D probes, recompute leave-one-out rho and H, and apply the frozen through-8B law at 14B. If a subsample has non-positive admitted mass, expand the same shuffled sample until mass is positive. A Gaussian arm injects noise matched to the empirical subsample standard deviations.",
+      "seed": 20261221
+    },
+    "scale_ladder": {
+      "baselines": [
+        "scale_only_mean",
+        "starting_policy_zero_utility",
+        "rho_only_ablation",
+        "H_only_ablation"
+      ],
+      "short_ladder": {
+        "fit_scales": [
+          "1p7",
+          "4b"
+        ],
+        "held_out_scales": [
+          "8b",
+          "14b"
+        ]
+      },
+      "through_8b": {
+        "fit_scales": [
+          "1p7",
+          "4b",
+          "8b"
+        ],
+        "held_out_scales": [
+          "14b"
+        ]
+      }
+    }
+  }
+}

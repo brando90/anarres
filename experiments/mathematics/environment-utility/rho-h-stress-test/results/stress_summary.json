@@ -1,0 +1,21 @@
+{
+  "claim": "Retrospective stress test of the released (rho, H) law on 32 OpenR1-Math trajectories. The frozen through-8B forecast reproduces 2.2919 pp held-out 14B RMSE. Compact-record through-8B OLS scores 2.2683 pp. Leave-one-quadrant-out mean 14B RMSE is 2.2872 pp against 2.0986 pp for in-quadrant scale extrapolation. The 1.7B+4B ladder scores 1.8135 pp on 14B. The starting-policy zero-utility baseline scores 2.3422 pp on 14B. Frozen-law permutation p-values are 0.1329 for RMSE and 0.2448 for allocation regret. A 32-group probe has mean 14B RMSE 2.3102 pp.",
+  "compact_coefficient_linf_gap_vs_frozen": 0.0074340843169717445,
+  "compact_permutation_regret_p": 0.24675324675324675,
+  "compact_permutation_rmse_p": 0.16783216783216784,
+  "compact_through_8b_14b_rmse_pp": 2.268261270785,
+  "evidence_tier": "retrospective_exploratory",
+  "loqo_mean_in_quadrant_rmse_pp": 2.0985762261353713,
+  "loqo_mean_ood_rmse_pp": 2.2872299780321175,
+  "permutation_regret_p": 0.24475524475524477,
+  "permutation_rmse_p": 0.13286713286713286,
+  "probe_256_subsample_rmse_pp": 2.291916141277437,
+  "probe_32_subsample_rmse_pp": 2.3102403661838866,
+  "released_frozen_14b_rmse_pp": 2.291916141277437,
+  "released_frozen_14b_rmse_pp_rounded": 2.29,
+  "schema": "mathematics-rho-h-stress-summary-v1",
+  "short_ladder_14b_rho_H_rmse_pp": 1.8134557019843829,
+  "short_ladder_8b_rho_H_rmse_pp": 2.156914979577163,
+  "through_8b_compact_14b_rho_H_rmse_pp": 2.268261270785,
+  "through_8b_starting_policy_rmse_pp": 2.342189166307358
+}

@@ -1,0 +1,15 @@
+{
+  "frozen_law_source": "results/prospective/14b_final_frozen_forecast.json",
+  "max_prediction_delta_pp": 1.3322676295501878e-15,
+  "released_best_wins": 2,
+  "released_curve_rmse_pp": 2.291916141277437,
+  "released_curve_rmse_pp_rounded": 2.29,
+  "released_mean_allocation_regret_pp": 0.28763655007226585,
+  "released_pairwise_rank_accuracy": 0.7777777777777778,
+  "released_score_source": "results/prospective/14b_final_frozen_forecast_score.json",
+  "reproduced_best_wins": 2,
+  "reproduced_curve_rmse_pp": 2.291916141277437,
+  "reproduced_mean_allocation_regret_pp": 0.28763655007226596,
+  "reproduced_pairwise_rank_accuracy": 0.7777777777777778,
+  "schema": "mathematics-rho-h-stress-baseline-reproduction-v1"
+}
