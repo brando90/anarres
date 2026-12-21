@@ -40,6 +40,16 @@ from predictor import (
 )
 
 RESULTS = DIAGNOSTIC_ROOT / "results"
+REFERENCE_BASELINE_RULES = ("eight_b_unweighted_mean", "fourteen_b_starting_policy")
+LAW_BASED_RULES = (
+    "plug_in_mixture",
+    "mean_component_predictions",
+    "arithmetic_mean_coordinates",
+    "geometric_mean_coordinates",
+    "harmonic_mean_coordinates",
+    "min_dominated_coordinates",
+    "cv_penalized_mixture",
+)
 
 
 def results_dir(path: Path | None = None) -> Path:
@@ -287,6 +297,40 @@ def decompose_component_mean_gap(law: dict, aggregates: dict) -> dict:
     }
 
 
+def curves_match(left: list[float], right: list[float], tolerance: float = 1e-12) -> bool:
+    return len(left) == len(right) and all(
+        abs(a - b) <= tolerance for a, b in zip(left, right)
+    )
+
+
+def min_dominated_equals_ll_component(frozen: dict) -> bool:
+    return all(
+        curves_match(
+            frozen[panel]["predictions"]["min_dominated_coordinates"],
+            frozen[panel]["predictions"]["component_predictions"]["LL"],
+        )
+        for panel in ("released_four_scale_law", "through_8b_law")
+    )
+
+
+def through_8b_claim(best_law_rmse: float, starting_policy_rmse: float) -> str:
+    baseline = f"{starting_policy_rmse:.2f} pp RMSE"
+    if best_law_rmse > starting_policy_rmse:
+        return (
+            "The strict through-8B law does not beat the 14B starting-policy baseline "
+            f"({baseline})."
+        )
+    if best_law_rmse < starting_policy_rmse:
+        return (
+            "The strict through-8B law has lower RMSE than the 14B starting-policy baseline "
+            f"({baseline})."
+        )
+    return (
+        "The strict through-8B law ties the 14B starting-policy baseline "
+        f"({baseline})."
+    )
+
+
 def score_panel(
     observed: list[float],
     predictions: dict[str, list[float]],
@@ -379,15 +423,15 @@ def run(output_dir: Path | None = None) -> dict:
         "through_8b_law": through_8b_panel,
         "component_mean_gap_released_law": released_gap,
         "component_mean_gap_through_8b_law": through_8b_gap,
-        "min_dominated_equals_ll_component": True,
+        "min_dominated_equals_ll_component": min_dominated_equals_ll_component(frozen),
     }
     starting_policy_rmse = released_panel["scores"]["fourteen_b_starting_policy"]["rmse_pp"]
     through_8b_plugin_rmse = through_8b_panel["scores"]["plug_in_mixture"]["rmse_pp"]
-    through_8b_best_law_rmse = min(
-        through_8b_panel["scores"][rule_id]["rmse_pp"]
-        for rule_id in through_8b_panel["scores"]
-        if rule_id != "fourteen_b_starting_policy"
+    through_8b_best_law_rule = min(
+        LAW_BASED_RULES,
+        key=lambda rule_id: (through_8b_panel["scores"][rule_id]["rmse_pp"], rule_id),
     )
+    through_8b_best_law_rmse = through_8b_panel["scores"][through_8b_best_law_rule]["rmse_pp"]
     summary = {
         "schema": "mathematics-composition-transfer-diagnostic-summary-v1",
         "evidence_tier": "exploratory_retrospective",
@@ -397,7 +441,8 @@ def run(output_dir: Path | None = None) -> dict:
         "mean_component_rmse_pp": released_panel["scores"]["mean_component_predictions"]["rmse_pp"],
         "starting_policy_rmse_pp": starting_policy_rmse,
         "through_8b_plugin_rmse_pp": through_8b_plugin_rmse,
-        "through_8b_best_non_baseline_rmse_pp": through_8b_best_law_rmse,
+        "through_8b_best_law_rule": through_8b_best_law_rule,
+        "through_8b_best_law_rule_rmse_pp": through_8b_best_law_rmse,
         "lowest_rmse_released_law_rule": released_panel["rmse_ranking"][0],
         "lowest_rmse_through_8b_rule": through_8b_panel["rmse_ranking"][0],
         "n_single_cell_trajectories": inventory["n_single_cell_trajectories"],
@@ -407,9 +452,9 @@ def run(output_dir: Path | None = None) -> dict:
             "forecast under-predicts a rising utility curve. The two-seed mean mixture "
             "utility sits above the unweighted mean of the four single-cell curves, with "
             "budget-level uncertainty. Mean of component predictions has lower RMSE than "
-            "plug-in mixture coordinates on the released four-scale law. The strict "
-            "through-8B law does not beat the 14B starting-policy baseline "
-            f"({starting_policy_rmse:.2f} pp RMSE). Rule rankings on this one 3-point, "
+            "plug-in mixture coordinates on the released four-scale law. "
+            f"{through_8b_claim(through_8b_best_law_rmse, starting_policy_rmse)} "
+            "Rule rankings on this one 3-point, "
             "2-seed curve are descriptive only. A later composition-transfer claim needs "
             "a new frozen multi-mixture panel."
         ),

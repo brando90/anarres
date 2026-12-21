@@ -11,6 +11,7 @@
   "schema": "mathematics-composition-transfer-diagnostic-summary-v1",
   "starting_policy_rmse_pp": 3.4752974344070515,
   "study_root": "experiments/mathematics/environment-utility",
-  "through_8b_best_non_baseline_rmse_pp": 4.100954698869439,
+  "through_8b_best_law_rule": "mean_component_predictions",
+  "through_8b_best_law_rule_rmse_pp": 4.133568231282142,
   "through_8b_plugin_rmse_pp": 6.306055894579391
 }

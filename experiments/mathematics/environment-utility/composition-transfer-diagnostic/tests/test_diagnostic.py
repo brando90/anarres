@@ -269,7 +269,31 @@ class DiagnosticTests(unittest.TestCase):
     def test_summary_claim_states_through_8b_baseline(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             summary = run(Path(tmp))
-        self.assertIn("through-8B law does not beat the 14B starting-policy baseline", summary["claim"])
+            comparison = json.loads((Path(tmp) / "aggregation_comparison.json").read_text())
+        self.assertEqual(summary["through_8b_best_law_rule"], "mean_component_predictions")
+        self.assertAlmostEqual(
+            summary["through_8b_best_law_rule_rmse_pp"],
+            comparison["through_8b_law"]["scores"]["mean_component_predictions"]["rmse_pp"],
+            places=12,
+        )
+        self.assertGreater(
+            summary["through_8b_best_law_rule_rmse_pp"],
+            comparison["through_8b_law"]["scores"]["eight_b_unweighted_mean"]["rmse_pp"],
+        )
+        self.assertNotIn("through_8b_best_non_baseline_rmse_pp", summary)
+        self.assertTrue(comparison["min_dominated_equals_ll_component"])
+        if summary["through_8b_best_law_rule_rmse_pp"] > summary["starting_policy_rmse_pp"]:
+            self.assertIn(
+                "through-8B law does not beat the 14B starting-policy baseline",
+                summary["claim"],
+            )
+        elif summary["through_8b_best_law_rule_rmse_pp"] < summary["starting_policy_rmse_pp"]:
+            self.assertIn(
+                "through-8B law has lower RMSE than the 14B starting-policy baseline",
+                summary["claim"],
+            )
+        else:
+            self.assertIn("through-8B law ties the 14B starting-policy baseline", summary["claim"])
         self.assertIn("3.48 pp RMSE", summary["claim"])
 
     def test_rmse_helper(self) -> None:
