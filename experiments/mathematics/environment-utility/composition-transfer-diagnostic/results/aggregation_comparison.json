@@ -1,10 +1,60 @@
 {
+  "component_mean_gap_released_law": {
+    "arithmetic_mean_H": 0.46283385083475254,
+    "component_mean_equals_f_geometric_rho_arithmetic_H": [
+      -0.26880547092383156,
+      0.08856876982593866,
+      0.29690709743176313
+    ],
+    "coverage_gap_mixture_H_minus_arithmetic_mean_H_pp": [
+      -0.5128529377088569,
+      -0.7554855898682149,
+      -0.8969330564438507
+    ],
+    "geometric_mean_rho": 9.56271002509906,
+    "identity": "mean_component_predictions == f(geometric_mean_rho, arithmetic_mean_H)",
+    "log_rho_gap_mixture_rho_minus_geometric_mean_rho_pp": [
+      -1.0404404702126202,
+      -1.532676766702217,
+      -1.8196355765548078
+    ],
+    "measured_mixture_H": 0.4177218228709394,
+    "measured_mixture_rho": 13.599945045310886,
+    "plugin_minus_component_mean_pp": [
+      -1.553293407921478,
+      -2.2881623565704325,
+      -2.71656863299866
+    ]
+  },
+  "component_mean_gap_through_8b_law": {
+    "arithmetic_mean_H": 0.46283385083475254,
+    "component_mean_equals_f_geometric_rho_arithmetic_H": [
+      -1.341885055869498,
+      -0.7353308082456892,
+      -0.38172810513246924
+    ],
+    "coverage_gap_mixture_H_minus_arithmetic_mean_H_pp": [
+      -0.518586360126331,
+      -0.7639315159779096,
+      -0.90696028981754
+    ],
+    "geometric_mean_rho": 9.56271002509906,
+    "identity": "mean_component_predictions == f(geometric_mean_rho, arithmetic_mean_H)",
+    "log_rho_gap_mixture_rho_minus_geometric_mean_rho_pp": [
+      -0.9896836230659036,
+      -1.4579066644233905,
+      -1.730866475903576
+    ],
+    "measured_mixture_H": 0.4177218228709394,
+    "measured_mixture_rho": 13.599945045310886,
+    "plugin_minus_component_mean_pp": [
+      -1.5082699831922348,
+      -2.221838180401301,
+      -2.6378267657211167
+    ]
+  },
   "evidence_tier": "exploratory_retrospective",
-  "jensen_gap_released_law_pp": [
-    -1.553293407921478,
-    -2.2881623565704325,
-    -2.71656863299866
-  ],
+  "min_dominated_equals_ll_component": true,
   "observed_uniform_utility_pp": [
     1.3640198804387604,
     3.6588246241751055,

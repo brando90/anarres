@@ -1,26 +1,48 @@
 {
   "schema": "mathematics-composition-transfer-diagnostic-protocol-v1",
   "study_id": "mathematics-composition-transfer-diagnostic-v1",
-  "status": "RECORDED_BEFORE_DIAGNOSTIC_SCORING",
+  "status": "RECORDED_AFTER_14B_UNIFORM_MIXTURE_OUTCOMES_WERE_OPEN",
   "evidence_tier": "exploratory_retrospective",
-  "question": "Why does the frozen (rho, H) plug-in forecast miss the opened 14B uniform-mixture curve, and do a priori aggregation rules reduce that miss without tuning on mixture outcomes?",
+  "question": "Why does the frozen (rho, H) plug-in forecast miss the opened 14B uniform-mixture curve, and how do aggregation rules fixed before running this script score on that opened curve?",
   "independent_unit": "One frozen 14B uniform mixture assembled from the four released cells, trained with two seeds, and evaluated at three generated-action-token budgets",
+  "rule_specification": "Aggregation rules were fixed before running this script, after the 14B uniform-mixture outcomes were already open.",
   "released_baseline": {
     "rule": "plug_in_mixture",
+    "law": "released four-scale joint_signal_density_coverage",
     "forecast": "results/independent_candidate/uniform_14b_forecast.json",
     "stress_test": "results/independent_candidate/14b_uniform_candidate_stress_test.csv",
     "audit": "results/independent_candidate/audit.json",
     "expected_rmse_pp": 5.582162949226525
   },
-  "fit_partition": {
+  "law_panels": {
+    "released_four_scale_law": {
+      "source": "results/independent_candidate/uniform_14b_forecast.json",
+      "fit_outcomes": "1.7B, 4B, 8B, and 14B single-cell RL outcomes",
+      "leakage_scope": "zero-leakage with respect to 14B mixture outcomes only"
+    },
+    "through_8b_law": {
+      "source": "results/prospective/14b_final_frozen_forecast.json",
+      "fit_outcomes": "1.7B, 4B, and 8B single-cell RL outcomes only",
+      "leakage_scope": "strict zero-14B-outcome panel"
+    }
+  },
+  "through_8b_fit_partition": {
     "scales": ["1p7", "4b", "8b"],
     "cells": ["HH", "HL", "LH", "LL"],
-    "forbidden_for_fitting": [
+    "forbidden_for_through_8b_law": [
       "14B single-cell RL outcomes",
       "14B uniform-mixture RL outcomes",
       "14B uniform-mixture held-out evaluation"
-    ],
-    "note": "The released 5.58 pp baseline used a four-scale law frozen after the 14B single-cell scores and before uniform-mixture RL. Alternative rules reuse that frozen law. A second panel applies the through-8B law, whose coefficients and standardizers were frozen from 1.7B, 4B, and 8B only."
+    ]
+  },
+  "four_scale_fit_partition": {
+    "scales": ["1p7", "4b", "8b", "14b"],
+    "cells": ["HH", "HL", "LH", "LL"],
+    "used_14b_single_cell_outcomes": true,
+    "forbidden_for_four_scale_law": [
+      "14B uniform-mixture RL outcomes",
+      "14B uniform-mixture held-out evaluation"
+    ]
   },
   "budgets_generated_action_tokens": [8000000, 16000000, 24000000],
   "starting_policy_pass_at_1_14b": 0.577,
@@ -32,8 +54,8 @@
     },
     {
       "id": "mean_component_predictions",
-      "family": "jensen_nonlinearity",
-      "definition": "Average the four frozen-law predictions at the component coordinates: (1/4) * sum_i f_hat(rho_i, H_i)."
+      "family": "component_mean",
+      "definition": "Average the four frozen-law predictions at the component coordinates: (1/4) * sum_i f_hat(rho_i, H_i). Because the law is linear in standardized log(rho) and H, this equals f(geometric-mean rho, arithmetic-mean H)."
     },
     {
       "id": "arithmetic_mean_coordinates",
@@ -53,12 +75,12 @@
     {
       "id": "min_dominated_coordinates",
       "family": "coordinate_aggregation",
-      "definition": "Apply the frozen law to the minimum component rho and the minimum component H."
+      "definition": "Apply the frozen law to the minimum component rho and the minimum component H. On this 14B panel, LL has both minima, so the rule is identical to the LL component prediction."
     },
     {
       "id": "cv_penalized_mixture",
       "family": "dispersion_aware",
-      "definition": "Shrink the measured mixture coordinates by the component coefficients of variation: rho_mix / (1 + CV_rho) and H_mix / (1 + CV_H), then apply the frozen law. CV uses the population standard deviation of the four 14B component probes."
+      "definition": "Shrink the measured mixture coordinates by the chosen form rho_mix / (1 + CV_rho) and H_mix / (1 + CV_H), then apply the frozen law. CV uses the population standard deviation of the four 14B component probes. The 1 + CV denominator is a chosen functional form."
     },
     {
       "id": "eight_b_unweighted_mean",
@@ -81,7 +103,7 @@
   "hard_boundaries": [
     "Do not modify released mathematics study files, ledgers, or checksums.",
     "Do not fit or select any aggregation parameter on 14B uniform-mixture outcomes.",
-    "Do not treat this diagnostic as a prospective claim.",
+    "Treat this diagnostic as exploratory and retrospective.",
     "Write aggregation predictions before scoring them against the opened mixture curve."
   ]
 }

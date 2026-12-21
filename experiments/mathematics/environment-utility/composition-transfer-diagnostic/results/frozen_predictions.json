@@ -1,4 +1,5 @@
 {
+  "aggregation_uses_only_starting_policy_probes": true,
   "coordinates": {
     "arithmetic_mean": {
       "H": 0.46283385083475254,
@@ -45,11 +46,6 @@
       "rho": 13.599945045310886
     }
   },
-  "fit_coordinate_scales": [
-    "1p7",
-    "4b",
-    "8b"
-  ],
   "protocol_rule_ids": [
     "plug_in_mixture",
     "mean_component_predictions",
@@ -62,6 +58,8 @@
     "fourteen_b_starting_policy"
   ],
   "released_four_scale_law": {
+    "fit_outcomes": "1.7B, 4B, 8B, and 14B single-cell RL outcomes",
+    "leakage_scope": "zero-leakage with respect to 14B mixture outcomes only",
     "predictions": {
       "arithmetic_mean_coordinates": [
         -1.3916682841937886,
@@ -121,10 +119,14 @@
         -2.4196615355668953
       ]
     },
-    "source": "results/independent_candidate/uniform_14b_forecast.json"
+    "source": "results/independent_candidate/uniform_14b_forecast.json",
+    "uses_14b_mixture_outcomes": false,
+    "uses_14b_single_cell_outcomes": true
   },
   "schema": "mathematics-composition-transfer-frozen-predictions-v1",
   "through_8b_law": {
+    "fit_outcomes": "1.7B, 4B, and 8B single-cell RL outcomes only",
+    "leakage_scope": "strict zero-14B-outcome panel",
     "predictions": {
       "arithmetic_mean_coordinates": [
         -2.4099701304686127,
@@ -184,8 +186,15 @@
         -3.019554870853585
       ]
     },
-    "source": "results/prospective/14b_final_frozen_forecast.json"
+    "source": "results/prospective/14b_final_frozen_forecast.json",
+    "uses_14b_mixture_outcomes": false,
+    "uses_14b_single_cell_outcomes": false
   },
+  "through_8b_law_fit_scales": [
+    "1p7",
+    "4b",
+    "8b"
+  ],
   "through_8b_standardizers_reconstructed_from_fit_scales": {
     "log_joint_signal_density": {
       "mean": 2.2804665020201877,
@@ -196,6 +205,5 @@
       "sd": 0.29034172976953354
     }
   },
-  "uses_14b_single_cell_outcomes_for_aggregation": false,
   "uses_uniform_mixture_outcomes": false
 }

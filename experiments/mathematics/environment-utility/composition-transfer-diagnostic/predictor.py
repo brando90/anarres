@@ -1,4 +1,4 @@
-"""Frozen (rho, H) law and a priori mixture aggregation rules."""
+"""Frozen (rho, H) law and mixture aggregation rules fixed before this diagnostic run."""
 
 from __future__ import annotations
 
