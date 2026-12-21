@@ -125,5 +125,15 @@
       "H"
     ],
     "uses_14b_rl_outcomes": false
+  },
+  "standardizer_gaps_vs_frozen": {
+    "log_joint_signal_density": {
+      "mean": 0.0,
+      "sd": 0.0
+    },
+    "signal_coverage": {
+      "mean": 0.0,
+      "sd": 0.0
+    }
   }
 }

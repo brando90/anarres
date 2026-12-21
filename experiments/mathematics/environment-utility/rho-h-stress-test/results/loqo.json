@@ -322,6 +322,7 @@
       }
     }
   ],
+  "headline_metric": "pooled_12_point_rmse_pp",
   "held_out_scale": "14b",
   "in_quadrant_all_cell_14b": {
     "cells": [
@@ -397,7 +398,9 @@
     "scale": "14b",
     "top1_accuracy": 0.6666666666666666
   },
-  "mean_in_quadrant_scale_rmse_pp": 2.0985762261353713,
-  "mean_ood_quadrant_rmse_pp": 2.2872299780321175,
+  "mean_of_per_quadrant_3_point_in_quadrant_rmse_pp": 2.0985762261353713,
+  "mean_of_per_quadrant_3_point_ood_rmse_pp": 2.2872299780321175,
+  "pooled_12_point_in_quadrant_rmse_pp": 2.268261270785,
+  "pooled_12_point_ood_rmse_pp": 2.9176762212460066,
   "schema": "mathematics-rho-h-loqo-v1"
 }

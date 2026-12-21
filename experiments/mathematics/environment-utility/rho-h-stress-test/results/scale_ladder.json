@@ -172,6 +172,80 @@
           "scale": "14b",
           "top1_accuracy": 0.6666666666666666
         },
+        "always_hl": {
+          "cells": [
+            "HH",
+            "HL",
+            "LH",
+            "LL"
+          ],
+          "curve_mae_pp": 1.6820111463268066,
+          "curve_rmse_pp": 2.0556362314712877,
+          "max_allocation_regret_pp": 0.8629096502167979,
+          "mean_allocation_regret_pp": 0.28763655007226596,
+          "n_points": 12,
+          "pairwise_rank_accuracy": 0.4444444444444444,
+          "per_budget_decisions": [
+            {
+              "allocation_regret_pp": 0.0,
+              "generated_action_tokens": 8000000,
+              "observed_best": "HL",
+              "observed_order": [
+                "HL",
+                "LL",
+                "HH",
+                "LH"
+              ],
+              "predicted_best": "HL",
+              "predicted_order": [
+                "HL",
+                "HH",
+                "LH",
+                "LL"
+              ]
+            },
+            {
+              "allocation_regret_pp": 0.8629096502167979,
+              "generated_action_tokens": 16000000,
+              "observed_best": "LL",
+              "observed_order": [
+                "LL",
+                "HL",
+                "LH",
+                "HH"
+              ],
+              "predicted_best": "HL",
+              "predicted_order": [
+                "HL",
+                "HH",
+                "LH",
+                "LL"
+              ]
+            },
+            {
+              "allocation_regret_pp": 0.0,
+              "generated_action_tokens": 24000000,
+              "observed_best": "HL",
+              "observed_order": [
+                "HL",
+                "HH",
+                "LL",
+                "LH"
+              ],
+              "predicted_best": "HL",
+              "predicted_order": [
+                "HL",
+                "HH",
+                "LH",
+                "LL"
+              ]
+            }
+          ],
+          "predicted_best_trials": 3,
+          "predicted_best_wins": 2,
+          "scale": "14b",
+          "top1_accuracy": 0.6666666666666666
+        },
         "rho_H": {
           "cells": [
             "HH",
@@ -424,6 +498,80 @@
           "mean_allocation_regret_pp": 0.6321751253415193,
           "n_points": 12,
           "pairwise_rank_accuracy": 0.5555555555555556,
+          "per_budget_decisions": [
+            {
+              "allocation_regret_pp": 0.7348135992998054,
+              "generated_action_tokens": 8000000,
+              "observed_best": "LL",
+              "observed_order": [
+                "LL",
+                "HL",
+                "HH",
+                "LH"
+              ],
+              "predicted_best": "HL",
+              "predicted_order": [
+                "HL",
+                "HH",
+                "LH",
+                "LL"
+              ]
+            },
+            {
+              "allocation_regret_pp": 0.4664233553263506,
+              "generated_action_tokens": 16000000,
+              "observed_best": "HH",
+              "observed_order": [
+                "HH",
+                "HL",
+                "LL",
+                "LH"
+              ],
+              "predicted_best": "HL",
+              "predicted_order": [
+                "HL",
+                "HH",
+                "LH",
+                "LL"
+              ]
+            },
+            {
+              "allocation_regret_pp": 0.695288421398402,
+              "generated_action_tokens": 24000000,
+              "observed_best": "HH",
+              "observed_order": [
+                "HH",
+                "LL",
+                "HL",
+                "LH"
+              ],
+              "predicted_best": "HL",
+              "predicted_order": [
+                "HL",
+                "HH",
+                "LH",
+                "LL"
+              ]
+            }
+          ],
+          "predicted_best_trials": 3,
+          "predicted_best_wins": 0,
+          "scale": "8b",
+          "top1_accuracy": 0.0
+        },
+        "always_hl": {
+          "cells": [
+            "HH",
+            "HL",
+            "LH",
+            "LL"
+          ],
+          "curve_mae_pp": 1.4161958357062019,
+          "curve_rmse_pp": 1.7936215366257195,
+          "max_allocation_regret_pp": 0.7348135992998054,
+          "mean_allocation_regret_pp": 0.6321751253415193,
+          "n_points": 12,
+          "pairwise_rank_accuracy": 0.2777777777777778,
           "per_budget_decisions": [
             {
               "allocation_regret_pp": 0.7348135992998054,
@@ -738,6 +886,80 @@
           "mean_allocation_regret_pp": 0.28763655007226596,
           "n_points": 12,
           "pairwise_rank_accuracy": 0.6111111111111112,
+          "per_budget_decisions": [
+            {
+              "allocation_regret_pp": 0.0,
+              "generated_action_tokens": 8000000,
+              "observed_best": "HL",
+              "observed_order": [
+                "HL",
+                "LL",
+                "HH",
+                "LH"
+              ],
+              "predicted_best": "HL",
+              "predicted_order": [
+                "HL",
+                "HH",
+                "LH",
+                "LL"
+              ]
+            },
+            {
+              "allocation_regret_pp": 0.8629096502167979,
+              "generated_action_tokens": 16000000,
+              "observed_best": "LL",
+              "observed_order": [
+                "LL",
+                "HL",
+                "LH",
+                "HH"
+              ],
+              "predicted_best": "HL",
+              "predicted_order": [
+                "HL",
+                "HH",
+                "LH",
+                "LL"
+              ]
+            },
+            {
+              "allocation_regret_pp": 0.0,
+              "generated_action_tokens": 24000000,
+              "observed_best": "HL",
+              "observed_order": [
+                "HL",
+                "HH",
+                "LL",
+                "LH"
+              ],
+              "predicted_best": "HL",
+              "predicted_order": [
+                "HL",
+                "HH",
+                "LH",
+                "LL"
+              ]
+            }
+          ],
+          "predicted_best_trials": 3,
+          "predicted_best_wins": 2,
+          "scale": "14b",
+          "top1_accuracy": 0.6666666666666666
+        },
+        "always_hl": {
+          "cells": [
+            "HH",
+            "HL",
+            "LH",
+            "LL"
+          ],
+          "curve_mae_pp": 1.6820111463268066,
+          "curve_rmse_pp": 2.0556362314712877,
+          "max_allocation_regret_pp": 0.8629096502167979,
+          "mean_allocation_regret_pp": 0.28763655007226596,
+          "n_points": 12,
+          "pairwise_rank_accuracy": 0.4444444444444444,
           "per_budget_decisions": [
             {
               "allocation_regret_pp": 0.0,

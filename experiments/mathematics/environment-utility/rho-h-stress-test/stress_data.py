@@ -65,11 +65,16 @@ def x_scale(scale: str) -> float:
     return math.log(SCALE_BILLIONS[scale] / 1.7) / math.log(4.0 / 1.7)
 
 
-def starting_policy_pass_at_1(scale: str) -> float:
+def starting_policy_pass_at_1(scale: str, *, tolerance: float = 1e-12) -> float:
     rows = [row for row in read_csv(STUDY_ROOT / CURVE_FILES[scale]) if row["scale"] == scale]
     if not rows:
         raise ValueError(f"no curve rows for scale {scale}")
     values = [float(row["mean_pass_at_1"]) - float(row["delta_from_pi0"]) for row in rows]
+    if max(values) - min(values) > tolerance:
+        raise ValueError(
+            f"{scale} starting-policy pass@1 is not constant across checkpoints: "
+            f"min={min(values)} max={max(values)}"
+        )
     return sum(values) / len(values)
 
 
@@ -188,7 +193,53 @@ def observed_two_seed_means() -> dict[tuple[str, str, int], float]:
 
 
 def load_through_8b_forecast() -> dict:
-    return load_json(STUDY_ROOT / "results/prospective/14b_final_frozen_forecast.json")
+    forecast = load_json(STUDY_ROOT / "results/prospective/14b_final_frozen_forecast.json")
+    released = float(forecast["budget_reference_tokens"])
+    if released != BUDGET_REFERENCE_TOKENS:
+        raise ValueError(
+            "BUDGET_REFERENCE_TOKENS "
+            f"{BUDGET_REFERENCE_TOKENS} does not match frozen forecast {released}"
+        )
+    return forecast
+
+
+def interpolation_clamp_audit() -> dict:
+    """Report 1.7B and 4B scoring budgets that fall outside seed checkpoint ranges."""
+    tokens = _checkpoint_tokens_1p7_4b()
+    events = []
+    for scale in ("1p7", "4b"):
+        for cell in CELLS:
+            for seed in SEEDS:
+                checkpoint_tokens = [tokens[(scale, cell, seed, step)] for step in STEPS]
+                low = min(checkpoint_tokens)
+                high = max(checkpoint_tokens)
+                for budget in BUDGETS:
+                    side = None
+                    if budget < low:
+                        side = "below_min_checkpoint_tokens"
+                    elif budget > high:
+                        side = "above_max_checkpoint_tokens"
+                    if side is not None:
+                        events.append(
+                            {
+                                "scale": scale,
+                                "cell": cell,
+                                "seed": seed,
+                                "generated_action_tokens": budget,
+                                "side": side,
+                                "min_checkpoint_tokens": low,
+                                "max_checkpoint_tokens": high,
+                            }
+                        )
+    return {
+        "schema": "mathematics-rho-h-interpolation-clamp-audit-v1",
+        "n_clamp_events": len(events),
+        "events": events,
+        "rule": (
+            "If a scoring budget lies outside a seed checkpoint-token range, "
+            "utility is clamped to the nearest checkpoint value."
+        ),
+    }
 
 
 def load_through_8b_score() -> dict:
@@ -232,17 +283,29 @@ def coordinates_from_groups(
 
 
 def subsample_coordinates(
-    groups: list[tuple[int, int]], group_count: int, rng
+    groups: list[tuple[int, int]],
+    group_count: int,
+    rng,
+    *,
+    with_replacement: bool = False,
 ) -> tuple[float, float, int]:
     """Sample prompt groups and expand until admitted mass is positive.
 
     Returns rho, H, and the number of groups actually used.
+    Without-replacement draws use a finite population of 256 groups.
     """
-    if group_count >= len(groups):
+    if group_count >= len(groups) and not with_replacement:
         coords = coordinates_from_groups(groups)
         if coords is None:
             raise ValueError("full panel produced non-positive admitted mass")
         return coords[0], coords[1], len(groups)
+    if with_replacement:
+        chosen = [groups[rng.randrange(len(groups))] for _ in range(group_count)]
+        coords = coordinates_from_groups(chosen, allow_empty=True)
+        if coords is None:
+            # Fall back to a without-replacement expansion if the bootstrap draw is empty.
+            return subsample_coordinates(groups, group_count, rng, with_replacement=False)
+        return coords[0], coords[1], group_count
     order = list(range(len(groups)))
     rng.shuffle(order)
     used = group_count

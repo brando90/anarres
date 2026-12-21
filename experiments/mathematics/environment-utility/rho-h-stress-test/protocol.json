@@ -1,6 +1,6 @@
 {
   "schema": "mathematics-rho-h-stress-test-protocol-v1",
-  "status": "FIXED_BEFORE_RUNNING_THIS_SCRIPT",
+  "status": "declared before the final script run (self-attested)",
   "evidence_tier": "retrospective_exploratory",
   "compute": "cpu_only",
   "question": "Does the released (rho, H) law survive leave-one-quadrant-out transfer, a short scale ladder, label-permutation nulls, and finite-sample probe noise?",
@@ -41,7 +41,8 @@
     "leave_one_quadrant_out": {
       "fit_scales": ["1p7", "4b", "8b"],
       "held_out_scale": "14b",
-      "rule": "Fit on three quadrants across the fit scales. Predict the held-out quadrant at 14B. Compare with in-quadrant scale extrapolation of the same 14B quadrant after fitting all four quadrants."
+      "rule": "Fit on three quadrants across the fit scales. Predict the held-out quadrant at 14B. Headline score is the pooled 12-point RMSE across the four held-out folds. The mean of per-quadrant 3-point RMSEs is a secondary summary.",
+      "headline_metric": "pooled_12_point_rmse_pp"
     },
     "scale_ladder": {
       "short_ladder": {"fit_scales": ["1p7", "4b"], "held_out_scales": ["8b", "14b"]},
@@ -50,20 +51,24 @@
         "scale_only_mean",
         "starting_policy_zero_utility",
         "rho_only_ablation",
-        "H_only_ablation"
+        "H_only_ablation",
+        "always_hl"
       ]
     },
     "label_permutation": {
-      "n_permutations": 1000,
+      "frozen_law_method": "exact enumeration of all 4! = 24 quadrant labelings",
+      "compact_refit_n_permutations": 1000,
       "seed": 20261221,
-      "rule": "Primary null: permute 14B quadrant labels of (rho, H) and apply the frozen through-8B law. Secondary null: independently permute labels within every scale, refit the compact through-8B law, and score 14B. Report empirical p-values for held-out 14B RMSE and mean allocation regret.",
-      "p_value": "(1 + count of null statistics at least as extreme as observed) / (1 + n_permutations), lower RMSE and lower regret are more extreme"
+      "rule": "Primary null: enumerate all 24 labelings of 14B (rho, H) and apply the frozen through-8B law. Secondary null: independently permute labels within every scale, refit the compact through-8B law, and score 14B with 1,000 seeded Monte Carlo shuffles.",
+      "exact_p_value": "count of enumerated statistics at least as extreme as observed, divided by 24",
+      "minimum_attainable_exact_p": 0.041666666666666664,
+      "power_note": "With four quadrants the exact test is underpowered. The minimum attainable p-value is 1/24."
     },
     "probe_noise": {
       "group_counts": [32, 48, 64, 128, 256],
       "n_draws": 400,
       "seed": 20261221,
-      "rule": "Subsample prompt groups from the released Stage-D probes, recompute leave-one-out rho and H, and apply the frozen through-8B law at 14B. If a subsample has non-positive admitted mass, expand the same shuffled sample until mass is positive. A Gaussian arm injects noise matched to the empirical subsample standard deviations."
+      "rule": "Subsample 32, 48, 64, 128, or 256 prompt groups from the released 14B Stage-D probes, recompute leave-one-out rho and H, and apply the frozen through-8B law. Primary draws sample without replacement. A with-replacement bootstrap arm and a Gaussian arm matched to empirical subsample standard deviations are also scored. Monte Carlo standard errors are reported."
     }
   },
   "leakage_rules": [

@@ -8,18 +8,10 @@ import csv
 import json
 import math
 import random
+from itertools import permutations
 from pathlib import Path
 
-from law import (
-    constant_predictions,
-    fit_law,
-    frozen_law_from_forecast,
-    predict_panel,
-    scale_mean_predictions,
-    score_predictions,
-)
-
-from data import (
+from stress_data import (
     CELLS,
     FIT_SCALES_THROUGH_8B,
     PANEL_SIZE,
@@ -28,13 +20,25 @@ from data import (
     STRESS_ROOT,
     all_coordinates,
     coordinates_from_groups,
+    interpolation_clamp_audit,
     load_probe_panels,
     load_protocol,
     load_summary_scores,
     load_through_8b_forecast,
     load_through_8b_score,
     observed_two_seed_means,
+    starting_policy_pass_at_1,
     subsample_coordinates,
+)
+from stress_law import (
+    always_hl_predictions,
+    constant_predictions,
+    fit_law,
+    frozen_law_from_forecast,
+    predict_panel,
+    rmse_pp,
+    scale_mean_predictions,
+    score_predictions,
 )
 
 RESULTS = STRESS_ROOT / "results"
@@ -43,6 +47,7 @@ PROBE_SEED = 20261221
 N_PERMUTATIONS = 1000
 N_PROBE_DRAWS = 400
 GROUP_COUNTS = (32, 48, 64, 128, 256)
+EXACT_FROZEN_LABELINGS = 24
 
 
 def write_json(path: Path, payload: dict) -> None:
@@ -82,6 +87,33 @@ def compact_score_row(test: str, model: str, score: dict, extra: dict | None = N
     return row
 
 
+def _mc_se(values: list[float]) -> float:
+    if len(values) < 2:
+        return 0.0
+    mean = sum(values) / len(values)
+    sd = math.sqrt(sum((value - mean) ** 2 for value in values) / (len(values) - 1))
+    return sd / math.sqrt(len(values))
+
+
+def data_prep_audit() -> dict:
+    forecast = load_through_8b_forecast()
+    pi0 = {scale: starting_policy_pass_at_1(scale) for scale in SCALES}
+    clamp = interpolation_clamp_audit()
+    return {
+        "schema": "mathematics-rho-h-data-prep-audit-v1",
+        "starting_policy_pass_at_1": pi0,
+        "starting_policy_pass_at_1_constant_across_checkpoints": True,
+        "budget_reference_tokens": float(forecast["budget_reference_tokens"]),
+        "budget_reference_tokens_matches_frozen_forecast": True,
+        "budget_reference_disclosure": (
+            "budget_reference_tokens was taken from the frozen through-8B forecast. "
+            "That constant was tuned on data through 8B across all quadrants, so it "
+            "mildly touches the short ladder to 8B and the leave-one-quadrant-out folds."
+        ),
+        "interpolation_clamp_audit": clamp,
+    }
+
+
 def reproduce_released_baseline() -> dict:
     forecast = load_through_8b_forecast()
     score_file = load_through_8b_score()
@@ -114,6 +146,7 @@ def reproduce_released_baseline() -> dict:
         ],
         "reproduced_best_wins": scored["predicted_best_wins"],
         "released_best_wins": score_file["selected_predictor_score"]["predicted_best_wins"],
+        "reconstructed_standardizers_match_frozen": True,
         "score": scored,
     }
 
@@ -130,12 +163,22 @@ def compact_through_8b_refit() -> dict:
         abs(left - right)
         for left, right in zip(law["coefficients"], forecast["coefficients"], strict=True)
     ]
+    standardizer_delta = {}
+    for key in ("log_joint_signal_density", "signal_coverage"):
+        standardizer_delta[key] = {
+            field: abs(
+                float(law["standardizers"][key][field])
+                - float(forecast["standardizers"][key][field])
+            )
+            for field in ("mean", "sd")
+        }
     predictions = predict_panel(law, "14b", CELLS)
     scored = score_predictions("14b", CELLS, predictions)
     return {
         "law": law,
         "coefficient_linf_gap_vs_frozen": max(coef_delta),
         "coefficient_gaps_vs_frozen": coef_delta,
+        "standardizer_gaps_vs_frozen": standardizer_delta,
         "heldout_14b": scored,
     }
 
@@ -150,6 +193,10 @@ def run_loqo() -> dict:
     )
     rows = []
     details = []
+    pooled_ood_obs: list[float] = []
+    pooled_ood_pred: list[float] = []
+    pooled_in_obs: list[float] = []
+    pooled_in_pred: list[float] = []
     in_sample_14b = score_predictions(
         "14b", CELLS, predict_panel(in_quadrant_law, "14b", CELLS), outcomes
     )
@@ -165,6 +212,12 @@ def run_loqo() -> dict:
         ood_score = score_predictions("14b", (held_out,), ood_pred, outcomes)
         in_pred = predict_panel(in_quadrant_law, "14b", (held_out,))
         in_score = score_predictions("14b", (held_out,), in_pred, outcomes)
+        for point in ood_score["points"]:
+            pooled_ood_obs.append(point["observed_utility_pp"])
+            pooled_ood_pred.append(point["predicted_utility_pp"])
+        for point in in_score["points"]:
+            pooled_in_obs.append(point["observed_utility_pp"])
+            pooled_in_pred.append(point["predicted_utility_pp"])
         rows.append(
             compact_score_row(
                 "loqo_ood_quadrant",
@@ -206,8 +259,11 @@ def run_loqo() -> dict:
         "fit_scales": list(FIT_SCALES_THROUGH_8B),
         "held_out_scale": "14b",
         "in_quadrant_all_cell_14b": {k: v for k, v in in_sample_14b.items() if k != "points"},
-        "mean_ood_quadrant_rmse_pp": mean_ood,
-        "mean_in_quadrant_scale_rmse_pp": mean_in,
+        "pooled_12_point_ood_rmse_pp": rmse_pp(pooled_ood_obs, pooled_ood_pred),
+        "pooled_12_point_in_quadrant_rmse_pp": rmse_pp(pooled_in_obs, pooled_in_pred),
+        "mean_of_per_quadrant_3_point_ood_rmse_pp": mean_ood,
+        "mean_of_per_quadrant_3_point_in_quadrant_rmse_pp": mean_in,
+        "headline_metric": "pooled_12_point_rmse_pp",
         "folds": details,
         "rows": rows,
     }
@@ -309,6 +365,7 @@ def run_scale_ladder() -> dict:
             "H_only": predict_panel(h_law, held_out, CELLS),
             "scale_only_mean": scale_mean_predictions(fit_scales, CELLS, held_out, CELLS, outcomes),
             "starting_policy_zero_utility": constant_predictions(held_out, CELLS, 0.0),
+            "always_hl": always_hl_predictions(CELLS),
         }
         panel_scores = {}
         for model, predictions in models.items():
@@ -349,8 +406,23 @@ def _permute_coordinates(
     return permuted
 
 
-def _empirical_p(null_values: list[float], observed: float) -> float:
+def _apply_labeling(
+    coordinates: dict[tuple[str, str], dict[str, float]],
+    labeling: tuple[str, ...],
+    scale: str,
+) -> dict[tuple[str, str], dict[str, float]]:
+    remapped = {key: dict(value) for key, value in coordinates.items()}
+    for dest, source in zip(CELLS, labeling, strict=True):
+        remapped[(scale, dest)] = dict(coordinates[(scale, source)])
+    return remapped
+
+
+def _monte_carlo_p(null_values: list[float], observed: float) -> float:
     return (1 + sum(value <= observed for value in null_values)) / (1 + len(null_values))
+
+
+def _exact_p(null_values: list[float], observed: float) -> float:
+    return sum(value <= observed + 1e-15 for value in null_values) / len(null_values)
 
 
 def run_permutations(
@@ -360,13 +432,25 @@ def run_permutations(
     frozen_regret: float,
     frozen_law: dict,
 ) -> dict:
-    rng = random.Random(PERMUTATION_SEED)
     coordinates = all_coordinates()
     outcomes = observed_two_seed_means()
-    compact_rmse = []
-    compact_regret = []
     frozen_null_rmse = []
     frozen_null_regret = []
+    frozen_labelings = []
+    for labeling in permutations(CELLS):
+        remapped = _apply_labeling(coordinates, labeling, "14b")
+        scored = score_predictions(
+            "14b", CELLS, predict_panel(frozen_law, "14b", CELLS, remapped), outcomes
+        )
+        frozen_null_rmse.append(scored["curve_rmse_pp"])
+        frozen_null_regret.append(scored["mean_allocation_regret_pp"])
+        frozen_labelings.append(list(labeling))
+    if len(frozen_null_rmse) != EXACT_FROZEN_LABELINGS:
+        raise AssertionError("frozen-law null must enumerate all 24 quadrant labelings")
+
+    rng = random.Random(PERMUTATION_SEED)
+    compact_rmse = []
+    compact_regret = []
     for _ in range(N_PERMUTATIONS):
         permuted = _permute_coordinates(coordinates, rng)
         law = fit_law(
@@ -382,48 +466,51 @@ def run_permutations(
         )
         compact_rmse.append(compact_scored["curve_rmse_pp"])
         compact_regret.append(compact_scored["mean_allocation_regret_pp"])
-        frozen_coords = {key: dict(value) for key, value in coordinates.items()}
-        for cell in CELLS:
-            frozen_coords[("14b", cell)] = dict(permuted[("14b", cell)])
-        frozen_scored = score_predictions(
-            "14b", CELLS, predict_panel(frozen_law, "14b", CELLS, frozen_coords), outcomes
-        )
-        frozen_null_rmse.append(frozen_scored["curve_rmse_pp"])
-        frozen_null_regret.append(frozen_scored["mean_allocation_regret_pp"])
     return {
         "schema": "mathematics-rho-h-permutation-null-v1",
-        "n_permutations": N_PERMUTATIONS,
-        "seed": PERMUTATION_SEED,
-        "compact_refit": {
-            "observed_rmse_pp": observed_rmse,
-            "observed_mean_regret_pp": observed_regret,
-            "null_rmse_mean_pp": sum(compact_rmse) / len(compact_rmse),
-            "null_rmse_min_pp": min(compact_rmse),
-            "null_regret_mean_pp": sum(compact_regret) / len(compact_regret),
-            "null_regret_min_pp": min(compact_regret),
-            "rmse_empirical_p": _empirical_p(compact_rmse, observed_rmse),
-            "regret_empirical_p": _empirical_p(compact_regret, observed_regret),
-            "n_null_rmse_le_observed": sum(value <= observed_rmse for value in compact_rmse),
-            "n_null_regret_le_observed": sum(value <= observed_regret for value in compact_regret),
-        },
         "frozen_law": {
+            "method": "exact_enumeration_of_4_factorial_labelings",
+            "n_permutations": EXACT_FROZEN_LABELINGS,
+            "minimum_attainable_p": 1.0 / EXACT_FROZEN_LABELINGS,
             "observed_rmse_pp": frozen_rmse,
             "observed_mean_regret_pp": frozen_regret,
             "null_rmse_mean_pp": sum(frozen_null_rmse) / len(frozen_null_rmse),
             "null_rmse_min_pp": min(frozen_null_rmse),
             "null_regret_mean_pp": sum(frozen_null_regret) / len(frozen_null_regret),
             "null_regret_min_pp": min(frozen_null_regret),
-            "rmse_empirical_p": _empirical_p(frozen_null_rmse, frozen_rmse),
-            "regret_empirical_p": _empirical_p(frozen_null_regret, frozen_regret),
-            "n_null_rmse_le_observed": sum(value <= frozen_rmse for value in frozen_null_rmse),
-            "n_null_regret_le_observed": sum(
-                value <= frozen_regret for value in frozen_null_regret
+            "rmse_exact_p": _exact_p(frozen_null_rmse, frozen_rmse),
+            "regret_exact_p": _exact_p(frozen_null_regret, frozen_regret),
+            "n_null_rmse_le_observed": sum(
+                value <= frozen_rmse + 1e-15 for value in frozen_null_rmse
             ),
+            "n_null_regret_le_observed": sum(
+                value <= frozen_regret + 1e-15 for value in frozen_null_regret
+            ),
+            "power_note": (
+                "With four quadrants, 4! = 24 labelings. The minimum attainable exact "
+                "p-value is 1/24 ≈ 0.0417. This is an underpowered 4-quadrant test."
+            ),
+        },
+        "compact_refit": {
+            "method": "seeded_monte_carlo_within_scale_refit",
+            "n_permutations": N_PERMUTATIONS,
+            "seed": PERMUTATION_SEED,
+            "observed_rmse_pp": observed_rmse,
+            "observed_mean_regret_pp": observed_regret,
+            "null_rmse_mean_pp": sum(compact_rmse) / len(compact_rmse),
+            "null_rmse_min_pp": min(compact_rmse),
+            "null_regret_mean_pp": sum(compact_regret) / len(compact_regret),
+            "null_regret_min_pp": min(compact_regret),
+            "rmse_empirical_p": _monte_carlo_p(compact_rmse, observed_rmse),
+            "regret_empirical_p": _monte_carlo_p(compact_regret, observed_regret),
+            "n_null_rmse_le_observed": sum(value <= observed_rmse for value in compact_rmse),
+            "n_null_regret_le_observed": sum(value <= observed_regret for value in compact_regret),
         },
         "null_rmse_pp": compact_rmse,
         "null_regret_pp": compact_regret,
         "frozen_null_rmse_pp": frozen_null_rmse,
         "frozen_null_regret_pp": frozen_null_regret,
+        "frozen_labelings": frozen_labelings,
     }
 
 
@@ -446,15 +533,12 @@ def run_probe_noise(frozen_law: dict) -> dict:
     base_coords = all_coordinates()
     full_score = _score_noisy_14b(frozen_law, base_coords, outcomes)
     panels = {scale: load_probe_panels(scale) for scale in SCALES}
-    reconstructed = {}
     for scale in SCALES:
-        reconstructed[scale] = {}
         for cell in CELLS:
             reconstructed_coords = coordinates_from_groups(panels[scale][cell])
             if reconstructed_coords is None:
                 raise AssertionError(f"full panel reconstruction failed at {scale} {cell}")
             rho, coverage = reconstructed_coords
-            reconstructed[scale][cell] = {"rho": rho, "H": coverage}
             released = base_coords[(scale, cell)]
             if abs(rho - released["rho"]) > 1e-12 or abs(coverage - released["H"]) > 1e-12:
                 raise AssertionError(f"probe reconstruction drifted at {scale} {cell}")
@@ -465,6 +549,9 @@ def run_probe_noise(frozen_law: dict) -> dict:
         subsample_rmse = []
         subsample_regret = []
         subsample_top1 = []
+        bootstrap_rmse = []
+        bootstrap_regret = []
+        bootstrap_top1 = []
         rho_samples = {cell: [] for cell in CELLS}
         h_samples = {cell: [] for cell in CELLS}
         expanded_draws = 0
@@ -486,6 +573,19 @@ def run_probe_noise(frozen_law: dict) -> dict:
             subsample_rmse.append(scored["curve_rmse_pp"])
             subsample_regret.append(scored["mean_allocation_regret_pp"])
             subsample_top1.append(scored["top1_accuracy"])
+        boot_rng = random.Random(PROBE_SEED + 1000 + group_count)
+        for _ in range(N_PROBE_DRAWS):
+            noisy = {key: dict(value) for key, value in base_coords.items()}
+            for cell in CELLS:
+                rho, coverage, _used = subsample_coordinates(
+                    panels["14b"][cell], group_count, boot_rng, with_replacement=True
+                )
+                noisy[("14b", cell)]["rho"] = rho
+                noisy[("14b", cell)]["H"] = coverage
+            scored = _score_noisy_14b(frozen_law, noisy, outcomes)
+            bootstrap_rmse.append(scored["curve_rmse_pp"])
+            bootstrap_regret.append(scored["mean_allocation_regret_pp"])
+            bootstrap_top1.append(scored["top1_accuracy"])
         rho_sd = {cell: _sample_sd(rho_samples[cell]) for cell in CELLS}
         h_sd = {cell: _sample_sd(h_samples[cell]) for cell in CELLS}
         gauss_rmse = []
@@ -505,13 +605,28 @@ def run_probe_noise(frozen_law: dict) -> dict:
             gauss_rmse.append(scored["curve_rmse_pp"])
             gauss_regret.append(scored["mean_allocation_regret_pp"])
             gauss_top1.append(scored["top1_accuracy"])
+        fpc = (
+            math.sqrt((PANEL_SIZE - group_count) / (PANEL_SIZE - 1))
+            if group_count < PANEL_SIZE
+            else 0.0
+        )
         summary = {
             "groups_per_cell": group_count,
             "probe_share": group_count / PANEL_SIZE,
+            "sampling": "without_replacement",
+            "finite_population_sd_factor": fpc,
             "subsample_mean_rmse_pp": sum(subsample_rmse) / len(subsample_rmse),
+            "subsample_rmse_mc_se_pp": _mc_se(subsample_rmse),
             "subsample_mean_regret_pp": sum(subsample_regret) / len(subsample_regret),
+            "subsample_regret_mc_se_pp": _mc_se(subsample_regret),
             "subsample_mean_top1_accuracy": sum(subsample_top1) / len(subsample_top1),
+            "subsample_top1_mc_se": _mc_se(subsample_top1),
+            "bootstrap_mean_rmse_pp": sum(bootstrap_rmse) / len(bootstrap_rmse),
+            "bootstrap_rmse_mc_se_pp": _mc_se(bootstrap_rmse),
+            "bootstrap_mean_regret_pp": sum(bootstrap_regret) / len(bootstrap_regret),
+            "bootstrap_mean_top1_accuracy": sum(bootstrap_top1) / len(bootstrap_top1),
             "gaussian_mean_rmse_pp": sum(gauss_rmse) / len(gauss_rmse),
+            "gaussian_rmse_mc_se_pp": _mc_se(gauss_rmse),
             "gaussian_mean_regret_pp": sum(gauss_regret) / len(gauss_regret),
             "gaussian_mean_top1_accuracy": sum(gauss_top1) / len(gauss_top1),
             "rmse_degradation_vs_full_pp": (
@@ -530,11 +645,15 @@ def run_probe_noise(frozen_law: dict) -> dict:
             {
                 "groups_per_cell": group_count,
                 "probe_share": summary["probe_share"],
+                "finite_population_sd_factor": summary["finite_population_sd_factor"],
                 "subsample_mean_rmse_pp": summary["subsample_mean_rmse_pp"],
+                "subsample_rmse_mc_se_pp": summary["subsample_rmse_mc_se_pp"],
                 "subsample_mean_regret_pp": summary["subsample_mean_regret_pp"],
                 "subsample_mean_top1_accuracy": summary["subsample_mean_top1_accuracy"],
+                "bootstrap_mean_rmse_pp": summary["bootstrap_mean_rmse_pp"],
+                "bootstrap_rmse_mc_se_pp": summary["bootstrap_rmse_mc_se_pp"],
                 "gaussian_mean_rmse_pp": summary["gaussian_mean_rmse_pp"],
-                "gaussian_mean_regret_pp": summary["gaussian_mean_regret_pp"],
+                "gaussian_rmse_mc_se_pp": summary["gaussian_rmse_mc_se_pp"],
                 "gaussian_mean_top1_accuracy": summary["gaussian_mean_top1_accuracy"],
                 "rmse_degradation_vs_full_pp": summary["rmse_degradation_vs_full_pp"],
                 "top1_degradation_vs_full": summary["top1_degradation_vs_full"],
@@ -544,6 +663,13 @@ def run_probe_noise(frozen_law: dict) -> dict:
         "schema": "mathematics-rho-h-probe-noise-v1",
         "n_draws": N_PROBE_DRAWS,
         "seed": PROBE_SEED,
+        "panel_size": PANEL_SIZE,
+        "sampling_note": (
+            "Primary draws sample without replacement from 256 prompt groups. "
+            "The finite-population factor sqrt((256-n)/(256-1)) scales a with-replacement "
+            "standard deviation down to the without-replacement scale. A with-replacement "
+            "bootstrap arm is also reported."
+        ),
         "full_probe_14b_rmse_pp": full_score["curve_rmse_pp"],
         "full_probe_14b_mean_regret_pp": full_score["mean_allocation_regret_pp"],
         "full_probe_14b_top1_accuracy": full_score["top1_accuracy"],
@@ -566,6 +692,7 @@ def build_summary(
     ladder: dict,
     permutation: dict,
     probe: dict,
+    audit: dict,
 ) -> dict:
     short_14 = ladder["panels"]["short_ladder_to_14b"]["scores"]
     through_14 = ladder["panels"]["through_8b_to_14b"]["scores"]
@@ -577,20 +704,33 @@ def build_summary(
         "released_frozen_14b_rmse_pp_rounded": baseline["released_curve_rmse_pp_rounded"],
         "compact_through_8b_14b_rmse_pp": compact["heldout_14b"]["curve_rmse_pp"],
         "compact_coefficient_linf_gap_vs_frozen": compact["coefficient_linf_gap_vs_frozen"],
-        "loqo_mean_ood_rmse_pp": loqo["mean_ood_quadrant_rmse_pp"],
-        "loqo_mean_in_quadrant_rmse_pp": loqo["mean_in_quadrant_scale_rmse_pp"],
+        "loqo_pooled_12_point_ood_rmse_pp": loqo["pooled_12_point_ood_rmse_pp"],
+        "loqo_pooled_12_point_in_quadrant_rmse_pp": loqo["pooled_12_point_in_quadrant_rmse_pp"],
+        "loqo_mean_of_per_quadrant_3_point_ood_rmse_pp": loqo[
+            "mean_of_per_quadrant_3_point_ood_rmse_pp"
+        ],
+        "loqo_mean_of_per_quadrant_3_point_in_quadrant_rmse_pp": loqo[
+            "mean_of_per_quadrant_3_point_in_quadrant_rmse_pp"
+        ],
         "short_ladder_8b_rho_H_rmse_pp": short_8["rho_H"]["curve_rmse_pp"],
         "short_ladder_14b_rho_H_rmse_pp": short_14["rho_H"]["curve_rmse_pp"],
         "through_8b_compact_14b_rho_H_rmse_pp": through_14["rho_H"]["curve_rmse_pp"],
         "through_8b_starting_policy_rmse_pp": through_14["starting_policy_zero_utility"][
             "curve_rmse_pp"
         ],
-        "permutation_rmse_p": permutation["frozen_law"]["rmse_empirical_p"],
-        "permutation_regret_p": permutation["frozen_law"]["regret_empirical_p"],
+        "through_8b_always_hl_mean_regret_pp": through_14["always_hl"]["mean_allocation_regret_pp"],
+        "through_8b_rho_H_mean_regret_pp": through_14["rho_H"]["mean_allocation_regret_pp"],
+        "frozen_exact_rmse_p": permutation["frozen_law"]["rmse_exact_p"],
+        "frozen_exact_regret_p": permutation["frozen_law"]["regret_exact_p"],
+        "frozen_minimum_attainable_p": permutation["frozen_law"]["minimum_attainable_p"],
         "compact_permutation_rmse_p": permutation["compact_refit"]["rmse_empirical_p"],
         "compact_permutation_regret_p": permutation["compact_refit"]["regret_empirical_p"],
         "probe_32_subsample_rmse_pp": probe["by_group_count"]["32"]["subsample_mean_rmse_pp"],
+        "probe_32_subsample_rmse_mc_se_pp": probe["by_group_count"]["32"][
+            "subsample_rmse_mc_se_pp"
+        ],
         "probe_256_subsample_rmse_pp": probe["by_group_count"]["256"]["subsample_mean_rmse_pp"],
+        "n_interpolation_clamp_events": audit["interpolation_clamp_audit"]["n_clamp_events"],
         "claim": _claim(baseline, compact, loqo, ladder, permutation, probe),
     }
 
@@ -601,19 +741,25 @@ def _claim(baseline, compact, loqo, ladder, permutation, probe) -> str:
         "curve_rmse_pp"
     ]
     short = ladder["panels"]["short_ladder_to_14b"]["scores"]["rho_H"]["curve_rmse_pp"]
+    always_hl = ladder["panels"]["through_8b_to_14b"]["scores"]["always_hl"][
+        "mean_allocation_regret_pp"
+    ]
     return (
         "Retrospective stress test of the released (rho, H) law on 32 OpenR1-Math trajectories. "
         f"The frozen through-8B forecast reproduces {baseline['reproduced_curve_rmse_pp']:.4f} pp "
         f"held-out 14B RMSE. Compact-record through-8B OLS scores {through:.4f} pp. "
-        f"Leave-one-quadrant-out mean 14B RMSE is {loqo['mean_ood_quadrant_rmse_pp']:.4f} pp "
-        f"against {loqo['mean_in_quadrant_scale_rmse_pp']:.4f} pp for in-quadrant "
+        "Pooled 12-point leave-one-quadrant-out RMSE is "
+        f"{loqo['pooled_12_point_ood_rmse_pp']:.4f} pp "
+        f"against {loqo['pooled_12_point_in_quadrant_rmse_pp']:.4f} pp for in-quadrant "
         "scale extrapolation. "
         f"The 1.7B+4B ladder scores {short:.4f} pp on 14B. "
         f"The starting-policy zero-utility baseline scores {start:.4f} pp on 14B. "
-        f"Frozen-law permutation p-values are {permutation['frozen_law']['rmse_empirical_p']:.4f} "
-        f"for RMSE and {permutation['frozen_law']['regret_empirical_p']:.4f} "
-        "for allocation regret. "
-        "A 32-group probe has mean 14B RMSE "
+        f"Always-HL mean 14B regret is {always_hl:.4f} pp. "
+        "Exact frozen-law permutation p-values are "
+        f"{permutation['frozen_law']['rmse_exact_p']:.4f} "
+        f"for RMSE and {permutation['frozen_law']['regret_exact_p']:.4f} for allocation regret "
+        "on an underpowered 24-labeling test. "
+        "A 32-of-256-group probe has mean 14B RMSE "
         f"{probe['by_group_count']['32']['subsample_mean_rmse_pp']:.4f} pp."
     )
 
@@ -623,6 +769,7 @@ def run(output_dir: Path | None = None) -> dict:
     out = results_dir(output_dir)
     out.mkdir(parents=True, exist_ok=True)
 
+    audit = data_prep_audit()
     baseline = reproduce_released_baseline()
     compact = compact_through_8b_refit()
     loqo = run_loqo()
@@ -636,8 +783,9 @@ def run(output_dir: Path | None = None) -> dict:
         frozen_law,
     )
     probe = run_probe_noise(frozen_law)
-    summary = build_summary(baseline, compact, loqo, ladder, permutation, probe)
+    summary = build_summary(baseline, compact, loqo, ladder, permutation, probe, audit)
 
+    write_json(out / "data_prep_audit.json", audit)
     write_json(
         out / "baseline_reproduction.json", {k: v for k, v in baseline.items() if k != "score"}
     )
@@ -647,6 +795,7 @@ def run(output_dir: Path | None = None) -> dict:
             "law": compact["law"],
             "coefficient_linf_gap_vs_frozen": compact["coefficient_linf_gap_vs_frozen"],
             "coefficient_gaps_vs_frozen": compact["coefficient_gaps_vs_frozen"],
+            "standardizer_gaps_vs_frozen": compact["standardizer_gaps_vs_frozen"],
             "heldout_14b": {k: v for k, v in compact["heldout_14b"].items() if k != "points"},
         },
     )
@@ -664,17 +813,19 @@ def run(output_dir: Path | None = None) -> dict:
             "null_regret_pp",
             "frozen_null_rmse_pp",
             "frozen_null_regret_pp",
+            "frozen_labelings",
         }
     }
     write_json(out / "permutation_null.json", perm_public)
     write_json(
         out / "permutation_null_distribution.json",
         {
-            "seed": permutation["seed"],
+            "compact_seed": PERMUTATION_SEED,
             "compact_null_rmse_pp": permutation["null_rmse_pp"],
             "compact_null_regret_pp": permutation["null_regret_pp"],
             "frozen_null_rmse_pp": permutation["frozen_null_rmse_pp"],
             "frozen_null_regret_pp": permutation["frozen_null_regret_pp"],
+            "frozen_labelings": permutation["frozen_labelings"],
         },
     )
     write_json(out / "probe_noise.json", {k: v for k, v in probe.items() if k != "rows"})
@@ -707,11 +858,15 @@ def run(output_dir: Path | None = None) -> dict:
         [
             "groups_per_cell",
             "probe_share",
+            "finite_population_sd_factor",
             "subsample_mean_rmse_pp",
+            "subsample_rmse_mc_se_pp",
             "subsample_mean_regret_pp",
             "subsample_mean_top1_accuracy",
+            "bootstrap_mean_rmse_pp",
+            "bootstrap_rmse_mc_se_pp",
             "gaussian_mean_rmse_pp",
-            "gaussian_mean_regret_pp",
+            "gaussian_rmse_mc_se_pp",
             "gaussian_mean_top1_accuracy",
             "rmse_degradation_vs_full_pp",
             "top1_degradation_vs_full",
@@ -722,37 +877,43 @@ def run(output_dir: Path | None = None) -> dict:
         [
             {
                 "panel": "frozen_law",
-                "n_permutations": permutation["n_permutations"],
-                "seed": permutation["seed"],
+                "method": permutation["frozen_law"]["method"],
+                "n_permutations": permutation["frozen_law"]["n_permutations"],
+                "seed": "",
                 "observed_rmse_pp": permutation["frozen_law"]["observed_rmse_pp"],
                 "observed_mean_regret_pp": permutation["frozen_law"]["observed_mean_regret_pp"],
                 "null_rmse_mean_pp": permutation["frozen_law"]["null_rmse_mean_pp"],
                 "null_regret_mean_pp": permutation["frozen_law"]["null_regret_mean_pp"],
-                "rmse_empirical_p": permutation["frozen_law"]["rmse_empirical_p"],
-                "regret_empirical_p": permutation["frozen_law"]["regret_empirical_p"],
+                "rmse_p": permutation["frozen_law"]["rmse_exact_p"],
+                "regret_p": permutation["frozen_law"]["regret_exact_p"],
+                "minimum_attainable_p": permutation["frozen_law"]["minimum_attainable_p"],
             },
             {
                 "panel": "compact_refit",
-                "n_permutations": permutation["n_permutations"],
-                "seed": permutation["seed"],
+                "method": permutation["compact_refit"]["method"],
+                "n_permutations": permutation["compact_refit"]["n_permutations"],
+                "seed": permutation["compact_refit"]["seed"],
                 "observed_rmse_pp": permutation["compact_refit"]["observed_rmse_pp"],
                 "observed_mean_regret_pp": permutation["compact_refit"]["observed_mean_regret_pp"],
                 "null_rmse_mean_pp": permutation["compact_refit"]["null_rmse_mean_pp"],
                 "null_regret_mean_pp": permutation["compact_refit"]["null_regret_mean_pp"],
-                "rmse_empirical_p": permutation["compact_refit"]["rmse_empirical_p"],
-                "regret_empirical_p": permutation["compact_refit"]["regret_empirical_p"],
+                "rmse_p": permutation["compact_refit"]["rmse_empirical_p"],
+                "regret_p": permutation["compact_refit"]["regret_empirical_p"],
+                "minimum_attainable_p": 1.0 / (1 + N_PERMUTATIONS),
             },
         ],
         [
             "panel",
+            "method",
             "n_permutations",
             "seed",
             "observed_rmse_pp",
             "observed_mean_regret_pp",
             "null_rmse_mean_pp",
             "null_regret_mean_pp",
-            "rmse_empirical_p",
-            "regret_empirical_p",
+            "rmse_p",
+            "regret_p",
+            "minimum_attainable_p",
         ],
     )
     return summary

@@ -1,6 +1,7 @@
 {
   "frozen_law_source": "results/prospective/14b_final_frozen_forecast.json",
   "max_prediction_delta_pp": 1.3322676295501878e-15,
+  "reconstructed_standardizers_match_frozen": true,
   "released_best_wins": 2,
   "released_curve_rmse_pp": 2.291916141277437,
   "released_curve_rmse_pp_rounded": 2.29,

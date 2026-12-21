@@ -7,8 +7,7 @@ from collections import defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 
 import numpy as np
-
-from data import (
+from stress_data import (
     BUDGET_REFERENCE_TOKENS,
     BUDGETS,
     CELLS,
@@ -340,6 +339,11 @@ def constant_predictions(
     scale: str, cells: Sequence[str], value_pp: float
 ) -> dict[tuple[str, int], float]:
     return {(cell, budget): value_pp for cell in cells for budget in BUDGETS}
+
+
+def always_hl_predictions(cells: Sequence[str]) -> dict[tuple[str, int], float]:
+    """Rank HL first at every budget. Other cells receive a strictly lower score."""
+    return {(cell, budget): (1.0 if cell == "HL" else 0.0) for cell in cells for budget in BUDGETS}
 
 
 def scale_mean_predictions(
