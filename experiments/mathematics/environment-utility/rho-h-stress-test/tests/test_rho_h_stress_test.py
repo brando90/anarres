@@ -325,6 +325,9 @@ def test_readme_tables_match_csv() -> None:
     ladder_rows = _read_csv(RESULTS / "scale_ladder.csv")
     probe_rows = _read_csv(RESULTS / "probe_noise.csv")
     perm_rows = _read_csv(RESULTS / "permutation_summary.csv")
+    assert "minimum_attainable_rmse_p" in perm_rows[0]
+    assert "minimum_attainable_regret_p" in perm_rows[0]
+    assert "minimum_attainable_p" not in perm_rows[0]
 
     loqo_table = next(table for table in tables if table[0][0] == "Held-out quadrant")
     for row in loqo_table[1:]:

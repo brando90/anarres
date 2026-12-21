@@ -948,7 +948,7 @@ def run(output_dir: Path | None = None) -> dict:
                 "null_regret_mean_pp": permutation["frozen_law"]["null_regret_mean_pp"],
                 "rmse_p": permutation["frozen_law"]["rmse_exact_p"],
                 "regret_p": permutation["frozen_law"]["regret_exact_p"],
-                "minimum_attainable_p": permutation["frozen_law"]["minimum_attainable_rmse_p"],
+                "minimum_attainable_rmse_p": permutation["frozen_law"]["minimum_attainable_rmse_p"],
                 "minimum_attainable_regret_p": permutation["frozen_law"][
                     "minimum_attainable_regret_p"
                 ],
@@ -964,7 +964,7 @@ def run(output_dir: Path | None = None) -> dict:
                 "null_regret_mean_pp": permutation["compact_refit"]["null_regret_mean_pp"],
                 "rmse_p": permutation["compact_refit"]["rmse_empirical_p"],
                 "regret_p": permutation["compact_refit"]["regret_empirical_p"],
-                "minimum_attainable_p": 1.0 / (1 + N_PERMUTATIONS),
+                "minimum_attainable_rmse_p": 1.0 / (1 + N_PERMUTATIONS),
                 "minimum_attainable_regret_p": 1.0 / (1 + N_PERMUTATIONS),
             },
         ],
@@ -979,7 +979,7 @@ def run(output_dir: Path | None = None) -> dict:
             "null_regret_mean_pp",
             "rmse_p",
             "regret_p",
-            "minimum_attainable_p",
+            "minimum_attainable_rmse_p",
             "minimum_attainable_regret_p",
         ],
     )

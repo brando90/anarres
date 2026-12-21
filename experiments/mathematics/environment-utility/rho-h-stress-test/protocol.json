@@ -61,8 +61,9 @@
       "seed": 20261221,
       "rule": "Primary null: enumerate all 24 labelings of 14B (rho, H) and apply the frozen through-8B law. Secondary null: independently permute labels within every scale, refit the compact through-8B law, and score 14B with 1,000 seeded Monte Carlo shuffles.",
       "exact_p_value": "count of enumerated statistics at least as extreme as observed, divided by 24",
-      "minimum_attainable_exact_p": 0.041666666666666664,
-      "power_note": "With four quadrants the exact test is underpowered. The minimum attainable p-value is 1/24."
+      "minimum_attainable_exact_rmse_p": 0.041666666666666664,
+      "minimum_attainable_exact_regret_p": 0.25,
+      "power_note": "With four quadrants the exact test is underpowered. The minimum attainable exact RMSE p-value is 1/24 ≈ 0.0417. The minimum attainable exact regret p-value on this panel is 6/24 = 0.250."
     },
     "probe_noise": {
       "group_counts": [32, 48, 64, 128, 256],
