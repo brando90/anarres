@@ -1,0 +1,17 @@
+{
+  "claim": "On the opened 14B uniform mixture, the released four-scale plug-in (rho, H) forecast under-predicts a rising utility curve. The two-seed mean mixture utility sits above the unweighted mean of the four single-cell curves, with budget-level uncertainty. Mean of component predictions has lower RMSE than plug-in mixture coordinates on the released four-scale law. The strict through-8B law does not beat the 14B starting-policy baseline (3.48 pp RMSE). Rule rankings on this one 3-point, 2-seed curve are descriptive only. A later composition-transfer claim needs a new frozen multi-mixture panel.",
+  "evidence_tier": "exploratory_retrospective",
+  "lowest_rmse_released_law_rule": "mean_component_predictions",
+  "lowest_rmse_through_8b_rule": "fourteen_b_starting_policy",
+  "mean_component_rmse_pp": 3.3549102064215277,
+  "n_single_cell_trajectories": 32,
+  "released_plugin_rmse_pp": 5.5821629492265235,
+  "released_plugin_rmse_pp_rounded": 5.58,
+  "released_plugin_signed_bias_pp": -5.348398334349999,
+  "schema": "mathematics-composition-transfer-diagnostic-summary-v1",
+  "starting_policy_rmse_pp": 3.4752974344070515,
+  "study_root": "experiments/mathematics/environment-utility",
+  "through_8b_best_law_rule": "mean_component_predictions",
+  "through_8b_best_law_rule_rmse_pp": 4.133568231282142,
+  "through_8b_plugin_rmse_pp": 6.306055894579391
+}

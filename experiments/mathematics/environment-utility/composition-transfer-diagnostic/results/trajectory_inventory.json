@@ -1,0 +1,80 @@
+{
+  "expected_single_cell_trajectories": 32,
+  "n_single_cell_trajectories": 32,
+  "scales": [
+    {
+      "cells": [
+        "HH",
+        "HL",
+        "LH",
+        "LL"
+      ],
+      "curve_file": "results/g1/1p7b_4b_curves.csv",
+      "n_policy_rows": 48,
+      "n_trajectories": 8,
+      "policy_file": "results/g1/1p7b_4b_policy_summary.csv",
+      "scale": "1p7",
+      "seeds": [
+        9001,
+        9002
+      ]
+    },
+    {
+      "cells": [
+        "HH",
+        "HL",
+        "LH",
+        "LL"
+      ],
+      "curve_file": "results/g1/1p7b_4b_curves.csv",
+      "n_policy_rows": 48,
+      "n_trajectories": 8,
+      "policy_file": "results/g1/1p7b_4b_policy_summary.csv",
+      "scale": "4b",
+      "seeds": [
+        9001,
+        9002
+      ]
+    },
+    {
+      "cells": [
+        "HH",
+        "HL",
+        "LH",
+        "LL"
+      ],
+      "curve_file": "results/g1/8b_curves.csv",
+      "n_policy_rows": 48,
+      "n_trajectories": 8,
+      "policy_file": "results/g1/8b_policy_summary.csv",
+      "scale": "8b",
+      "seeds": [
+        9001,
+        9002
+      ]
+    },
+    {
+      "cells": [
+        "HH",
+        "HL",
+        "LH",
+        "LL"
+      ],
+      "curve_file": "results/g1/14b_curves.csv",
+      "n_policy_rows": 48,
+      "n_trajectories": 8,
+      "policy_file": "results/g1/14b_policy_summary.csv",
+      "scale": "14b",
+      "seeds": [
+        9001,
+        9002
+      ]
+    }
+  ],
+  "schema": "mathematics-composition-transfer-trajectory-inventory-v1",
+  "uniform_mixture_compact_record": {
+    "seed_level_uniform_minus_hl": true,
+    "seed_level_uniform_pass_at_1_at_token_budgets": false,
+    "two_seed_mean_curve": true
+  }
+}
