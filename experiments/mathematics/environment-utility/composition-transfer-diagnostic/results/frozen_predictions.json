@@ -1,0 +1,201 @@
+{
+  "coordinates": {
+    "arithmetic_mean": {
+      "H": 0.46283385083475254,
+      "rho": 13.984731817345027
+    },
+    "component": {
+      "HH": {
+        "H": 0.7433527851915546,
+        "rho": 29.12705712794409
+      },
+      "HL": {
+        "H": 0.7759352296087745,
+        "rho": 18.628576488811497
+      },
+      "LH": {
+        "H": 0.18310197910940076,
+        "rho": 5.244892612934281
+      },
+      "LL": {
+        "H": 0.14894540942928042,
+        "rho": 2.9384010396902425
+      }
+    },
+    "cv_penalized_mixture": {
+      "H": 0.25435144161623224,
+      "cv_H": 0.6423017704031805,
+      "cv_rho": 0.7578189726742831,
+      "rho": 7.73682913697331
+    },
+    "geometric_mean": {
+      "H": 0.3541482916224777,
+      "rho": 9.56271002509906
+    },
+    "harmonic_mean": {
+      "H": 0.27009999268296697,
+      "rho": 6.462076027442292
+    },
+    "min_dominated": {
+      "H": 0.14894540942928042,
+      "rho": 2.9384010396902425
+    },
+    "mixture": {
+      "H": 0.4177218228709394,
+      "rho": 13.599945045310886
+    }
+  },
+  "fit_coordinate_scales": [
+    "1p7",
+    "4b",
+    "8b"
+  ],
+  "protocol_rule_ids": [
+    "plug_in_mixture",
+    "mean_component_predictions",
+    "arithmetic_mean_coordinates",
+    "geometric_mean_coordinates",
+    "harmonic_mean_coordinates",
+    "min_dominated_coordinates",
+    "cv_penalized_mixture",
+    "eight_b_unweighted_mean",
+    "fourteen_b_starting_policy"
+  ],
+  "released_four_scale_law": {
+    "predictions": {
+      "arithmetic_mean_coordinates": [
+        -1.3916682841937886,
+        -1.5655246601816997,
+        -1.6668776467342261
+      ],
+      "component_predictions": {
+        "HH": [
+          -0.3700823905174899,
+          -0.060622641031664315,
+          0.11978299350408686
+        ],
+        "HL": [
+          1.320753668586084,
+          2.430154311887894,
+          3.07690119041337
+        ],
+        "LH": [
+          -1.674598560151408,
+          -1.9823103129622692,
+          -2.161696918529512
+        ],
+        "LL": [
+          -0.3512946016125097,
+          -0.03294627859020266,
+          0.1526411243391132
+        ]
+      },
+      "cv_penalized_mixture": [
+        -2.0129972408648156,
+        -2.48080668124188,
+        -2.753525375913041
+      ],
+      "geometric_mean_coordinates": [
+        -1.504389656437659,
+        -1.7315749372472071,
+        -1.8640170555185738
+      ],
+      "harmonic_mean_coordinates": [
+        -1.3020894700167054,
+        -1.4335657723753708,
+        -1.510212463238526
+      ],
+      "mean_component_predictions": [
+        -0.2688054709238309,
+        0.08856876982593948,
+        0.29690709743176447
+      ],
+      "min_dominated_coordinates": [
+        -0.3512946016125097,
+        -0.03294627859020266,
+        0.1526411243391132
+      ],
+      "plug_in_mixture": [
+        -1.8220988788453087,
+        -2.199593586744493,
+        -2.4196615355668953
+      ]
+    },
+    "source": "results/independent_candidate/uniform_14b_forecast.json"
+  },
+  "schema": "mathematics-composition-transfer-frozen-predictions-v1",
+  "through_8b_law": {
+    "predictions": {
+      "arithmetic_mean_coordinates": [
+        -2.4099701304686127,
+        -2.308730945559582,
+        -2.2497115757586887
+      ],
+      "component_predictions": {
+        "HH": [
+          -1.2469941967507863,
+          -0.5955467270728938,
+          -0.21577263907204963
+        ],
+        "HL": [
+          0.38356725927131824,
+          1.8064394815321099,
+          2.6359307693223784
+        ],
+        "LH": [
+          -2.869788488489676,
+          -2.986091096782866,
+          -3.053891984885946
+        ],
+        "LL": [
+          -1.6343247975088466,
+          -1.1661248906591044,
+          -0.8931785658942558
+        ]
+      },
+      "cv_penalized_mixture": [
+        -3.143108648285299,
+        -3.388720051329859,
+        -3.5319040391961036
+      ],
+      "geometric_mean_coordinates": [
+        -2.5912824138291133,
+        -2.57582275155938,
+        -2.5668102380221156
+      ],
+      "harmonic_mean_coordinates": [
+        -2.4561461643629023,
+        -2.376753034621313,
+        -2.330469251439142
+      ],
+      "mean_component_predictions": [
+        -1.3418850558694977,
+        -0.7353308082456886,
+        -0.38172810513246824
+      ],
+      "min_dominated_coordinates": [
+        -1.6343247975088466,
+        -1.1661248906591044,
+        -0.8931785658942558
+      ],
+      "plug_in_mixture": [
+        -2.8501550390617325,
+        -2.9571689886469894,
+        -3.019554870853585
+      ]
+    },
+    "source": "results/prospective/14b_final_frozen_forecast.json"
+  },
+  "through_8b_standardizers_reconstructed_from_fit_scales": {
+    "log_joint_signal_density": {
+      "mean": 2.2804665020201877,
+      "sd": 0.9759341849671563
+    },
+    "signal_coverage": {
+      "mean": 0.42991292694589905,
+      "sd": 0.29034172976953354
+    }
+  },
+  "uses_14b_single_cell_outcomes_for_aggregation": false,
+  "uses_uniform_mixture_outcomes": false
+}

@@ -1,0 +1,87 @@
+{
+  "schema": "mathematics-composition-transfer-diagnostic-protocol-v1",
+  "study_id": "mathematics-composition-transfer-diagnostic-v1",
+  "status": "RECORDED_BEFORE_DIAGNOSTIC_SCORING",
+  "evidence_tier": "exploratory_retrospective",
+  "question": "Why does the frozen (rho, H) plug-in forecast miss the opened 14B uniform-mixture curve, and do a priori aggregation rules reduce that miss without tuning on mixture outcomes?",
+  "independent_unit": "One frozen 14B uniform mixture assembled from the four released cells, trained with two seeds, and evaluated at three generated-action-token budgets",
+  "released_baseline": {
+    "rule": "plug_in_mixture",
+    "forecast": "results/independent_candidate/uniform_14b_forecast.json",
+    "stress_test": "results/independent_candidate/14b_uniform_candidate_stress_test.csv",
+    "audit": "results/independent_candidate/audit.json",
+    "expected_rmse_pp": 5.582162949226525
+  },
+  "fit_partition": {
+    "scales": ["1p7", "4b", "8b"],
+    "cells": ["HH", "HL", "LH", "LL"],
+    "forbidden_for_fitting": [
+      "14B single-cell RL outcomes",
+      "14B uniform-mixture RL outcomes",
+      "14B uniform-mixture held-out evaluation"
+    ],
+    "note": "The released 5.58 pp baseline used a four-scale law frozen after the 14B single-cell scores and before uniform-mixture RL. Alternative rules reuse that frozen law. A second panel applies the through-8B law, whose coefficients and standardizers were frozen from 1.7B, 4B, and 8B only."
+  },
+  "budgets_generated_action_tokens": [8000000, 16000000, 24000000],
+  "starting_policy_pass_at_1_14b": 0.577,
+  "aggregation_rules": [
+    {
+      "id": "plug_in_mixture",
+      "family": "released_baseline",
+      "definition": "Apply the frozen law to the measured uniform-mixture coordinates (rho_mix, H_mix)."
+    },
+    {
+      "id": "mean_component_predictions",
+      "family": "jensen_nonlinearity",
+      "definition": "Average the four frozen-law predictions at the component coordinates: (1/4) * sum_i f_hat(rho_i, H_i)."
+    },
+    {
+      "id": "arithmetic_mean_coordinates",
+      "family": "coordinate_aggregation",
+      "definition": "Apply the frozen law to the arithmetic means of the four component rho values and four component H values."
+    },
+    {
+      "id": "geometric_mean_coordinates",
+      "family": "coordinate_aggregation",
+      "definition": "Apply the frozen law to the geometric means of the four component rho values and four component H values."
+    },
+    {
+      "id": "harmonic_mean_coordinates",
+      "family": "coordinate_aggregation",
+      "definition": "Apply the frozen law to the harmonic means of the four component rho values and four component H values."
+    },
+    {
+      "id": "min_dominated_coordinates",
+      "family": "coordinate_aggregation",
+      "definition": "Apply the frozen law to the minimum component rho and the minimum component H."
+    },
+    {
+      "id": "cv_penalized_mixture",
+      "family": "dispersion_aware",
+      "definition": "Shrink the measured mixture coordinates by the component coefficients of variation: rho_mix / (1 + CV_rho) and H_mix / (1 + CV_H), then apply the frozen law. CV uses the population standard deviation of the four 14B component probes."
+    },
+    {
+      "id": "eight_b_unweighted_mean",
+      "family": "reference_baseline",
+      "definition": "Predict the 14B mixture curve with the unweighted mean of the four released 8B single-cell utility curves at the same token budgets."
+    },
+    {
+      "id": "fourteen_b_starting_policy",
+      "family": "reference_baseline",
+      "definition": "Predict zero utility at every budget, equivalent to the 14B starting-policy pass@1 of 0.577."
+    }
+  ],
+  "metrics": {
+    "rmse_pp": "Square root of the mean squared error across the three token budgets",
+    "signed_bias_pp": "Mean of predicted utility minus observed utility. Negative values are under-prediction.",
+    "per_budget_error_pp": "Observed utility minus predicted utility at each budget",
+    "budget_shape": "Utility change from 8 million to 24 million generated action tokens, plus the residual RMSE after removing signed bias"
+  },
+  "scoring_grid": "Two-seed mean utility, in percentage points of held-out pass@1, at 8, 16, and 24 million generated action tokens",
+  "hard_boundaries": [
+    "Do not modify released mathematics study files, ledgers, or checksums.",
+    "Do not fit or select any aggregation parameter on 14B uniform-mixture outcomes.",
+    "Do not treat this diagnostic as a prospective claim.",
+    "Write aggregation predictions before scoring them against the opened mixture curve."
+  ]
+}

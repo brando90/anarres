@@ -1,0 +1,14 @@
+{
+  "best_released_law_rule": "mean_component_predictions",
+  "best_through_8b_rule": "fourteen_b_starting_policy",
+  "claim": "On the opened 14B uniform mixture, the plug-in (rho, H) forecast under-predicts a rising utility curve. The mixture exceeds the unweighted mean of the four single-cell curves. Mean of component predictions reduces RMSE relative to plug-in mixture coordinates, and the residual miss remains a composition-transfer failure that needs a new frozen multi-mixture panel.",
+  "evidence_tier": "exploratory_retrospective",
+  "mean_component_rmse_pp": 3.3549102064215277,
+  "n_single_cell_trajectories": 32,
+  "released_plugin_rmse_pp": 5.5821629492265235,
+  "released_plugin_rmse_pp_rounded": 5.58,
+  "released_plugin_signed_bias_pp": -5.348398334349999,
+  "schema": "mathematics-composition-transfer-diagnostic-summary-v1",
+  "starting_policy_rmse_pp": 3.4752974344070515,
+  "study_root": "experiments/mathematics/environment-utility"
+}

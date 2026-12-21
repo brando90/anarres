@@ -1,0 +1,203 @@
+{
+  "budgets": [
+    {
+      "HL_observed_utility_pp": 2.6568365860966225,
+      "best_14b_cell_pp": 2.6568365860966225,
+      "error_observed_minus_predicted_pp": 3.186118759284069,
+      "generated_action_tokens": 8000000,
+      "observed_pass_at_1": 0.5906401988043876,
+      "observed_utility_pp": 1.3640198804387604,
+      "predicted_pass_at_1": 0.5587790112115468,
+      "predicted_utility_pp": -1.8220988788453087,
+      "seed9001_uniform_minus_HL_pp": 1.9890190189129429,
+      "seed9002_uniform_minus_HL_pp": -4.574652430228683,
+      "uniform_minus_best_cell_pp": -1.292816705657862,
+      "uniform_minus_unweighted_mean_pp": 0.46042565805082536,
+      "uniform_minus_worst_cell_pp": 2.521740232399694,
+      "unweighted_mean_14b_cells_pp": 0.9035942223879351,
+      "worst_14b_cell_pp": -1.1577203519609336
+    },
+    {
+      "HL_observed_utility_pp": 3.0204296867853198,
+      "best_14b_cell_pp": 3.8290317579460775,
+      "error_observed_minus_predicted_pp": 5.858418210919599,
+      "generated_action_tokens": 16000000,
+      "observed_pass_at_1": 0.613588246241751,
+      "observed_utility_pp": 3.6588246241751055,
+      "predicted_pass_at_1": 0.555004064132555,
+      "predicted_utility_pp": -2.199593586744493,
+      "seed9001_uniform_minus_HL_pp": 2.8439012011316502,
+      "seed9002_uniform_minus_HL_pp": -1.5671113263521064,
+      "uniform_minus_best_cell_pp": -0.17020713377097207,
+      "uniform_minus_unweighted_mean_pp": 2.8283641754237725,
+      "uniform_minus_worst_cell_pp": 6.664421811696486,
+      "unweighted_mean_14b_cells_pp": 0.8304604487513328,
+      "worst_14b_cell_pp": -3.0055971875213805
+    },
+    {
+      "HL_observed_utility_pp": 3.546665215981959,
+      "best_14b_cell_pp": 3.546665215981959,
+      "error_observed_minus_predicted_pp": 7.000658032846328,
+      "generated_action_tokens": 24000000,
+      "observed_pass_at_1": 0.6228099649727943,
+      "observed_utility_pp": 4.580996497279433,
+      "predicted_pass_at_1": 0.552803384644331,
+      "predicted_utility_pp": -2.4196615355668953,
+      "seed9001_uniform_minus_HL_pp": -2.1241312276345554,
+      "seed9002_uniform_minus_HL_pp": 4.192793790229494,
+      "uniform_minus_best_cell_pp": 1.0343312812974736,
+      "uniform_minus_unweighted_mean_pp": 4.4456086015971366,
+      "uniform_minus_worst_cell_pp": 7.345775617552119,
+      "unweighted_mean_14b_cells_pp": 0.1353878956822957,
+      "worst_14b_cell_pp": -2.764779120272687
+    }
+  ],
+  "observed_budget_delta_24m_minus_8m_pp": 3.216976616840672,
+  "oracle_reference_curves": {
+    "best_14b_cell": {
+      "budget_delta_24m_minus_8m_pp": 0.8898286298853364,
+      "mae_pp": 0.8324517069087692,
+      "observed_utility_pp": [
+        1.3640198804387604,
+        3.6588246241751055,
+        4.580996497279433
+      ],
+      "per_budget_error_observed_minus_predicted_pp": [
+        -1.292816705657862,
+        -0.17020713377097207,
+        1.0343312812974736
+      ],
+      "predicted_utility_pp": [
+        2.6568365860966225,
+        3.8290317579460775,
+        3.546665215981959
+      ],
+      "rmse_pp": 0.960934736300208,
+      "shape_rmse_pp": 0.9502504229855495,
+      "signed_bias_pp": 0.14289751937712017
+    },
+    "unweighted_mean_14b_cells": {
+      "budget_delta_24m_minus_8m_pp": -0.7682063267056394,
+      "mae_pp": 2.5781328116905784,
+      "observed_utility_pp": [
+        1.3640198804387604,
+        3.6588246241751055,
+        4.580996497279433
+      ],
+      "per_budget_error_observed_minus_predicted_pp": [
+        0.46042565805082536,
+        2.8283641754237725,
+        4.4456086015971366
+      ],
+      "predicted_utility_pp": [
+        0.9035942223879351,
+        0.8304604487513328,
+        0.1353878956822957
+      ],
+      "rmse_pp": 3.053690201161352,
+      "shape_rmse_pp": 1.6365375186512818,
+      "signed_bias_pp": -2.5781328116905784
+    },
+    "worst_14b_cell": {
+      "budget_delta_24m_minus_8m_pp": -1.6070587683117532,
+      "mae_pp": 5.5106458872161,
+      "observed_utility_pp": [
+        1.3640198804387604,
+        3.6588246241751055,
+        4.580996497279433
+      ],
+      "per_budget_error_observed_minus_predicted_pp": [
+        2.521740232399694,
+        6.664421811696486,
+        7.345775617552119
+      ],
+      "predicted_utility_pp": [
+        -1.1577203519609336,
+        -3.0055971875213805,
+        -2.764779120272687
+      ],
+      "rmse_pp": 5.908584469716988,
+      "shape_rmse_pp": 2.1317017477801787,
+      "signed_bias_pp": -5.5106458872161
+    }
+  },
+  "plugin_score": {
+    "budget_delta_24m_minus_8m_pp": -0.5975626567215866,
+    "mae_pp": 5.348398334349999,
+    "observed_utility_pp": [
+      1.3640198804387604,
+      3.6588246241751055,
+      4.580996497279433
+    ],
+    "per_budget_error_observed_minus_predicted_pp": [
+      3.186118759284069,
+      5.858418210919599,
+      7.000658032846328
+    ],
+    "predicted_utility_pp": [
+      -1.8220988788453087,
+      -2.199593586744493,
+      -2.4196615355668953
+    ],
+    "rmse_pp": 5.5821629492265235,
+    "shape_rmse_pp": 1.5984925551404723,
+    "signed_bias_pp": -5.348398334349999
+  },
+  "predicted_budget_delta_24m_minus_8m_pp": -0.5975626567215866,
+  "released_uniform_minus_pure_average": [
+    {
+      "budget": 8000000,
+      "contrast": "UNIFORM_minus_pure_average",
+      "estimate_pp": 0.4604256580508219,
+      "paired_prompt_95_pp": [
+        -1.07826027655773,
+        2.0031649216428704
+      ],
+      "seed_estimates_pp": [
+        2.2140615384308027,
+        -1.293210222329159
+      ],
+      "seed_prompt_hierarchical_95_pp": [
+        -2.708390773690116,
+        3.634871667095506
+      ]
+    },
+    {
+      "budget": 16000000,
+      "contrast": "UNIFORM_minus_pure_average",
+      "estimate_pp": 2.828364175423755,
+      "paired_prompt_95_pp": [
+        1.348168055972772,
+        4.307869875305913
+      ],
+      "seed_estimates_pp": [
+        6.052978634077523,
+        -0.3962502832300127
+      ],
+      "seed_prompt_hierarchical_95_pp": [
+        -1.6672126611537967,
+        7.482225088044527
+      ]
+    },
+    {
+      "budget": 24000000,
+      "contrast": "UNIFORM_minus_pure_average",
+      "estimate_pp": 4.44560860159714,
+      "paired_prompt_95_pp": [
+        2.958562695454143,
+        5.912753913596303
+      ],
+      "seed_estimates_pp": [
+        3.6877475420038386,
+        5.20346966119044
+      ],
+      "seed_prompt_hierarchical_95_pp": [
+        2.2089722658197597,
+        6.543399961512531
+      ]
+    }
+  ],
+  "schema": "mathematics-composition-transfer-error-decomposition-v1",
+  "seed_level_note": "The compact release records two-seed mean uniform utilities at the three token budgets and seed-level UNIFORM minus HL contrasts. Seed-level uniform pass@1 at those token budgets is not a released table entry.",
+  "starting_policy_pass_at_1": 0.577
+}
