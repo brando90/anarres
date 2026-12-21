@@ -1,0 +1,109 @@
+{
+  "compact_record_refit": {
+    "coordinates": "../results/sensitivity/prerl_coordinate_table.csv",
+    "reason": "The compact release does not include the original fitter or 8B/14B checkpoint-token tables. Refits in this folder use a declared ordinary-least-squares protocol on the released 8/16/24 million-token grid.",
+    "utility_sources": {
+      "14b": "../results/prospective/14b_final_frozen_forecast_score.json observed two-seed means",
+      "1p7_4b": "seed-level linear interpolation on results/mechanism/1p7b_4b_training_checkpoint_budgets.csv, then two-seed mean",
+      "8b": "../results/prospective/8b_frozen_forecast_score.json observed two-seed means"
+    }
+  },
+  "compute": "cpu_only",
+  "evidence_tier": "retrospective_exploratory",
+  "law": {
+    "budget_reference_tokens": 14366510.0,
+    "fitter": "ordinary least squares on two-seed mean utility fractions",
+    "formula": "b0 + bN*x_scale + bC*s(C) + bR*s(C)*z(log(rho)) + bH*s(C)*z(H)",
+    "s_budget": "generated_action_tokens / (generated_action_tokens + budget_reference_tokens)",
+    "standardizers": "population mean and sd of log(rho) and H on the fit partition only",
+    "x_scale": "log(model_parameters_billions/1.7) / log(4.0/1.7)"
+  },
+  "leakage_rules": [
+    "Fit outcomes and fit coordinates come only from the declared fit scales and fit quadrants.",
+    "Held-out 14B RL outcomes are used only for scoring.",
+    "Held-out starting-policy (rho, H) measurements may be used at prediction time.",
+    "Standardizers are computed on the fit partition only."
+  ],
+  "outcome": {
+    "primary_metrics": [
+      "curve_rmse_pp",
+      "mean_allocation_regret_pp",
+      "top1_accuracy"
+    ],
+    "scoring_unit": "two-seed mean utility at 8, 16, and 24 million generated action tokens",
+    "utility_definition": "100 * (held-out pass@1 - scale-matched starting-policy pass@1)"
+  },
+  "question": "Does the released (rho, H) law survive leave-one-quadrant-out transfer, a short scale ladder, label-permutation nulls, and finite-sample probe noise?",
+  "released_baseline": {
+    "held_out_14b_curve_rmse_pp_rounded": 2.29,
+    "law": "frozen through-8B joint_signal_density_coverage forecast",
+    "score_source": "../results/prospective/14b_final_frozen_forecast_score.json",
+    "source": "../results/prospective/14b_final_frozen_forecast.json"
+  },
+  "schema": "mathematics-rho-h-stress-test-protocol-v1",
+  "source_revision_note": "Reads the released mathematics environment-utility record. Does not modify released files, ledgers, or checksums.",
+  "status": "declared before the final script run (self-attested)",
+  "tests": {
+    "label_permutation": {
+      "compact_refit_n_permutations": 1000,
+      "exact_p_value": "count of enumerated statistics at least as extreme as observed, divided by 24",
+      "frozen_law_method": "exact enumeration of all 4! = 24 quadrant labelings",
+      "minimum_attainable_exact_regret_p": 0.25,
+      "minimum_attainable_exact_rmse_p": 0.041666666666666664,
+      "power_note": "With four quadrants the exact test is underpowered. The minimum attainable exact RMSE p-value is 1/24 \u2248 0.0417. The minimum attainable exact regret p-value on this panel is 6/24 = 0.250.",
+      "rule": "Primary null: enumerate all 24 labelings of 14B (rho, H) and apply the frozen through-8B law. Secondary null: independently permute labels within every scale, refit the compact through-8B law, and score 14B with 1,000 seeded Monte Carlo shuffles.",
+      "seed": 20261221
+    },
+    "leave_one_quadrant_out": {
+      "fit_scales": [
+        "1p7",
+        "4b",
+        "8b"
+      ],
+      "headline_metric": "pooled_12_point_rmse_pp",
+      "held_out_scale": "14b",
+      "rule": "Fit on three quadrants across the fit scales. Predict the held-out quadrant at 14B. Headline score is the pooled 12-point RMSE across the four held-out folds. The mean of per-quadrant 3-point RMSEs is a secondary summary."
+    },
+    "probe_noise": {
+      "group_counts": [
+        32,
+        48,
+        64,
+        128,
+        256
+      ],
+      "n_draws": 400,
+      "rule": "Subsample 32, 48, 64, 128, or 256 prompt groups from the released 14B Stage-D probes, recompute leave-one-out rho and H, and apply the frozen through-8B law. Primary draws sample without replacement. Invalid draws are rejected and redrawn at the exact requested group size and sampling mode. A with-replacement bootstrap arm and a Gaussian arm matched to empirical subsample standard deviations are also scored. Monte Carlo standard errors and rejection counts are reported.",
+      "seed": 20261221
+    },
+    "scale_ladder": {
+      "baselines": [
+        "scale_only_mean",
+        "starting_policy_zero_utility",
+        "rho_only_ablation",
+        "H_only_ablation",
+        "always_hl"
+      ],
+      "short_ladder": {
+        "fit_scales": [
+          "1p7",
+          "4b"
+        ],
+        "held_out_scales": [
+          "8b",
+          "14b"
+        ]
+      },
+      "through_8b": {
+        "fit_scales": [
+          "1p7",
+          "4b",
+          "8b"
+        ],
+        "held_out_scales": [
+          "14b"
+        ]
+      }
+    }
+  }
+}

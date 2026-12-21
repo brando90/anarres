@@ -1,0 +1,37 @@
+{
+  "compact_refit": {
+    "method": "seeded_monte_carlo_within_scale_refit",
+    "n_null_regret_le_observed": 246,
+    "n_null_rmse_le_observed": 167,
+    "n_permutations": 1000,
+    "null_regret_mean_pp": 2.733276215986736,
+    "null_regret_min_pp": 0.28763655007226596,
+    "null_rmse_mean_pp": 2.609960645187085,
+    "null_rmse_min_pp": 1.4556735904047857,
+    "observed_mean_regret_pp": 0.28763655007226596,
+    "observed_rmse_pp": 2.268261270785,
+    "regret_empirical_p": 0.24675324675324675,
+    "rmse_empirical_p": 0.16783216783216784,
+    "seed": 20261221
+  },
+  "frozen_law": {
+    "method": "exact_enumeration_of_4_factorial_labelings",
+    "minimum_attainable_regret_p": 0.25,
+    "minimum_attainable_rmse_p": 0.041666666666666664,
+    "n_distinct_regret_values": 4,
+    "n_null_regret_le_observed": 6,
+    "n_null_rmse_le_observed": 3,
+    "n_permutations": 24,
+    "null_regret_mean_pp": 2.7190334481320995,
+    "null_regret_min_pp": 0.28763655007226596,
+    "null_rmse_mean_pp": 3.1546600205727944,
+    "null_rmse_min_pp": 2.110995969990605,
+    "observed_mean_regret_pp": 0.28763655007226596,
+    "observed_rmse_pp": 2.291916141277437,
+    "power_note": "With four quadrants, 4! = 24 labelings. RMSE takes 24 distinct values, so the minimum attainable exact RMSE p-value is 1/24 \u2248 0.0417. Regret takes 4 distinct values, each appearing 6 times, so the minimum attainable exact regret p-value on this panel is 6/24 = 0.250. This is an underpowered 4-quadrant test.",
+    "regret_exact_p": 0.25,
+    "regret_multiplicity": 6,
+    "rmse_exact_p": 0.125
+  },
+  "schema": "mathematics-rho-h-permutation-null-v1"
+}

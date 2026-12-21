@@ -1,0 +1,38 @@
+{
+  "budget_reference_disclosure": "budget_reference_tokens was taken from the frozen through-8B forecast. That constant was tuned on data through 8B across all quadrants, so it mildly touches the short ladder to 8B and the leave-one-quadrant-out folds.",
+  "budget_reference_tokens": 14366510.0,
+  "budget_reference_tokens_matches_frozen_forecast": true,
+  "interpolation_clamp_audit": {
+    "events": [
+      {
+        "cell": "HH",
+        "generated_action_tokens": 24000000,
+        "max_checkpoint_tokens": 23567382.0,
+        "min_checkpoint_tokens": 3084165.0,
+        "scale": "1p7",
+        "seed": 9002,
+        "side": "above_max_checkpoint_tokens"
+      },
+      {
+        "cell": "LH",
+        "generated_action_tokens": 24000000,
+        "max_checkpoint_tokens": 19686634.0,
+        "min_checkpoint_tokens": 3020195.0,
+        "scale": "1p7",
+        "seed": 9001,
+        "side": "above_max_checkpoint_tokens"
+      }
+    ],
+    "n_clamp_events": 2,
+    "rule": "If a scoring budget lies outside a seed checkpoint-token range, utility is clamped to the nearest checkpoint value.",
+    "schema": "mathematics-rho-h-interpolation-clamp-audit-v1"
+  },
+  "schema": "mathematics-rho-h-data-prep-audit-v1",
+  "starting_policy_pass_at_1": {
+    "14b": 0.577,
+    "1p7": 0.20099999999999998,
+    "4b": 0.38400000000000006,
+    "8b": 0.468
+  },
+  "starting_policy_pass_at_1_constant_across_checkpoints": true
+}
