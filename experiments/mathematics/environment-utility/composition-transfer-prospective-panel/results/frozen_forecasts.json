@@ -88,7 +88,7 @@
         "LL": 32
       },
       "mixture_id": "M01_hl_heavy",
-      "panel_role": "primary",
+      "panel_role": "underpowered_subset",
       "predictions": {
         "best_single_quadrant": [
           0.38356725927131835,
@@ -141,7 +141,7 @@
         "LL": 160
       },
       "mixture_id": "M02_ll_heavy",
-      "panel_role": "primary",
+      "panel_role": "underpowered_subset",
       "predictions": {
         "best_single_quadrant": [
           0.38356725927131835,
@@ -194,7 +194,7 @@
         "LL": 32
       },
       "mixture_id": "M03_hh_corner",
-      "panel_role": "primary",
+      "panel_role": "underpowered_subset",
       "predictions": {
         "best_single_quadrant": [
           0.38356725927131835,
@@ -247,7 +247,7 @@
         "LL": 32
       },
       "mixture_id": "M04_lh_corner",
-      "panel_role": "primary",
+      "panel_role": "underpowered_subset",
       "predictions": {
         "best_single_quadrant": [
           0.38356725927131835,
@@ -300,7 +300,7 @@
         "LL": 32
       },
       "mixture_id": "M05_high_mixed_pair",
-      "panel_role": "primary",
+      "panel_role": "underpowered_subset",
       "predictions": {
         "best_single_quadrant": [
           0.38356725927131835,
@@ -353,7 +353,7 @@
         "LL": 96
       },
       "mixture_id": "M06_low_adm_pair",
-      "panel_role": "primary",
+      "panel_role": "underpowered_subset",
       "predictions": {
         "best_single_quadrant": [
           0.38356725927131835,
@@ -406,7 +406,7 @@
         "LL": 96
       },
       "mixture_id": "M07_low_mixed_pair",
-      "panel_role": "sensitivity",
+      "panel_role": "powered_library",
       "predictions": {
         "best_single_quadrant": [
           0.38356725927131835,
@@ -459,7 +459,7 @@
         "LL": 32
       },
       "mixture_id": "M08_high_adm_pair",
-      "panel_role": "sensitivity",
+      "panel_role": "powered_library",
       "predictions": {
         "best_single_quadrant": [
           0.38356725927131835,
@@ -512,7 +512,7 @@
         "LL": 112
       },
       "mixture_id": "M09_hl_ll_contrast",
-      "panel_role": "sensitivity",
+      "panel_role": "powered_library",
       "predictions": {
         "best_single_quadrant": [
           0.38356725927131835,
@@ -565,7 +565,7 @@
         "LL": 112
       },
       "mixture_id": "M10_hh_ll_contrast",
-      "panel_role": "sensitivity",
+      "panel_role": "powered_library",
       "predictions": {
         "best_single_quadrant": [
           0.38356725927131835,
@@ -618,7 +618,7 @@
         "LL": 16
       },
       "mixture_id": "M11_hl_lh_contrast",
-      "panel_role": "sensitivity",
+      "panel_role": "powered_library",
       "predictions": {
         "best_single_quadrant": [
           0.38356725927131835,
@@ -671,7 +671,7 @@
         "LL": 48
       },
       "mixture_id": "M12_hl_hh_tilt",
-      "panel_role": "sensitivity",
+      "panel_role": "powered_library",
       "predictions": {
         "best_single_quadrant": [
           0.38356725927131835,
@@ -720,7 +720,13 @@
     "M03_hh_corner",
     "M04_lh_corner",
     "M05_high_mixed_pair",
-    "M06_low_adm_pair"
+    "M06_low_adm_pair",
+    "M07_low_mixed_pair",
+    "M08_high_adm_pair",
+    "M09_hl_ll_contrast",
+    "M10_hh_ll_contrast",
+    "M11_hl_lh_contrast",
+    "M12_hl_hh_tilt"
   ],
   "sanity": {
     "H_match": true,

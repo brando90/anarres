@@ -17,7 +17,7 @@ PANEL_SIZES = (4, 6, 8, 12)
 SEED_COUNTS = (2, 3, 4)
 ALPHA = 0.05
 TARGET_POWER = 0.80
-N_MONTE_CARLO = 800
+N_MONTE_CARLO = 4000
 POWER_SEED = 20261222
 MDE_GRID_PP = tuple(round(0.25 * step, 2) for step in range(0, 41))
 CHECKPOINT_CORRELATIONS = (0.0, 0.5)
@@ -177,6 +177,43 @@ def clustered_loss_differentials(
     loss_a = (observed - predicted_a) ** 2
     loss_b = (observed - predicted_b) ** 2
     return np.mean(loss_b - loss_a, axis=1)
+
+
+def clustered_dm_report(
+    observed: np.ndarray,
+    predicted_a: np.ndarray,
+    predicted_b: np.ndarray,
+    *,
+    alpha: float = ALPHA,
+) -> dict[str, float | int | bool]:
+    """Clustered DM statistic and two-sided Student-t p-value for one panel."""
+    clustered = clustered_loss_differentials(
+        np.asarray(observed, dtype=float),
+        np.asarray(predicted_a, dtype=float),
+        np.asarray(predicted_b, dtype=float),
+    )
+    n_mixtures = int(clustered.size)
+    df = n_mixtures - 1
+    mean = float(np.mean(clustered))
+    sd = float(np.std(clustered, ddof=1))
+    if sd <= 0:
+        statistic = 0.0 if mean == 0 else math.copysign(math.inf, mean)
+        p_value = 1.0 if mean == 0 else 0.0
+    else:
+        statistic = mean / (sd / math.sqrt(n_mixtures))
+        p_value = 2.0 * (1.0 - student_t_cdf(abs(statistic), df))
+    critical = student_t_critical_two_sided(alpha, df)
+    return {
+        "n_mixtures": n_mixtures,
+        "df": df,
+        "mean_clustered_loss_diff": mean,
+        "sd_clustered_loss_diff": sd,
+        "t_statistic": statistic,
+        "t_critical": critical,
+        "p_value_two_sided": p_value,
+        "rejects_at_alpha": bool(p_value < alpha),
+        "alpha": alpha,
+    }
 
 
 def diebold_mariano_rejects(
@@ -556,6 +593,6 @@ def run_power_analysis(
         "noise_model": (
             "Gaussian seed noise with standard deviation sigma_seed, estimated from the "
             "released 14B two-seed single-cell utility differences. Checkpoint correlation "
-            "is 0.0, 0.5, and the empirical within-seed residual correlation."
+            "is 0.0, 0.5, and an uninformative 4-cell residual-correlation average."
         ),
     }

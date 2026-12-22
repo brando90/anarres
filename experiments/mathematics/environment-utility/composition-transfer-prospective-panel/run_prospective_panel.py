@@ -48,79 +48,80 @@ FROZEN_LIBRARY = (
         "mixture_id": "M01_hl_heavy",
         "profile": "HL-heavy",
         "counts": (160, 32, 32, 32),
-        "panel_role": "primary",
+        "panel_role": "underpowered_subset",
     },
     {
         "mixture_id": "M02_ll_heavy",
         "profile": "LL-heavy",
         "counts": (32, 32, 32, 160),
-        "panel_role": "primary",
+        "panel_role": "underpowered_subset",
     },
     {
         "mixture_id": "M03_hh_corner",
         "profile": "HH corner-tilted",
         "counts": (32, 160, 32, 32),
-        "panel_role": "primary",
+        "panel_role": "underpowered_subset",
     },
     {
         "mixture_id": "M04_lh_corner",
         "profile": "LH corner-tilted",
         "counts": (32, 32, 160, 32),
-        "panel_role": "primary",
+        "panel_role": "underpowered_subset",
     },
     {
         "mixture_id": "M05_high_mixed_pair",
         "profile": "high-mixed pair-heavy",
         "counts": (96, 96, 32, 32),
-        "panel_role": "primary",
+        "panel_role": "underpowered_subset",
     },
     {
         "mixture_id": "M06_low_adm_pair",
         "profile": "low-admissibility pair-heavy",
         "counts": (96, 32, 32, 96),
-        "panel_role": "primary",
+        "panel_role": "underpowered_subset",
     },
     {
         "mixture_id": "M07_low_mixed_pair",
         "profile": "low-mixed pair-heavy",
         "counts": (32, 32, 96, 96),
-        "panel_role": "sensitivity",
+        "panel_role": "powered_library",
     },
     {
         "mixture_id": "M08_high_adm_pair",
         "profile": "high-admissibility pair-heavy",
         "counts": (32, 96, 96, 32),
-        "panel_role": "sensitivity",
+        "panel_role": "powered_library",
     },
     {
         "mixture_id": "M09_hl_ll_contrast",
         "profile": "HL-LL contrast",
         "counts": (112, 16, 16, 112),
-        "panel_role": "sensitivity",
+        "panel_role": "powered_library",
     },
     {
         "mixture_id": "M10_hh_ll_contrast",
         "profile": "HH-LL contrast",
         "counts": (16, 112, 16, 112),
-        "panel_role": "sensitivity",
+        "panel_role": "powered_library",
     },
     {
         "mixture_id": "M11_hl_lh_contrast",
         "profile": "HL-LH contrast",
         "counts": (112, 16, 112, 16),
-        "panel_role": "sensitivity",
+        "panel_role": "powered_library",
     },
     {
         "mixture_id": "M12_hl_hh_tilt",
         "profile": "HL-HH tilt",
         "counts": (80, 80, 48, 48),
-        "panel_role": "sensitivity",
+        "panel_role": "powered_library",
     },
 )
-PRIMARY_IDS = tuple(
-    item["mixture_id"] for item in FROZEN_LIBRARY if item["panel_role"] == "primary"
+SUBSET_IDS = tuple(
+    item["mixture_id"] for item in FROZEN_LIBRARY if item["panel_role"] == "underpowered_subset"
 )
 LIBRARY_IDS = tuple(item["mixture_id"] for item in FROZEN_LIBRARY)
+PRIMARY_IDS = LIBRARY_IDS
 
 
 def write_json(path: Path, payload: dict) -> None:
@@ -334,7 +335,8 @@ def go_no_go(power: dict, pairwise: list[dict], seed_spread: dict) -> dict:
         recommend_seeds = 4
     return {
         "schema": "mathematics-prospective-panel-go-no-go-v2",
-        "primary_panel_size": 6,
+        "primary_panel_size": 12,
+        "underpowered_subset_size": 6,
         "primary_pair": "plugin_rho_h vs component_weighted_outcome",
         "predicted_curve_rmse_pp": separation,
         "plugin_vs_coordinate_average_rmse_pp": float(plugin_vs_coord["predicted_curve_rmse_pp"]),
@@ -356,7 +358,7 @@ def go_no_go(power: dict, pairwise: list[dict], seed_spread: dict) -> dict:
         "recommended_rl_runs": recommend_k * recommend_seeds,
         "decision": decision,
         "regret_floor_note": (
-            "The exact top-1 regret permutation floor on the primary K=6 panel is 1/6, "
+            "The exact top-1 regret permutation floor on the powered K=12 panel is 1/12, "
             "which is above alpha = 0.05. Primary inference uses mixture-curve RMSE."
         ),
     }
@@ -423,7 +425,9 @@ def run(output_dir: Path | None = None) -> dict:
         out / "protocol_snapshot.json",
         {
             "status": load_protocol()["status"],
+            "protocol_version": load_protocol()["protocol_version"],
             "primary_mixture_ids": list(PRIMARY_IDS),
+            "underpowered_subset_ids": list(SUBSET_IDS),
             "library_mixture_ids": list(LIBRARY_IDS),
             "nested_panels": {
                 str(size): nested_panel_ids(LIBRARY_IDS, size) for size in (4, 6, 8, 12)
@@ -526,7 +530,9 @@ def run(output_dir: Path | None = None) -> dict:
     summary = {
         "schema": "mathematics-prospective-panel-summary-v1",
         "status": "declared before prospective RL runs exist",
-        "n_primary_mixtures": 6,
+        "protocol_version": load_protocol()["protocol_version"],
+        "n_primary_mixtures": 12,
+        "n_underpowered_subset_mixtures": 6,
         "n_library_mixtures": 12,
         "uniform_rho": meta["sanity"]["reconstructed_rho"],
         "uniform_H": meta["sanity"]["reconstructed_H"],

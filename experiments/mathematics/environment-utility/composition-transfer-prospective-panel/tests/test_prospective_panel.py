@@ -30,6 +30,7 @@ from prospective_panel_power import (  # noqa: E402
 )
 from prospective_panel_predictors import CURVE_PREDICTOR_IDS  # noqa: E402
 from prospective_panel_score import (  # noqa: E402
+    KILL_GATES,
     planted_receipts,
     run_scorer_dry_run,
     score_receipts,
@@ -228,10 +229,10 @@ def _assert_forecasts_identical(reference_rows, reference_meta, other_rows, othe
 def test_library_contains_documented_sensitivity_mixtures() -> None:
     rows = _read_csv(RESULTS / "panel_design.csv")
     assert [row["mixture_id"] for row in rows] == list(LIBRARY_IDS)
-    primary = [row for row in rows if row["panel_role"] == "primary"]
-    sensitivity = [row for row in rows if row["panel_role"] == "sensitivity"]
-    assert len(primary) == 6
-    assert len(sensitivity) == 6
+    subset = [row for row in rows if row["panel_role"] == "underpowered_subset"]
+    library = [row for row in rows if row["panel_role"] == "powered_library"]
+    assert len(subset) == 6
+    assert len(library) == 6
     for row in rows:
         weights = tuple(float(row[f"w_{cell}"]) for cell in ("HL", "HH", "LH", "LL"))
         counts = tuple(int(row[f"n_{cell}"]) for cell in ("HL", "HH", "LH", "LL"))
@@ -311,15 +312,22 @@ def test_scorer_recovers_planted_winners_and_kill_gates() -> None:
         assert scored["predictor_scores"][predictor]["curve_rmse_pp"] == pytest.approx(
             0.0, abs=1e-12
         )
-        assert scored["predictor_scores"][predictor]["signed_bias_pp"] == pytest.approx(
-            0.0, abs=1e-12
-        )
+        assert scored["predictor_scores"][predictor][
+            "signed_bias_pred_minus_obs_pp"
+        ] == pytest.approx(0.0, abs=1e-12)
         for budget in ("8000000", "16000000", "24000000"):
-            assert scored["secondary_endpoints"]["per_budget_error_observed_minus_predicted_pp"][
+            assert scored["secondary_endpoints"]["per_budget_mean_error_pred_minus_obs_pp"][
                 predictor
             ][budget] == pytest.approx(0.0, abs=1e-12)
-        assert scored["secondary_endpoints"]["signed_bias_pp"][predictor] == pytest.approx(0.0)
+        assert scored["secondary_endpoints"]["signed_bias_pred_minus_obs_pp"][
+            predictor
+        ] == pytest.approx(0.0)
         assert scored["kill_composition_transfer_claim"] is False
+        dm = scored["clustered_dm"]["plugin_rho_h_vs_component_weighted_outcome"]
+        assert dm["df"] == 11
+        assert dm["n_mixtures"] == 12
+        assert "t_statistic" in dm
+        assert "p_value_two_sided" in dm
     zero = [[0.0, 0.0, 0.0] for _ in PRIMARY_IDS]
     killed = score_receipts(planted_receipts(PRIMARY_IDS, zero), forecasts, PRIMARY_IDS, ranking)
     assert killed["kill_composition_transfer_claim"] is True
@@ -339,6 +347,25 @@ def test_scorer_recovers_planted_winners_and_kill_gates() -> None:
     )
     assert outcome_score["plugin_killed"] is True
     assert outcome_score["primary_winner"] == "component_weighted_outcome"
+    offset = score_receipts(
+        planted_receipts(PRIMARY_IDS, forecasts["plugin_rho_h"], seed_offset=1.0),
+        forecasts,
+        PRIMARY_IDS,
+        ranking,
+    )
+    assert offset["predictor_scores"]["plugin_rho_h"][
+        "signed_bias_pred_minus_obs_pp"
+    ] == pytest.approx(-1.0, abs=1e-12)
+    for budget in ("8000000", "16000000", "24000000"):
+        assert offset["predictor_scores"]["plugin_rho_h"][
+            "per_budget_mean_error_pred_minus_obs_pp"
+        ][budget] == pytest.approx(-1.0, abs=1e-12)
+    assert dry["nonzero_offset_scenario"]["plugin_signed_bias_pred_minus_obs_pp"] == pytest.approx(
+        -1.0, abs=1e-12
+    )
+    assert (
+        dry["plugin_pass_scenario"]["clustered_dm"]["plugin_rho_h_vs_starting_policy"]["df"] == 11
+    )
 
 
 def test_clustered_type_i_is_near_alpha() -> None:
@@ -358,7 +385,9 @@ def test_readme_tables_match_results() -> None:
     readme = (PANEL_ROOT / "README.md").read_text()
     tables = _parse_markdown_tables(readme)
     design = [
-        row for row in _read_csv(RESULTS / "panel_design.csv") if row["panel_role"] == "primary"
+        row
+        for row in _read_csv(RESULTS / "panel_design.csv")
+        if row["panel_role"] == "underpowered_subset"
     ]
     panel_table = next(table for table in tables if table[0][0] == "Mixture")
     for readme_row, csv_row in zip(panel_table[1:], design, strict=True):
@@ -400,16 +429,35 @@ def test_readme_tables_match_results() -> None:
 
     summary = json.loads((RESULTS / "panel_summary.json").read_text())
     decision = json.loads((RESULTS / "go_no_go.json").read_text())
-    assert "1.65-point predicted curve RMSE" in readme
-    assert summary["plugin_vs_outcome_rmse_pp"] == pytest.approx(1.649585193295995, abs=1e-12)
-    assert decision["pair_power_k6_s3_rho0"] == pytest.approx(0.51125, abs=1e-12)
+    assert "1.76 points" in readme
+    assert summary["plugin_vs_outcome_rmse_pp"] == pytest.approx(1.7633631325990584, abs=1e-12)
+    assert decision["pair_power_k6_s3_rho0"] == pytest.approx(0.4995, abs=1e-12)
     assert decision["recommended_panel_size"] == 12
     assert decision["recommended_seeds_per_mixture"] == 4
     assert decision["recommended_rl_runs"] == 48
+    assert decision["primary_panel_size"] == 12
     assert "48 RL runs" in readme
     assert "M07" in readme and "M12" in readme
     assert "multiples of 32" in readme
     assert "multiples of 16" in readme
+    assert "v1.1-pre-rl" in readme
+    assert "noise_calibration_only_reads" not in readme
+    assert "calibrate `sigma_seed`" in readme
     protocol = json.loads((PANEL_ROOT / "protocol.json").read_text())
     assert protocol["status"] == "declared before prospective RL runs exist"
+    assert protocol["protocol_version"] == "v1.1-pre-rl"
+    assert protocol["panel_size_primary"] == 12
     assert len(protocol["library"]) == 12
+    assert (
+        "results/prospective/14b_final_frozen_forecast_score.json"
+        not in protocol["opened_exclusions"]["forbidden_reads"]
+    )
+    assert protocol["opened_exclusions"]["noise_calibration_only_reads"] == [
+        "results/prospective/14b_final_frozen_forecast_score.json"
+    ]
+    assert protocol["kill_gates"] == list(KILL_GATES)
+    rationale = (PANEL_ROOT / "DECISION_RATIONALE.md").read_text()
+    for gate in KILL_GATES:
+        assert gate in readme
+        assert gate in rationale
+    assert int(_read_csv(RESULTS / "power_mde.csv")[0]["n_monte_carlo"]) == 4000
