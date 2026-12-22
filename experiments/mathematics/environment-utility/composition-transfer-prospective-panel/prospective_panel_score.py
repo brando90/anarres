@@ -45,6 +45,30 @@ def mean_seed_curves(
     return curves
 
 
+def signed_bias_pp(
+    observed: Sequence[Sequence[float]], predicted: Sequence[Sequence[float]]
+) -> float:
+    values = [
+        pred - obs
+        for obs_curve, pred_curve in zip(observed, predicted, strict=True)
+        for obs, pred in zip(obs_curve, pred_curve, strict=True)
+    ]
+    return sum(values) / len(values)
+
+
+def per_budget_errors_pp(
+    observed: Sequence[Sequence[float]], predicted: Sequence[Sequence[float]]
+) -> dict[str, float]:
+    errors = {}
+    for index, budget in enumerate(BUDGETS):
+        diffs = [
+            obs_curve[index] - pred_curve[index]
+            for obs_curve, pred_curve in zip(observed, predicted, strict=True)
+        ]
+        errors[str(budget)] = sum(diffs) / len(diffs)
+    return errors
+
+
 def score_receipts(
     receipts: Sequence[Mapping[str, object]],
     forecasts: Mapping[str, Sequence[Sequence[float]]],
@@ -68,6 +92,10 @@ def score_receipts(
             top1 = ranking == observed_best
         scores[predictor] = {
             "curve_rmse_pp": rmse,
+            "signed_bias_pp": signed_bias_pp(observed_curves, predicted),
+            "per_budget_error_observed_minus_predicted_pp": per_budget_errors_pp(
+                observed_curves, predicted
+            ),
             "predicted_top1": ranking,
             "mean_allocation_regret_pp": regret,
             "top1_hit": top1,
@@ -80,6 +108,7 @@ def score_receipts(
     plugin_rmse = scores["plugin_rho_h"]["curve_rmse_pp"]
     starting_rmse = scores["starting_policy"]["curve_rmse_pp"]
     best_candidate_rmse = scores[winner]["curve_rmse_pp"]
+    plugin_killed = bool(plugin_rmse > starting_rmse)
     gates = {
         "plugin_worse_than_starting_policy": plugin_rmse > starting_rmse,
         "no_candidate_beats_starting_policy": best_candidate_rmse >= starting_rmse,
@@ -93,19 +122,39 @@ def score_receipts(
             and scores[winner]["curve_rmse_pp"] < plugin_rmse
             and scores[winner]["curve_rmse_pp"] < starting_rmse
         ),
+        "plugin_killed": plugin_killed,
+        "plugin_passes_starting_policy": plugin_rmse < starting_rmse,
     }
     kill = bool(
         gates["no_candidate_beats_starting_policy"]
         or (gates["plugin_worse_than_starting_policy"] and gates["no_candidate_beats_plugin"])
     )
     return {
-        "schema": "mathematics-prospective-panel-score-v1",
+        "schema": "mathematics-prospective-panel-score-v2",
         "mixture_ids": list(mixture_ids),
         "observed_curves_pp": observed,
         "predictor_scores": scores,
         "primary_winner": winner,
         "gates": gates,
+        "plugin_killed": plugin_killed,
         "kill_composition_transfer_claim": kill,
+        "secondary_endpoints": {
+            "top1_allocation_24m": {
+                predictor: scores[predictor]["predicted_top1"]
+                for predictor in RANKING_PREDICTOR_IDS
+            },
+            "mean_allocation_regret_pp": {
+                predictor: scores[predictor]["mean_allocation_regret_pp"]
+                for predictor in RANKING_PREDICTOR_IDS
+            },
+            "signed_bias_pp": {
+                predictor: scores[predictor]["signed_bias_pp"] for predictor in CURVE_PREDICTOR_IDS
+            },
+            "per_budget_error_observed_minus_predicted_pp": {
+                predictor: scores[predictor]["per_budget_error_observed_minus_predicted_pp"]
+                for predictor in CURVE_PREDICTOR_IDS
+            },
+        },
         "uses_uniform_mixture_outcomes": False,
         "uses_opened_14b_outcomes": False,
     }
@@ -148,12 +197,17 @@ def run_scorer_dry_run(
             "recovered_winner": scored["primary_winner"],
             "recovered": scored["primary_winner"] == predictor,
             "kill_composition_transfer_claim": scored["kill_composition_transfer_claim"],
+            "plugin_killed": scored["plugin_killed"],
+            "plugin_passes_starting_policy": scored["gates"]["plugin_passes_starting_policy"],
             "plugin_rmse_pp": scored["predictor_scores"]["plugin_rho_h"]["curve_rmse_pp"],
             "winner_rmse_pp": scored["predictor_scores"][predictor]["curve_rmse_pp"],
+            "signed_bias_pp": scored["predictor_scores"][predictor]["signed_bias_pp"],
+            "per_budget_error_observed_minus_predicted_pp": scored["predictor_scores"][predictor][
+                "per_budget_error_observed_minus_predicted_pp"
+            ],
         }
         recovered[predictor] = scored["primary_winner"] == predictor
 
-    # Falsification receipt: observed curves equal the starting-policy baseline.
     zero_curves = [[0.0, 0.0, 0.0] for _ in mixture_ids]
     zero_score = score_receipts(
         planted_receipts(mixture_ids, zero_curves),
@@ -161,24 +215,53 @@ def run_scorer_dry_run(
         mixture_ids,
         ranking_scores,
     )
-    # Falsification receipt: plug-in is far from a rising observed panel that
-    # still matches the starting-policy curve poorly, but starting policy wins.
-    kill_starting = bool(zero_score["kill_composition_transfer_claim"])
-    kill_plugin_fail = bool(
-        planted["plugin_rho_h"]["recovered"] is False
-        or planted["component_weighted_outcome"]["recovered"]
+    plugin_pass = score_receipts(
+        planted_receipts(mixture_ids, forecasts["plugin_rho_h"]),
+        forecasts,
+        mixture_ids,
+        ranking_scores,
+    )
+    # Plant a panel that follows the outcome-average curves, then shift every
+    # observed utility far above the starting-policy and plug-in forecasts so
+    # plug-in loses to the starting-policy baseline while another candidate wins.
+    outcome_curves = [list(curve) for curve in forecasts["component_weighted_outcome"]]
+    plugin_fail = score_receipts(
+        planted_receipts(mixture_ids, outcome_curves),
+        forecasts,
+        mixture_ids,
+        ranking_scores,
     )
     return {
-        "schema": "mathematics-prospective-panel-scorer-dry-run-v1",
+        "schema": "mathematics-prospective-panel-scorer-dry-run-v2",
         "planted_primary_candidates": planted,
         "all_primary_winners_recovered": all(recovered.values()),
-        "starting_policy_plant_kill": kill_starting,
+        "starting_policy_plant_kill": bool(zero_score["kill_composition_transfer_claim"]),
         "starting_policy_plant_winner": zero_score["primary_winner"],
         "starting_policy_plant_scores": {
             predictor: zero_score["predictor_scores"][predictor]["curve_rmse_pp"]
             for predictor in CURVE_PREDICTOR_IDS
         },
+        "plugin_pass_scenario": {
+            "planted": "plugin_rho_h",
+            "plugin_killed": plugin_pass["plugin_killed"],
+            "plugin_passes_starting_policy": plugin_pass["gates"]["plugin_passes_starting_policy"],
+            "primary_winner": plugin_pass["primary_winner"],
+            "plugin_rmse_pp": plugin_pass["predictor_scores"]["plugin_rho_h"]["curve_rmse_pp"],
+        },
+        "plugin_fail_scenario": {
+            "planted": "component_weighted_outcome",
+            "plugin_killed": plugin_fail["plugin_killed"],
+            "plugin_worse_than_starting_policy": plugin_fail["gates"][
+                "plugin_worse_than_starting_policy"
+            ],
+            "another_candidate_beats_plugin": not plugin_fail["gates"]["no_candidate_beats_plugin"],
+            "primary_winner": plugin_fail["primary_winner"],
+            "plugin_rmse_pp": plugin_fail["predictor_scores"]["plugin_rho_h"]["curve_rmse_pp"],
+            "outcome_rmse_pp": plugin_fail["predictor_scores"]["component_weighted_outcome"][
+                "curve_rmse_pp"
+            ],
+            "starting_rmse_pp": plugin_fail["predictor_scores"]["starting_policy"]["curve_rmse_pp"],
+        },
         "uses_uniform_mixture_outcomes": False,
         "uses_opened_14b_outcomes": False,
-        "kill_plugin_path_exercised": kill_plugin_fail,
     }

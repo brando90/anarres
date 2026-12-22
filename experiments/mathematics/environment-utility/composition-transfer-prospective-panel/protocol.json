@@ -12,7 +12,11 @@
     "forbidden_reads": [
       "results/independent_candidate/14b_uniform_candidate_stress_test.csv",
       "results/independent_candidate/audit.json",
-      "results/independent_candidate/uniform_14b_forecast.json"
+      "results/independent_candidate/uniform_14b_forecast.json",
+      "results/independent_candidate/freeze_receipt.json",
+      "results/g1/14b_curves.csv",
+      "results/g1/14b_policy_summary.csv",
+      "results/prospective/14b_final_frozen_forecast_score.json"
     ]
   },
   "quadrants": ["HL", "HH", "LH", "LL"],
@@ -20,6 +24,21 @@
   "library_size": 12,
   "sensitivity_panel_sizes": [4, 6, 8, 12],
   "prompt_groups_per_mixture": 256,
+  "count_grid": "Primary mixtures M01-M06 use multiples of 32 prompt groups. Sensitivity mixtures M07-M08 use multiples of 32. Sensitivity mixtures M09-M12 use multiples of 16.",
+  "library": [
+    {"mixture_id": "M01_hl_heavy", "role": "primary", "profile": "HL-heavy", "counts": {"HL": 160, "HH": 32, "LH": 32, "LL": 32}},
+    {"mixture_id": "M02_ll_heavy", "role": "primary", "profile": "LL-heavy", "counts": {"HL": 32, "HH": 32, "LH": 32, "LL": 160}},
+    {"mixture_id": "M03_hh_corner", "role": "primary", "profile": "HH corner-tilted", "counts": {"HL": 32, "HH": 160, "LH": 32, "LL": 32}},
+    {"mixture_id": "M04_lh_corner", "role": "primary", "profile": "LH corner-tilted", "counts": {"HL": 32, "HH": 32, "LH": 160, "LL": 32}},
+    {"mixture_id": "M05_high_mixed_pair", "role": "primary", "profile": "high-mixed pair-heavy", "counts": {"HL": 96, "HH": 96, "LH": 32, "LL": 32}},
+    {"mixture_id": "M06_low_adm_pair", "role": "primary", "profile": "low-admissibility pair-heavy", "counts": {"HL": 96, "HH": 32, "LH": 32, "LL": 96}},
+    {"mixture_id": "M07_low_mixed_pair", "role": "sensitivity", "profile": "low-mixed pair-heavy", "counts": {"HL": 32, "HH": 32, "LH": 96, "LL": 96}},
+    {"mixture_id": "M08_high_adm_pair", "role": "sensitivity", "profile": "high-admissibility pair-heavy", "counts": {"HL": 32, "HH": 96, "LH": 96, "LL": 32}},
+    {"mixture_id": "M09_hl_ll_contrast", "role": "sensitivity", "profile": "HL-LL contrast", "counts": {"HL": 112, "HH": 16, "LH": 16, "LL": 112}},
+    {"mixture_id": "M10_hh_ll_contrast", "role": "sensitivity", "profile": "HH-LL contrast", "counts": {"HL": 16, "HH": 112, "LH": 16, "LL": 112}},
+    {"mixture_id": "M11_hl_lh_contrast", "role": "sensitivity", "profile": "HL-LH contrast", "counts": {"HL": 112, "HH": 16, "LH": 112, "LL": 16}},
+    {"mixture_id": "M12_hl_hh_tilt", "role": "sensitivity", "profile": "HL-HH tilt", "counts": {"HL": 80, "HH": 80, "LH": 48, "LL": 48}}
+  ],
   "selection_namespace": "anarres-prospective-multi-mixture-panel-v1",
   "selection_algorithm": "SHA256(namespace + NUL + example_id), ascending digest then example_id, first n_q groups per quadrant",
   "uniform_sanity_namespace": "paper1-14b-uniform-allocation-v1",
@@ -73,7 +92,7 @@
   ],
   "kill_gates": [
     "Kill the composition-transfer claim if no primary candidate beats the starting-policy baseline on mixture-curve RMSE.",
-    "Kill plug-in transfer if plug-in RMSE exceeds starting-policy RMSE and no other primary candidate beats plug-in RMSE.",
+    "Kill plug-in transfer if plug-in RMSE exceeds starting-policy RMSE.",
     "Treat a candidate as supported only if it beats both plug-in transfer and the starting-policy baseline on the primary RMSE endpoint."
   ],
   "budget_checkpoints": [
@@ -86,9 +105,12 @@
     "target_power": 0.8,
     "panel_sizes": [4, 6, 8, 12],
     "seed_counts": [2, 3, 4],
+    "independent_unit": "one frozen mixture",
+    "rmse_test": "Two-sided clustered Diebold-Mariano test with Student-t critical values and df = K - 1",
+    "checkpoint_correlation_sensitivity": [0.0, 0.5, "empirical within-seed residual correlation"],
     "rmse_permutation_floor": "1/K!",
     "top1_regret_permutation_floor": "(K-1)!/K! = 1/K",
-    "noise_source": "Released 14B two-seed single-cell utility trajectories"
+    "noise_source": "Released 14B two-seed single-cell utility trajectories, used only for noise calibration"
   },
   "hard_boundaries": [
     "Do not modify released mathematics study files, ledgers, checksums, or sibling experiments.",

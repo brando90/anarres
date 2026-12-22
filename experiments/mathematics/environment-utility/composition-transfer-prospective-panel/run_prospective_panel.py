@@ -250,10 +250,30 @@ def panel_design_rows(mixtures: list[dict]) -> list[dict]:
     return rows
 
 
-def go_no_go(power: dict, pairwise: list[dict], seed_spread: dict) -> dict:
-    primary = next(
-        row for row in power["mde_rows"] if row["panel_size"] == 6 and row["n_seeds"] == 2
+def _pair_power(power: dict, panel_size: int, n_seeds: int, rho: float) -> dict:
+    return next(
+        row
+        for row in power["primary_pair_power_rows"]
+        if row["panel_size"] == panel_size
+        and row["n_seeds"] == n_seeds
+        and abs(float(row["rho_checkpoint"]) - rho) < 1e-12
     )
+
+
+def _first_powered_design(power: dict, rho: float) -> dict | None:
+    candidates = [
+        row
+        for row in power["primary_pair_power_rows"]
+        if abs(float(row["rho_checkpoint"]) - rho) < 1e-12 and row["reaches_target_power"]
+    ]
+    if not candidates:
+        return None
+    return sorted(
+        candidates, key=lambda row: (row["panel_size"] * row["n_seeds"], row["panel_size"])
+    )[0]
+
+
+def go_no_go(power: dict, pairwise: list[dict], seed_spread: dict) -> dict:
     plugin_vs_outcome = next(
         row
         for row in pairwise
@@ -267,34 +287,73 @@ def go_no_go(power: dict, pairwise: list[dict], seed_spread: dict) -> dict:
         == {"plugin_rho_h", "component_weighted_coordinates"}
     )
     separation = float(plugin_vs_outcome["predicted_curve_rmse_pp"])
-    mde = float(primary["rmse_mde_pp"])
-    recommend_seeds = 2
-    if separation < mde:
-        three = next(
-            row for row in power["mde_rows"] if row["panel_size"] == 6 and row["n_seeds"] == 3
-        )
-        recommend_seeds = 3 if separation >= float(three["rmse_mde_pp"]) else 4
-    decision = "go" if separation >= mde or recommend_seeds > 2 else "no_go_until_more_seeds"
-    if separation < mde and recommend_seeds == 4:
-        four = next(
-            row for row in power["mde_rows"] if row["panel_size"] == 6 and row["n_seeds"] == 4
-        )
-        if separation < float(four["rmse_mde_pp"]):
-            decision = "no_go_primary_pair_below_mde"
+    rho0 = 0.0
+    rho_half = 0.5
+    empirical = float(seed_spread["empirical_checkpoint_correlation"])
+    k6s2_r0 = _pair_power(power, 6, 2, rho0)
+    k6s3_r0 = _pair_power(power, 6, 3, rho0)
+    k6s3_rhalf = _pair_power(power, 6, 3, rho_half)
+    needed_r0 = _first_powered_design(power, rho0)
+    needed_rhalf = _first_powered_design(power, rho_half)
+    needed_empirical = _first_powered_design(power, empirical)
+    primary_mde = next(
+        row
+        for row in power["mde_rows"]
+        if row["panel_size"] == 6
+        and row["n_seeds"] == 2
+        and abs(float(row["rho_checkpoint"]) - rho0) < 1e-12
+    )
+    both_powered = needed_r0 is not None and needed_rhalf is not None
+    if both_powered:
+        recommend_k = max(int(needed_r0["panel_size"]), int(needed_rhalf["panel_size"]))
+        recommend_seeds = max(int(needed_r0["n_seeds"]), int(needed_rhalf["n_seeds"]))
+        # Prefer the cheapest design that is powered under both correlations.
+        joint = [
+            row
+            for row in power["primary_pair_power_rows"]
+            if abs(float(row["rho_checkpoint"]) - rho0) < 1e-12
+            and row["reaches_target_power"]
+            and _pair_power(power, int(row["panel_size"]), int(row["n_seeds"]), rho_half)[
+                "reaches_target_power"
+            ]
+        ]
+        if joint:
+            chosen = sorted(
+                joint, key=lambda row: (row["panel_size"] * row["n_seeds"], row["panel_size"])
+            )[0]
+            recommend_k = int(chosen["panel_size"])
+            recommend_seeds = int(chosen["n_seeds"])
+            decision = "go"
+        else:
+            decision = "no_go_no_joint_design_reaches_80_percent"
+            recommend_k = 12
+            recommend_seeds = 4
+    else:
+        decision = "no_go_clustered_power_below_80_percent"
+        recommend_k = 12
+        recommend_seeds = 4
     return {
-        "schema": "mathematics-prospective-panel-go-no-go-v1",
+        "schema": "mathematics-prospective-panel-go-no-go-v2",
         "primary_panel_size": 6,
         "primary_pair": "plugin_rho_h vs component_weighted_outcome",
         "predicted_curve_rmse_pp": separation,
         "plugin_vs_coordinate_average_rmse_pp": float(plugin_vs_coord["predicted_curve_rmse_pp"]),
-        "rmse_mde_k6_s2_pp": mde,
-        "top1_regret_mde_k6_s2_pp": float(primary["top1_regret_mde_pp"]),
-        "rmse_permutation_floor_k6": float(primary["rmse_permutation_floor"]),
-        "top1_regret_permutation_floor_k6": float(primary["top1_regret_permutation_floor"]),
+        "rmse_mde_k6_s2_rho0_pp": float(primary_mde["rmse_mde_pp"]),
+        "top1_regret_mde_k6_s2_pp": float(primary_mde["top1_regret_mde_pp"]),
+        "rmse_permutation_floor_k6": float(primary_mde["rmse_permutation_floor"]),
+        "top1_regret_permutation_floor_k6": float(primary_mde["top1_regret_permutation_floor"]),
+        "pair_power_k6_s2_rho0": float(k6s2_r0["power"]),
+        "pair_power_k6_s3_rho0": float(k6s3_r0["power"]),
+        "pair_power_k6_s3_rho0p5": float(k6s3_rhalf["power"]),
+        "needed_design_rho0": needed_r0,
+        "needed_design_rho0p5": needed_rhalf,
+        "needed_design_empirical": needed_empirical,
         "sigma_seed_pp": float(seed_spread["sigma_seed_pp"]),
         "two_seed_mean_se_pp": float(seed_spread["two_seed_mean_se_pp"]),
+        "empirical_checkpoint_correlation": empirical,
+        "recommended_panel_size": recommend_k,
         "recommended_seeds_per_mixture": recommend_seeds,
-        "recommended_rl_runs": 6 * recommend_seeds,
+        "recommended_rl_runs": recommend_k * recommend_seeds,
         "decision": decision,
         "regret_floor_note": (
             "The exact top-1 regret permutation floor on the primary K=6 panel is 1/6, "
@@ -318,6 +377,7 @@ def run(output_dir: Path | None = None) -> dict:
         library_forecasts,
         LIBRARY_IDS,
         float(seed_spread["sigma_seed_pp"]),
+        empirical_checkpoint_correlation=float(seed_spread["empirical_checkpoint_correlation"]),
     )
     dry_run = run_scorer_dry_run(PRIMARY_IDS, primary_forecasts, ranking)
     decision = go_no_go(power, pairwise, seed_spread)
@@ -399,12 +459,16 @@ def run(output_dir: Path | None = None) -> dict:
         [
             "panel_size",
             "n_seeds",
+            "rho_checkpoint",
             "sigma_seed_pp",
             "s_seed_mean_se_pp",
             "rmse_mde_pp",
             "rmse_power_at_mde",
             "rmse_power_mc_se",
-            "rmse_type_i_error_at_zero_gap",
+            "rmse_type_i_error",
+            "rmse_type_i_mc_se",
+            "t_critical",
+            "t_df",
             "top1_regret_mde_pp",
             "top1_power_at_mde",
             "top1_power_mc_se",
@@ -415,6 +479,20 @@ def run(output_dir: Path | None = None) -> dict:
             "target_power",
         ],
         power["mde_rows"],
+    )
+    write_csv(
+        out / "primary_pair_power.csv",
+        [
+            "panel_size",
+            "n_seeds",
+            "rho_checkpoint",
+            "pair",
+            "pair_rmse_pp",
+            "power",
+            "mc_se",
+            "reaches_target_power",
+        ],
+        power["primary_pair_power_rows"],
     )
     write_csv(
         out / "permutation_floors.csv",
@@ -457,7 +535,9 @@ def run(output_dir: Path | None = None) -> dict:
         "mean_abs_seed_difference_pp": seed_spread["mean_abs_seed_difference_pp"],
         "max_abs_seed_difference_pp": seed_spread["max_abs_seed_difference_pp"],
         "plugin_vs_outcome_rmse_pp": decision["predicted_curve_rmse_pp"],
-        "rmse_mde_k6_s2_pp": decision["rmse_mde_k6_s2_pp"],
+        "rmse_mde_k6_s2_rho0_pp": decision["rmse_mde_k6_s2_rho0_pp"],
+        "pair_power_k6_s3_rho0": decision["pair_power_k6_s3_rho0"],
+        "pair_power_k6_s3_rho0p5": decision["pair_power_k6_s3_rho0p5"],
         "top1_regret_mde_k6_s2_pp": decision["top1_regret_mde_k6_s2_pp"],
         "rmse_permutation_floor_k4": 1.0 / 24.0,
         "top1_regret_permutation_floor_k4": 0.25,
@@ -465,7 +545,10 @@ def run(output_dir: Path | None = None) -> dict:
         "top1_regret_permutation_floor_k6": 1.0 / 6.0,
         "scorer_recovered_all_planted_winners": dry_run["all_primary_winners_recovered"],
         "scorer_starting_policy_kill": dry_run["starting_policy_plant_kill"],
+        "scorer_plugin_pass": dry_run["plugin_pass_scenario"]["plugin_killed"] is False,
+        "scorer_plugin_fail": dry_run["plugin_fail_scenario"]["plugin_killed"] is True,
         "decision": decision["decision"],
+        "recommended_panel_size": decision["recommended_panel_size"],
         "recommended_seeds_per_mixture": decision["recommended_seeds_per_mixture"],
         "recommended_rl_runs": decision["recommended_rl_runs"],
         "uses_uniform_mixture_outcomes": False,

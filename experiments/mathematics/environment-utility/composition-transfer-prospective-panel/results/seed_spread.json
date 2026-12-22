@@ -1,7 +1,14 @@
 {
+  "checkpoint_residual_correlations": {
+    "budget_16m_24m": 0.71763445982416,
+    "budget_8m_16m": -0.031564421654592174,
+    "budget_8m_24m": -0.5893836388810558
+  },
+  "empirical_checkpoint_correlation": 0.032228799762837324,
   "max_abs_seed_difference_pp": 5.2399999852035934,
   "mean_abs_seed_difference_pp": 2.3900415335561926,
   "n_points": 12,
+  "role": "noise_calibration_only",
   "sample_sd_seed_difference_pp": 2.9970190385651923,
   "schema": "mathematics-prospective-panel-14b-seed-spread-v1",
   "seed_utilities": [

@@ -38,11 +38,23 @@ PI0_14B = 0.577
 BUDGET_REFERENCE_TOKENS = 14_366_510.0
 SCALE_BILLIONS = {"1p7": 1.7, "4b": 4.0, "8b": 8.0, "14b": 14.0}
 
+SEED_CALIBRATION_PATH = STUDY_ROOT / "results/prospective/14b_final_frozen_forecast_score.json"
 FORBIDDEN_OUTCOME_PATHS = (
     STUDY_ROOT / "results/independent_candidate/14b_uniform_candidate_stress_test.csv",
     STUDY_ROOT / "results/independent_candidate/audit.json",
     STUDY_ROOT / "results/independent_candidate/uniform_14b_forecast.json",
+    STUDY_ROOT / "results/independent_candidate/freeze_receipt.json",
+    STUDY_ROOT / "results/g1/14b_curves.csv",
+    STUDY_ROOT / "results/g1/14b_policy_summary.csv",
+    STUDY_ROOT / "results/g1/14b_endpoint_deltas.csv",
+    STUDY_ROOT / "results/g1/14b_factorial_effects.csv",
+    STUDY_ROOT / "results/mechanism/14b_training_summary.csv",
+    STUDY_ROOT / "results/sensitivity/14b_decision_margin_audit.csv",
+    STUDY_ROOT / "results/g4/14b_openr1_g4_audit.json",
+    STUDY_ROOT / "results/prospective/14b_stage_d_decision.json",
+    SEED_CALIBRATION_PATH,
 )
+FORBIDDEN_OUTCOME_NAMES = frozenset(path.name for path in FORBIDDEN_OUTCOME_PATHS)
 
 POLICY_FILES = {
     "1p7": "results/g1/1p7b_4b_policy_summary.csv",
@@ -60,21 +72,27 @@ class LeakageError(RuntimeError):
     """Raised when a forbidden outcome partition is read."""
 
 
-def load_json(path: Path) -> dict:
+def _reject_forbidden_outcome(path: Path) -> None:
     resolved = path.resolve()
     for forbidden in FORBIDDEN_OUTCOME_PATHS:
-        if resolved == forbidden.resolve():
-            raise LeakageError(f"refusing to read opened uniform-mixture outcome file {path}")
+        if resolved == forbidden.resolve() or path.name in FORBIDDEN_OUTCOME_NAMES:
+            raise LeakageError(f"refusing to read 14B outcome file {path}")
+
+
+def load_json(path: Path) -> dict:
+    _reject_forbidden_outcome(path)
     return json.loads(path.read_text())
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:
-    resolved = path.resolve()
-    for forbidden in FORBIDDEN_OUTCOME_PATHS:
-        if resolved == forbidden.resolve():
-            raise LeakageError(f"refusing to read opened uniform-mixture outcome file {path}")
+    _reject_forbidden_outcome(path)
     with path.open(newline="") as handle:
         return list(csv.DictReader(handle))
+
+
+def load_seed_calibration_score() -> dict:
+    """Read 14B single-cell seed trajectories for noise calibration only."""
+    return json.loads(SEED_CALIBRATION_PATH.read_text())
 
 
 def load_protocol() -> dict:
@@ -265,9 +283,21 @@ def reconstruct_component_coordinates(
     return coordinates
 
 
+def _pearson(xs: list[float], ys: list[float]) -> float:
+    n = len(xs)
+    mean_x = sum(xs) / n
+    mean_y = sum(ys) / n
+    numerator = sum((x - mean_x) * (y - mean_y) for x, y in zip(xs, ys, strict=True))
+    denom_x = math.sqrt(sum((x - mean_x) ** 2 for x in xs))
+    denom_y = math.sqrt(sum((y - mean_y) ** 2 for y in ys))
+    if denom_x <= 0 or denom_y <= 0:
+        return 0.0
+    return numerator / (denom_x * denom_y)
+
+
 def fourteen_b_seed_spread() -> dict:
     """Empirical 14B two-seed utility spread from released single-cell seed files."""
-    score = load_json(STUDY_ROOT / "results/prospective/14b_final_frozen_forecast_score.json")
+    score = load_seed_calibration_score()
     seeds = {
         (row["cell"], int(row["seed"]), int(row["generated_action_tokens"])): 100.0
         * float(row["observed_utility_fraction"])
@@ -297,6 +327,25 @@ def fourteen_b_seed_spread() -> dict:
     sample_var_diff = sum((value - mean_diff) ** 2 for value in diffs) / (n - 1)
     sigma_seed = math.sqrt(sample_var_diff / 2.0)
     abs_diffs = [abs(value) for value in diffs]
+    residual_pairs = {(0, 1): ([], []), (0, 2): ([], []), (1, 2): ([], [])}
+    for cell in CELLS:
+        for seed in SEEDS_RELEASED:
+            residuals = []
+            for budget in BUDGETS:
+                mean = 0.5 * (seeds[(cell, 9001, budget)] + seeds[(cell, 9002, budget)])
+                residuals.append(seeds[(cell, seed, budget)] - mean)
+            residual_pairs[(0, 1)][0].append(residuals[0])
+            residual_pairs[(0, 1)][1].append(residuals[1])
+            residual_pairs[(0, 2)][0].append(residuals[0])
+            residual_pairs[(0, 2)][1].append(residuals[2])
+            residual_pairs[(1, 2)][0].append(residuals[1])
+            residual_pairs[(1, 2)][1].append(residuals[2])
+    pairwise_correlations = {
+        "budget_8m_16m": _pearson(*residual_pairs[(0, 1)]),
+        "budget_8m_24m": _pearson(*residual_pairs[(0, 2)]),
+        "budget_16m_24m": _pearson(*residual_pairs[(1, 2)]),
+    }
+    empirical_checkpoint_correlation = sum(pairwise_correlations.values()) / 3.0
     return {
         "schema": "mathematics-prospective-panel-14b-seed-spread-v1",
         "source": "results/prospective/14b_final_frozen_forecast_score.json",
@@ -306,8 +355,11 @@ def fourteen_b_seed_spread() -> dict:
         "sample_sd_seed_difference_pp": math.sqrt(sample_var_diff),
         "sigma_seed_pp": sigma_seed,
         "two_seed_mean_se_pp": sigma_seed / math.sqrt(2.0),
+        "checkpoint_residual_correlations": pairwise_correlations,
+        "empirical_checkpoint_correlation": empirical_checkpoint_correlation,
         "seed_utilities": points,
         "uses_uniform_mixture_outcomes": False,
+        "role": "noise_calibration_only",
     }
 
 
