@@ -1,0 +1,80 @@
+{
+  "library_mixture_ids": [
+    "M01_hl_heavy",
+    "M02_ll_heavy",
+    "M03_hh_corner",
+    "M04_lh_corner",
+    "M05_high_mixed_pair",
+    "M06_low_adm_pair",
+    "M07_low_mixed_pair",
+    "M08_high_adm_pair",
+    "M09_hl_ll_contrast",
+    "M10_hh_ll_contrast",
+    "M11_hl_lh_contrast",
+    "M12_hl_hh_tilt"
+  ],
+  "nested_panels": {
+    "12": [
+      "M01_hl_heavy",
+      "M02_ll_heavy",
+      "M03_hh_corner",
+      "M04_lh_corner",
+      "M05_high_mixed_pair",
+      "M06_low_adm_pair",
+      "M07_low_mixed_pair",
+      "M08_high_adm_pair",
+      "M09_hl_ll_contrast",
+      "M10_hh_ll_contrast",
+      "M11_hl_lh_contrast",
+      "M12_hl_hh_tilt"
+    ],
+    "4": [
+      "M01_hl_heavy",
+      "M02_ll_heavy",
+      "M03_hh_corner",
+      "M04_lh_corner"
+    ],
+    "6": [
+      "M01_hl_heavy",
+      "M02_ll_heavy",
+      "M03_hh_corner",
+      "M04_lh_corner",
+      "M05_high_mixed_pair",
+      "M06_low_adm_pair"
+    ],
+    "8": [
+      "M01_hl_heavy",
+      "M02_ll_heavy",
+      "M03_hh_corner",
+      "M04_lh_corner",
+      "M05_high_mixed_pair",
+      "M06_low_adm_pair",
+      "M07_low_mixed_pair",
+      "M08_high_adm_pair"
+    ]
+  },
+  "primary_mixture_ids": [
+    "M01_hl_heavy",
+    "M02_ll_heavy",
+    "M03_hh_corner",
+    "M04_lh_corner",
+    "M05_high_mixed_pair",
+    "M06_low_adm_pair",
+    "M07_low_mixed_pair",
+    "M08_high_adm_pair",
+    "M09_hl_ll_contrast",
+    "M10_hh_ll_contrast",
+    "M11_hl_lh_contrast",
+    "M12_hl_hh_tilt"
+  ],
+  "protocol_version": "v1.1-pre-rl",
+  "status": "declared before prospective RL runs exist",
+  "underpowered_subset_ids": [
+    "M01_hl_heavy",
+    "M02_ll_heavy",
+    "M03_hh_corner",
+    "M04_lh_corner",
+    "M05_high_mixed_pair",
+    "M06_low_adm_pair"
+  ]
+}

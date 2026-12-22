@@ -1,0 +1,129 @@
+{
+  "schema": "mathematics-composition-transfer-prospective-panel-protocol-v1",
+  "study_id": "mathematics-composition-transfer-prospective-panel-v1",
+  "protocol_version": "v1.1-pre-rl",
+  "amendment_note": "Declared before prospective RL runs exist. The powered primary evaluation panel is the 12-mixture library. M01-M06 remain the underpowered 6-mixture subset sensitivity if only six mixtures are run.",
+  "status": "declared before prospective RL runs exist",
+  "evidence_tier": "prospective_protocol_cpu_power",
+  "compute": "cpu_only_until_gpu_budget_decision",
+  "question": "Can a frozen through-8B composition-transfer rule beat plug-in (rho, H) transfer and the starting-policy baseline on a new 14B multi-mixture panel?",
+  "independent_unit": "One frozen 14B mixture assembled from the four OpenR1-Math quadrants, trained under the released trainer, verifier, and held-out panel",
+  "opened_exclusions": {
+    "uniform_mixture": [0.25, 0.25, 0.25, 0.25],
+    "reason": "The 14B uniform-mixture curve is already opened. A new composition-transfer claim requires mixtures whose RL outcomes do not yet exist.",
+    "forbidden_reads": [
+      "results/independent_candidate/14b_uniform_candidate_stress_test.csv",
+      "results/independent_candidate/audit.json",
+      "results/independent_candidate/uniform_14b_forecast.json",
+      "results/independent_candidate/freeze_receipt.json",
+      "results/g1/14b_curves.csv",
+      "results/g1/14b_policy_summary.csv"
+    ],
+    "noise_calibration_only_reads": [
+      "results/prospective/14b_final_frozen_forecast_score.json"
+    ],
+    "noise_calibration_note": "Opened 14B single-cell seed trajectories calibrate sigma_seed and therefore influence the recommended design size (K, S). They never enter predictor fitting, standardizers, mixture coordinates, or frozen forecasts."
+  },
+  "quadrants": ["HL", "HH", "LH", "LL"],
+  "panel_size_primary": 12,
+  "underpowered_subset_size": 6,
+  "library_size": 12,
+  "sensitivity_panel_sizes": [4, 6, 8, 12],
+  "prompt_groups_per_mixture": 256,
+  "count_grid": "Primary mixtures M01-M06 use multiples of 32 prompt groups. Sensitivity mixtures M07-M08 use multiples of 32. Sensitivity mixtures M09-M12 use multiples of 16.",
+  "library": [
+    {"mixture_id": "M01_hl_heavy", "role": "underpowered_subset", "profile": "HL-heavy", "counts": {"HL": 160, "HH": 32, "LH": 32, "LL": 32}},
+    {"mixture_id": "M02_ll_heavy", "role": "underpowered_subset", "profile": "LL-heavy", "counts": {"HL": 32, "HH": 32, "LH": 32, "LL": 160}},
+    {"mixture_id": "M03_hh_corner", "role": "underpowered_subset", "profile": "HH corner-tilted", "counts": {"HL": 32, "HH": 160, "LH": 32, "LL": 32}},
+    {"mixture_id": "M04_lh_corner", "role": "underpowered_subset", "profile": "LH corner-tilted", "counts": {"HL": 32, "HH": 32, "LH": 160, "LL": 32}},
+    {"mixture_id": "M05_high_mixed_pair", "role": "underpowered_subset", "profile": "high-mixed pair-heavy", "counts": {"HL": 96, "HH": 96, "LH": 32, "LL": 32}},
+    {"mixture_id": "M06_low_adm_pair", "role": "underpowered_subset", "profile": "low-admissibility pair-heavy", "counts": {"HL": 96, "HH": 32, "LH": 32, "LL": 96}},
+    {"mixture_id": "M07_low_mixed_pair", "role": "powered_library", "profile": "low-mixed pair-heavy", "counts": {"HL": 32, "HH": 32, "LH": 96, "LL": 96}},
+    {"mixture_id": "M08_high_adm_pair", "role": "powered_library", "profile": "high-admissibility pair-heavy", "counts": {"HL": 32, "HH": 96, "LH": 96, "LL": 32}},
+    {"mixture_id": "M09_hl_ll_contrast", "role": "powered_library", "profile": "HL-LL contrast", "counts": {"HL": 112, "HH": 16, "LH": 16, "LL": 112}},
+    {"mixture_id": "M10_hh_ll_contrast", "role": "powered_library", "profile": "HH-LL contrast", "counts": {"HL": 16, "HH": 112, "LH": 16, "LL": 112}},
+    {"mixture_id": "M11_hl_lh_contrast", "role": "powered_library", "profile": "HL-LH contrast", "counts": {"HL": 112, "HH": 16, "LH": 112, "LL": 16}},
+    {"mixture_id": "M12_hl_hh_tilt", "role": "powered_library", "profile": "HL-HH tilt", "counts": {"HL": 80, "HH": 80, "LH": 48, "LL": 48}}
+  ],
+  "selection_namespace": "anarres-prospective-multi-mixture-panel-v1",
+  "selection_algorithm": "SHA256(namespace + NUL + example_id), ascending digest then example_id, first n_q groups per quadrant",
+  "uniform_sanity_namespace": "paper1-14b-uniform-allocation-v1",
+  "coordinate_reconstruction": "Pool the selected 14B starting-policy prompt groups and recompute rho and H with the released leave-one-out mass and token formulas.",
+  "fit_partition": {
+    "scales": ["1p7", "4b", "8b"],
+    "cells": ["HL", "HH", "LH", "LL"],
+    "forbidden": [
+      "14B single-quadrant RL outcomes",
+      "14B uniform-mixture RL outcomes",
+      "any prospective mixture RL outcome"
+    ]
+  },
+  "prediction_time_measurements": [
+    "14B starting-policy prompt-group probes",
+    "reconstructed mixture (rho_mix, H_mix)",
+    "released 14B component-cell (rho, H)"
+  ],
+  "frozen_predictors": [
+    {
+      "id": "plugin_rho_h",
+      "definition": "Apply the frozen through-8B joint (rho, H) law to reconstructed (rho_mix, H_mix)."
+    },
+    {
+      "id": "component_weighted_outcome",
+      "definition": "sum_q w_q * f_hat(q), where f_hat(q) is the through-8B joint-law curve at the 14B component coordinates of quadrant q."
+    },
+    {
+      "id": "component_weighted_coordinates",
+      "definition": "f_hat(sum_q w_q * rho_q, sum_q w_q * H_q) under the through-8B joint law."
+    },
+    {
+      "id": "h_only_ranking",
+      "definition": "Rank mixtures by reconstructed H_mix. Curve forecasts use an H-only through-8B law fit on 1.7B, 4B, and 8B."
+    },
+    {
+      "id": "starting_policy",
+      "definition": "Predict zero utility at every budget."
+    },
+    {
+      "id": "best_single_quadrant",
+      "definition": "Use the through-8B joint-law curve of the single quadrant with the highest 24-million-token prediction. Rank mixtures by weight on that quadrant."
+    }
+  ],
+  "budgets_generated_action_tokens": [8000000, 16000000, 24000000],
+  "primary_endpoint": "Mixture-curve RMSE, in percentage points of held-out pass@1, across the 12-mixture powered library and three token budgets.",
+  "secondary_endpoints": [
+    "Top-1 allocation among the scored mixtures at 24 million generated action tokens",
+    "Mean allocation regret at 24 million generated action tokens",
+    "Signed bias predicted minus observed, and per-budget mean error predicted minus observed",
+    "Mixture-clustered Student-t Diebold-Mariano statistic and two-sided p-value for plug-in versus outcome-average and plug-in versus starting-policy"
+  ],
+  "kill_gates": [
+    "Kill the composition-transfer claim if no primary candidate beats the starting-policy baseline on mixture-curve RMSE.",
+    "Kill plug-in transfer if plug-in RMSE exceeds starting-policy RMSE.",
+    "Treat a candidate as supported only if it beats both plug-in transfer and the starting-policy baseline on the primary RMSE endpoint."
+  ],
+  "budget_checkpoints": [
+    "After two mixtures, stop if infrastructure failures prevent scoring.",
+    "After six mixtures, report the underpowered subset RMSE only as a checkpoint, without changing frozen forecasts.",
+    "After twelve mixtures, score the frozen primary endpoint and kill gates."
+  ],
+  "power_plan": {
+    "alpha": 0.05,
+    "target_power": 0.8,
+    "n_monte_carlo": 4000,
+    "panel_sizes": [4, 6, 8, 12],
+    "seed_counts": [2, 3, 4],
+    "independent_unit": "one frozen mixture",
+    "rmse_test": "Two-sided clustered Diebold-Mariano test with Student-t critical values and df = K - 1",
+    "checkpoint_correlation_sensitivity": [0.0, 0.5, "uninformative 4-cell residual-correlation average"],
+    "rmse_permutation_floor": "1/K!",
+    "top1_regret_permutation_floor": "(K-1)!/K! = 1/K",
+    "noise_source": "Released 14B two-seed single-cell utility trajectories, used only for noise calibration"
+  },
+  "hard_boundaries": [
+    "Do not modify released mathematics study files, ledgers, checksums, or sibling experiments.",
+    "Do not read opened 14B uniform-mixture post-training outcomes.",
+    "Do not fit or select predictors on 14B RL outcomes.",
+    "Do not change this protocol, the frozen panel, or the frozen forecasts in place after prospective RL starts."
+  ]
+}

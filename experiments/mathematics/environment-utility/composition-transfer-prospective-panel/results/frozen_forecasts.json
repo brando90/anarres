@@ -1,0 +1,765 @@
+{
+  "laws": {
+    "best_single_quadrant": "HL",
+    "h_only": {
+      "budget_reference_tokens": 14366510.0,
+      "coefficients": [
+        -0.007204675114445178,
+        -0.00236459955407135,
+        0.01605458815083967,
+        0.016772701341835932
+      ],
+      "fit_scales": [
+        "1p7",
+        "4b",
+        "8b"
+      ],
+      "label": "through_8b_h_only",
+      "n_fit_points": 36,
+      "standardizers": {
+        "signal_coverage": {
+          "mean": 0.42991292694589905,
+          "sd": 0.29034172976953354
+        }
+      },
+      "terms": [
+        "H"
+      ],
+      "uses_14b_rl_outcomes": false,
+      "uses_uniform_mixture_outcomes": false
+    },
+    "joint": {
+      "budget_reference_tokens": 14366510.0,
+      "coefficients": [
+        -0.006221046057232776,
+        -0.008124149992977319,
+        0.023488672467811403,
+        -0.07667300256161114,
+        0.09331392028687116
+      ],
+      "fit_scales": [
+        "1p7",
+        "4b",
+        "8b"
+      ],
+      "label": "frozen_through_8b_joint",
+      "standardizers": {
+        "log_joint_signal_density": {
+          "mean": 2.280466502020188,
+          "sd": 0.9759341849671563
+        },
+        "signal_coverage": {
+          "mean": 0.42991292694589905,
+          "sd": 0.29034172976953354
+        }
+      },
+      "terms": [
+        "rho",
+        "H"
+      ],
+      "uses_14b_rl_outcomes": false,
+      "uses_uniform_mixture_outcomes": false,
+      "x_scale_14b": 2.4640792170802004
+    }
+  },
+  "library_mixture_ids": [
+    "M01_hl_heavy",
+    "M02_ll_heavy",
+    "M03_hh_corner",
+    "M04_lh_corner",
+    "M05_high_mixed_pair",
+    "M06_low_adm_pair",
+    "M07_low_mixed_pair",
+    "M08_high_adm_pair",
+    "M09_hl_ll_contrast",
+    "M10_hh_ll_contrast",
+    "M11_hl_lh_contrast",
+    "M12_hl_hh_tilt"
+  ],
+  "mixtures": [
+    {
+      "H_mix": 0.6062866765979322,
+      "component_weighted_H": 0.6193845402217635,
+      "component_weighted_rho": 16.30665415307826,
+      "counts": {
+        "HH": 32,
+        "HL": 160,
+        "LH": 32,
+        "LL": 32
+      },
+      "mixture_id": "M01_hl_heavy",
+      "panel_role": "underpowered_subset",
+      "predictions": {
+        "best_single_quadrant": [
+          0.38356725927131835,
+          1.8064394815321092,
+          2.635930769322377
+        ],
+        "component_weighted_coordinates": [
+          -1.0419813652336782,
+          -0.29354155451564456,
+          0.14277612230257408
+        ],
+        "component_weighted_outcome": [
+          -0.4791588982990893,
+          0.5355543366432104,
+          1.1271013320949546
+        ],
+        "h_only_ranking": [
+          -0.36445257293879946,
+          0.07963620487809976,
+          0.3385264737592009
+        ],
+        "plugin_rho_h": [
+          -1.1833184127853658,
+          -0.5017456904163659,
+          -0.10440949510974315
+        ],
+        "starting_policy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "profile": "HL-heavy",
+      "rho_mix": 16.253181972843944,
+      "weights": {
+        "HH": 0.125,
+        "HL": 0.625,
+        "LH": 0.125,
+        "LL": 0.125
+      }
+    },
+    {
+      "H_mix": 0.2722384072266234,
+      "component_weighted_H": 0.3058896301320165,
+      "component_weighted_rho": 8.461566428517635,
+      "counts": {
+        "HH": 32,
+        "HL": 32,
+        "LH": 32,
+        "LL": 160
+      },
+      "mixture_id": "M02_ll_heavy",
+      "panel_role": "underpowered_subset",
+      "predictions": {
+        "best_single_quadrant": [
+          0.38356725927131835,
+          1.8064394815321092,
+          2.635930769322377
+        ],
+        "component_weighted_coordinates": [
+          -2.802268582558651,
+          -2.886627269612386,
+          -2.93580582188556
+        ],
+        "component_weighted_outcome": [
+          -1.4881049266891715,
+          -0.9507278494523963,
+          -0.6374533355133619
+        ],
+        "h_only_ranking": [
+          -1.05468370491398,
+          -0.9371458695607602,
+          -0.8686248816000063
+        ],
+        "plugin_rho_h": [
+          -3.0221934600197247,
+          -3.210599433089972,
+          -3.320434392817491
+        ],
+        "starting_policy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "profile": "LL-heavy",
+      "rho_mix": 7.973595254496303,
+      "weights": {
+        "HH": 0.125,
+        "HL": 0.125,
+        "LH": 0.125,
+        "LL": 0.625
+      }
+    },
+    {
+      "H_mix": 0.5849614416207232,
+      "component_weighted_H": 0.6030933180131536,
+      "component_weighted_rho": 21.55589447264456,
+      "counts": {
+        "HH": 160,
+        "HL": 32,
+        "LH": 32,
+        "LL": 32
+      },
+      "mixture_id": "M03_hh_corner",
+      "panel_role": "underpowered_subset",
+      "predictions": {
+        "best_single_quadrant": [
+          0.38356725927131835,
+          1.8064394815321092,
+          2.635930769322377
+        ],
+        "component_weighted_coordinates": [
+          -2.013474519562759,
+          -1.7246517710820475,
+          -1.5562768813117418
+        ],
+        "component_weighted_outcome": [
+          -1.2944396263101412,
+          -0.6654387676592903,
+          -0.2987503721022573
+        ],
+        "h_only_ranking": [
+          -0.40851608838720477,
+          0.014726074677960752,
+          0.261463400346067
+        ],
+        "plugin_rho_h": [
+          -2.1521167847635274,
+          -1.928886212974491,
+          -1.7987495699432339
+        ],
+        "starting_policy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "profile": "HH corner-tilted",
+      "rho_mix": 21.027104812606137,
+      "weights": {
+        "HH": 0.625,
+        "HL": 0.125,
+        "LH": 0.125,
+        "LL": 0.125
+      }
+    },
+    {
+      "H_mix": 0.29761136818326356,
+      "component_weighted_H": 0.32296791497207666,
+      "component_weighted_rho": 9.614812215139654,
+      "counts": {
+        "HH": 32,
+        "HL": 32,
+        "LH": 160,
+        "LL": 32
+      },
+      "mixture_id": "M04_lh_corner",
+      "panel_role": "underpowered_subset",
+      "predictions": {
+        "best_single_quadrant": [
+          0.38356725927131835,
+          1.8064394815321092,
+          2.635930769322377
+        ],
+        "component_weighted_coordinates": [
+          -2.9649860718829713,
+          -3.1263270146372384,
+          -3.2203838837536294
+        ],
+        "component_weighted_outcome": [
+          -2.105836772179586,
+          -1.8607109525142764,
+          -1.7178100450092069
+        ],
+        "h_only_ranking": [
+          -1.0022565284594385,
+          -0.859915198901388,
+          -0.7769345271912577
+        ],
+        "plugin_rho_h": [
+          -3.2832630119712722,
+          -3.5951819711834054,
+          -3.777021250294478
+        ],
+        "starting_policy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "profile": "LH corner-tilted",
+      "rho_mix": 9.706915356272898,
+      "weights": {
+        "HH": 0.125,
+        "HL": 0.125,
+        "LH": 0.625,
+        "LL": 0.125
+      }
+    },
+    {
+      "H_mix": 0.5767350510870333,
+      "component_weighted_H": 0.6112389291174586,
+      "component_weighted_rho": 18.93127431286141,
+      "counts": {
+        "HH": 96,
+        "HL": 96,
+        "LH": 32,
+        "LL": 32
+      },
+      "mixture_id": "M05_high_mixed_pair",
+      "panel_role": "underpowered_subset",
+      "predictions": {
+        "best_single_quadrant": [
+          0.38356725927131835,
+          1.8064394815321092,
+          2.635930769322377
+        ],
+        "component_weighted_coordinates": [
+          -1.554996647143811,
+          -1.0492662942368571,
+          -0.754440859356361
+        ],
+        "component_weighted_outcome": [
+          -0.8867992623046153,
+          -0.06494221550803994,
+          0.4141754799963487
+        ],
+        "h_only_ranking": [
+          -0.425513963756609,
+          -0.01031355940765092,
+          0.23173566518627264
+        ],
+        "plugin_rho_h": [
+          -1.9097206439513121,
+          -1.5718115470061051,
+          -1.374820807011356
+        ],
+        "starting_policy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "profile": "high-mixed pair-heavy",
+      "rho_mix": 18.65098129811381,
+      "weights": {
+        "HH": 0.375,
+        "HL": 0.375,
+        "LH": 0.125,
+        "LL": 0.125
+      }
+    },
+    {
+      "H_mix": 0.4353658275406305,
+      "component_weighted_H": 0.46263708517689006,
+      "component_weighted_rho": 12.384110290797949,
+      "counts": {
+        "HH": 32,
+        "HL": 96,
+        "LH": 32,
+        "LL": 96
+      },
+      "mixture_id": "M06_low_adm_pair",
+      "panel_role": "underpowered_subset",
+      "predictions": {
+        "best_single_quadrant": [
+          0.38356725927131835,
+          1.8064394815321092,
+          2.635930769322377
+        ],
+        "component_weighted_coordinates": [
+          -2.070665331735564,
+          -1.8088997714199968,
+          -1.6562984005250752
+        ],
+        "component_weighted_outcome": [
+          -0.9836319124941304,
+          -0.2075867564045929,
+          0.24482399829079643
+        ],
+        "h_only_ranking": [
+          -0.7176197704369737,
+          -0.4406157209780415,
+          -0.2791307737606976
+        ],
+        "plugin_rho_h": [
+          -2.342328735834801,
+          -2.209088152924465,
+          -2.1314129400872837
+        ],
+        "starting_policy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "profile": "low-admissibility pair-heavy",
+      "rho_mix": 12.201110139016208,
+      "weights": {
+        "HH": 0.125,
+        "HL": 0.375,
+        "LH": 0.125,
+        "LL": 0.375
+      }
+    },
+    {
+      "H_mix": 0.2961744105507181,
+      "component_weighted_H": 0.3144287725520466,
+      "component_weighted_rho": 9.038189321828645,
+      "counts": {
+        "HH": 32,
+        "HL": 32,
+        "LH": 96,
+        "LL": 96
+      },
+      "mixture_id": "M07_low_mixed_pair",
+      "panel_role": "powered_library",
+      "predictions": {
+        "best_single_quadrant": [
+          0.38356725927131835,
+          1.8064394815321092,
+          2.635930769322377
+        ],
+        "component_weighted_coordinates": [
+          -2.889357793314741,
+          -3.0149187132631843,
+          -3.0881169158527877
+        ],
+        "component_weighted_outcome": [
+          -1.7969708494343786,
+          -1.4057194009833365,
+          -1.1776316902612844
+        ],
+        "h_only_ranking": [
+          -1.005225658924263,
+          -0.8642890361472751,
+          -0.7821272658244668
+        ],
+        "plugin_rho_h": [
+          -3.0281292631999457,
+          -3.2193434870618285,
+          -3.330815571704113
+        ],
+        "starting_policy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "profile": "low-mixed pair-heavy",
+      "rho_mix": 8.812461258559646,
+      "weights": {
+        "HH": 0.125,
+        "HL": 0.125,
+        "LH": 0.375,
+        "LL": 0.375
+      }
+    },
+    {
+      "H_mix": 0.44015496941013504,
+      "component_weighted_H": 0.4630306164926152,
+      "component_weighted_rho": 15.585353343892105,
+      "counts": {
+        "HH": 96,
+        "HL": 32,
+        "LH": 96,
+        "LL": 32
+      },
+      "mixture_id": "M08_high_adm_pair",
+      "panel_role": "powered_library",
+      "predictions": {
+        "best_single_quadrant": [
+          0.38356725927131835,
+          1.8064394815321092,
+          2.635930769322377
+        ],
+        "component_weighted_coordinates": [
+          -2.712220255822589,
+          -2.753976741090973,
+          -2.7783195037066015
+        ],
+        "component_weighted_outcome": [
+          -1.7001381992448634,
+          -1.2630748600867836,
+          -1.008280208555732
+        ],
+        "h_only_ranking": [
+          -0.707724150202212,
+          -0.4260384456219338,
+          -0.26182423566768376
+        ],
+        "plugin_rho_h": [
+          -2.960546742654405,
+          -3.1197874220673953,
+          -3.212619901448435
+        ],
+        "starting_policy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "profile": "high-admissibility pair-heavy",
+      "rho_mix": 15.50436098207353,
+      "weights": {
+        "HH": 0.375,
+        "HL": 0.125,
+        "LH": 0.375,
+        "LL": 0.125
+      }
+    },
+    {
+      "H_mix": 0.4322626893777283,
+      "component_weighted_H": 0.46253870234795874,
+      "component_weighted_rho": 11.583799527524409,
+      "counts": {
+        "HH": 16,
+        "HL": 112,
+        "LH": 16,
+        "LL": 112
+      },
+      "mixture_id": "M09_hl_ll_contrast",
+      "panel_role": "powered_library",
+      "predictions": {
+        "best_single_quadrant": [
+          0.38356725927131835,
+          1.8064394815321092,
+          2.635930769322377
+        ],
+        "component_weighted_coordinates": [
+          -1.8840662942013329,
+          -1.5340200279789658,
+          -1.3299536869454647
+        ],
+        "component_weighted_outcome": [
+          -0.8045053408064471,
+          0.0562852695159547,
+          0.5581000500024283
+        ],
+        "h_only_ranking": [
+          -0.7240316658522274,
+          -0.4500611082105045,
+          -0.29034459458444956
+        ],
+        "plugin_rho_h": [
+          -2.232986569401416,
+          -2.0480157966376233,
+          -1.9401834543492817
+        ],
+        "starting_policy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "profile": "HL-LL contrast",
+      "rho_mix": 11.587434580176364,
+      "weights": {
+        "HH": 0.0625,
+        "HL": 0.4375,
+        "LH": 0.0625,
+        "LL": 0.4375
+      }
+    },
+    {
+      "H_mix": 0.42123648806109276,
+      "component_weighted_H": 0.45032028569150134,
+      "component_weighted_rho": 15.52072976719913,
+      "counts": {
+        "HH": 112,
+        "HL": 16,
+        "LH": 16,
+        "LL": 112
+      },
+      "mixture_id": "M10_hh_ll_contrast",
+      "panel_role": "powered_library",
+      "predictions": {
+        "best_single_quadrant": [
+          0.38356725927131835,
+          1.8064394815321092,
+          2.635930769322377
+        ],
+        "component_weighted_coordinates": [
+          -2.8466562675238416,
+          -2.9520149351459484,
+          -3.01343583824494
+        ],
+        "component_weighted_outcome": [
+          -1.415965886814736,
+          -0.8444595587109209,
+          -0.5112887281454804
+        ],
+        "h_only_ranking": [
+          -0.7468146829009045,
+          -0.4836228562447307,
+          -0.33019001539411447
+        ],
+        "plugin_rho_h": [
+          -3.0723101838770597,
+          -3.2844265673455935,
+          -3.4080839761641903
+        ],
+        "starting_policy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "profile": "HH-LL contrast",
+      "rho_mix": 14.931919878875716,
+      "weights": {
+        "HH": 0.4375,
+        "HL": 0.0625,
+        "LH": 0.0625,
+        "LL": 0.4375
+      }
+    },
+    {
+      "H_mix": 0.4549826898840948,
+      "component_weighted_H": 0.4753474159780039,
+      "component_weighted_rho": 12.448733867490924,
+      "counts": {
+        "HH": 16,
+        "HL": 112,
+        "LH": 112,
+        "LL": 16
+      },
+      "mixture_id": "M11_hl_lh_contrast",
+      "panel_role": "powered_library",
+      "predictions": {
+        "best_single_quadrant": [
+          0.38356725927131835,
+          1.8064394815321092,
+          2.635930769322377
+        ],
+        "component_weighted_coordinates": [
+          -1.9391788792370201,
+          -1.6152065841111358,
+          -1.4263405762658548
+        ],
+        "component_weighted_outcome": [
+          -1.2678042249242578,
+          -0.6262020577804555,
+          -0.2521674821194553
+        ],
+        "h_only_ranking": [
+          -0.6770861998646317,
+          -0.38090556584055674,
+          -0.2082412522841293
+        ],
+        "plugin_rho_h": [
+          -2.257964780317319,
+          -2.084811293007319,
+          -1.9838680692047375
+        ],
+        "starting_policy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "profile": "HL-LH contrast",
+      "rho_mix": 12.82959495313543,
+      "weights": {
+        "HH": 0.0625,
+        "HL": 0.4375,
+        "LH": 0.4375,
+        "LL": 0.0625
+      }
+    },
+    {
+      "H_mix": 0.5207530422927443,
+      "component_weighted_H": 0.5370363899761056,
+      "component_weighted_rho": 16.45800306510322,
+      "counts": {
+        "HH": 80,
+        "HL": 80,
+        "LH": 48,
+        "LL": 48
+      },
+      "mixture_id": "M12_hl_hh_tilt",
+      "panel_role": "powered_library",
+      "predictions": {
+        "best_single_quadrant": [
+          0.38356725927131835,
+          1.8064394815321092,
+          2.635930769322377
+        ],
+        "component_weighted_coordinates": [
+          -2.0145773726418787,
+          -1.7262763880974814,
+          -1.5582056708541854
+        ],
+        "component_weighted_outcome": [
+          -1.1143421590870561,
+          -0.4001365118768641,
+          0.01622368743194033
+        ],
+        "h_only_ranking": [
+          -0.5411874422423664,
+          -0.18071259527225805,
+          0.02943329158337192
+        ],
+        "plugin_rho_h": [
+          -2.227516931723833,
+          -2.039958452819579,
+          -1.930617556449366
+        ],
+        "starting_policy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "profile": "HL-HH tilt",
+      "rho_mix": 16.60953323388485,
+      "weights": {
+        "HH": 0.3125,
+        "HL": 0.3125,
+        "LH": 0.1875,
+        "LL": 0.1875
+      }
+    }
+  ],
+  "primary_mixture_ids": [
+    "M01_hl_heavy",
+    "M02_ll_heavy",
+    "M03_hh_corner",
+    "M04_lh_corner",
+    "M05_high_mixed_pair",
+    "M06_low_adm_pair",
+    "M07_low_mixed_pair",
+    "M08_high_adm_pair",
+    "M09_hl_ll_contrast",
+    "M10_hh_ll_contrast",
+    "M11_hl_lh_contrast",
+    "M12_hl_hh_tilt"
+  ],
+  "sanity": {
+    "H_match": true,
+    "best_single_quadrant": "HL",
+    "component_coordinates": {
+      "HH": {
+        "H": 0.7433527851915547,
+        "rho": 29.127057127944088
+      },
+      "HL": {
+        "H": 0.7759352296087745,
+        "rho": 18.628576488811497
+      },
+      "LH": {
+        "H": 0.18310197910940076,
+        "rho": 5.24489261293428
+      },
+      "LL": {
+        "H": 0.1489454094292804,
+        "rho": 2.938401039690242
+      }
+    },
+    "protocol_status": "declared before prospective RL runs exist",
+    "reconstructed_H": 0.4177218228709394,
+    "reconstructed_rho": 13.599945045310886,
+    "released_H": 0.4177218228709394,
+    "released_rho": 13.599945045310886,
+    "rho_match": true,
+    "uniform_namespace": "paper1-14b-uniform-allocation-v1",
+    "uses_uniform_mixture_outcomes": false
+  },
+  "schema": "mathematics-prospective-panel-frozen-forecasts-v1",
+  "status": "declared before prospective RL runs exist",
+  "uses_14b_rl_outcomes_for_fitting": false,
+  "uses_uniform_mixture_outcomes": false
+}

@@ -1,0 +1,16 @@
+predictor_a,predictor_b,predicted_curve_rmse_pp,top1_choice_a,top1_choice_b,top1_choice_disagreement,curve_rmse_over_s2_se,exceeds_s2_noise_floor,curve_rmse_over_s3_se,exceeds_s3_noise_floor,curve_rmse_over_s4_se,exceeds_s4_noise_floor
+plugin_rho_h,component_weighted_outcome,1.7633631325990584,M01_hl_heavy,M01_hl_heavy,False,1.1767446985877406,True,1.4412120345325765,True,1.6641683121934225,True
+plugin_rho_h,component_weighted_coordinates,0.36948831277505506,M01_hl_heavy,M01_hl_heavy,False,0.24657054761450284,False,0.3019860136270779,False,0.34870341251819087,False
+plugin_rho_h,h_only_ranking,2.051911780517638,M01_hl_heavy,M01_hl_heavy,False,1.3693017989635334,True,1.677045355667864,True,1.9364851750761058,True
+plugin_rho_h,starting_policy,2.555333765379969,,,,1.7052502720191742,True,2.0884965250945955,True,2.4115880619299257,True
+plugin_rho_h,best_single_quadrant,4.2015123809157755,M01_hl_heavy,M01_hl_heavy,False,2.8037942547920744,True,3.433932633993795,True,3.965163861230716,True
+component_weighted_outcome,component_weighted_coordinates,1.4178073578654882,M01_hl_heavy,M01_hl_heavy,False,0.9461450458748213,False,1.158786292527747,True,1.3380511558482864,True
+component_weighted_outcome,h_only_ranking,0.5797401067273347,M01_hl_heavy,M01_hl_heavy,False,0.38687782711242463,False,0.47382663461106383,False,0.5471278700838244,False
+component_weighted_outcome,starting_policy,1.0527800537710956,,,,0.702551462118912,False,0.8604463001187995,False,0.9935578059936129,False
+component_weighted_outcome,best_single_quadrant,2.476969454406929,M01_hl_heavy,M01_hl_heavy,False,1.652955435073089,True,2.0244486917446185,True,2.3376319942786825,True
+component_weighted_coordinates,h_only_ranking,1.7224273766323253,M01_hl_heavy,M01_hl_heavy,False,1.1494270503245978,True,1.4077548849238128,True,1.625535323527548,True
+component_weighted_coordinates,starting_policy,2.2351303395820965,,,,1.4915689962731462,True,1.8267914785122359,True,2.1093971037447075,True
+component_weighted_coordinates,best_single_quadrant,3.8560847844257533,M01_hl_heavy,M01_hl_heavy,False,2.573280139235842,True,3.1516116531829312,True,3.639167672692654,True
+h_only_ranking,starting_policy,0.5871070681900165,,,,0.3917940197477632,False,0.4798477163279678,False,0.5540804163839588,False
+h_only_ranking,best_single_quadrant,2.213971284114338,M01_hl_heavy,M01_hl_heavy,False,1.4774489288358115,True,1.8094979983346569,True,2.0894283128732063,True
+starting_policy,best_single_quadrant,1.8581781815785199,,,,1.2400176026029608,True,1.5187051992232696,True,1.753649711182478,True
