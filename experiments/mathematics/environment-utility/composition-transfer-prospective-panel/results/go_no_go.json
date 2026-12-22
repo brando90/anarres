@@ -1,0 +1,17 @@
+{
+  "decision": "go",
+  "plugin_vs_coordinate_average_rmse_pp": 0.3666534951533723,
+  "predicted_curve_rmse_pp": 1.649585193295995,
+  "primary_pair": "plugin_rho_h vs component_weighted_outcome",
+  "primary_panel_size": 6,
+  "recommended_rl_runs": 18,
+  "recommended_seeds_per_mixture": 3,
+  "regret_floor_note": "The exact top-1 regret permutation floor on the primary K=6 panel is 1/6, which is above alpha = 0.05. Primary inference uses mixture-curve RMSE.",
+  "rmse_mde_k6_s2_pp": 2.0,
+  "rmse_permutation_floor_k6": 0.001388888888888889,
+  "schema": "mathematics-prospective-panel-go-no-go-v1",
+  "sigma_seed_pp": 2.1192124855146344,
+  "top1_regret_mde_k6_s2_pp": 3.25,
+  "top1_regret_permutation_floor_k6": 0.16666666666666666,
+  "two_seed_mean_se_pp": 1.498509519282596
+}

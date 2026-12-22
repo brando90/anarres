@@ -1,0 +1,43 @@
+{
+  "all_primary_winners_recovered": true,
+  "kill_plugin_path_exercised": true,
+  "planted_primary_candidates": {
+    "component_weighted_coordinates": {
+      "kill_composition_transfer_claim": false,
+      "planted_winner": "component_weighted_coordinates",
+      "plugin_rmse_pp": 0.3666534951533723,
+      "recovered": true,
+      "recovered_winner": "component_weighted_coordinates",
+      "winner_rmse_pp": 0.0
+    },
+    "component_weighted_outcome": {
+      "kill_composition_transfer_claim": false,
+      "planted_winner": "component_weighted_outcome",
+      "plugin_rmse_pp": 1.649585193295995,
+      "recovered": true,
+      "recovered_winner": "component_weighted_outcome",
+      "winner_rmse_pp": 0.0
+    },
+    "plugin_rho_h": {
+      "kill_composition_transfer_claim": false,
+      "planted_winner": "plugin_rho_h",
+      "plugin_rmse_pp": 0.0,
+      "recovered": true,
+      "recovered_winner": "plugin_rho_h",
+      "winner_rmse_pp": 0.0
+    }
+  },
+  "schema": "mathematics-prospective-panel-scorer-dry-run-v1",
+  "starting_policy_plant_kill": true,
+  "starting_policy_plant_scores": {
+    "best_single_quadrant": 1.8581781815785199,
+    "component_weighted_coordinates": 2.0919720674558357,
+    "component_weighted_outcome": 1.064567980158217,
+    "h_only_ranking": 0.605706485461846,
+    "plugin_rho_h": 2.410691221610806,
+    "starting_policy": 0.0
+  },
+  "starting_policy_plant_winner": "component_weighted_outcome",
+  "uses_opened_14b_outcomes": false,
+  "uses_uniform_mixture_outcomes": false
+}

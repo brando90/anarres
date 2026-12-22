@@ -1,0 +1,99 @@
+{
+  "schema": "mathematics-composition-transfer-prospective-panel-protocol-v1",
+  "study_id": "mathematics-composition-transfer-prospective-panel-v1",
+  "status": "declared before prospective RL runs exist",
+  "evidence_tier": "prospective_protocol_cpu_power",
+  "compute": "cpu_only_until_gpu_budget_decision",
+  "question": "Can a frozen through-8B composition-transfer rule beat plug-in (rho, H) transfer and the starting-policy baseline on a new 14B multi-mixture panel?",
+  "independent_unit": "One frozen 14B mixture assembled from the four OpenR1-Math quadrants, trained under the released trainer, verifier, and held-out panel",
+  "opened_exclusions": {
+    "uniform_mixture": [0.25, 0.25, 0.25, 0.25],
+    "reason": "The 14B uniform-mixture curve is already opened. A new composition-transfer claim requires mixtures whose RL outcomes do not yet exist.",
+    "forbidden_reads": [
+      "results/independent_candidate/14b_uniform_candidate_stress_test.csv",
+      "results/independent_candidate/audit.json",
+      "results/independent_candidate/uniform_14b_forecast.json"
+    ]
+  },
+  "quadrants": ["HL", "HH", "LH", "LL"],
+  "panel_size_primary": 6,
+  "library_size": 12,
+  "sensitivity_panel_sizes": [4, 6, 8, 12],
+  "prompt_groups_per_mixture": 256,
+  "selection_namespace": "anarres-prospective-multi-mixture-panel-v1",
+  "selection_algorithm": "SHA256(namespace + NUL + example_id), ascending digest then example_id, first n_q groups per quadrant",
+  "uniform_sanity_namespace": "paper1-14b-uniform-allocation-v1",
+  "coordinate_reconstruction": "Pool the selected 14B starting-policy prompt groups and recompute rho and H with the released leave-one-out mass and token formulas.",
+  "fit_partition": {
+    "scales": ["1p7", "4b", "8b"],
+    "cells": ["HL", "HH", "LH", "LL"],
+    "forbidden": [
+      "14B single-quadrant RL outcomes",
+      "14B uniform-mixture RL outcomes",
+      "any prospective mixture RL outcome"
+    ]
+  },
+  "prediction_time_measurements": [
+    "14B starting-policy prompt-group probes",
+    "reconstructed mixture (rho_mix, H_mix)",
+    "released 14B component-cell (rho, H)"
+  ],
+  "frozen_predictors": [
+    {
+      "id": "plugin_rho_h",
+      "definition": "Apply the frozen through-8B joint (rho, H) law to reconstructed (rho_mix, H_mix)."
+    },
+    {
+      "id": "component_weighted_outcome",
+      "definition": "sum_q w_q * f_hat(q), where f_hat(q) is the through-8B joint-law curve at the 14B component coordinates of quadrant q."
+    },
+    {
+      "id": "component_weighted_coordinates",
+      "definition": "f_hat(sum_q w_q * rho_q, sum_q w_q * H_q) under the through-8B joint law."
+    },
+    {
+      "id": "h_only_ranking",
+      "definition": "Rank mixtures by reconstructed H_mix. Curve forecasts use an H-only through-8B law fit on 1.7B, 4B, and 8B."
+    },
+    {
+      "id": "starting_policy",
+      "definition": "Predict zero utility at every budget."
+    },
+    {
+      "id": "best_single_quadrant",
+      "definition": "Use the through-8B joint-law curve of the single quadrant with the highest 24-million-token prediction. Rank mixtures by weight on that quadrant."
+    }
+  ],
+  "budgets_generated_action_tokens": [8000000, 16000000, 24000000],
+  "primary_endpoint": "Mixture-curve RMSE, in percentage points of held-out pass@1, across the six primary mixtures and three token budgets.",
+  "secondary_endpoints": [
+    "Top-1 allocation among the six primary mixtures at 24 million generated action tokens",
+    "Mean allocation regret at 24 million generated action tokens",
+    "Signed bias and per-budget error"
+  ],
+  "kill_gates": [
+    "Kill the composition-transfer claim if no primary candidate beats the starting-policy baseline on mixture-curve RMSE.",
+    "Kill plug-in transfer if plug-in RMSE exceeds starting-policy RMSE and no other primary candidate beats plug-in RMSE.",
+    "Treat a candidate as supported only if it beats both plug-in transfer and the starting-policy baseline on the primary RMSE endpoint."
+  ],
+  "budget_checkpoints": [
+    "After two primary mixtures, stop if infrastructure failures prevent scoring.",
+    "After four primary mixtures, report interim RMSE only as a checkpoint, without changing frozen forecasts.",
+    "After six primary mixtures, score the frozen primary endpoint and kill gates."
+  ],
+  "power_plan": {
+    "alpha": 0.05,
+    "target_power": 0.8,
+    "panel_sizes": [4, 6, 8, 12],
+    "seed_counts": [2, 3, 4],
+    "rmse_permutation_floor": "1/K!",
+    "top1_regret_permutation_floor": "(K-1)!/K! = 1/K",
+    "noise_source": "Released 14B two-seed single-cell utility trajectories"
+  },
+  "hard_boundaries": [
+    "Do not modify released mathematics study files, ledgers, checksums, or sibling experiments.",
+    "Do not read opened 14B uniform-mixture post-training outcomes.",
+    "Do not fit or select predictors on 14B RL outcomes.",
+    "Do not change this protocol, the frozen panel, or the frozen forecasts in place after prospective RL starts."
+  ]
+}

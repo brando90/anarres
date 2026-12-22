@@ -1,0 +1,5 @@
+panel_size,n_labelings,rmse_permutation_floor,top1_regret_permutation_floor,rmse_floor_formula,regret_floor_formula,rmse_floor_reaches_alpha_0p05,regret_floor_reaches_alpha_0p05
+4,24,0.041666666666666664,0.25,1/K!,(K-1)!/K! = 1/K,True,False
+6,720,0.001388888888888889,0.16666666666666666,1/K!,(K-1)!/K! = 1/K,True,False
+8,40320,2.48015873015873e-05,0.125,1/K!,(K-1)!/K! = 1/K,True,False
+12,479001600,2.08767569878681e-09,0.08333333333333333,1/K!,(K-1)!/K! = 1/K,True,False

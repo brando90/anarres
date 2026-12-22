@@ -1,0 +1,30 @@
+{
+  "H_match": true,
+  "best_single_quadrant": "HL",
+  "component_coordinates": {
+    "HH": {
+      "H": 0.7433527851915547,
+      "rho": 29.127057127944088
+    },
+    "HL": {
+      "H": 0.7759352296087745,
+      "rho": 18.628576488811497
+    },
+    "LH": {
+      "H": 0.18310197910940076,
+      "rho": 5.24489261293428
+    },
+    "LL": {
+      "H": 0.1489454094292804,
+      "rho": 2.938401039690242
+    }
+  },
+  "protocol_status": "declared before prospective RL runs exist",
+  "reconstructed_H": 0.4177218228709394,
+  "reconstructed_rho": 13.599945045310886,
+  "released_H": 0.4177218228709394,
+  "released_rho": 13.599945045310886,
+  "rho_match": true,
+  "uniform_namespace": "paper1-14b-uniform-allocation-v1",
+  "uses_uniform_mixture_outcomes": false
+}
