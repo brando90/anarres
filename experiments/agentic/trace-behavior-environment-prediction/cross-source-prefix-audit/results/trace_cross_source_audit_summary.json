@@ -96,7 +96,7 @@
   },
   "overall_surrogate_advancement": {
     "qualified_for_surrogate_inclusion": false,
-    "verdict": "DO NOT ADD TRACE FEATURES TO THE CROSS-DOMAIN SURROGATE YET: behavioral features raise ROC AUC (+0.056 to +0.066) across all four Wild-Trajectory holdout axes, but strictly improve proper log loss on only 1 of 4 axes (model holdout) while degrading log loss on harness and source holdouts due to calibration shift; new-task Failure-as-a-Process log loss trails the training-fold base rate; and the public environment bridge has only 1 training decision and 1/299 (0.33%) nonzero loop spans."
+    "verdict": "DO NOT ADD TRACE FEATURES TO THE CROSS-DOMAIN SURROGATE YET: behavioral features pass the 95% log-loss CI on only 1/4 Wild-Trajectory holdout axes (with ROC-AUC vs log-loss divergence on 3/4 axes); Failure-as-a-Process step-8 log loss is 0.6654 vs fold base rate 0.6305; and the public environment bridge has 1 training decision and 1/299 (0.33%) nonzero loop spans."
   },
   "prefix_attrition_audit": {
     "active_counts": [

@@ -1,5 +1,5 @@
 {
-  "artifact": "anarres_selective_abstention_gate_results_v1",
+  "artifact": "anarres_selective_abstention_gate_results_v2",
   "baseline_reproduction": {
     "max_abs_diff": 0.0,
     "passed": true,
@@ -55,7 +55,7 @@
   },
   "part_a_domain_replay": {
     "fit_selection_summary": {
-      "nested_cv_ranker_fusion_router": {
+      "nested_cv_domain_aware_router": {
         "C_values": {
           "0.1": 1,
           "1.0": 50
@@ -68,119 +68,102 @@
           "0.45": 1
         }
       },
-      "nested_cv_selective_abstain_router": {
+      "nested_cv_domain_free_router": {
         "C_values": {
-          "0.1": 30,
-          "1.0": 21
+          "0.1": 39,
+          "1.0": 12
         },
         "feature_groups": {
-          "no_domain_onehot": 30,
-          "support_and_confidence_only": 21
+          "no_domain_onehot": 39,
+          "support_and_confidence_only": 12
         },
         "thresholds": {
-          "0.45": 30,
-          "0.5": 21
+          "0.45": 39,
+          "0.5": 12
         }
       }
     },
     "paired_comparisons": {
-      "fusion_vs_always_retrieve_full_regret": {
-        "baseline_mean": 0.1672401707375256,
-        "candidate_mean": 0.1364528698948759,
+      "domain_aware_vs_always_retrieve_full_regret": {
+        "baseline_value": 0.1672401707375256,
+        "candidate_value": 0.1364528698948759,
         "ci_95": [
-          -0.000436038773351307,
-          0.07125819075582653
+          -0.0004360387733513008,
+          0.07125819075582654
         ],
-        "improvement_mean": 0.030787300842649676,
-        "p_holm": 0.4071185762847431,
-        "p_two_sided": 0.10177964407118577,
-        "studies": 51,
-        "studies_improved": 7,
-        "studies_tied": 42,
-        "studies_worsened": 2
+        "improvement_mean": 0.03078730084264969,
+        "p_holm": 0.21915616876624675,
+        "p_two_sided": 0.054789042191561686,
+        "studies": 51
       },
-      "fusion_vs_frozen_effective_risk_at_84_3pct": {
-        "baseline_mean": 0.07000193837592647,
-        "candidate_mean": 0.0802070281885343,
+      "domain_aware_vs_frozen_aurc_study_macro": {
+        "baseline_value": 0.06165955148205301,
+        "candidate_value": 0.0918489856140309,
         "ci_95": [
-          -0.06727685542532327,
-          0.03737818451978406
+          -0.0908780132110349,
+          0.018220979835034182
         ],
-        "improvement_mean": -0.010205089812607843,
-        "p_two_sided": 0.7464507098580284,
-        "studies": 51,
-        "studies_improved": 6,
-        "studies_tied": 42,
-        "studies_worsened": 3
+        "improvement_mean": -0.030189434131977895,
+        "p_two_sided": 0.26973026973026976,
+        "studies": 51
       },
-      "fusion_vs_frozen_full_regret": {
-        "baseline_mean": 0.15543649734906395,
-        "candidate_mean": 0.1364528698948759,
+      "domain_aware_vs_frozen_matched_84_3pct_selective_regret": {
+        "baseline_value": 0.0955615240251611,
+        "candidate_value": 0.08938209413447283,
         "ci_95": [
-          -0.0022956826504295005,
-          0.044104514584851415
+          -0.04433825952452011,
+          0.06028134579644576
         ],
-        "improvement_mean": 0.018983627454188027,
-        "p_holm": 0.4217156568686263,
-        "p_two_sided": 0.14057188562287543,
-        "studies": 51,
-        "studies_improved": 6,
-        "studies_tied": 43,
-        "studies_worsened": 2
+        "improvement_mean": 0.006179429890688273,
+        "p_holm": 1.0,
+        "p_two_sided": 0.6674665066986603,
+        "studies": 51
       },
-      "selective_vs_always_retrieve_full_regret": {
-        "baseline_mean": 0.1672401707375256,
-        "candidate_mean": 0.14696048424666863,
+      "domain_free_vs_always_retrieve_full_regret": {
+        "baseline_value": 0.1672401707375256,
+        "candidate_value": 0.14696048424666863,
         "ci_95": [
-          -0.015036254917685921,
+          -0.015036254917685923,
           0.0630915213727097
         ],
-        "improvement_mean": 0.020279686490856954,
-        "p_holm": 0.7314537092581483,
-        "p_two_sided": 0.36572685462907417,
-        "studies": 51,
-        "studies_improved": 7,
-        "studies_tied": 40,
-        "studies_worsened": 4
+        "improvement_mean": 0.020279686490856957,
+        "p_holm": 0.9526094781043792,
+        "p_two_sided": 0.3175364927014597,
+        "studies": 51
       },
-      "selective_vs_frozen_effective_risk_at_84_3pct": {
-        "baseline_mean": 0.07000193837592647,
-        "candidate_mean": 0.08768929183960295,
+      "domain_free_vs_frozen_aurc_study_macro": {
+        "baseline_value": 0.06165955148205301,
+        "candidate_value": 0.1075405078525883,
         "ci_95": [
-          -0.08370337527813677,
-          0.0452656113102201
+          -0.12055471324416207,
+          0.009436107018746935
         ],
-        "improvement_mean": -0.017687353463676468,
-        "p_two_sided": 0.607878424315137,
-        "studies": 51,
-        "studies_improved": 7,
-        "studies_tied": 38,
-        "studies_worsened": 6
+        "improvement_mean": -0.04588095637053529,
+        "p_two_sided": 0.11188811188811189,
+        "studies": 51
       },
-      "selective_vs_frozen_full_regret": {
-        "baseline_mean": 0.15543649734906395,
-        "candidate_mean": 0.14696048424666863,
+      "domain_free_vs_frozen_matched_84_3pct_selective_regret": {
+        "baseline_value": 0.0955615240251611,
+        "candidate_value": 0.11675287943818619,
         "ci_95": [
-          -0.01868165980831686,
-          0.03719379501472175
+          -0.061274244659830786,
+          0.04494012034437177
         ],
-        "improvement_mean": 0.008476013102395305,
-        "p_holm": 0.7314537092581483,
-        "p_two_sided": 0.5860827834433113,
-        "studies": 51,
-        "studies_improved": 6,
-        "studies_tied": 41,
-        "studies_worsened": 4
+        "improvement_mean": -0.02119135541302508,
+        "p_holm": 1.0,
+        "p_two_sided": 0.8574285142971406,
+        "studies": 51
       }
     },
     "routes": {
       "always_retrieve": {
+        "aurc_panel_mean": 0.07046362391237329,
         "aurc_study_macro": 0.0776683366038913,
         "coverage": 0.8876404494382022,
-        "e_aurc_study_macro": 0.05395976081268636,
+        "e_aurc_panel_mean": 0.04762140556549399,
         "matched_68_5pct_selective_regret": 0.08810684111292633,
         "matched_84_3pct_selective_regret": 0.15586693970128862,
-        "oracle_aurc_study_macro": 0.023708575791204944,
+        "oracle_aurc_panel_mean": 0.022842218346879304,
         "panels": 89,
         "risk_coverage_points": [
           {
@@ -257,12 +240,13 @@
         "total_tokens": 697578
       },
       "frozen_domain_route": {
+        "aurc_panel_mean": 0.05579051076781831,
         "aurc_study_macro": 0.06165955148205301,
         "coverage": 0.8426966292134831,
-        "e_aurc_study_macro": 0.03930856714486457,
+        "e_aurc_panel_mean": 0.033950651435668375,
         "matched_68_5pct_selective_regret": 0.10729838404002501,
         "matched_84_3pct_selective_regret": 0.0955615240251611,
-        "oracle_aurc_study_macro": 0.02235098433718844,
+        "oracle_aurc_panel_mean": 0.02183985933214994,
         "panels": 89,
         "risk_coverage_points": [
           {
@@ -339,12 +323,13 @@
         "total_tokens": 559891
       },
       "measurement_only": {
+        "aurc_panel_mean": 0.11733941904399568,
         "aurc_study_macro": 0.1065226143232454,
         "coverage": 0.6966292134831461,
-        "e_aurc_study_macro": 0.058096826161722015,
+        "e_aurc_panel_mean": 0.06645481699820573,
         "matched_68_5pct_selective_regret": 0.09116736669465625,
         "matched_84_3pct_selective_regret": 0.19109014385784523,
-        "oracle_aurc_study_macro": 0.04842578816152339,
+        "oracle_aurc_panel_mean": 0.050884602045789956,
         "panels": 89,
         "risk_coverage_points": [
           {
@@ -420,69 +405,70 @@
         "study_macro_top_choice_credit": 0.6530345471521942,
         "total_tokens": 256017
       },
-      "nested_cv_ranker_fusion_router": {
-        "aurc_study_macro": 0.09296428398221286,
+      "nested_cv_domain_aware_router": {
+        "aurc_panel_mean": 0.1035778725517967,
+        "aurc_study_macro": 0.0918489856140309,
         "coverage": 0.9438202247191011,
-        "e_aurc_study_macro": 0.07904578591370345,
-        "matched_68_5pct_selective_regret": 0.09945420805756874,
-        "matched_84_3pct_selective_regret": 0.09823052454478647,
-        "oracle_aurc_study_macro": 0.013918498068509411,
+        "e_aurc_panel_mean": 0.08858152576414009,
+        "matched_68_5pct_selective_regret": 0.1021124994839359,
+        "matched_84_3pct_selective_regret": 0.08938209413447283,
+        "oracle_aurc_panel_mean": 0.014996346787656618,
         "panels": 89,
         "risk_coverage_points": [
           {
             "actual_coverage": 0.4943820224719101,
             "selected_panels": 44,
-            "selected_studies": 30,
+            "selected_studies": 28,
             "selective_panel_mean_regret": 0.12320534661190909,
-            "selective_study_macro_regret": 0.11070394440586666,
+            "selective_study_macro_regret": 0.1186113690062857,
             "target_coverage": 0.5
           },
           {
             "actual_coverage": 0.5955056179775281,
             "selected_panels": 53,
-            "selected_studies": 35,
-            "selective_panel_mean_regret": 0.11405954820166037,
-            "selective_study_macro_regret": 0.11134808698525715,
+            "selected_studies": 34,
+            "selective_panel_mean_regret": 0.10531933514790566,
+            "selective_study_macro_regret": 0.09778814611427943,
             "target_coverage": 0.6
           },
           {
             "actual_coverage": 0.6853932584269663,
             "selected_panels": 61,
-            "selected_studies": 40,
-            "selective_panel_mean_regret": 0.10286550464356559,
-            "selective_study_macro_regret": 0.09945420805756874,
+            "selected_studies": 39,
+            "selective_panel_mean_regret": 0.10286550464356556,
+            "selective_study_macro_regret": 0.1021124994839359,
             "target_coverage": 0.6853932584269663
           },
           {
             "actual_coverage": 0.7528089887640449,
             "selected_panels": 67,
-            "selected_studies": 43,
-            "selective_panel_mean_regret": 0.09540959465793283,
-            "selective_study_macro_regret": 0.09131142197676162,
+            "selected_studies": 42,
+            "selective_panel_mean_regret": 0.09540959465793285,
+            "selective_study_macro_regret": 0.09348550345239881,
             "target_coverage": 0.75
           },
           {
             "actual_coverage": 0.797752808988764,
             "selected_panels": 71,
             "selected_studies": 44,
-            "selective_panel_mean_regret": 0.0900344062265,
+            "selective_panel_mean_regret": 0.09003440622650001,
             "selective_study_macro_regret": 0.08923616238638067,
             "target_coverage": 0.8
           },
           {
             "actual_coverage": 0.8426966292134831,
             "selected_panels": 75,
-            "selected_studies": 48,
-            "selective_panel_mean_regret": 0.09574822500307334,
-            "selective_study_macro_regret": 0.09823052454478647,
+            "selected_studies": 46,
+            "selective_panel_mean_regret": 0.09017084283268667,
+            "selective_study_macro_regret": 0.08938209413447283,
             "target_coverage": 0.8426966292134831
           },
           {
             "actual_coverage": 0.898876404494382,
             "selected_panels": 80,
             "selected_studies": 48,
-            "selective_panel_mean_regret": 0.11096193414704374,
-            "selective_study_macro_regret": 0.10288494512253644,
+            "selective_panel_mean_regret": 0.11023995138841876,
+            "selective_study_macro_regret": 0.11049864733565103,
             "target_coverage": 0.9
           },
           {
@@ -500,23 +486,24 @@
         "study_macro_normalized_regret": 0.1364528698948759,
         "study_macro_pairwise_ordering": 0.768545751633987,
         "study_macro_top_choice_credit": 0.7528711484593837,
-        "total_tokens": 633084
+        "total_tokens": 640350
       },
-      "nested_cv_selective_abstain_router": {
-        "aurc_study_macro": 0.10616949830998268,
+      "nested_cv_domain_free_router": {
+        "aurc_panel_mean": 0.11976830040985705,
+        "aurc_study_macro": 0.1075405078525883,
         "coverage": 0.9550561797752809,
-        "e_aurc_study_macro": 0.09001175353967988,
+        "e_aurc_panel_mean": 0.10264982912267183,
         "matched_68_5pct_selective_regret": 0.10906321281206251,
-        "matched_84_3pct_selective_regret": 0.09722073660477717,
-        "oracle_aurc_study_macro": 0.016157744770302802,
+        "matched_84_3pct_selective_regret": 0.11675287943818619,
+        "oracle_aurc_panel_mean": 0.017118471287185213,
         "panels": 89,
         "risk_coverage_points": [
           {
             "actual_coverage": 0.4943820224719101,
             "selected_panels": 44,
-            "selected_studies": 30,
+            "selected_studies": 29,
             "selective_panel_mean_regret": 0.13870479053695453,
-            "selective_study_macro_regret": 0.12207020328423333,
+            "selective_study_macro_regret": 0.12627952063886208,
             "target_coverage": 0.5
           },
           {
@@ -531,7 +518,7 @@
             "actual_coverage": 0.6853932584269663,
             "selected_panels": 61,
             "selected_studies": 40,
-            "selective_panel_mean_regret": 0.1143581473882787,
+            "selective_panel_mean_regret": 0.11435814738827868,
             "selective_study_macro_regret": 0.10906321281206251,
             "target_coverage": 0.6853932584269663
           },
@@ -554,9 +541,9 @@
           {
             "actual_coverage": 0.8426966292134831,
             "selected_panels": 75,
-            "selected_studies": 46,
-            "selective_panel_mean_regret": 0.10592410356852666,
-            "selective_study_macro_regret": 0.09722073660477717,
+            "selected_studies": 47,
+            "selective_panel_mean_regret": 0.11634342914827331,
+            "selective_study_macro_regret": 0.11675287943818619,
             "target_coverage": 0.8426966292134831
           },
           {
@@ -585,12 +572,13 @@
         "total_tokens": 471784
       },
       "released_history_support_gate": {
+        "aurc_panel_mean": 0.13763773606006804,
         "aurc_study_macro": 0.13387389519133994,
         "coverage": 0.9550561797752809,
-        "e_aurc_study_macro": 0.11771615042103714,
+        "e_aurc_panel_mean": 0.12051926477288283,
         "matched_68_5pct_selective_regret": 0.14631947539850715,
         "matched_84_3pct_selective_regret": 0.1567419313079682,
-        "oracle_aurc_study_macro": 0.016157744770302802,
+        "oracle_aurc_panel_mean": 0.017118471287185213,
         "panels": 89,
         "risk_coverage_points": [
           {
@@ -666,7 +654,8 @@
         "study_macro_top_choice_credit": 0.7416666666666667,
         "total_tokens": 466089
       }
-    }
+    },
+    "upstream_cached_llm_boundary": "Router features use only outcome-free panel metadata and zero-history forecasts (cached global pairwise-ranker margins removed). Because upstream DOMAIN_RECORD_CONDITIONED_PREDICTIONS.jsonl retrieved-history forecasts were generated per held-out target panel, 47 studies appear in other panels' retrieved histories; Part A is therefore a development replay inheriting the same boundary as run_history_support_gate.py, not an independent zero-exposure prospective test."
   },
   "part_b_starting_policy_retention": {
     "abstention_fallback_regret_sensitivity": {
@@ -688,13 +677,13 @@
         "lambda_0.25": 0.14390075954764214,
         "lambda_0.50": 0.21743017131234804
       },
-      "nested_cv_ranker_fusion_router": {
+      "nested_cv_domain_aware_router": {
         "lambda_0.00": 0.11232903171051471,
         "lambda_0.10": 0.11821138465169118,
         "lambda_0.25": 0.12703491406345588,
         "lambda_0.50": 0.14174079641639703
       },
-      "nested_cv_selective_abstain_router": {
+      "nested_cv_domain_free_router": {
         "lambda_0.00": 0.12711613563591664,
         "lambda_0.10": 0.13201809642023038,
         "lambda_0.25": 0.13937103759670097,
@@ -707,7 +696,7 @@
         "lambda_0.50": 0.1516259395574853
       }
     },
-    "boundary_finding": "984 of 985 panels in DOMAIN_SURROGATE_RECORDS.jsonl report absolute or negated-loss native metrics without a stored starting-policy (pi0) outcome; only 1 panel (financial_advice_grpo_2026:financial_advice_qwen3p5_27b_cate, dr_cate_lift) natively records a lift over baseline. Starting-policy retention regret therefore requires explicit pi0 outcomes in future releases and is scored directly on Marin Grug in Part C.",
+    "boundary_finding": "984 of 985 panels in DOMAIN_SURROGATE_RECORDS.jsonl report absolute or negated-loss native metrics without a stored starting-policy (pi0) outcome; only 1 panel (financial_advice_grpo_2026:financial_advice_qwen3p5_27b_cate, dr_cate_lift) natively records a lift over baseline.",
     "explicit_no_train_arm_panels": 0,
     "relative_only_panels": 984,
     "total_domain_panels_audited": 985,
@@ -724,199 +713,186 @@
     ]
   },
   "part_c_marin_grug_transfer": {
-    "baseline_retention_no_train_regret": {
-      "ci_95": [
-        0.045481945961485845,
-        0.22362774451547424
-      ],
-      "families": 10,
-      "regret_reduction_mean": 0.11681895648695009,
-      "with_retention_mean": 0.13755410490116457,
-      "without_retention_mean": 0.25437306138811466
-    },
     "design_families": 10,
+    "excluded_reference_family": "core_design",
     "full_coverage_baseline": {
       "fold_macro_normalized_allocation_regret": 0.15385042041657898,
       "fold_macro_pairwise_ordering_accuracy": 0.6673672315062535,
       "pair_weighted_pairwise_ordering_accuracy": 0.6797947074747106
     },
-    "harm_calibration": {
-      "pooled_brier_score": 0.21590711128576548,
-      "pooled_ece_10bin": 0.08893579400485081,
+    "lineages": 915,
+    "nested_harm_calibration": {
+      "evaluated_families": 9,
+      "pooled_brier_score": 0.21929473735527064,
+      "pooled_ece_10bin": 0.07820518848218859,
       "reference_lineage": "mixture-b5f5f18766de58f382ac9774",
-      "target_macro_ap": 0.7645319246259036,
-      "target_macro_roc_auc": 0.7566257002015089,
+      "reference_type": "already_trained_reference_mixture_not_untrained_pi0",
+      "target_macro_ap": 0.7582836910215699,
+      "target_macro_roc_auc": 0.7649879995200727,
       "targets_evaluated": 162
     },
-    "lineages": 915,
+    "protected_non_reference_families": 9,
     "selective_curves": {
       "bootstrap_ensemble_disagreement": {
-        "aurc_grid_mean": 0.17976977834717778,
+        "aurc_gain_over_full_coverage": {
+          "ci_95": [
+            -0.07599829236685668,
+            -0.027940331467857356
+          ],
+          "families": 10,
+          "mean": -0.05239595465293053
+        },
+        "aurc_grid_mean": 0.2062463750695095,
         "points": [
           {
-            "fold_macro_normalized_regret": 0.2176343516370932,
-            "fold_macro_pairwise_ordering": 0.6336490697421353,
+            "fixed_reference_fold_macro_regret": 0.25719886465528774,
             "kept_lineages": 458,
             "target_coverage": 0.5,
             "total_lineages": 915
           },
           {
-            "fold_macro_normalized_regret": 0.1885261581341317,
-            "fold_macro_pairwise_ordering": 0.6440429084568752,
+            "fixed_reference_fold_macro_regret": 0.2278984885877861,
             "kept_lineages": 549,
             "target_coverage": 0.6,
             "total_lineages": 915
           },
           {
-            "fold_macro_normalized_regret": 0.1894259647517258,
-            "fold_macro_pairwise_ordering": 0.6464052216652819,
+            "fixed_reference_fold_macro_regret": 0.23084034265812314,
             "kept_lineages": 641,
             "target_coverage": 0.7,
             "total_lineages": 915
           },
           {
-            "fold_macro_normalized_regret": 0.171148147368836,
-            "fold_macro_pairwise_ordering": 0.6562635359294339,
+            "fixed_reference_fold_macro_regret": 0.1982976055175571,
             "kept_lineages": 732,
             "target_coverage": 0.8,
             "total_lineages": 915
           },
           {
-            "fold_macro_normalized_regret": 0.15803362777470115,
-            "fold_macro_pairwise_ordering": 0.6586972058245377,
+            "fixed_reference_fold_macro_regret": 0.16939252858172393,
             "kept_lineages": 823,
             "target_coverage": 0.9,
             "total_lineages": 915
           },
           {
-            "fold_macro_normalized_regret": 0.15385042041657898,
-            "fold_macro_pairwise_ordering": 0.6673672315062535,
+            "fixed_reference_fold_macro_regret": 0.15385042041657898,
             "kept_lineages": 915,
             "target_coverage": 1.0,
             "total_lineages": 915
           }
-        ],
-        "regret_reduction_100_to_70pct": {
-          "ci_95": [
-            -0.06846985407104597,
-            -0.005144171373612412
-          ],
-          "families": 10,
-          "mean": -0.035575544335146814
-        }
+        ]
       },
       "combined_support_and_disagreement": {
-        "aurc_grid_mean": 0.1927861664485602,
+        "aurc_gain_over_full_coverage": {
+          "ci_95": [
+            -0.08334558651660585,
+            -0.031139187975481767
+          ],
+          "families": 10,
+          "mean": -0.05728967300916854
+        },
+        "aurc_grid_mean": 0.2111400934257475,
         "points": [
           {
-            "fold_macro_normalized_regret": 0.23167188568368072,
-            "fold_macro_pairwise_ordering": 0.6403026162397083,
+            "fixed_reference_fold_macro_regret": 0.2577921761321829,
             "kept_lineages": 458,
             "target_coverage": 0.5,
             "total_lineages": 915
           },
           {
-            "fold_macro_normalized_regret": 0.20646353255794142,
-            "fold_macro_pairwise_ordering": 0.6507179252540327,
+            "fixed_reference_fold_macro_regret": 0.236836790562546,
             "kept_lineages": 549,
             "target_coverage": 0.6,
             "total_lineages": 915
           },
           {
-            "fold_macro_normalized_regret": 0.20331275755289296,
-            "fold_macro_pairwise_ordering": 0.6555329382852229,
+            "fixed_reference_fold_macro_regret": 0.2311098584833021,
             "kept_lineages": 641,
             "target_coverage": 0.7,
             "total_lineages": 915
           },
           {
-            "fold_macro_normalized_regret": 0.19518661201356644,
-            "fold_macro_pairwise_ordering": 0.6605251041116884,
+            "fixed_reference_fold_macro_regret": 0.21495293615034203,
             "kept_lineages": 732,
             "target_coverage": 0.8,
             "total_lineages": 915
           },
           {
-            "fold_macro_normalized_regret": 0.16623179046670056,
-            "fold_macro_pairwise_ordering": 0.6615193131435951,
+            "fixed_reference_fold_macro_regret": 0.17229837880953308,
             "kept_lineages": 823,
             "target_coverage": 0.9,
             "total_lineages": 915
           },
           {
-            "fold_macro_normalized_regret": 0.15385042041657898,
-            "fold_macro_pairwise_ordering": 0.6673672315062535,
+            "fixed_reference_fold_macro_regret": 0.15385042041657898,
             "kept_lineages": 915,
             "target_coverage": 1.0,
             "total_lineages": 915
           }
-        ],
-        "regret_reduction_100_to_70pct": {
-          "ci_95": [
-            -0.0834273833551388,
-            -0.01688140422559112
-          ],
-          "families": 10,
-          "mean": -0.049462337136314025
-        }
+        ]
       },
       "hellinger_nn_distance": {
-        "aurc_grid_mean": 0.19833342820888536,
+        "aurc_gain_over_full_coverage": {
+          "ci_95": [
+            -0.09463506359957338,
+            -0.029846195192509348
+          ],
+          "families": 10,
+          "mean": -0.06238855135050205
+        },
+        "aurc_grid_mean": 0.21623897176708104,
         "points": [
           {
-            "fold_macro_normalized_regret": 0.2253299397993494,
-            "fold_macro_pairwise_ordering": 0.6402147121298766,
+            "fixed_reference_fold_macro_regret": 0.2568969620650464,
             "kept_lineages": 458,
             "target_coverage": 0.5,
             "total_lineages": 915
           },
           {
-            "fold_macro_normalized_regret": 0.20878187720164618,
-            "fold_macro_pairwise_ordering": 0.6553086637259766,
+            "fixed_reference_fold_macro_regret": 0.2313831506130659,
             "kept_lineages": 549,
             "target_coverage": 0.6,
             "total_lineages": 915
           },
           {
-            "fold_macro_normalized_regret": 0.20918313245111303,
-            "fold_macro_pairwise_ordering": 0.6559052674765086,
+            "fixed_reference_fold_macro_regret": 0.22654161667553807,
             "kept_lineages": 641,
             "target_coverage": 0.7,
             "total_lineages": 915
           },
           {
-            "fold_macro_normalized_regret": 0.20984358649143572,
-            "fold_macro_pairwise_ordering": 0.6559015486223482,
+            "fixed_reference_fold_macro_regret": 0.23050989040504608,
             "kept_lineages": 732,
             "target_coverage": 0.8,
             "total_lineages": 915
           },
           {
-            "fold_macro_normalized_regret": 0.18301161289318893,
-            "fold_macro_pairwise_ordering": 0.6598150980136012,
+            "fixed_reference_fold_macro_regret": 0.1982517904272107,
             "kept_lineages": 823,
             "target_coverage": 0.9,
             "total_lineages": 915
           },
           {
-            "fold_macro_normalized_regret": 0.15385042041657898,
-            "fold_macro_pairwise_ordering": 0.6673672315062535,
+            "fixed_reference_fold_macro_regret": 0.15385042041657898,
             "kept_lineages": 915,
             "target_coverage": 1.0,
             "total_lineages": 915
           }
-        ],
-        "regret_reduction_100_to_70pct": {
-          "ci_95": [
-            -0.10249571867782804,
-            -0.014039884768301595
-          ],
-          "families": 10,
-          "mean": -0.05533271203453409
-        }
+        ]
       }
     },
-    "targets": 162
+    "targets": 162,
+    "trained_reference_retention_regret": {
+      "ci_95": [
+        0.047194245653607796,
+        0.2430675202081514
+      ],
+      "families": 9,
+      "reference_type": "already_trained_reference_mixture_not_untrained_pi0",
+      "regret_reduction_mean": 0.126088812265402,
+      "with_retention_mean": 0.13301844966249304,
+      "without_retention_mean": 0.259107261927895
+    }
   },
   "protocol_sha256": "168270f4ee2f962f4b967094f8915918c62233f0f4e9960985cc61b156328259"
 }

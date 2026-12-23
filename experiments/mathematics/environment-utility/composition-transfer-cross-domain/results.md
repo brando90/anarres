@@ -1,4 +1,4 @@
-# Cross-Domain Mixture Composition-Transfer & Non-Linear Synergy Law — Results
+# Cross-Domain Mixture Composition-Transfer & Non-Linear Synergy Law: Results
 
 **Status:** COMPLETE (12-23-2026)
 **Last updated:** 12-23-2026 00:46 CST
@@ -24,8 +24,8 @@
 | `M4_plugin_content_linear` | 64.95% | 0.1944 | 2.8551 |
 | `M5_hellinger_rbf_nonlinear` | **66.74%** | **0.1539** | 2.3995 |
 
-- **Entropy synergy (`M2` vs `M1`):** regret reduction `+0.0223` (`95%` family-clustered CI `[+0.0007, +0.0476]`, `p = 0.0998`, `7/10` families improved, `2/10` worsened), NRMSE improved `2.5753 -> 2.3731`.
-- **Pairwise quadratic (`M3` vs `M2`):** overfits on held-out families (`-0.0918 [-0.1480, -0.0365]`, `p = 0.0198`, `8/10` families worsened).
-- **Super-additivity vs Shannon entropy $H(w)$:** `55.5%` `[52.6%, 65.5%]` of mixtures beat linear component prediction; Spearman $\rho(H(w), \Delta_{\text{syn}}) = +0.4475$ (`95%` family-clustered CI `[+0.0800, +0.5028]`, Pearson $r = +0.5278$).
+- **Entropy-augmented linear model (`M2` vs `M1`):** regret reduction `+0.0223` (`95%` family-clustered CI `[+0.0007, +0.0476]`, `p = 0.0998`, `7/10` families improved, `2/10` worsened), NRMSE improved `2.5753 -> 2.3731`.
+- **Pairwise quadratic (`M3` vs `M2`):** underperforms on held-out construction families (`-0.0918 [-0.1480, -0.0365]`, `p = 0.0198`, `8/10` families worsened).
+- **Linear-model residual gain vs Shannon entropy $H(w)$:** `55.5%` `[52.6%, 65.5%]` of mixtures have lower observed loss than the `M1` linear-ridge prediction (note: these are linear-ridge residuals, not measured pure-component averages); Spearman $\rho(H(w), \Delta_{\text{res}}) = +0.4475$ (`95%` family-clustered CI `[+0.0800, +0.5028]`, Pearson $r = +0.5278$).
 
-**TLDR-end:** [anarres: composition-transfer-cross-domain] Confirmed across 915 Marin Grug mixtures (10 held-out construction families, 162 targets) that mixture Shannon entropy H(w) correlates strongly with super-additive gain (Spearman +0.4475 [0.0800, 0.5028]) and improves linear component transfer (regret 0.2000 -> 0.1776, 7/10 families), whereas dense pairwise quadratic terms overfit (0.2694, p=0.0198); 3/3 unit tests PASS.
+**TLDR-end:** [anarres: composition-transfer-cross-domain] Verified across 915 Marin Grug mixtures (10 held-out construction families, 162 targets) that mixture Shannon entropy H(w) correlates with positive linear-model residual gain (Spearman +0.4475 [0.0800, 0.5028]) and improves linear-ridge transfer (regret 0.2000 -> 0.1776, 7/10 families), whereas dense pairwise quadratic terms underperform on held-out families (0.2694, p=0.0198); 3/3 unit tests PASS.

@@ -23,7 +23,9 @@ def load_json(name: str) -> dict[str, Any]:
     return json.loads((EVIDENCE_DIR / name).read_text())
 
 
-def audit_cross_source_decoupling(csb: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def audit_cross_source_decoupling(
+    csb: dict[str, Any],
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Quantify ROC-AUC vs proper-score (log loss / Brier) decoupling across all holdout axes."""
     splits = csb["binary"]["splits"]
     rows: list[dict[str, Any]] = []
@@ -106,11 +108,16 @@ def audit_prefix_attrition(v2: dict[str, Any]) -> dict[str, Any]:
 
 
 def audit_environment_bridge(bridge: dict[str, Any]) -> dict[str, Any]:
-    """Verify exact step-0 trace density and independent-decision count in the environment bridge."""
+    """Verify step-0 trace density and independent-decision count in the environment bridge."""
     cands = bridge["candidates"]
     total_records = sum(int(c["records"]) for c in cands)
     nonzero_loop = sum(
-        int(round(float(c["additional_public_trace_measurements"]["loop_span_positive_fraction"]) * int(c["records"])))
+        int(
+            round(
+                float(c["additional_public_trace_measurements"]["loop_span_positive_fraction"])
+                * int(c["records"])
+            )
+        )
         for c in cands
     )
     return {
@@ -118,7 +125,9 @@ def audit_environment_bridge(bridge: dict[str, Any]) -> dict[str, Any]:
         "trained_candidates": int(bridge["trained_candidates"]),
         "step0_records": total_records,
         "step0_nonzero_loop_records": nonzero_loop,
-        "step0_nonzero_loop_fraction": float(nonzero_loop / total_records) if total_records else 0.0,
+        "step0_nonzero_loop_fraction": float(nonzero_loop / total_records)
+        if total_records
+        else 0.0,
         "qualified_for_surrogate": bool(bridge["incremental_trace_test"]["qualified"]),
         "environment_bridge_gate_passed": (
             int(bridge["independent_training_decisions"]) >= 2
@@ -146,6 +155,30 @@ def run_all() -> dict[str, Any]:
     prefix_summary = audit_prefix_attrition(v2)
     bridge_summary = audit_environment_bridge(bridge)
 
+    qualified = bool(
+        cs_summary["cross_split_gate_passed"] and bridge_summary["environment_bridge_gate_passed"]
+    )
+    if qualified:
+        verdict = (
+            f"QUALIFIED FOR SURROGATE REVIEW: {cs_summary['axes_strictly_passing_ll_ci']}/"
+            f"{cs_summary['axes_evaluated']} holdout axes pass log-loss CI and "
+            f"{bridge_summary['independent_training_decisions']} independent decisions pass."
+        )
+    else:
+        verdict = (
+            "DO NOT ADD TRACE FEATURES TO THE CROSS-DOMAIN SURROGATE YET: "
+            f"behavioral features pass the 95% log-loss CI on only "
+            f"{cs_summary['axes_strictly_passing_ll_ci']}/{cs_summary['axes_evaluated']} "
+            f"Wild-Trajectory holdout axes (with ROC-AUC vs log-loss divergence on "
+            f"{cs_summary['axes_with_auc_logloss_decoupling']}/{cs_summary['axes_evaluated']} "
+            f"axes); Failure-as-a-Process step-8 log loss is "
+            f"{prefix_summary['best_learned_log_loss']:.4f} vs fold base rate "
+            f"{prefix_summary['fold_rate_log_loss']:.4f}; and the public environment bridge has "
+            f"{bridge_summary['independent_training_decisions']} training decision and "
+            f"{bridge_summary['step0_nonzero_loop_records']}/{bridge_summary['step0_records']} "
+            f"({100.0 * bridge_summary['step0_nonzero_loop_fraction']:.2f}%) nonzero loop spans."
+        )
+
     summary = {
         "artifact": "anarres_trace_cross_source_prefix_audit_v1",
         "protocol_sha256": sha256_file(PROTOCOL_PATH),
@@ -155,17 +188,8 @@ def run_all() -> dict[str, Any]:
         "prefix_attrition_audit": prefix_summary,
         "environment_bridge_audit": bridge_summary,
         "overall_surrogate_advancement": {
-            "qualified_for_surrogate_inclusion": bool(
-                cs_summary["cross_split_gate_passed"] and bridge_summary["environment_bridge_gate_passed"]
-            ),
-            "verdict": (
-                "DO NOT ADD TRACE FEATURES TO THE CROSS-DOMAIN SURROGATE YET: "
-                "behavioral features raise ROC AUC (+0.056 to +0.066) across all four Wild-Trajectory "
-                "holdout axes, but strictly improve proper log loss on only 1 of 4 axes (model holdout) "
-                "while degrading log loss on harness and source holdouts due to calibration shift; "
-                "new-task Failure-as-a-Process log loss trails the training-fold base rate; and "
-                "the public environment bridge has only 1 training decision and 1/299 (0.33%) nonzero loop spans."
-            ),
+            "qualified_for_surrogate_inclusion": qualified,
+            "verdict": verdict,
         },
     }
 
@@ -173,7 +197,7 @@ def run_all() -> dict[str, Any]:
         json.dumps(summary, indent=2, sort_keys=True) + "\n"
     )
     with (RESULTS_DIR / "cross_source_axis_table.csv").open("w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(axis_rows[0].keys()))
+        writer = csv.DictWriter(f, fieldnames=list(axis_rows[0].keys()), lineterminator="\n")
         writer.writeheader()
         writer.writerows(axis_rows)
     return summary
@@ -181,9 +205,14 @@ def run_all() -> dict[str, Any]:
 
 if __name__ == "__main__":
     out = run_all()
-    print(json.dumps({
-        "cross_source": out["cross_source_decoupling"],
-        "prefix_attrition": out["prefix_attrition_audit"],
-        "bridge": out["environment_bridge_audit"],
-        "verdict": out["overall_surrogate_advancement"]["verdict"],
-    }, indent=2))
+    print(
+        json.dumps(
+            {
+                "cross_source": out["cross_source_decoupling"],
+                "prefix_attrition": out["prefix_attrition_audit"],
+                "bridge": out["environment_bridge_audit"],
+                "verdict": out["overall_surrogate_advancement"]["verdict"],
+            },
+            indent=2,
+        )
+    )

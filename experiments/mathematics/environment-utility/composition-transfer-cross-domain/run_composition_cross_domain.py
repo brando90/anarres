@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Cross-domain mixture composition-transfer and synergy-law test on 915 Marin Grug mixtures + Math 14B."""
+"""Cross-domain mixture composition-transfer and synergy-law test on 915 Marin Grug mixtures + Math
+14B.
+"""
 
 from __future__ import annotations
 
@@ -29,7 +31,9 @@ POLY_ALPHA = 10.0
 
 
 def _load_grug() -> Any:
-    spec = importlib.util.spec_from_file_location("anarres_grug_mod2", MARIN_DIR / "run_grug_swarm_baselines.py")
+    spec = importlib.util.spec_from_file_location(
+        "anarres_grug_mod2", MARIN_DIR / "run_grug_swarm_baselines.py"
+    )
     assert spec and spec.loader
     mod = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = mod
@@ -56,7 +60,7 @@ def shannon_entropy(weights: np.ndarray) -> np.ndarray:
 
 
 def entropy_features(x: np.ndarray) -> np.ndarray:
-    """Extract phase-wise entropy, effective source count, support size, and phase Hellinger shift."""
+    """Extract phase-wise entropy, effective source count, support size, and Hellinger shift."""
     w0 = x[:, :200]
     w1 = x[:, 200:]
     h0 = shannon_entropy(w0)
@@ -65,7 +69,9 @@ def entropy_features(x: np.ndarray) -> np.ndarray:
     supp1 = np.sum(w1 > 1e-12, axis=1).astype(float)
     p0 = w0 / np.maximum(np.sum(w0, axis=1, keepdims=True), 1e-12)
     p1 = w1 / np.maximum(np.sum(w1, axis=1, keepdims=True), 1e-12)
-    hell_shift = np.sqrt(0.5 * np.sum((np.sqrt(np.maximum(p0, 0.0)) - np.sqrt(np.maximum(p1, 0.0))) ** 2, axis=1))
+    hell_shift = np.sqrt(
+        0.5 * np.sum((np.sqrt(np.maximum(p0, 0.0)) - np.sqrt(np.maximum(p1, 0.0))) ** 2, axis=1)
+    )
     return np.column_stack(
         [
             h0,
@@ -79,7 +85,9 @@ def entropy_features(x: np.ndarray) -> np.ndarray:
     )
 
 
-def poly2_kernel_predictor(train_x: np.ndarray, train_y: np.ndarray, test_x: np.ndarray) -> np.ndarray:
+def poly2_kernel_predictor(
+    train_x: np.ndarray, train_y: np.ndarray, test_x: np.ndarray
+) -> np.ndarray:
     """Degree-2 polynomial kernel ridge: linear + all pairwise interactions w_i w_j (exact dual)."""
     y_mean = train_y.mean(axis=0)
     y_scale = train_y.std(axis=0)
@@ -92,7 +100,9 @@ def poly2_kernel_predictor(train_x: np.ndarray, train_y: np.ndarray, test_x: np.
     return y_mean + y_scale * (k_test @ coeffs)
 
 
-def _fold_regrets(observed: np.ndarray, predicted: np.ndarray, folds: np.ndarray) -> dict[str, float]:
+def _fold_regrets(
+    observed: np.ndarray, predicted: np.ndarray, folds: np.ndarray
+) -> dict[str, float]:
     out: dict[str, float] = {}
     for f in sorted(set(folds)):
         idx = np.where(folds == f)[0]
@@ -133,25 +143,37 @@ def _paired_family_bootstrap(
 
 
 def analyze_math_panel_entropy() -> list[dict[str, Any]]:
-    """Compute Shannon entropy H(w), exp(H(w)), and pairwise diversity sum_{i<j} w_i w_j for frozen Math 14B panel."""
+    """Compute Shannon entropy H(w), exp(H(w)), and pairwise diversity for frozen Math 14B panel."""
     rows_out = []
-    # Include the opened uniform mixture as reference row (strictly labeled opened_reference)
+    # Load opened uniform-mixture observed & predicted values directly from released stress-test CSV
+    uniform_csv = (
+        HERE.parent / "results/independent_candidate/14b_uniform_candidate_stress_test.csv"
+    )
+    with uniform_csv.open() as uf:
+        u_rows = {int(r["budget_tokens"]): r for r in csv.DictReader(uf)}
+    u24 = u_rows[24000000]
     u_w = np.array([0.25, 0.25, 0.25, 0.25], dtype=float)
+    u_plugin = float(u24["uniform_forecast_utility_pp"])
+    u_obs = float(u24["uniform_observed_utility_pp"])
     rows_out.append(
         {
             "mixture_id": "OPENED_uniform_14b",
             "panel_role": "opened_reference_not_prospective",
             "shannon_entropy_H_w": float(-np.sum(u_w * np.log(u_w))),
             "effective_sources_exp_H_w": float(np.exp(-np.sum(u_w * np.log(u_w)))),
-            "pairwise_diversity_1_minus_sum_w2": float(1.0 - np.sum(u_w ** 2)),
-            "plugin_24m": -2.42,
-            "outcome_avg_24m": 0.13,
-            "gap_outcome_minus_plugin_24m": 2.55,
+            "pairwise_diversity_1_minus_sum_w2": float(1.0 - np.sum(u_w**2)),
+            "plugin_24m": u_plugin,
+            "outcome_avg_24m": None,
+            "observed_24m": u_obs,
+            "gap_reference_minus_plugin_24m": u_obs - u_plugin,
         }
     )
     with MATH_PANEL_CSV.open() as f:
         for r in csv.DictReader(f):
-            w = np.array([float(r["w_HL"]), float(r["w_HH"]), float(r["w_LH"]), float(r["w_LL"])], dtype=float)
+            w = np.array(
+                [float(r["w_HL"]), float(r["w_HH"]), float(r["w_LH"]), float(r["w_LL"])],
+                dtype=float,
+            )
             h_w = float(-np.sum(w * np.log(w)))
             p_24 = float(r["plugin_rho_h_24000000"])
             o_24 = float(r["component_weighted_outcome_24000000"])
@@ -161,10 +183,11 @@ def analyze_math_panel_entropy() -> list[dict[str, Any]]:
                     "panel_role": r["panel_role"],
                     "shannon_entropy_H_w": h_w,
                     "effective_sources_exp_H_w": float(math.exp(h_w)),
-                    "pairwise_diversity_1_minus_sum_w2": float(1.0 - np.sum(w ** 2)),
+                    "pairwise_diversity_1_minus_sum_w2": float(1.0 - np.sum(w**2)),
                     "plugin_24m": p_24,
                     "outcome_avg_24m": o_24,
-                    "gap_outcome_minus_plugin_24m": o_24 - p_24,
+                    "observed_24m": None,
+                    "gap_reference_minus_plugin_24m": o_24 - p_24,
                 }
             )
     return rows_out
@@ -207,7 +230,9 @@ def run_all() -> dict[str, Any]:
 
     # Verify exact reproduction of released Marin Grug content_hellinger_rbf_kernel
     released = json.loads((MARIN_DIR / "GRUG_SWARM_BASELINE_RESULTS.json").read_text())
-    rel_lodo = released["results"]["leave_one_design_family_out"]["content_hellinger_rbf_kernel"]["all_targets"]
+    rel_lodo = released["results"]["leave_one_design_family_out"]["content_hellinger_rbf_kernel"][
+        "all_targets"
+    ]
 
     model_results: dict[str, Any] = {}
     preds_by_model: dict[str, np.ndarray] = {}
@@ -221,8 +246,14 @@ def run_all() -> dict[str, Any]:
         model_results[name] = metrics
 
     repro_diff = max(
-        abs(model_results["M5_hellinger_rbf_nonlinear"]["fold_macro_pairwise_ordering_accuracy"] - rel_lodo["fold_macro_pairwise_ordering_accuracy"]),
-        abs(model_results["M5_hellinger_rbf_nonlinear"]["fold_macro_normalized_allocation_regret"] - rel_lodo["fold_macro_normalized_allocation_regret"]),
+        abs(
+            model_results["M5_hellinger_rbf_nonlinear"]["fold_macro_pairwise_ordering_accuracy"]
+            - rel_lodo["fold_macro_pairwise_ordering_accuracy"]
+        ),
+        abs(
+            model_results["M5_hellinger_rbf_nonlinear"]["fold_macro_normalized_allocation_regret"]
+            - rel_lodo["fold_macro_normalized_allocation_regret"]
+        ),
     )
     if repro_diff > 1e-4:
         raise ValueError(f"Marin Grug baseline reproduction mismatch: {repro_diff}")
@@ -251,7 +282,8 @@ def run_all() -> dict[str, Any]:
         ),
     }
 
-    # Super-additivity residual analysis: positive delta_syn means observed loss is LOWER (better) than linear M1 prediction
+    # Super-additivity residual analysis: positive delta_syn means observed loss is LOWER (better)
+    # than linear M1 prediction
     y_std = np.maximum(y.std(axis=0), 1e-12)
     m1_preds = preds_by_model["M1_linear_component_weights"]
     std_synergy = (m1_preds - y) / y_std[None, :]  # (934, 162)
@@ -322,7 +354,7 @@ def run_all() -> dict[str, Any]:
         json.dumps(summary, indent=2, sort_keys=True) + "\n"
     )
     with (RESULTS_DIR / "math_14b_panel_entropy_bridge.csv").open("w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(math_panel[0].keys()))
+        writer = csv.DictWriter(f, fieldnames=list(math_panel[0].keys()), lineterminator="\n")
         writer.writeheader()
         writer.writerows(math_panel)
     return summary
@@ -330,16 +362,21 @@ def run_all() -> dict[str, Any]:
 
 if __name__ == "__main__":
     out = run_all()
-    print(json.dumps({
-        "repro_diff": out["reproduction_check"]["max_abs_diff"],
-        "models": {
-            k: {
-                "ordering": round(v["fold_macro_pairwise_ordering_accuracy"], 4),
-                "regret": round(v["fold_macro_normalized_allocation_regret"], 4),
-                "nrmse": round(v["mean_target_normalized_rmse"], 4),
-            }
-            for k, v in out["marin_grug_models"].items()
-        },
-        "paired": out["paired_family_comparisons"],
-        "super_additivity": out["super_additivity_audit"],
-    }, indent=2))
+    print(
+        json.dumps(
+            {
+                "repro_diff": out["reproduction_check"]["max_abs_diff"],
+                "models": {
+                    k: {
+                        "ordering": round(v["fold_macro_pairwise_ordering_accuracy"], 4),
+                        "regret": round(v["fold_macro_normalized_allocation_regret"], 4),
+                        "nrmse": round(v["mean_target_normalized_rmse"], 4),
+                    }
+                    for k, v in out["marin_grug_models"].items()
+                },
+                "paired": out["paired_family_comparisons"],
+                "super_additivity": out["super_additivity_audit"],
+            },
+            indent=2,
+        )
+    )

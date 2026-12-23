@@ -1,4 +1,4 @@
-# Agent Trace Cross-Source & Proper-Score Decoupling Audit — Results
+# Agent Trace Cross-Source & Proper-Score Decoupling Audit: Results
 
 **Status:** COMPLETE (12-23-2026)
 **Last updated:** 12-23-2026 00:47 CST

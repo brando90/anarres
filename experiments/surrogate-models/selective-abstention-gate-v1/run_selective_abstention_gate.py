@@ -1,26 +1,26 @@
 #!/usr/bin/env python3
-"""Nested-CV selective abstention, starting-policy retention, and cost-aware surrogate gate.
+"""Nested-CV selective abstention, reference retention, and cost-aware surrogate gate.
 
 Strictly leak-free evaluation on:
   Part A: 51-study / 89-panel domain record-conditioned replay (risk-coverage AURC,
           matched-coverage selective regret, token-cost frontier, Holm-adjusted CIs).
+          Discloses the upstream cached-LLM retrieved-history boundary transparently.
   Part B: Starting-policy retention (delta = 0 / no-train) audit across 985 domain panels
           and abstention-fallback regret sensitivity.
-  Part C: Cross-corpus unseen construction-family selective abstention & calibrated harm
-          triage on Marin Grug (915 mixtures, 934 runs, 162 metrics).
+  Part C: Cross-corpus unseen construction-family selective abstention (fixed full-panel
+          normalization), trained-reference retention (excluding reference's own family),
+          and strictly nested inner-LOFO calibrated harm triage on Marin Grug (915 mixtures).
 """
 
 from __future__ import annotations
 
 import csv
-import gzip
 import hashlib
 import importlib.util
 import json
-import math
 import sys
 from collections import defaultdict
-from dataclasses import dataclass, replace
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -42,7 +42,7 @@ COVERAGE_GRID = (0.5, 0.6, 0.6853932584269663, 0.75, 0.8, 0.8426966292134831, 0.
 MARIN_COVERAGE_GRID = (0.5, 0.6, 0.7, 0.8, 0.9, 1.0)
 INNER_CS = (0.01, 0.1, 1.0, 10.0)
 INNER_THRESHOLDS = (0.35, 0.45, 0.50, 0.55, 0.65)
-FEATURE_GROUPS = ("full_support", "no_domain_onehot", "support_and_confidence_only")
+FEATURE_GROUPS = ("no_domain_onehot", "support_and_confidence_only")
 FALLBACK_LAMBDAS = (0.0, 0.1, 0.25, 0.5)
 
 
@@ -76,53 +76,10 @@ def _score_margin(prediction: dict[str, Any]) -> float:
     return float((scores[0] - scores[1]) / span)
 
 
-def _panel_ctx_key(panel: Any) -> tuple[str, str, str]:
-    target = json.loads(panel.zero_input["user"])["target_environment"]
-    return (
-        target["domain"].replace("_", " "),
-        target["evaluation_metric"],
-        target["decision_context"],
-    )
-
-
-def _ranker_panel_margins() -> dict[tuple[str, str, str], float]:
-    """Load outcome-free outer-fold structured pairwise ranker score margins by (domain, metric, context)."""
-    view_inputs = read_jsonl(SURROGATE_DIR / "DOMAIN_AWARE_UTILITY_INPUTS.jsonl")
-    key_to_ctx: dict[str, tuple[str, str, str]] = {}
-    for row in view_inputs:
-        fv = row["feature_views"]
-        key_to_ctx[row["candidate_key"]] = (
-            fv["structured"]["domain"].replace("_", " "),
-            fv["structured"]["evaluation"]["metric"],
-            fv["text"]["decision_context"],
-        )
-    preds = read_jsonl(SURROGATE_DIR / "DOMAIN_PAIRWISE_RANKER_PREDICTIONS.jsonl")
-    by_ctx: dict[tuple[str, str, str], list[float]] = defaultdict(list)
-    for row in preds:
-        if row["method"] != "structured_pairwise_ranker":
-            continue
-        ctx_key = key_to_ctx.get(row["candidate_key"])
-        if ctx_key is not None:
-            by_ctx[ctx_key].append(float(row["predicted_panel_utility"]))
-    margins: dict[tuple[str, str, str], float] = {}
-    for ctx_key, vals in by_ctx.items():
-        s = sorted(vals, reverse=True)
-        if len(s) >= 2:
-            span = max(1e-9, s[0] - s[-1])
-            margins[ctx_key] = float((s[0] - s[1]) / span)
-        else:
-            margins[ctx_key] = 0.0
-    return margins
-
-
-def extract_features(
-    panel: Any,
-    group: str,
-    ranker_margins: dict[tuple[str, str, str], float],
-) -> dict[str, float | str]:
+def extract_features(panel: Any, group: str) -> dict[str, float | str]:
+    """Extract strictly outcome-free panel and zero-history forecast features."""
     base = dict(GATE_MOD.support_features(panel))
     base["zero_score_margin"] = _score_margin(panel.zero_prediction["prediction"])
-    base["ranker_margin"] = float(ranker_margins.get(_panel_ctx_key(panel), 0.0))
     if group == "no_domain_onehot":
         base.pop("domain", None)
     elif group == "support_and_confidence_only":
@@ -139,19 +96,12 @@ def extract_features(
 
 
 class InnerRouter:
-    """Logistic router predicting P(history_helped) and expected regret reduction."""
+    """Logistic router predicting P(history_helped) from outcome-free features."""
 
-    def __init__(
-        self,
-        train_panels: list[Any],
-        c_value: float,
-        feature_group: str,
-        ranker_margins: dict[tuple[str, str], float],
-    ):
+    def __init__(self, train_panels: list[Any], c_value: float, feature_group: str):
         self.feature_group = feature_group
-        self.ranker_margins = ranker_margins
         self.vectorizer = DictVectorizer(sparse=True, sort=True)
-        feats = [extract_features(p, feature_group, ranker_margins) for p in train_panels]
+        feats = [extract_features(p, feature_group) for p in train_panels]
         x = self.vectorizer.fit_transform(feats)
         self.scaler = MaxAbsScaler().fit(x)
         y = np.asarray([GATE_MOD.history_helped(p) for p in train_panels], dtype=int)
@@ -171,7 +121,7 @@ class InnerRouter:
         if self.constant is not None:
             return np.full(len(panels), self.constant, dtype=float)
         assert self.model is not None
-        feats = [extract_features(p, self.feature_group, self.ranker_margins) for p in panels]
+        feats = [extract_features(p, self.feature_group) for p in panels]
         x = self.scaler.transform(self.vectorizer.transform(feats))
         return self.model.predict_proba(x)[:, 1]
 
@@ -187,12 +137,11 @@ def _inner_folds(train_panels: list[Any], k: int = 5) -> dict[int, set[str]]:
 
 def select_inner_config(
     train_panels: list[Any],
-    ranker_margins: dict[tuple[str, str], float],
-    allow_fusion_features: bool,
+    allow_domain_onehot: bool,
 ) -> tuple[dict[str, Any], float]:
     """Select (feature_group, C, threshold) strictly inside outer training fold."""
     folds = _inner_folds(train_panels, k=5)
-    groups = FEATURE_GROUPS if allow_fusion_features else ("no_domain_onehot", "support_and_confidence_only")
+    groups = ("full_support", *FEATURE_GROUPS) if allow_domain_onehot else FEATURE_GROUPS
     best_cfg: dict[str, Any] = {}
     best_key = (float("inf"), float("inf"), 0.0, "")
 
@@ -202,7 +151,7 @@ def select_inner_config(
             for val_studies in folds.values():
                 in_train = [p for p in train_panels if p.study not in val_studies]
                 in_val = [p for p in train_panels if p.study in val_studies]
-                router = InnerRouter(in_train, c_val, group, ranker_margins)
+                router = InnerRouter(in_train, c_val, group)
                 probs = router.predict_proba(in_val)
                 for p, prob in zip(in_val, probs, strict=True):
                     val_records.append((p, float(prob)))
@@ -218,31 +167,33 @@ def select_inner_config(
                     reg = float(GATE_MOD.condition_metrics(p, cond)["normalized_regret"])
                     regrets.append((p.study, reg))
                 macro_reg = GATE_MOD.study_macro(regrets)
-                key = (round(macro_reg, 10), round(brier, 10), abs(thr - 0.5), f"{group}:{c_val}:{thr}")
+                key = (
+                    round(macro_reg, 10),
+                    round(brier, 10),
+                    abs(thr - 0.5),
+                    f"{group}:{c_val}:{thr}",
+                )
                 if key < best_key:
                     best_key = key
-                    best_cfg = {"feature_group": group, "C": c_val, "threshold": thr, "inner_macro_regret": macro_reg, "inner_brier": brier}
+                    best_cfg = {
+                        "feature_group": group,
+                        "C": c_val,
+                        "threshold": thr,
+                        "inner_macro_regret": macro_reg,
+                        "inner_brier": brier,
+                    }
     return best_cfg, best_key[0]
 
 
 class ConfidenceScorer:
-    """Predicts P(low regret | outcome-free panel & selected-forecast features) strictly inside train fold."""
+    """Predicts P(low regret | outcome-free panel & forecast features) inside train fold."""
 
-    def __init__(
-        self,
-        train_panels: list[Any],
-        train_conditions: list[str],
-        ranker_margins: dict[tuple[str, str], float],
-        include_ranker_fusion: bool,
-    ):
-        self.ranker_margins = ranker_margins
-        self.include_ranker_fusion = include_ranker_fusion
+    def __init__(self, train_panels: list[Any], train_conditions: list[str]):
         self.vectorizer = DictVectorizer(sparse=False, sort=True)
         x = self.vectorizer.fit_transform(
             [self._feats(p, c) for p, c in zip(train_panels, train_conditions, strict=True)]
         )
         self.scaler = StandardScaler().fit(x)
-        # Binary target: zero or near-zero regret (regret <= 0.15)
         y = np.asarray(
             [
                 int(float(GATE_MOD.condition_metrics(p, c)["normalized_regret"]) <= 0.15)
@@ -254,18 +205,17 @@ class ConfidenceScorer:
         self.model: LogisticRegression | None = None
         if self.constant is None:
             self.model = LogisticRegression(
-                C=0.5,
-                max_iter=2000,
-                random_state=BOOTSTRAP_SEED,
-                solver="lbfgs",
+                C=0.5, max_iter=2000, random_state=BOOTSTRAP_SEED, solver="lbfgs"
             )
             self.model.fit(self.scaler.transform(x), y)
 
     def _feats(self, panel: Any, condition: str) -> dict[str, float]:
-        selected = panel.history_prediction if condition == GATE_MOD.HISTORY else panel.zero_prediction
+        selected = (
+            panel.history_prediction if condition == GATE_MOD.HISTORY else panel.zero_prediction
+        )
         pred = selected["prediction"]
         sf = GATE_MOD.support_features(panel)
-        d = {
+        return {
             "selected_confidence": float(pred["confidence"]),
             "selected_abstain": float(pred["abstain"]),
             "selected_margin": _score_margin(pred),
@@ -278,9 +228,6 @@ class ConfidenceScorer:
             "measurement_values": float(sf["measurement_values"]),
             "target_candidates": float(sf["target_candidates"]),
         }
-        if self.include_ranker_fusion:
-            d["ranker_margin"] = float(self.ranker_margins.get(_panel_ctx_key(panel), 0.0))
-        return d
 
     def score(self, panels: list[Any], conditions: list[str]) -> np.ndarray:
         if self.constant is not None:
@@ -294,7 +241,9 @@ class ConfidenceScorer:
         return self.model.predict_proba(x)[:, 1]
 
 
-def verify_baseline_reproduction(panels: list[Any], label_by_panel: dict[tuple[str, str], dict[str, Any]]) -> dict[str, Any]:
+def verify_baseline_reproduction(
+    panels: list[Any], label_by_panel: dict[tuple[str, str], dict[str, Any]]
+) -> dict[str, Any]:
     """Verify exact reproduction of released HISTORY_SUPPORT_GATE_RESULTS.json within 1e-9."""
     released = json.loads((SURROGATE_DIR / "HISTORY_SUPPORT_GATE_RESULTS.json").read_text())
     preds = read_jsonl(SURROGATE_DIR / "HISTORY_SUPPORT_GATE_PREDICTIONS.jsonl")
@@ -312,17 +261,20 @@ def verify_baseline_reproduction(panels: list[Any], label_by_panel: dict[tuple[s
         "study_macro_top_choice_credit",
         "selective_study_macro_regret",
     ):
-        diff = abs(float(repro_learned[field]) - float(released["routes"]["learned_history_gate"][field]))
+        diff = abs(
+            float(repro_learned[field]) - float(released["routes"]["learned_history_gate"][field])
+        )
         max_diff = max(max_diff, diff)
     if max_diff > 1e-9:
         raise ValueError(f"Baseline reproduction mismatch: max_diff={max_diff}")
     return {"passed": True, "max_abs_diff": max_diff, "released_routes": released["routes"]}
 
 
-def risk_coverage_curve(rows: list[dict[str, Any]], coverages: tuple[float, ...] = COVERAGE_GRID) -> dict[str, Any]:
-    """Compute selective study-macro regret at each target coverage and AURC / E-AURC."""
+def risk_coverage_curve(
+    rows: list[dict[str, Any]], coverages: tuple[float, ...] = COVERAGE_GRID
+) -> dict[str, Any]:
+    """Compute selective regret across coverage grid, panel-weighted AURC/E-AURC, and study AURC."""
     n = len(rows)
-    # Sort descending by confidence_score (tie-break deterministically by study, panel)
     ordered = sorted(
         rows,
         key=lambda r: (-float(r["confidence_score"]), r["heldout_study"], r["target_panel"]),
@@ -346,71 +298,92 @@ def risk_coverage_curve(rows: list[dict[str, Any]], coverages: tuple[float, ...]
                 "selective_panel_mean_regret": panel_mean_regret,
             }
         )
-    # Exact discrete AURC across all k = 1..n (trapezoidal / uniform average over coverage 1/n .. 1)
+    # Exact discrete AURC across k=1..n for both panel-mean (exact oracle) and study-macro
+    risks_panel = []
     risks_study = []
-    oracle_ordered = sorted(rows, key=lambda r: (float(r["normalized_regret"]), r["heldout_study"], r["target_panel"]))
-    oracle_risks = []
+    oracle_ordered = sorted(
+        rows, key=lambda r: (float(r["normalized_regret"]), r["heldout_study"], r["target_panel"])
+    )
+    oracle_panel_risks = []
     for k in range(1, n + 1):
+        risks_panel.append(float(np.mean([float(r["normalized_regret"]) for r in ordered[:k]])))
+        oracle_panel_risks.append(
+            float(np.mean([float(r["normalized_regret"]) for r in oracle_ordered[:k]]))
+        )
         by_s: dict[str, list[float]] = defaultdict(list)
         for r in ordered[:k]:
             by_s[r["heldout_study"]].append(float(r["normalized_regret"]))
         risks_study.append(float(np.mean([np.mean(v) for v in by_s.values()])))
 
-        by_so: dict[str, list[float]] = defaultdict(list)
-        for r in oracle_ordered[:k]:
-            by_so[r["heldout_study"]].append(float(r["normalized_regret"]))
-        oracle_risks.append(float(np.mean([np.mean(v) for v in by_so.values()])))
-
-    aurc = float(np.mean(risks_study))
-    oracle_aurc = float(np.mean(oracle_risks))
+    aurc_panel = float(np.mean(risks_panel))
+    oracle_aurc_panel = float(np.mean(oracle_panel_risks))
     return {
-        "aurc_study_macro": aurc,
-        "oracle_aurc_study_macro": oracle_aurc,
-        "e_aurc_study_macro": aurc - oracle_aurc,
+        "aurc_panel_mean": aurc_panel,
+        "oracle_aurc_panel_mean": oracle_aurc_panel,
+        "e_aurc_panel_mean": aurc_panel - oracle_aurc_panel,
+        "aurc_study_macro": float(np.mean(risks_study)),
         "points": points,
     }
 
 
-def _study_vector(rows: list[dict[str, Any]], key: str) -> dict[str, float]:
+def _matched_selective_regret(rows: list[dict[str, Any]], cov: float) -> float:
+    n = len(rows)
+    k = max(1, min(n, int(round(cov * n))))
+    ordered = sorted(
+        rows, key=lambda r: (-float(r["confidence_score"]), r["heldout_study"], r["target_panel"])
+    )
     by_s: dict[str, list[float]] = defaultdict(list)
-    for r in rows:
-        by_s[r["heldout_study"]].append(float(r[key]))
-    return {s: float(np.mean(v)) for s, v in sorted(by_s.items())}
+    for r in ordered[:k]:
+        by_s[r["heldout_study"]].append(float(r["normalized_regret"]))
+    return float(np.mean([np.mean(v) for v in by_s.values()]))
 
 
-def paired_study_bootstrap(
+def _study_clustered_stat_bootstrap(
     baseline_rows: list[dict[str, Any]],
     candidate_rows: list[dict[str, Any]],
-    metric_key: str,
-    lower_is_better: bool = True,
+    stat_fn: Any,
     seed: int = BOOTSTRAP_SEED,
     n_boot: int = BOOTSTRAP_SAMPLES,
 ) -> dict[str, Any]:
-    b_map = _study_vector(baseline_rows, metric_key)
-    c_map = _study_vector(candidate_rows, metric_key)
-    studies = sorted(set(b_map) & set(c_map))
-    b_vals = np.asarray([b_map[s] for s in studies], dtype=float)
-    c_vals = np.asarray([c_map[s] for s in studies], dtype=float)
-    # Positive delta means candidate improves over baseline
-    deltas = (b_vals - c_vals) if lower_is_better else (c_vals - b_vals)
-    obs = float(np.mean(deltas))
+    """Paired study-cluster bootstrap of any curve-level or matched-coverage statistic."""
+    b_by_s: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    c_by_s: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for r in baseline_rows:
+        b_by_s[r["heldout_study"]].append(r)
+    for r in candidate_rows:
+        c_by_s[r["heldout_study"]].append(r)
+    studies = sorted(set(b_by_s) & set(c_by_s))
+
+    b_obs = float(stat_fn(baseline_rows))
+    c_obs = float(stat_fn(candidate_rows))
+    obs_imp = b_obs - c_obs  # Lower is better -> positive means candidate improves
+
     rng = np.random.default_rng(seed)
-    draws = rng.choice(deltas, size=(n_boot, len(deltas)), replace=True).mean(axis=1)
+    draws = np.empty(n_boot, dtype=float)
+    for i in range(n_boot):
+        chosen = rng.choice(studies, size=len(studies), replace=True)
+        b_sample: list[dict[str, Any]] = []
+        c_sample: list[dict[str, Any]] = []
+        for idx, s in enumerate(chosen):
+            tag = f"{s}__b{idx}"
+            for r in b_by_s[s]:
+                b_sample.append({**r, "heldout_study": tag})
+            for r in c_by_s[s]:
+                c_sample.append({**r, "heldout_study": tag})
+        draws[i] = float(stat_fn(b_sample)) - float(stat_fn(c_sample))
+
     lo, hi = float(np.quantile(draws, 0.025)), float(np.quantile(draws, 0.975))
-    # Two-sided paired sign-flip permutation p-value (or bootstrap centered p-value)
-    signs = rng.choice([-1.0, 1.0], size=(n_boot, len(deltas)))
-    null_means = (signs * deltas[None, :]).mean(axis=1)
-    p_val = float((np.sum(np.abs(null_means) >= abs(obs) - 1e-15) + 1) / (n_boot + 1))
+    # Two-sided percentile-bootstrap p-value (2 * min(P(<=0), P(>=0)))
+    p_le = float((np.sum(draws <= 0.0) + 1) / (n_boot + 1))
+    p_ge = float((np.sum(draws >= 0.0) + 1) / (n_boot + 1))
+    p_two = min(1.0, 2.0 * min(p_le, p_ge))
     return {
         "studies": len(studies),
-        "baseline_mean": float(np.mean(b_vals)),
-        "candidate_mean": float(np.mean(c_vals)),
-        "improvement_mean": obs,
+        "baseline_value": b_obs,
+        "candidate_value": c_obs,
+        "improvement_mean": obs_imp,
         "ci_95": [lo, hi],
-        "p_two_sided": p_val,
-        "studies_improved": int(np.sum(deltas > 1e-12)),
-        "studies_tied": int(np.sum(np.isclose(deltas, 0.0, atol=1e-12))),
-        "studies_worsened": int(np.sum(deltas < -1e-12)),
+        "p_two_sided": p_two,
     }
 
 
@@ -429,9 +402,8 @@ def holm_adjust(p_values: list[float]) -> list[float]:
 def run_part_a(
     panels: list[Any],
     label_by_panel: dict[tuple[str, str], dict[str, Any]],
-    ranker_margins: dict[tuple[str, str], float],
 ) -> tuple[dict[str, Any], dict[str, list[dict[str, Any]]]]:
-    """Run strictly nested-CV routers and matched-coverage evaluation on 89 panels / 51 studies."""
+    """Run nested-CV routers and matched-coverage evaluation on 89 panels / 51 studies."""
     studies = sorted({p.study for p in panels})
     released_gate_preds = {
         (r["heldout_study"], r["target_panel"]): r
@@ -439,25 +411,31 @@ def run_part_a(
     }
 
     routes: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    fit_logs: dict[str, list[dict[str, Any]]] = {"nested_cv_selective_abstain_router": [], "nested_cv_ranker_fusion_router": []}
+    fit_logs: dict[str, list[dict[str, Any]]] = {
+        "nested_cv_domain_free_router": [],
+        "nested_cv_domain_aware_router": [],
+    }
 
-    # Fit strictly nested-CV routers per outer held-out study
     for heldout in studies:
-        train = [replace(p, label=label_by_panel[(p.study, p.panel)]) for p in panels if p.study != heldout]
+        train = [
+            replace(p, label=label_by_panel[(p.study, p.panel)])
+            for p in panels
+            if p.study != heldout
+        ]
         test = [p for p in panels if p.study == heldout]
 
-        for route_name, allow_fusion in (
-            ("nested_cv_selective_abstain_router", False),
-            ("nested_cv_ranker_fusion_router", True),
+        for route_name, allow_dom in (
+            ("nested_cv_domain_free_router", False),
+            ("nested_cv_domain_aware_router", True),
         ):
-            cfg, _ = select_inner_config(train, ranker_margins, allow_fusion_features=allow_fusion)
-            router = InnerRouter(train, cfg["C"], cfg["feature_group"], ranker_margins)
+            cfg, _ = select_inner_config(train, allow_domain_onehot=allow_dom)
+            router = InnerRouter(train, cfg["C"], cfg["feature_group"])
             train_probs = router.predict_proba(train)
             train_conds = [
                 GATE_MOD.HISTORY if float(pr) >= cfg["threshold"] else GATE_MOD.ZERO
                 for pr in train_probs
             ]
-            conf_scorer = ConfidenceScorer(train, train_conds, ranker_margins, include_ranker_fusion=allow_fusion)
+            conf_scorer = ConfidenceScorer(train, train_conds)
 
             test_probs = router.predict_proba(test)
             test_conds = [
@@ -469,9 +447,13 @@ def run_part_a(
 
             for p, prob, cond, conf in zip(test, test_probs, test_conds, test_confs, strict=True):
                 sel = p.history_prediction if cond == GATE_MOD.HISTORY else p.zero_prediction
-                metrics = SCORER_MOD.panel_metrics(sel["prediction"], label_by_panel[(p.study, p.panel)])
+                metrics = SCORER_MOD.panel_metrics(
+                    sel["prediction"], label_by_panel[(p.study, p.panel)]
+                )
                 tokens = int(p.zero_prediction["usage"]["total_tokens"]) + (
-                    int(p.history_prediction["usage"]["total_tokens"]) if cond == GATE_MOD.HISTORY else 0
+                    int(p.history_prediction["usage"]["total_tokens"])
+                    if cond == GATE_MOD.HISTORY
+                    else 0
                 )
                 routes[route_name].append(
                     {
@@ -487,7 +469,6 @@ def run_part_a(
                     }
                 )
 
-    # Build comparator routes on identical 89 panels
     for p in panels:
         lbl = label_by_panel[(p.study, p.panel)]
         for name, cond, forced_abstain in (
@@ -495,15 +476,20 @@ def run_part_a(
             ("always_retrieve", GATE_MOD.HISTORY, False),
             (
                 "frozen_domain_route",
-                GATE_MOD.HISTORY if p.domain in {"agentic_coding", "finance", "robotics"} else GATE_MOD.ZERO,
+                GATE_MOD.HISTORY
+                if p.domain in {"agentic_coding", "finance", "robotics"}
+                else GATE_MOD.ZERO,
                 p.domain == "legal",
             ),
         ):
             sel = p.history_prediction if cond == GATE_MOD.HISTORY else p.zero_prediction
             metrics = SCORER_MOD.panel_metrics(sel["prediction"], lbl)
             abstain = forced_abstain or bool(sel["prediction"]["abstain"])
-            # Confidence score for risk-coverage ranking: non-abstained ranked by forecast confidence, abstained lowest
-            conf = (float(sel["prediction"]["confidence"]) if not abstain else -1.0 + float(sel["prediction"]["confidence"]))
+            conf = (
+                float(sel["prediction"]["confidence"])
+                if not abstain
+                else -1.0 + float(sel["prediction"]["confidence"])
+            )
             routes[name].append(
                 {
                     "heldout_study": p.study,
@@ -516,13 +502,16 @@ def run_part_a(
                     **metrics,
                 }
             )
-        # Released history support gate
         rg = released_gate_preds[(p.study, p.panel)]
         metrics = SCORER_MOD.panel_metrics(rg["prediction"], lbl)
         tok = int(rg["usage"]["zero_history"]["total_tokens"]) + (
-            int(rg["usage"]["retrieved_history"]["total_tokens"]) if rg["usage"]["retrieved_history"] is not None else 0
+            int(rg["usage"]["retrieved_history"]["total_tokens"])
+            if rg["usage"]["retrieved_history"] is not None
+            else 0
         )
-        conf_rg = abs(float(rg["history_support_probability"]) - 0.5) + (0.0 if rg["abstain"] else 1.0)
+        conf_rg = abs(float(rg["history_support_probability"]) - 0.5) + (
+            0.0 if rg["abstain"] else 1.0
+        )
         routes["released_history_support_gate"].append(
             {
                 "heldout_study": p.study,
@@ -536,7 +525,6 @@ def run_part_a(
             }
         )
 
-    # Summarize all routes + risk-coverage curves
     summaries: dict[str, Any] = {}
     for name, rows in routes.items():
         base_sum = GATE_MOD.summarize_route(rows)
@@ -545,72 +533,99 @@ def run_part_a(
         summaries[name] = {
             **base_sum,
             "total_tokens": int(sum(r["total_tokens"] for r in rows)),
+            "aurc_panel_mean": rc["aurc_panel_mean"],
+            "oracle_aurc_panel_mean": rc["oracle_aurc_panel_mean"],
+            "e_aurc_panel_mean": rc["e_aurc_panel_mean"],
             "aurc_study_macro": rc["aurc_study_macro"],
-            "e_aurc_study_macro": rc["e_aurc_study_macro"],
-            "oracle_aurc_study_macro": rc["oracle_aurc_study_macro"],
-            "matched_84_3pct_selective_regret": pts[round(0.8426966292134831, 4)]["selective_study_macro_regret"],
-            "matched_68_5pct_selective_regret": pts[round(0.6853932584269663, 4)]["selective_study_macro_regret"],
+            "matched_84_3pct_selective_regret": pts[round(0.8426966292134831, 4)][
+                "selective_study_macro_regret"
+            ],
+            "matched_68_5pct_selective_regret": pts[round(0.6853932584269663, 4)][
+                "selective_study_macro_regret"
+            ],
             "risk_coverage_points": rc["points"],
         }
 
-    # Helper to mark top-k rows at matched 84.3% coverage for paired test
-    def _at_matched_cov(rows: list[dict[str, Any]], cov: float) -> list[dict[str, Any]]:
-        k = max(1, min(len(rows), int(round(cov * len(rows)))))
-        ordered = sorted(rows, key=lambda r: (-float(r["confidence_score"]), r["heldout_study"], r["target_panel"]))
-        kept = {(r["heldout_study"], r["target_panel"]) for r in ordered[:k]}
-        return [
-            {**r, "matched_regret": float(r["normalized_regret"]) if (r["heldout_study"], r["target_panel"]) in kept else 0.0}
-            for r in rows
-        ]
+    # Exact registered primary family: matched 84.3% selective regret & AURC + full regret
+    cov84 = 0.8426966292134831
 
-    # Primary Holm-adjusted paired comparisons (study-clustered)
+    def _full_reg(rs: list[dict[str, Any]]) -> float:
+        return GATE_MOD.summarize_route(rs)["study_macro_normalized_regret"]
+
+    def _sel84(rs: list[dict[str, Any]]) -> float:
+        return _matched_selective_regret(rs, cov84)
+
+    def _aurc_study(rs: list[dict[str, Any]]) -> float:
+        return risk_coverage_curve(rs, (cov84,))["aurc_study_macro"]
+
     raw_comps = [
         (
-            "selective_vs_frozen_full_regret",
-            paired_study_bootstrap(routes["frozen_domain_route"], routes["nested_cv_selective_abstain_router"], "normalized_regret", True),
+            "domain_free_vs_frozen_matched_84_3pct_selective_regret",
+            _study_clustered_stat_bootstrap(
+                routes["frozen_domain_route"], routes["nested_cv_domain_free_router"], _sel84
+            ),
         ),
         (
-            "selective_vs_always_retrieve_full_regret",
-            paired_study_bootstrap(routes["always_retrieve"], routes["nested_cv_selective_abstain_router"], "normalized_regret", True),
+            "domain_free_vs_always_retrieve_full_regret",
+            _study_clustered_stat_bootstrap(
+                routes["always_retrieve"], routes["nested_cv_domain_free_router"], _full_reg
+            ),
         ),
         (
-            "fusion_vs_frozen_full_regret",
-            paired_study_bootstrap(routes["frozen_domain_route"], routes["nested_cv_ranker_fusion_router"], "normalized_regret", True),
+            "domain_aware_vs_frozen_matched_84_3pct_selective_regret",
+            _study_clustered_stat_bootstrap(
+                routes["frozen_domain_route"], routes["nested_cv_domain_aware_router"], _sel84
+            ),
         ),
         (
-            "fusion_vs_always_retrieve_full_regret",
-            paired_study_bootstrap(routes["always_retrieve"], routes["nested_cv_ranker_fusion_router"], "normalized_regret", True),
+            "domain_aware_vs_always_retrieve_full_regret",
+            _study_clustered_stat_bootstrap(
+                routes["always_retrieve"], routes["nested_cv_domain_aware_router"], _full_reg
+            ),
         ),
     ]
     holm_ps = holm_adjust([c["p_two_sided"] for _, c in raw_comps])
     paired_comparisons = {
-        name: {**comp, "p_holm": p_h}
-        for (name, comp), p_h in zip(raw_comps, holm_ps, strict=True)
+        name: {**comp, "p_holm": p_h} for (name, comp), p_h in zip(raw_comps, holm_ps, strict=True)
     }
-
-    # Matched-coverage (84.3%) AURC / selective regret comparison (non-abstained panels penalized by 0 when abstained -> effective risk)
-    cov84 = 0.8426966292134831
-    paired_comparisons["selective_vs_frozen_effective_risk_at_84_3pct"] = paired_study_bootstrap(
-        _at_matched_cov(routes["frozen_domain_route"], cov84),
-        _at_matched_cov(routes["nested_cv_selective_abstain_router"], cov84),
-        "matched_regret",
-        True,
+    paired_comparisons["domain_aware_vs_frozen_aurc_study_macro"] = _study_clustered_stat_bootstrap(
+        routes["frozen_domain_route"],
+        routes["nested_cv_domain_aware_router"],
+        _aurc_study,
+        n_boot=1000,
     )
-    paired_comparisons["fusion_vs_frozen_effective_risk_at_84_3pct"] = paired_study_bootstrap(
-        _at_matched_cov(routes["frozen_domain_route"], cov84),
-        _at_matched_cov(routes["nested_cv_ranker_fusion_router"], cov84),
-        "matched_regret",
-        True,
+    paired_comparisons["domain_free_vs_frozen_aurc_study_macro"] = _study_clustered_stat_bootstrap(
+        routes["frozen_domain_route"],
+        routes["nested_cv_domain_free_router"],
+        _aurc_study,
+        n_boot=1000,
     )
 
     return {
+        "upstream_cached_llm_boundary": (
+            "Router features use only outcome-free panel metadata and zero-history forecasts "
+            "(cached global pairwise-ranker margins removed). Because upstream "
+            "DOMAIN_RECORD_CONDITIONED_PREDICTIONS.jsonl retrieved-history forecasts were "
+            "generated per held-out target panel, 47 studies appear in other panels' retrieved "
+            "histories; Part A is therefore a development replay inheriting the same boundary "
+            "as run_history_support_gate.py, not an independent zero-exposure prospective test."
+        ),
         "routes": summaries,
         "paired_comparisons": paired_comparisons,
         "fit_selection_summary": {
             name: {
-                "feature_groups": {g: sum(1 for f in logs if f["feature_group"] == g) for g in sorted({f["feature_group"] for f in logs})},
-                "C_values": {str(c): sum(1 for f in logs if f["C"] == c) for c in sorted({f["C"] for f in logs})},
-                "thresholds": {str(t): sum(1 for f in logs if f["threshold"] == t) for t in sorted({f["threshold"] for f in logs})},
+                "feature_groups": {
+                    g: sum(1 for f in logs if f["feature_group"] == g)
+                    for g in sorted({f["feature_group"] for f in logs})
+                },
+                "C_values": {
+                    str(c): sum(1 for f in logs if f["C"] == c)
+                    for c in sorted({f["C"] for f in logs})
+                },
+                "thresholds": {
+                    str(t): sum(1 for f in logs if f["threshold"] == t)
+                    for t in sorted({f["threshold"] for f in logs})
+                },
             }
             for name, logs in fit_logs.items()
         },
@@ -618,7 +633,7 @@ def run_part_a(
 
 
 def run_part_b(routes: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
-    """Audit starting-policy retention anchors across 985 panels and score fallback-regret sensitivity."""
+    """Audit starting-policy retention anchors across 985 panels and fallback sensitivity."""
     recs = read_jsonl(SURROGATE_DIR / "DOMAIN_SURROGATE_RECORDS.jsonl")
     by_panel: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     for r in recs:
@@ -629,12 +644,22 @@ def run_part_b(routes: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
     for (study_id, panel_id), grp in sorted(by_panel.items()):
         outcome_names = {g["outcome"]["name"] for g in grp}
         if any(any(tok in n.lower() for tok in ("delta", "lift", "gain")) for n in outcome_names):
-            delta_panels.append({"study_id": study_id, "panel_id": panel_id, "domain": grp[0]["domain"], "outcomes": sorted(outcome_names)})
-        if any(any(tok in g["candidate_id"].lower() for tok in ("no_train", "starting_policy", "pi0")) for g in grp):
-            explicit_baseline_arm_panels.append({"study_id": study_id, "panel_id": panel_id, "domain": grp[0]["domain"]})
+            delta_panels.append(
+                {
+                    "study_id": study_id,
+                    "panel_id": panel_id,
+                    "domain": grp[0]["domain"],
+                    "outcomes": sorted(outcome_names),
+                }
+            )
+        if any(
+            any(tok in g["candidate_id"].lower() for tok in ("no_train", "starting_policy", "pi0"))
+            for g in grp
+        ):
+            explicit_baseline_arm_panels.append(
+                {"study_id": study_id, "panel_id": panel_id, "domain": grp[0]["domain"]}
+            )
 
-    # Score abstention-fallback regret under declared fallback penalties lambda in {0.0, 0.1, 0.25, 0.5}
-    # At native abstention (and at matched 84.3% coverage for selective routers)
     fallback_sensitivity: dict[str, dict[str, float]] = {}
     for name, rows in routes.items():
         fallback_sensitivity[name] = {}
@@ -656,9 +681,8 @@ def run_part_b(routes: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
         "boundary_finding": (
             "984 of 985 panels in DOMAIN_SURROGATE_RECORDS.jsonl report absolute or negated-loss "
             "native metrics without a stored starting-policy (pi0) outcome; only 1 panel "
-            "(financial_advice_grpo_2026:financial_advice_qwen3p5_27b_cate, dr_cate_lift) natively "
-            "records a lift over baseline. Starting-policy retention regret therefore requires "
-            "explicit pi0 outcomes in future releases and is scored directly on Marin Grug in Part C."
+            "(financial_advice_grpo_2026:financial_advice_qwen3p5_27b_cate, dr_cate_lift) "
+            "natively records a lift over baseline."
         ),
         "abstention_fallback_regret_sensitivity": fallback_sensitivity,
     }
@@ -671,12 +695,56 @@ def _ece_10bin(y_true: np.ndarray, probs: np.ndarray) -> float:
     for lo, hi in zip(bins[:-1], bins[1:], strict=True):
         mask = (probs >= lo) & (probs <= hi if hi == 1.0 else probs < hi)
         if np.any(mask):
-            ece += (np.sum(mask) / n) * abs(float(np.mean(probs[mask])) - float(np.mean(y_true[mask])))
+            ece += (np.sum(mask) / n) * abs(
+                float(np.mean(probs[mask])) - float(np.mean(y_true[mask]))
+            )
     return float(ece)
 
 
+def fit_nested_harm_probabilities(
+    content_x: np.ndarray,
+    y: np.ndarray,
+    folds: np.ndarray,
+    base_y: np.ndarray,
+    non_base_mask: np.ndarray,
+) -> np.ndarray:
+    """Calibrate harm probabilities with strictly nested inner-LOFO predictions inside train."""
+    nb_x = content_x[non_base_mask]
+    nb_y = y[non_base_mask]
+    nb_folds = folds[non_base_mask]
+    harm_true = (nb_y > base_y[None, :]).astype(int)
+    harm_probs = np.zeros_like(nb_y, dtype=float)
+
+    for outer_f in sorted(set(nb_folds)):
+        te = nb_folds == outer_f
+        tr = ~te
+        # Outer test predictions from model trained ONLY on outer train
+        outer_preds_te = GRUG_MOD.kernel_predictor(nb_x[tr], nb_y[tr], nb_x[te])
+
+        # Inner leave-one-family-out predictions strictly inside outer train (zero test leakage!)
+        tr_idx = np.where(tr)[0]
+        tr_folds = nb_folds[tr]
+        inner_preds = np.zeros_like(nb_y[tr])
+        for inner_f in sorted(set(tr_folds)):
+            in_te = tr_folds == inner_f
+            in_tr = ~in_te
+            inner_preds[in_te] = GRUG_MOD.kernel_predictor(
+                nb_x[tr_idx[in_tr]], nb_y[tr_idx[in_tr]], nb_x[tr_idx[in_te]]
+            )
+
+        tr_diff = (inner_preds - base_y[None, :]).reshape(-1, 1)
+        tr_y = harm_true[tr].reshape(-1)
+        scale = max(1e-9, float(np.std(tr_diff)))
+        clf = LogisticRegression(C=1.0, max_iter=1000, random_state=BOOTSTRAP_SEED)
+        clf.fit(tr_diff / scale, tr_y)
+        te_diff = (outer_preds_te - base_y[None, :]).reshape(-1, 1)
+        harm_probs[te] = clf.predict_proba(te_diff / scale)[:, 1].reshape(outer_preds_te.shape)
+
+    return harm_probs
+
+
 def run_part_c() -> dict[str, Any]:
-    """Cross-corpus unseen construction-family selective abstention & harm calibration on Marin Grug."""
+    """Cross-corpus Marin Grug selective abstention, trained-reference retention, & harm."""
     inputs = GRUG_MOD.read_rows(GRUG_MOD.INPUTS)
     labels_by_key = {row["record_key"]: row for row in GRUG_MOD.read_rows(GRUG_MOD.LABELS)}
     x = np.asarray(
@@ -700,7 +768,6 @@ def run_part_c() -> dict[str, Any]:
     folds = np.asarray([row["design_family"] for row in inputs])
     transformed = np.sqrt(np.maximum(content_x, 0.0))
 
-    # Leave-one-design-family-out predictions + outcome-free support distance + bootstrap ensemble disagreement
     n = len(inputs)
     preds = np.zeros_like(y)
     nn_dist = np.zeros(n, dtype=float)
@@ -712,20 +779,20 @@ def run_part_c() -> dict[str, Any]:
         test = folds == fold
         train = ~test
         preds[test] = GRUG_MOD.kernel_predictor(content_x[train], y[train], content_x[test])
-        # Outcome-free Hellinger nearest-neighbor distance to training support
         d_mat = GRUG_MOD.squared_distance(transformed[test], transformed[train])
         nn_dist[test] = np.sqrt(np.min(d_mat, axis=1))
-        # Bootstrap kernel-ridge ensemble disagreement (strictly inside train fold)
         train_idx = np.where(train)[0]
         ens_preds = np.zeros((n_ens, int(np.sum(test)), y.shape[1]), dtype=float)
         y_scale = y[train].std(axis=0)
         y_scale[y_scale < 1e-12] = 1.0
         for b in range(n_ens):
             boot_idx = rng.choice(train_idx, size=len(train_idx), replace=True)
-            ens_preds[b] = GRUG_MOD.kernel_predictor(content_x[boot_idx], y[boot_idx], content_x[test]) / y_scale[None, :]
+            ens_preds[b] = (
+                GRUG_MOD.kernel_predictor(content_x[boot_idx], y[boot_idx], content_x[test])
+                / y_scale[None, :]
+            )
         ens_std[test] = np.mean(np.std(ens_preds, axis=0), axis=1)
 
-    # Aggregate to unique lineages within each design family
     lin_obs, lin_pred, lin_folds = GRUG_MOD.aggregate_lineages(y, preds, folds, lineages)
     lin_dist = []
     lin_std = []
@@ -737,96 +804,100 @@ def run_part_c() -> dict[str, Any]:
     lin_dist_arr = np.asarray(lin_dist, dtype=float)
     lin_std_arr = np.asarray(lin_std, dtype=float)
 
-    # Standardize uncertainty signals inside each fold's training lineages? Here rank within each fold or globally using strictly fold-standardized signals
-    z_dist = (lin_dist_arr - lin_dist_arr.mean()) / max(1e-9, lin_dist_arr.std())
-    z_std = (lin_std_arr - lin_std_arr.mean()) / max(1e-9, lin_std_arr.std())
+    # Standardize uncertainty signals strictly within each design family fold
+    z_dist = np.zeros_like(lin_dist_arr)
+    z_std = np.zeros_like(lin_std_arr)
+    for f in sorted(set(lin_folds)):
+        m = lin_folds == f
+        z_dist[m] = (lin_dist_arr[m] - lin_dist_arr[m].mean()) / max(
+            1e-9, float(lin_dist_arr[m].std())
+        )
+        z_std[m] = (lin_std_arr[m] - lin_std_arr[m].mean()) / max(1e-9, float(lin_std_arr[m].std()))
+
     uncertainty_signals = {
         "hellinger_nn_distance": lin_dist_arr,
         "bootstrap_ensemble_disagreement": lin_std_arr,
         "combined_support_and_disagreement": 0.5 * z_dist + 0.5 * z_std,
     }
 
-    # Baseline full-coverage decision metrics
     full_metrics = GRUG_MOD.decision_metrics(lin_obs, lin_pred, lin_folds)
-
-    # Selective regret across coverage grid (keeping lowest-uncertainty lineages inside each fold so every fold remains populated)
-    selective_curves: dict[str, Any] = {}
     unique_folds = sorted(set(lin_folds))
+
+    # Fixed full-fold oracle best/worst range so pruned coverage levels share one denominator!
+    full_best_by_fold: dict[str, np.ndarray] = {}
+    full_span_by_fold: dict[str, np.ndarray] = {}
+    full_regret_by_fold: dict[str, float] = {}
+    for f in unique_folds:
+        fi = np.where(lin_folds == f)[0]
+        of, pf = lin_obs[fi], lin_pred[fi]
+        best = np.min(of, axis=0)
+        worst = np.max(of, axis=0)
+        span = worst - best
+        full_best_by_fold[f] = best
+        full_span_by_fold[f] = span
+        chosen = np.argmin(pf, axis=0)
+        chosen_obs = of[chosen, np.arange(of.shape[1])]
+        reg = np.divide(chosen_obs - best, span, out=np.zeros_like(span), where=span > 0)
+        full_regret_by_fold[f] = float(np.mean(reg))
+
+    selective_curves: dict[str, Any] = {}
     for sig_name, sig_vals in uncertainty_signals.items():
         pts = []
-        fold_regrets_by_cov: dict[float, list[float]] = {}
+        fold_curve_regrets: dict[str, list[float]] = {f: [] for f in unique_folds}
         for cov in MARIN_COVERAGE_GRID:
-            kept_obs, kept_pred, kept_folds = [], [], []
+            per_fold = []
+            kept_total = 0
             for f in unique_folds:
                 idx = np.where(lin_folds == f)[0]
                 k = max(2, min(len(idx), int(round(cov * len(idx)))))
                 order = idx[np.argsort(sig_vals[idx])[:k]]
-                kept_obs.append(lin_obs[order])
-                kept_pred.append(lin_pred[order])
-                kept_folds.append(lin_folds[order])
-            ko = np.concatenate(kept_obs, axis=0)
-            kp = np.concatenate(kept_pred, axis=0)
-            kf = np.concatenate(kept_folds, axis=0)
-            dm = GRUG_MOD.decision_metrics(ko, kp, kf)
-            # Per-fold regret for family-clustered CI
-            per_fold = []
-            for f in unique_folds:
-                fi = np.where(kf == f)[0]
-                of, pf = ko[fi], kp[fi]
-                best = np.min(of, axis=0)
-                worst = np.max(of, axis=0)
+                kept_total += len(order)
+                of, pf = lin_obs[order], lin_pred[order]
                 chosen = np.argmin(pf, axis=0)
                 chosen_obs = of[chosen, np.arange(of.shape[1])]
-                span = worst - best
+                best = full_best_by_fold[f]
+                span = full_span_by_fold[f]
                 reg = np.divide(chosen_obs - best, span, out=np.zeros_like(span), where=span > 0)
-                per_fold.append(float(np.mean(reg)))
-            fold_regrets_by_cov[cov] = per_fold
+                f_reg = float(np.mean(reg))
+                per_fold.append(f_reg)
+                fold_curve_regrets[f].append(f_reg)
             pts.append(
                 {
                     "target_coverage": float(cov),
-                    "kept_lineages": int(len(ko)),
+                    "kept_lineages": kept_total,
                     "total_lineages": int(len(lin_obs)),
-                    "fold_macro_normalized_regret": dm["fold_macro_normalized_allocation_regret"],
-                    "fold_macro_pairwise_ordering": dm["fold_macro_pairwise_ordering_accuracy"],
+                    "fixed_reference_fold_macro_regret": float(np.mean(per_fold)),
                 }
             )
-        # Family-clustered bootstrap CI for regret reduction from 100% -> 70% coverage
-        r_full = np.asarray(fold_regrets_by_cov[1.0], dtype=float)
-        r_70 = np.asarray(fold_regrets_by_cov[0.7], dtype=float)
-        deltas = r_full - r_70
-        draws = rng.choice(deltas, size=(BOOTSTRAP_SAMPLES, len(deltas)), replace=True).mean(axis=1)
+        # Registered curve-level AURC gain vs full-coverage regret (family-clustered 95% CI)
+        aurc_gains = np.asarray(
+            [full_regret_by_fold[f] - float(np.mean(fold_curve_regrets[f])) for f in unique_folds],
+            dtype=float,
+        )
+        draws = rng.choice(
+            aurc_gains, size=(BOOTSTRAP_SAMPLES, len(aurc_gains)), replace=True
+        ).mean(axis=1)
         selective_curves[sig_name] = {
             "points": pts,
-            "aurc_grid_mean": float(np.mean([pt["fold_macro_normalized_regret"] for pt in pts])),
-            "regret_reduction_100_to_70pct": {
+            "aurc_grid_mean": float(
+                np.mean([pt["fixed_reference_fold_macro_regret"] for pt in pts])
+            ),
+            "aurc_gain_over_full_coverage": {
                 "families": len(unique_folds),
-                "mean": float(np.mean(deltas)),
+                "mean": float(np.mean(aurc_gains)),
                 "ci_95": [float(np.quantile(draws, 0.025)), float(np.quantile(draws, 0.975))],
             },
         }
 
-    # Explicit starting-policy / baseline-retention regret & harm calibration relative to frozen baseline lineage
-    baseline_lineage = "mixture-b5f5f18766de58f382ac9774"
-    base_mask = lineages == baseline_lineage
-    base_y = y[base_mask].mean(axis=0)  # Lower is better (BPB / loss) in Marin Grug
-    non_base = ~base_mask
-    # Harm = mixture performs worse (higher loss) than frozen baseline
-    harm_true = (y[non_base] > base_y[None, :]).astype(int)
-    # Predicted harm probability via logistic sigmoid on standardized predicted delta (pred - base_y)
-    # Calibrate slope strictly inside each leave-one-design-family-out fold!
-    harm_probs = np.zeros_like(y[non_base], dtype=float)
-    nb_folds = folds[non_base]
-    nb_preds = preds[non_base]
-    for f in sorted(set(nb_folds)):
-        te = nb_folds == f
-        tr = ~te
-        tr_diff = (nb_preds[tr] - base_y[None, :]).reshape(-1, 1)
-        tr_y = harm_true[tr].reshape(-1)
-        scale = max(1e-9, float(np.std(tr_diff)))
-        clf = LogisticRegression(C=1.0, max_iter=1000, random_state=BOOTSTRAP_SEED)
-        clf.fit(tr_diff / scale, tr_y)
-        te_diff = (nb_preds[te] - base_y[None, :]).reshape(-1, 1)
-        harm_probs[te] = clf.predict_proba(te_diff / scale)[:, 1].reshape(nb_preds[te].shape)
+    # Trained-reference retention (NOT untrained starting policy) & strictly nested harm calibration
+    ref_lineage = "mixture-b5f5f18766de58f382ac9774"
+    base_mask = lineages == ref_lineage
+    ref_family = str(folds[base_mask][0])
+    base_y = y[base_mask].mean(axis=0)
+    # Exclude the reference's own family from protected-family evaluation to prevent leakage!
+    eval_mask = (~base_mask) & (folds != ref_family)
+    harm_true = (y[eval_mask] > base_y[None, :]).astype(int)
+    harm_probs = fit_nested_harm_probabilities(content_x, y, folds, base_y, eval_mask)
 
     aucs, aps = [], []
     for j in range(y.shape[1]):
@@ -834,46 +905,55 @@ def run_part_c() -> dict[str, Any]:
             aucs.append(float(roc_auc_score(harm_true[:, j], harm_probs[:, j])))
             aps.append(float(average_precision_score(harm_true[:, j], harm_probs[:, j])))
 
-    # Baseline-retention (no-train) regret per fold: choosing baseline earns 0 loss delta; choosing a worse mixture incurs excess loss
+    # Trained-reference retention regret across the 9 non-reference design families
+    protected_families = [f for f in unique_folds if f != ref_family]
     fold_ret_regrets = []
     fold_no_ret_regrets = []
-    for f in unique_folds:
+    for f in protected_families:
         idx = np.where(lin_folds == f)[0]
         of, pf = lin_obs[idx], lin_pred[idx]
-        # Best achievable including baseline (lower is better)
-        best_with_base = np.minimum(np.min(of, axis=0), base_y)
-        worst_with_base = np.maximum(np.max(of, axis=0), base_y)
-        span = worst_with_base - best_with_base
+        best_with_ref = np.minimum(np.min(of, axis=0), base_y)
+        worst_with_ref = np.maximum(np.max(of, axis=0), base_y)
+        span = worst_with_ref - best_with_ref
         chosen = np.argmin(pf, axis=0)
         chosen_obs = of[chosen, np.arange(of.shape[1])]
         chosen_pred = pf[chosen, np.arange(of.shape[1])]
-        # Without retention: always deploy argmin(pf)
-        reg_no_ret = np.divide(chosen_obs - best_with_base, span, out=np.zeros_like(span), where=span > 0)
-        # With retention: retain baseline if predicted best > base_y
+        reg_no_ret = np.divide(
+            chosen_obs - best_with_ref, span, out=np.zeros_like(span), where=span > 0
+        )
         deployed_obs = np.where(chosen_pred < base_y, chosen_obs, base_y)
-        reg_with_ret = np.divide(deployed_obs - best_with_base, span, out=np.zeros_like(span), where=span > 0)
+        reg_with_ret = np.divide(
+            deployed_obs - best_with_ref, span, out=np.zeros_like(span), where=span > 0
+        )
         fold_no_ret_regrets.append(float(np.mean(reg_no_ret)))
         fold_ret_regrets.append(float(np.mean(reg_with_ret)))
 
     ret_deltas = np.asarray(fold_no_ret_regrets) - np.asarray(fold_ret_regrets)
-    ret_draws = rng.choice(ret_deltas, size=(BOOTSTRAP_SAMPLES, len(ret_deltas)), replace=True).mean(axis=1)
+    ret_draws = rng.choice(
+        ret_deltas, size=(BOOTSTRAP_SAMPLES, len(ret_deltas)), replace=True
+    ).mean(axis=1)
 
     return {
         "lineages": int(len(lin_obs)),
         "design_families": len(unique_folds),
+        "protected_non_reference_families": len(protected_families),
+        "excluded_reference_family": ref_family,
         "targets": int(y.shape[1]),
         "full_coverage_baseline": full_metrics,
         "selective_curves": selective_curves,
-        "harm_calibration": {
-            "reference_lineage": baseline_lineage,
+        "nested_harm_calibration": {
+            "reference_lineage": ref_lineage,
+            "reference_type": "already_trained_reference_mixture_not_untrained_pi0",
+            "evaluated_families": len(protected_families),
             "targets_evaluated": len(aucs),
             "target_macro_roc_auc": float(np.mean(aucs)),
             "target_macro_ap": float(np.mean(aps)),
             "pooled_brier_score": float(np.mean((harm_probs - harm_true) ** 2)),
             "pooled_ece_10bin": _ece_10bin(harm_true.reshape(-1), harm_probs.reshape(-1)),
         },
-        "baseline_retention_no_train_regret": {
-            "families": len(unique_folds),
+        "trained_reference_retention_regret": {
+            "reference_type": "already_trained_reference_mixture_not_untrained_pi0",
+            "families": len(protected_families),
             "without_retention_mean": float(np.mean(fold_no_ret_regrets)),
             "with_retention_mean": float(np.mean(fold_ret_regrets)),
             "regret_reduction_mean": float(np.mean(ret_deltas)),
@@ -886,7 +966,7 @@ def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
     if not rows:
         return
     with path.open("w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -898,22 +978,29 @@ def run_all() -> dict[str, Any]:
         (row["heldout_study"], row["target_panel"]): row
         for row in read_jsonl(SURROGATE_DIR / "DOMAIN_RECORD_CONDITIONED_LABELS.jsonl")
     }
-    ranker_margins = _ranker_panel_margins()
 
     repro = verify_baseline_reproduction(panels, label_by_panel)
-    part_a, route_rows = run_part_a(panels, label_by_panel, ranker_margins)
+    part_a, route_rows = run_part_a(panels, label_by_panel)
     part_b = run_part_b(route_rows)
     part_c = run_part_c()
 
     summary = {
-        "artifact": "anarres_selective_abstention_gate_results_v1",
+        "artifact": "anarres_selective_abstention_gate_results_v2",
         "protocol_sha256": sha256_file(PROTOCOL_PATH),
         "inputs": {
-            "domain_record_conditioned_predictions_sha256": sha256_file(SURROGATE_DIR / "DOMAIN_RECORD_CONDITIONED_PREDICTIONS.jsonl"),
-            "domain_record_conditioned_labels_sha256": sha256_file(SURROGATE_DIR / "DOMAIN_RECORD_CONDITIONED_LABELS.jsonl"),
-            "history_support_gate_results_sha256": sha256_file(SURROGATE_DIR / "HISTORY_SUPPORT_GATE_RESULTS.json"),
+            "domain_record_conditioned_predictions_sha256": sha256_file(
+                SURROGATE_DIR / "DOMAIN_RECORD_CONDITIONED_PREDICTIONS.jsonl"
+            ),
+            "domain_record_conditioned_labels_sha256": sha256_file(
+                SURROGATE_DIR / "DOMAIN_RECORD_CONDITIONED_LABELS.jsonl"
+            ),
+            "history_support_gate_results_sha256": sha256_file(
+                SURROGATE_DIR / "HISTORY_SUPPORT_GATE_RESULTS.json"
+            ),
             "grug_swarm_inputs_sha256": sha256_file(MARIN_DIR / "GRUG_SWARM_INPUTS.jsonl.gz"),
-            "grug_swarm_labels_sha256": sha256_file(MARIN_DIR / "GRUG_SWARM_PROTECTED_LABELS.jsonl.gz"),
+            "grug_swarm_labels_sha256": sha256_file(
+                MARIN_DIR / "GRUG_SWARM_PROTECTED_LABELS.jsonl.gz"
+            ),
         },
         "baseline_reproduction": repro,
         "part_a_domain_replay": part_a,
@@ -924,7 +1011,6 @@ def run_all() -> dict[str, Any]:
     (RESULTS_DIR / "selective_abstention_summary.json").write_text(
         json.dumps(summary, indent=2, sort_keys=True) + "\n"
     )
-    # Write compact CSV tables
     rc_rows = []
     for route_name, rsum in part_a["routes"].items():
         for pt in rsum["risk_coverage_points"]:
@@ -941,22 +1027,50 @@ def run_all() -> dict[str, Any]:
 
 if __name__ == "__main__":
     out = run_all()
-    print(json.dumps({
-        "repro_max_diff": out["baseline_reproduction"]["max_abs_diff"],
-        "part_a_routes": {
-            k: {
-                "regret": round(v["study_macro_normalized_regret"], 4),
-                "ordering": round(v["study_macro_pairwise_ordering"], 4),
-                "aurc": round(v["aurc_study_macro"], 4),
-                "sel_84_3": round(v["matched_84_3pct_selective_regret"], 4),
-                "tokens": v["total_tokens"],
-            }
-            for k, v in out["part_a_domain_replay"]["routes"].items()
-        },
-        "part_c_marin": {
-            "full_regret": round(out["part_c_marin_grug_transfer"]["full_coverage_baseline"]["fold_macro_normalized_allocation_regret"], 4),
-            "harm_auc": round(out["part_c_marin_grug_transfer"]["harm_calibration"]["target_macro_roc_auc"], 4),
-            "harm_ece": round(out["part_c_marin_grug_transfer"]["harm_calibration"]["pooled_ece_10bin"], 4),
-            "retention_delta": out["part_c_marin_grug_transfer"]["baseline_retention_no_train_regret"],
-        },
-    }, indent=2))
+    print(
+        json.dumps(
+            {
+                "repro_max_diff": out["baseline_reproduction"]["max_abs_diff"],
+                "part_a_routes": {
+                    k: {
+                        "regret": round(v["study_macro_normalized_regret"], 4),
+                        "ordering": round(v["study_macro_pairwise_ordering"], 4),
+                        "aurc_study": round(v["aurc_study_macro"], 4),
+                        "e_aurc_panel": round(v["e_aurc_panel_mean"], 4),
+                        "sel_84_3": round(v["matched_84_3pct_selective_regret"], 4),
+                        "tokens": v["total_tokens"],
+                    }
+                    for k, v in out["part_a_domain_replay"]["routes"].items()
+                },
+                "part_a_paired": out["part_a_domain_replay"]["paired_comparisons"],
+                "part_c_marin": {
+                    "full_regret": round(
+                        out["part_c_marin_grug_transfer"]["full_coverage_baseline"][
+                            "fold_macro_normalized_allocation_regret"
+                        ],
+                        4,
+                    ),
+                    "harm_auc": round(
+                        out["part_c_marin_grug_transfer"]["nested_harm_calibration"][
+                            "target_macro_roc_auc"
+                        ],
+                        4,
+                    ),
+                    "harm_ece": round(
+                        out["part_c_marin_grug_transfer"]["nested_harm_calibration"][
+                            "pooled_ece_10bin"
+                        ],
+                        4,
+                    ),
+                    "retention": out["part_c_marin_grug_transfer"][
+                        "trained_reference_retention_regret"
+                    ],
+                    "pruning_aurc_gain": {
+                        k: v["aurc_gain_over_full_coverage"]
+                        for k, v in out["part_c_marin_grug_transfer"]["selective_curves"].items()
+                    },
+                },
+            },
+            indent=2,
+        )
+    )
