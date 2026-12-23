@@ -1,19 +1,17 @@
 # Install and use domain adapters
 
-The native `anarres` binary validates and compares versioned environment
-records. Adapters are separate tools that translate released domain evidence
-or cross-domain surrogate results into those records without changing their
-scientific meaning.
+The `anarres` CLI validates and compares environment records. Domain adapters
+connect the CLI to legal tasks, robot datasets, scientific data, agent
+benchmarks, and other specialized formats.
 
-Homebrew and the standalone installer provide the native binary. They do not
-install every domain runtime. Install only the adapters needed for the studies
-you intend to inspect.
+Homebrew and the standalone installer provide the core CLI. Install only the
+adapters needed for the data or released studies you want to use.
 
 ## Install an adapter
 
 Install only the adapter for the domain you need. Each released adapter can be
 installed directly from tagged Anarres source with
-[`uv tool install`](https://docs.astral.sh/uv/guides/tools/); cloning the
+[`uv tool install`](https://docs.astral.sh/uv/guides/tools/). Cloning the
 repository is not required. Install `uv` first using its
 [official installation guide](https://docs.astral.sh/uv/getting-started/installation/)
 if `uv --version` is unavailable.
@@ -67,33 +65,31 @@ anarres adapter doctor legal
 anarres legal status --repository .
 ```
 
-The explicit `--repository` argument points the installed adapter to the
-released evidence in the checkout. Adapter discovery never searches a checkout
-or downloads scientific artifacts implicitly.
+The explicit `--repository` argument points the adapter to released evidence in
+the checkout. Anarres does not search a checkout or download scientific data
+without being asked.
 
 ## What each adapter can do
 
-Installing an adapter makes a domain command available. It does not imply that
-the domain's measurements have predicted a new training outcome.
+Installing an adapter makes a domain command available. The final column states
+what has actually been released and tested.
 
 | Adapter | Start here | Then inspect | Available now |
 | --- | --- | --- | --- |
-| Formal verification | `anarres formal status --repository .` | `anarres formal evidence --repository .`<br>`anarres formal qualification --repository .`<br>`anarres formal qualify-runtime --help` | Source qualification, model-free runtime qualification, and the released cross-source public evidence are available. Policy probing, containment requalification, and RL remain blocked. |
+| Formal verification | `anarres formal status --repository .` | `anarres formal evidence --repository .`<br>`anarres formal qualification --repository .`<br>`anarres formal qualify-runtime --help` | Data and runtime checks plus released public evidence. Starting-model execution and RL are not yet released. |
 | Robotics | `anarres robotics status --repository .` | `anarres robotics can-results --repository .`<br>`anarres robotics square-results --repository .` | Can v1.4.1 candidate measurements and the released Can and Square prospective results |
-| Legal reasoning | `anarres legal status --repository .` | `anarres legal regressions --repository .` | SylloGym candidate profiles and a separate LAB regression report |
+| Legal reasoning | `anarres legal status --repository .` | `anarres legal regressions --repository .` | SylloGym environment measurements and a separate LAB regression report |
 | Materials science | `anarres materials status --repository .` | `anarres materials results --repository .` | Native OMat24 bank qualification, MLIP candidate measurements, and the scored prospective result |
 | Molecular design | `anarres molecular status --repository .` | `anarres molecular acquisition-results --repository .` | Qualified Q07820 reaction-bank measurements and separate released acquisition-panel results |
-| Agentic finance | `anarres finance status --repository .` | `anarres finance decide <panel.json>` | Starting-policy qualification and released retrospective checks |
-| Agentic coding | `anarres coding status --repository .` | `anarres coding regressions --repository .`<br>`anarres coding profile --repository . --output <directory>` | Released selection evidence, task-level regression risk, outcome-free profile export, and a Marin fixed-validation evidence audit |
-| Cross-domain surrogate | `anarres surrogate status --repository .` | `anarres surrogate mochi-replay --repository .` | Released development accuracy, support boundaries, and the retrospective Mochi abstention replay |
+| Agentic finance | `anarres finance status --repository .` | `anarres finance decide <panel.json>` | Starting-model checks and released retrospective tests |
+| Agentic coding | `anarres coding status --repository .` | `anarres coding regressions --repository .`<br>`anarres coding profile --repository . --output <directory>` | Released environment-selection evidence, task-level regression risk, and a Marin validation audit |
+| Cross-domain predictor | `anarres surrogate status --repository .` | `anarres surrogate mochi-replay --repository .` | Released development accuracy, limits, and the retrospective Mochi abstention test |
 | Vulnerability exploitation | `anarres vulnerability status` | [`anarres qualify <source>`](https://github.com/anarres-organization/anarres/tree/main/packages/vulnerability) | Sanitized CyberGym source qualification. Task execution and policy probing remain gated. |
 
-Adapters that accept raw environments declare a native source format. After
-installing one, use `anarres adapter doctor <name>` to inspect its exact
-contract, then run `anarres init`, `anarres inspect`, and `anarres qualify`.
-Evidence adapters such as `coding` expose profile and audit commands without
-claiming a native runtime. These commands preserve the domain's source
-structure and scientific boundary.
+For adapters that accept task or environment data, run
+`anarres adapter doctor <name>` to inspect the accepted format. Then use
+`anarres init`, `anarres inspect`, and `anarres qualify`. Some adapters only
+reproduce released evidence and do not execute a new environment.
 
 For example, qualify an unchanged Harvey LAB checkout with the legal adapter:
 
@@ -111,42 +107,18 @@ anarres qualify /path/to/harvey-labs
 native layout is checked by `qualify`, which reports all invalid LAB task
 specifications together rather than stopping at the first task.
 
-Only the molecular adapter currently declares the portable `policy-probe`
-capability. Its probe remains dry-run unless execution is requested explicitly.
-The other adapters stop at source or runtime qualification in the shared path.
-Study-specific execution commands retain their own completeness and safety
-gates.
+Only the molecular adapter currently supports the shared starting-model probe,
+and it remains a dry run unless execution is requested explicitly. Other
+adapters stop after data or runtime checks in the shared workflow.
 
-No maintained public native source currently runs from an upstream clone all
-the way through `probe`, `measure`, and `design` without additional policy and
-domain artifacts. The bundled `anarres demo` is the zero-setup end-to-end path;
-the checked-in
-[native source example](https://github.com/anarres-organization/anarres/tree/main/examples/environment-source)
-exercises real adapter qualification.
+The bundled `anarres demo` is the zero-setup end-to-end path. The checked-in
+[source example](https://github.com/anarres-organization/anarres/tree/main/examples/environment-source)
+shows how adapter qualification works with real files.
 
 Use `status` to inspect the released stage, `profile` to export supported
 candidate records, and `verify` to regenerate the adapter's maintained output.
 Some adapters expose additional study-specific reports. Run
 `anarres <adapter> --help` for their exact commands.
 
-## Add another domain
-
-An unlisted domain needs a versioned native measurement record and a small
-adapter. The adapter preserves identifiers, failures, costs, measurement
-definitions, units, estimators, and artifact digests. It does not need to
-reimplement the domain's science in Rust.
-
-Start with the [adapter authoring guide](architecture/adapter-authoring.md) and
-the [scientific preservation guide](architecture/scientific-preservation.md).
-The native conformance path is:
-
-```bash
-anarres qualify candidate.profile-input.json
-anarres measure candidate.profile-input.json --output candidate.profile.json
-anarres validate candidate.profile-input.json candidate.profile.json
-```
-
-Two candidates can enter `anarres design` only when their domain, starting
-model or system, measurement setup, adapter revision, and coordinate
-definitions match. Predictive claims require a separate validation against
-later outcomes under the originating study's rules.
+Building an adapter for another domain? Start with the
+[adapter authoring guide](architecture/adapter-authoring.md).

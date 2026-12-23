@@ -1,14 +1,12 @@
-# Audit behavioral pressure
+# Audit behavior incentives
 
-Environment qualification asks whether tasks, feedback, and execution are
-valid enough to support learning. A behavioral-pressure audit asks a different
-question: under the current policy, which measured behaviors are associated
-with more reinforcement, and does that association survive conditioning on
-the context in which the behavior occurred?
+This audit asks whether a measured behavior receives more or less reward in
+experience collected before training. It also checks whether the relationship
+remains after accounting for the task groups in which the behavior occurred.
 
-This is a diagnostic step. A positive reinforcement gap does not by itself
-show that training will increase a behavior. Shared parameters, context,
-sampling, and the optimizer can all change the direction of transfer.
+The result is diagnostic. A behavior receiving more reward does not prove that
+training will increase it. Model parameters, task context, sampling, and the
+optimizer can all change what transfers during training.
 
 ## Run the audit
 
@@ -18,20 +16,21 @@ The bundled fixture is synthetic and runs without a model server or GPU:
 anarres qualify examples/behavioral-pressure/pressure-input.json
 ```
 
-The human-readable report shows the observed trait rate, pooled reinforcement
-gap, number of mixed groups, detector validation, and any sign change after
-group conditioning. Use JSON output in automation:
+The report shows how often the behavior appears, its overall reward difference,
+the number of informative groups, the evaluator check, and whether the result
+changes after comparing attempts within groups. Use JSON output in automation:
 
 ```bash
 anarres qualify examples/behavioral-pressure/pressure-input.json --json
 ```
 
-The fixture deliberately contains a pooling artifact. Its target behavior has
-a negative pooled reinforcement gap and a positive mean within-group
-covariance. The CLI flags that disagreement instead of collapsing both results
-into one score. A deterministic random label provides a negative control.
+The fixture deliberately contains a misleading overall average. The same
+behavior has the opposite relationship with reward when attempts are compared
+within their task groups. The CLI reports that disagreement instead of
+collapsing both results into one score. A deterministic random label provides a
+negative control.
 
-## What the input records
+## Required input
 
 The
 [`behavioral-pressure-input.v1`](https://github.com/anarres-organization/anarres/blob/main/schemas/evaluation/behavioral-pressure-input.v1.schema.json)
@@ -50,7 +49,7 @@ contract requires:
 
 The contract accepts programmatic, model-based, human, and hybrid detectors.
 It does not assume that one detector is appropriate across domains. The
-reference-set audit establishes what was checked; it does not make a detector
+reference-set audit establishes what was checked. It does not make a detector
 universally valid. Observed detector errors keep the report qualified with
 limits rather than silently treating its labels as exact.
 

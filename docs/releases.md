@@ -107,23 +107,6 @@ Rerun the standalone installer to update. It installs to `$CARGO_HOME/bin`, or
 that directory to uninstall a standalone installation. Package-manager installs
 should instead be updated or removed through the same package manager.
 
-## Maintainer release checklist
-
-Before creating a release, maintainers update the crate version and changelog,
-run `make check`, `make release-smoke`, and `make benchmark`, then inspect the
-generated plan:
-
-```bash
-dist generate
-dist plan --tag anarres-cli-v0.4.1
-```
-
-After the GitHub release passes its artifact checks, copy the generated
-`anarres.rb` into the official
-[`homebrew-tap`](https://github.com/anarres-organization/homebrew-tap), run its
-macOS and Linux checks, and merge that update before advertising the new
-Homebrew version.
-
 ## Verify downloads
 
 A versioned `anarres-cli-v<version>` tag starts the release workflow. Pull
@@ -136,7 +119,7 @@ gh attestation verify anarres-cli-aarch64-apple-darwin.tar.xz \
   --repo anarres-organization/anarres
 ```
 
-The release is accepted only when the native archives, installers, completion
-generation, built-in fixture workflow, startup budget, and clean installation
-of every maintained domain adapter pass in continuous integration. Platform
-support expands only after the corresponding target is built and tested there.
+Release checks cover the native archives, installers, shell completions,
+built-in demo, startup time, and clean installation of every maintained domain
+adapter. A platform is listed as supported only after its target is built and
+tested.

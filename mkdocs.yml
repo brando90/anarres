@@ -88,20 +88,15 @@ nav:
   - Home: index.md
   - Research: research/index.md
   - Get started:
-      - Overview: getting-started.md
-      - CLI guide: cli.md
-      - Domain workflows: adapters.md
-      - Releases and installation: releases.md
+      - Quickstart: getting-started.md
+      - CLI reference: cli.md
+      - Domain adapters: adapters.md
+      - Installation: releases.md
   - Guides:
       - Domain support: domain-support.md
-      - Performance: performance.md
-      - Behavioral pressure: behavioral-pressure.md
-      - Measurement conventions: conventions/README.md
-  - Architecture:
-      - Repository: architecture/repository.md
-      - Scientific preservation: architecture/scientific-preservation.md
-      - Domain adapters: architecture/domain-adapters.md
+      - Behavior audits: behavioral-pressure.md
+  - Develop:
       - Adapter authoring: architecture/adapter-authoring.md
-  - Research standards:
-      - Artifacts: standards/artifacts.md
+      - Repository: architecture/repository.md
+      - CLI benchmarks: performance.md
       - Reproducibility: standards/reproducibility.md
