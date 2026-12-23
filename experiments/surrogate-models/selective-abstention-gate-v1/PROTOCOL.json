@@ -1,0 +1,62 @@
+{
+  "schema_version": "anarres.surrogate.selective-abstention-protocol.v1",
+  "status": "frozen_before_outer_scoring",
+  "date": "2026-12-23",
+  "seed": 20261223,
+  "bootstrap_samples": 5000,
+  "question": "Can a strictly nested-CV selective-abstention and cost-aware routing gate beat the frozen domain route and always-retrieve on matched-coverage selective regret, AURC, token cost, and starting-policy retention regret without outer-fold leakage?",
+  "leakage_contract": {
+    "outer_unit_domain_replay": "complete_heldout_study (51 independent study groups, 89 panels)",
+    "outer_unit_marin_grug": "complete_construction_family (leave-one-design-family-out across 915 mixtures, 934 runs, 162 metrics)",
+    "inner_selection_rule": "All feature subsets, L2 penalties, probability calibration, and routing/abstention thresholds are selected strictly inside each outer training fold using grouped inner CV; outer-fold protected labels are opened only after predictions are generated.",
+    "scramble_guard": "Scrambling outer-fold labels must leave all outer-fold fitted router parameters and outer-fold predictions byte-identical."
+  },
+  "part_a_domain_replay": {
+    "coverage_grid": [0.5, 0.6, 0.6853932584269663, 0.75, 0.8, 0.8426966292134831, 0.9, 1.0],
+    "matched_coverage_targets": {
+      "frozen_domain_route": 0.8426966292134831,
+      "learned_history_gate": 0.6853932584269663
+    },
+    "routes": [
+      "measurement_only",
+      "always_retrieve",
+      "frozen_domain_route",
+      "released_history_support_gate",
+      "nested_cv_history_router",
+      "nested_cv_selective_abstain_router",
+      "nested_cv_ranker_fusion_router"
+    ],
+    "primary_endpoints": [
+      "study_macro_aurc",
+      "study_macro_e_aurc",
+      "matched_coverage_selective_regret_at_84_3pct",
+      "matched_coverage_selective_regret_at_68_5pct",
+      "study_macro_normalized_regret",
+      "total_surrogate_tokens"
+    ],
+    "holm_primary_comparisons": [
+      "nested_cv_selective_abstain_router vs frozen_domain_route (matched 84.3% selective regret)",
+      "nested_cv_selective_abstain_router vs always_retrieve (full-panel regret)",
+      "nested_cv_ranker_fusion_router vs frozen_domain_route (matched 84.3% selective regret)",
+      "nested_cv_ranker_fusion_router vs always_retrieve (full-panel regret)"
+    ]
+  },
+  "part_b_starting_policy_retention": {
+    "audit_scope": "All 985 panels in DOMAIN_SURROGATE_RECORDS.jsonl and all 89 replay panels",
+    "rule": "Never fabricate delta_from_pi0 = 0 on relative-only panels. Separately audit verified delta/baseline-anchor panels and score abstention-fallback regret under declared fallback penalties lambda in {0.0, 0.1, 0.25, 0.5}."
+  },
+  "part_c_marin_grug_transfer": {
+    "coverage_grid": [0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+    "uncertainty_signals": [
+      "hellinger_nearest_neighbor_distance_to_train_support",
+      "bootstrap_kernel_ridge_ensemble_disagreement",
+      "combined_standardized_support_and_disagreement"
+    ],
+    "harm_reference_lineage": "mixture-b5f5f18766de58f382ac9774",
+    "harm_endpoints": ["target_macro_roc_auc", "target_macro_ap", "brier_score", "ece_10bin"]
+  },
+  "advancement_criteria": {
+    "domain_replay_pass": "Beat frozen_domain_route on matched-84.3% selective regret AND full-panel AURC with Holm-adjusted p < 0.05 (study-clustered bootstrap, B=5000) while using <= frozen_domain_route tokens.",
+    "marin_grug_pass": "Monotonic selective regret reduction (positive AURC gain over full-coverage Hellinger-RBF) on held-out construction families with 95% family-clustered CI excluding zero."
+  }
+}

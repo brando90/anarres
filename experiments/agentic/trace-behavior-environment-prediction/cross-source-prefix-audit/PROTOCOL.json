@@ -1,0 +1,19 @@
+{
+  "schema_version": "anarres.agentic.trace-cross-source-prefix-audit.v1",
+  "status": "frozen_before_audit",
+  "date": "2026-12-23",
+  "question": "Across the released Wild-Trajectory (6,584 records) and Failure-as-a-Process (1,794 trajectories) evidence artifacts, do early-prefix behavioral trace features survive cross-source/cross-harness holdouts on strictly proper scores (log loss, Brier) rather than rank-only ROC AUC, and what concrete gate blocks their inclusion in the Anarres surrogate?",
+  "inputs": [
+    "../evidence/CROSS_SOURCE_BEHAVIOR_BASELINE.json",
+    "../evidence/CROSS_SOURCE_DEVELOPMENT_BASELINE.json",
+    "../evidence/DEVELOPMENT_LANDMARK_SWEEP.json",
+    "../evidence/DEVELOPMENT_PREFIX_SWEEP.json",
+    "../evidence/PREFIX_OUTCOME_PREDICTOR_V2.json",
+    "../evidence/ENVIRONMENT_BRIDGE_AUDIT.json"
+  ],
+  "data_boundary": "Operates strictly on checked-in verified evidence JSONs; raw external trajectory files are not fetched and zero trace rows are fabricated.",
+  "advancement_criteria": {
+    "cross_split_proper_score_gate": "Behavioral features must reduce log loss over surface baseline with 95% group-bootstrap CI strictly > 0 on at least 3 of 4 holdout axes (model, harness, source, task_type).",
+    "environment_bridge_gate": "At least 2 independent training decisions with >= 10% dense non-trivial behavioral variation across candidates."
+  }
+}

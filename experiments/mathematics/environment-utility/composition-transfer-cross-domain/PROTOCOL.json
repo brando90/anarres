@@ -1,0 +1,34 @@
+{
+  "schema_version": "anarres.math.composition-transfer-cross-domain.v1",
+  "status": "frozen_before_scoring",
+  "date": "2026-12-23",
+  "seed": 20261223,
+  "bootstrap_samples": 5000,
+  "question": "Is mixture super-additivity (beating linear component averaging, observed as +4.45 pp on 14B Math RL uniform mixture) a general entropy-driven synergy law or driven by specific pairwise/nonlinear source interactions across 915 trained Marin Grug mixtures?",
+  "leakage_contract": {
+    "outer_unit": "complete_design_family (leave-one-design-family-out across 915 unique mixture lineages / 934 runs)",
+    "inner_selection_rule": "Regularization alpha is fixed or selected strictly inside outer training folds; held-out family outcomes are never read during fitting.",
+    "frozen_files_untouched": [
+      "experiments/mathematics/environment-utility/composition-transfer-prospective-panel/*",
+      "experiments/surrogate-models/prospective-marin-rl-mixture-v1/*"
+    ]
+  },
+  "models": [
+    "M1_linear_component_weights",
+    "M2_linear_plus_entropy_synergy",
+    "M3_linear_plus_pairwise_quadratic",
+    "M4_plugin_content_linear",
+    "M5_hellinger_rbf_nonlinear"
+  ],
+  "primary_endpoints": [
+    "fold_macro_pairwise_ordering_accuracy",
+    "fold_macro_normalized_allocation_regret",
+    "mean_target_normalized_rmse",
+    "super_additivity_rate_vs_linear",
+    "spearman_super_additivity_vs_shannon_entropy"
+  ],
+  "hypotheses": {
+    "H_entropy_synergy": "Adding generic mixture Shannon entropy H(w) and effective source count exp(H(w)) to linear component weights (M2) improves held-out construction-family ordering/regret over M1.",
+    "H_pairwise_interaction": "Adding pairwise quadratic interactions w_i w_j (M3) outperforms M2 (generic entropy), indicating specific source-pair complementarities rather than generic diversity drive mixture synergy."
+  }
+}

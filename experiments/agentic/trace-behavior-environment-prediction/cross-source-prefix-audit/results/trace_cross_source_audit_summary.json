@@ -1,0 +1,128 @@
+{
+  "artifact": "anarres_trace_cross_source_prefix_audit_v1",
+  "axis_table": [
+    {
+      "auc_up_but_logloss_worse_decoupled": true,
+      "brier_reduction_over_surface": -0.001464825034344308,
+      "fold_mean_log_loss": 0.6946162374506303,
+      "full_behavior_log_loss": 0.7092834044646188,
+      "full_behavior_roc_auc": 0.5566875100581268,
+      "holdout_axis": "harness",
+      "ll_reduction_ci_95_hi": 0.012703865122860042,
+      "ll_reduction_ci_95_lo": -0.028834196370662042,
+      "ll_reduction_over_fold_mean": -0.014667167013988514,
+      "ll_reduction_over_surface": -0.008373070086021062,
+      "record_count": 6584,
+      "roc_auc_gain_over_surface": 0.06164778138024812,
+      "strictly_passes_ll_ci": false,
+      "surface_log_loss": 0.7009103343785977,
+      "surface_roc_auc": 0.49503972867787865
+    },
+    {
+      "auc_up_but_logloss_worse_decoupled": false,
+      "brier_reduction_over_surface": 0.004562905675878359,
+      "fold_mean_log_loss": 0.6942197736648484,
+      "full_behavior_log_loss": 0.6834788778916051,
+      "full_behavior_roc_auc": 0.5939905184161532,
+      "holdout_axis": "model",
+      "ll_reduction_ci_95_hi": 0.016148016587654877,
+      "ll_reduction_ci_95_lo": 0.0015754285697808096,
+      "ll_reduction_over_fold_mean": 0.01074089577324333,
+      "ll_reduction_over_surface": 0.008343680293365963,
+      "record_count": 6584,
+      "roc_auc_gain_over_surface": 0.06609181242645568,
+      "strictly_passes_ll_ci": true,
+      "surface_log_loss": 0.6918225581849711,
+      "surface_roc_auc": 0.5278987059896976
+    },
+    {
+      "auc_up_but_logloss_worse_decoupled": true,
+      "brier_reduction_over_surface": 0.0013642351643522455,
+      "fold_mean_log_loss": 0.6991343229234407,
+      "full_behavior_log_loss": 0.7100079183823277,
+      "full_behavior_roc_auc": 0.5487612448011481,
+      "holdout_axis": "source",
+      "ll_reduction_ci_95_hi": 0.01839693320135063,
+      "ll_reduction_ci_95_lo": -0.033826981651856575,
+      "ll_reduction_over_fold_mean": -0.010873595458886998,
+      "ll_reduction_over_surface": -0.002072937282672327,
+      "record_count": 6584,
+      "roc_auc_gain_over_surface": 0.06361197666366958,
+      "strictly_passes_ll_ci": false,
+      "surface_log_loss": 0.7079349810996554,
+      "surface_roc_auc": 0.4851492681374785
+    },
+    {
+      "auc_up_but_logloss_worse_decoupled": true,
+      "brier_reduction_over_surface": 0.00012306741521245224,
+      "fold_mean_log_loss": 0.6947830379064882,
+      "full_behavior_log_loss": 0.7114352341058756,
+      "full_behavior_roc_auc": 0.572354195918283,
+      "holdout_axis": "task_type",
+      "ll_reduction_ci_95_hi": 0.01611994634111068,
+      "ll_reduction_ci_95_lo": -0.01637330407944974,
+      "ll_reduction_over_fold_mean": -0.016652196199387403,
+      "ll_reduction_over_surface": -0.002870444748215739,
+      "record_count": 6584,
+      "roc_auc_gain_over_surface": 0.06564274936403103,
+      "strictly_passes_ll_ci": false,
+      "surface_log_loss": 0.7085647893576599,
+      "surface_roc_auc": 0.5067114465542519
+    }
+  ],
+  "cross_source_decoupling": {
+    "axes_evaluated": 4,
+    "axes_strictly_passing_ll_ci": 1,
+    "axes_with_auc_logloss_decoupling": 3,
+    "cross_split_gate_passed": false,
+    "record_count": 6584
+  },
+  "environment_bridge_audit": {
+    "environment_bridge_gate_passed": false,
+    "independent_training_decisions": 1,
+    "qualified_for_surrogate": false,
+    "step0_nonzero_loop_fraction": 0.0033444816053511705,
+    "step0_nonzero_loop_records": 1,
+    "step0_records": 299,
+    "trained_candidates": 3
+  },
+  "input_sha256": {
+    "CROSS_SOURCE_BEHAVIOR_BASELINE.json": "2e8b4559051181ea1c0cf643dd16d1cd314733bbcf87acdf4019ebb8c9962b78",
+    "CROSS_SOURCE_DEVELOPMENT_BASELINE.json": "99313eaad7aa12d683c9b03f94d770ce61c3d826b9345dbcf726983634d53595",
+    "DEVELOPMENT_LANDMARK_SWEEP.json": "46510d31b44a0a14213967583e5772867673400c5b77b1b8bfece11c61e2896f",
+    "DEVELOPMENT_PREFIX_SWEEP.json": "d5dfbb29617e48efc43ea307b9d3cce5c31d1fa55e7288dd8d5417cf5e088d78",
+    "ENVIRONMENT_BRIDGE_AUDIT.json": "6799561eea05b2963f3149e38a0c402c43868747567cd5117a1afed348e33963",
+    "PREFIX_OUTCOME_PREDICTOR_V2.json": "381acd739ddcb09ccabe166e2d43f8aae8e54039e125b316d894b50fe3602daa"
+  },
+  "overall_surrogate_advancement": {
+    "qualified_for_surrogate_inclusion": false,
+    "verdict": "DO NOT ADD TRACE FEATURES TO THE CROSS-DOMAIN SURROGATE YET: behavioral features raise ROC AUC (+0.056 to +0.066) across all four Wild-Trajectory holdout axes, but strictly improve proper log loss on only 1 of 4 axes (model holdout) while degrading log loss on harness and source holdouts due to calibration shift; new-task Failure-as-a-Process log loss trails the training-fold base rate; and the public environment bridge has only 1 training decision and 1/299 (0.33%) nonzero loop spans."
+  },
+  "prefix_attrition_audit": {
+    "active_counts": [
+      1725,
+      1569,
+      1164
+    ],
+    "beats_fold_rate_on_proper_score": false,
+    "best_learned_ll_gain_over_rate": -0.034875100440244444,
+    "best_learned_log_loss": 0.6653997241882563,
+    "fold_rate_log_loss": 0.6305246237480119,
+    "landmark_steps": [
+      4,
+      8,
+      16
+    ],
+    "monotonic_auc_with_steps": false,
+    "new_task_active_trajectories": 1569,
+    "new_task_landmark_step": 8,
+    "survivor_attrition_4_to_16": 0.32521739130434785,
+    "task_supported_behavior_aucs": [
+      0.5524088846408444,
+      0.5828997665499766,
+      0.5174397441945519
+    ],
+    "total_trajectories": 1794
+  },
+  "protocol_sha256": "88da1bd1580ad028e70236d9b21fb49c46b823055ba02937ae998fe043e297a7"
+}
