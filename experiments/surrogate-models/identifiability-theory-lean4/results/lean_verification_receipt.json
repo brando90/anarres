@@ -1,0 +1,44 @@
+{
+  "all_axioms_standard_or_empty": true,
+  "artifact": "anarres_identifiability_theory_lean4_receipt_v1",
+  "axioms_by_theorem": {
+    "AnarresIdentifiability.grpo_loo_advantage_mass_exact": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AnarresIdentifiability.grpo_loo_upper_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AnarresIdentifiability.grpo_loo_zero_iff_saturated": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AnarresIdentifiability.minmax_shift_invariant": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AnarresIdentifiability.pi0_positive_lift_nonidentifiable": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AnarresIdentifiability.random_panel_failure_prob_monotone": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AnarresIdentifiability.reference_retention_harm_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AnarresIdentifiability.reference_retention_zero_harm": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "exact_fraction_checks_passed": 1301,
+  "lean_file": "experiments/surrogate-models/identifiability-theory-lean4/AnarresIdentifiability.lean",
+  "lean_file_sha256": "d80638d3d9aaa5cdcf1189240e1172cacf5a7ec829ecbd316ebd74f064512f16",
+  "lean_version": "Lean (version 4.18.0, arm64-apple-darwin23.6.0, commit 11ccbced7964, Release)",
+  "sorry_count": 0,
+  "theorems_verified": 8
+}

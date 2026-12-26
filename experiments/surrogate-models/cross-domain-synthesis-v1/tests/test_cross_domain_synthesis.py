@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for cross-domain-synthesis-v1."""
+"""Unit tests for cross-domain-synthesis-v1 (v2 zero-hardcoding per-intervention ledger)."""
 
 from __future__ import annotations
 
@@ -19,14 +19,14 @@ class CrossDomainSynthesisTests(unittest.TestCase):
         if not SUMMARY_PATH.is_file():
             self.skipTest("cross_domain_synthesis_summary.json not generated yet")
         summary = json.loads(SUMMARY_PATH.read_text(encoding="utf-8"))
-        self.assertGreaterEqual(len(summary["input_provenance"]), 10)
+        self.assertGreaterEqual(len(summary["input_provenance"]), 20)
         for item in summary["input_provenance"]:
             p = REPO_ROOT / item["path"]
             self.assertTrue(p.is_file(), f"Missing input: {item['path']}")
             actual_sha = hashlib.sha256(p.read_bytes()).hexdigest()
             self.assertEqual(actual_sha, item["sha256"], f"Digest drift on {item['path']}")
 
-    def test_chronology_tags_are_strict_and_complete(self) -> None:
+    def test_per_intervention_chronology_tags_are_strict(self) -> None:
         if not SUMMARY_PATH.is_file():
             self.skipTest("cross_domain_synthesis_summary.json not generated yet")
         summary = json.loads(SUMMARY_PATH.read_text(encoding="utf-8"))
@@ -38,15 +38,16 @@ class CrossDomainSynthesisTests(unittest.TestCase):
             "retrospective",
             "source_qualification_only",
         }
-        self.assertEqual(len(summary["domain_chronology_ledger"]), 10)
-        for row in summary["domain_chronology_ledger"]:
+        ledger = summary["per_intervention_chronology_ledger"]
+        self.assertEqual(len(ledger), 13)
+        for row in ledger:
             self.assertIn(row["chronology"], allowed)
 
     def test_generated_figures_and_macros_exist_and_stay_compact(self) -> None:
         if not SUMMARY_PATH.is_file():
             self.skipTest("cross_domain_synthesis_summary.json not generated yet")
         summary = json.loads(SUMMARY_PATH.read_text(encoding="utf-8"))
-        self.assertEqual(len(summary["generated_figures"]), 8)
+        self.assertEqual(len(summary["generated_figures"]), 10)
         for rel in summary["generated_figures"]:
             p = REPO_ROOT / rel
             self.assertTrue(p.is_file(), f"Missing figure: {rel}")
@@ -54,10 +55,12 @@ class CrossDomainSynthesisTests(unittest.TestCase):
         self.assertTrue(MACROS_PATH.is_file())
         tex = MACROS_PATH.read_text(encoding="utf-8")
         for macro in (
+            "\\LeanTheoremsVerified",
             "\\MathFourteenBRMSE",
-            "\\LosoTfidfRegret",
-            "\\LodoZeroShotRegret",
-            "\\LeanQualPassed",
+            "\\AblTieIndAUC",
+            "\\AblUntiedMarginAUC",
+            "\\CfaMFiveRegret",
+            "\\VeroSolPassed",
         ):
             self.assertIn(macro, tex)
 

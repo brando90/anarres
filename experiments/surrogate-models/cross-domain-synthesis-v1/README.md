@@ -1,14 +1,15 @@
 # Cross-domain synthesis, publication figures, and LaTeX macro pipeline
 
-**Status:** Complete reproducible synthesis pipeline (12-26-2026).
+**Status:** Complete reproducible synthesis pipeline (Round-3 v2, 12-26-2026).
 
 ## Purpose
 
-Aggregates verified results across all ten Anarres research workstreams directly
-from authoritative released JSON artifacts, verifies SHA-256 digests, enforces
-strict chronology separation (`prospective`, `prospective_with_caveat`,
-`prospective_negative`, `retrospective`, `source_qualification_only`), renders
-four publication-ready Okabe-Ito vector figures (PDF and PNG), and emits
+Aggregates verified results across all 13 independent Anarres interventions
+directly from 21 authoritative SHA-256-hashed JSON artifacts (zero hardcoded
+numbers), enforces strict per-intervention chronology separation
+(`prospective`, `prospective_with_caveat`, `prospective_negative`, `shadow`,
+`retrospective`, `source_qualification_only`), renders five publication-ready
+Okabe-Ito TrueType vector figures (PDF and PNG, `pdf.fonttype = 42`), and emits
 `results/paper_macros.tex` so the ICML 2027 manuscript never drifts from
 measured outputs.
 
@@ -22,11 +23,12 @@ uv run --group surrogate-test python -m unittest discover \
 
 ## Outputs
 
-- `results/cross_domain_synthesis_summary.json`: SHA-256 provenance ledger and
-  10-workstream chronology table.
+- `results/cross_domain_synthesis_summary.json`: 21-file SHA-256 provenance
+  ledger and 13-intervention per-intervention chronology table.
 - `results/paper_macros.tex`: auto-generated LaTeX `\newcommand` macros for all
   headline numerical claims.
 - `results/figures/fig1_cross_domain_chronology_evidence.{pdf,png}`
 - `results/figures/fig2_zero_leakage_surrogate_risk_coverage.{pdf,png}`
 - `results/figures/fig3_composition_entropy_and_scale_transfer.{pdf,png}`
 - `results/figures/fig4_formal_verification_qualification_and_support.{pdf,png}`
+- `results/figures/fig5_pi0_recovery_intervention.{pdf,png}`

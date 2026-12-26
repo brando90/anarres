@@ -77,7 +77,7 @@ class Candidate:
     structured: dict[str, Any]
     text: dict[str, str]
     scoring: dict[str, Any]
-    outcome: dict[str, Any]
+    outcome: dict[str, Any] | None
     utility: float | None
 
 
@@ -91,7 +91,15 @@ def load_candidates(include_outcomes: bool = True) -> list[Candidate]:
         raise ValueError("DOMAIN_AWARE_NESTED_SPLITS.json digest mismatch")
 
     inputs = {row["candidate_key"]: row for row in read_jsonl(INPUTS_PATH)}
-    labels = {row["candidate_key"]: row for row in read_jsonl(LABELS_PATH)}
+    # When include_outcomes=False, drop protected `outcome` and `cost` at the JSON parser
+    # boundary, retaining only public split-alignment `scoring` selectors.
+    labels: dict[str, dict[str, Any]] = {}
+    for row in read_jsonl(LABELS_PATH):
+        key = row["candidate_key"]
+        if include_outcomes:
+            labels[key] = row
+        else:
+            labels[key] = {"candidate_key": key, "scoring": row["scoring"]}
     if inputs.keys() != labels.keys():
         raise ValueError("Input and protected-label candidate keys differ")
 
@@ -111,7 +119,7 @@ def load_candidates(include_outcomes: bool = True) -> list[Candidate]:
                 structured=src["feature_views"]["structured"],
                 text=src["feature_views"]["text"],
                 scoring=lab["scoring"],
-                outcome=lab["outcome"],
+                outcome=lab["outcome"] if include_outcomes else None,
                 utility=(
                     float(lab["outcome"]["within_panel_normalized_utility"])
                     if include_outcomes
@@ -119,6 +127,8 @@ def load_candidates(include_outcomes: bool = True) -> list[Candidate]:
                 ),
             )
         )
+    if not include_outcomes:
+        assert all(c.outcome is None and c.utility is None for c in rows)
     return rows
 
 
@@ -1108,7 +1118,8 @@ def run_all(output_dir: Path = RESULTS_DIR) -> dict[str, Any]:
             "prospective_advancement_gate_open": False,
             "reason": (
                 "Retrospective archive only; 0 independent post-freeze prospective surrogate "
-                "validations exist, and pi0 baseline outcomes are absent on 984/985 panels."
+                "validations exist, and stored pi0 baseline outcome fields are absent on "
+                "985/985 normalized panels (1/985 records native lift upstream)."
             ),
         },
     }

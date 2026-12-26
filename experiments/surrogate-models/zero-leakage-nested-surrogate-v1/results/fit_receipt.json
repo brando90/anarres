@@ -1,0 +1,2578 @@
+{
+  "artifact": "anarres_process_separated_fit_receipt_v3",
+  "fits": [
+    {
+      "fold_id": "holdout:mlip_phonon_environment_selection",
+      "frozen_inner_folds": 4,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 0.1
+      },
+      "suite_id": "controlled_leave_one_study_out",
+      "test_candidates": 4,
+      "train_candidates": 17
+    },
+    {
+      "fold_id": "holdout:mlip_phonon_environment_selection",
+      "frozen_inner_folds": 4,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "controlled_leave_one_study_out",
+      "test_candidates": 4,
+      "train_candidates": 17
+    },
+    {
+      "fold_id": "holdout:mlip_phonon_environment_selection",
+      "frozen_inner_folds": 4,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "controlled_leave_one_study_out",
+      "test_candidates": 4,
+      "train_candidates": 17
+    },
+    {
+      "fold_id": "holdout:mlip_phonon_environment_selection",
+      "frozen_inner_folds": 4,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "controlled_leave_one_study_out",
+      "test_candidates": 4,
+      "train_candidates": 17
+    },
+    {
+      "fold_id": "holdout:prospective_cupid_can_v141",
+      "frozen_inner_folds": 4,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 0.1
+      },
+      "suite_id": "controlled_leave_one_study_out",
+      "test_candidates": 5,
+      "train_candidates": 16
+    },
+    {
+      "fold_id": "holdout:prospective_cupid_can_v141",
+      "frozen_inner_folds": 4,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "controlled_leave_one_study_out",
+      "test_candidates": 5,
+      "train_candidates": 16
+    },
+    {
+      "fold_id": "holdout:prospective_cupid_can_v141",
+      "frozen_inner_folds": 4,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "controlled_leave_one_study_out",
+      "test_candidates": 5,
+      "train_candidates": 16
+    },
+    {
+      "fold_id": "holdout:prospective_cupid_can_v141",
+      "frozen_inner_folds": 4,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "controlled_leave_one_study_out",
+      "test_candidates": 5,
+      "train_candidates": 16
+    },
+    {
+      "fold_id": "holdout:prospective_pusht",
+      "frozen_inner_folds": 4,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 0.1
+      },
+      "suite_id": "controlled_leave_one_study_out",
+      "test_candidates": 3,
+      "train_candidates": 18
+    },
+    {
+      "fold_id": "holdout:prospective_pusht",
+      "frozen_inner_folds": 4,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "controlled_leave_one_study_out",
+      "test_candidates": 3,
+      "train_candidates": 18
+    },
+    {
+      "fold_id": "holdout:prospective_pusht",
+      "frozen_inner_folds": 4,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "controlled_leave_one_study_out",
+      "test_candidates": 3,
+      "train_candidates": 18
+    },
+    {
+      "fold_id": "holdout:prospective_pusht",
+      "frozen_inner_folds": 4,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "controlled_leave_one_study_out",
+      "test_candidates": 3,
+      "train_candidates": 18
+    },
+    {
+      "fold_id": "holdout:prospective_square_regression_v1",
+      "frozen_inner_folds": 4,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 0.1
+      },
+      "suite_id": "controlled_leave_one_study_out",
+      "test_candidates": 6,
+      "train_candidates": 15
+    },
+    {
+      "fold_id": "holdout:prospective_square_regression_v1",
+      "frozen_inner_folds": 4,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "controlled_leave_one_study_out",
+      "test_candidates": 6,
+      "train_candidates": 15
+    },
+    {
+      "fold_id": "holdout:prospective_square_regression_v1",
+      "frozen_inner_folds": 4,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "controlled_leave_one_study_out",
+      "test_candidates": 6,
+      "train_candidates": 15
+    },
+    {
+      "fold_id": "holdout:prospective_square_regression_v1",
+      "frozen_inner_folds": 4,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "controlled_leave_one_study_out",
+      "test_candidates": 6,
+      "train_candidates": 15
+    },
+    {
+      "fold_id": "holdout:prospective_syllogym_environment_selection",
+      "frozen_inner_folds": 4,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 0.1
+      },
+      "suite_id": "controlled_leave_one_study_out",
+      "test_candidates": 3,
+      "train_candidates": 18
+    },
+    {
+      "fold_id": "holdout:prospective_syllogym_environment_selection",
+      "frozen_inner_folds": 4,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "controlled_leave_one_study_out",
+      "test_candidates": 3,
+      "train_candidates": 18
+    },
+    {
+      "fold_id": "holdout:prospective_syllogym_environment_selection",
+      "frozen_inner_folds": 4,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "controlled_leave_one_study_out",
+      "test_candidates": 3,
+      "train_candidates": 18
+    },
+    {
+      "fold_id": "holdout:prospective_syllogym_environment_selection",
+      "frozen_inner_folds": 4,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "controlled_leave_one_study_out",
+      "test_candidates": 3,
+      "train_candidates": 18
+    },
+    {
+      "fold_id": "holdout:agentic_coding:auto_env_scaling:autoenv_qwen3_5_35b_a3b_claude_opus_5",
+      "frozen_inner_folds": 13,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 3,
+      "train_candidates": 101
+    },
+    {
+      "fold_id": "holdout:agentic_coding:auto_env_scaling:autoenv_qwen3_5_35b_a3b_claude_opus_5",
+      "frozen_inner_folds": 13,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 3,
+      "train_candidates": 101
+    },
+    {
+      "fold_id": "holdout:agentic_coding:auto_env_scaling:autoenv_qwen3_5_35b_a3b_claude_opus_5",
+      "frozen_inner_folds": 13,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 3,
+      "train_candidates": 101
+    },
+    {
+      "fold_id": "holdout:agentic_coding:auto_env_scaling:autoenv_qwen3_5_35b_a3b_claude_opus_5",
+      "frozen_inner_folds": 13,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 3,
+      "train_candidates": 101
+    },
+    {
+      "fold_id": "holdout:agentic_coding:auto_env_scaling:autoenv_qwen3_5_35b_a3b_gpt_5_6_sol",
+      "frozen_inner_folds": 13,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 3,
+      "train_candidates": 101
+    },
+    {
+      "fold_id": "holdout:agentic_coding:auto_env_scaling:autoenv_qwen3_5_35b_a3b_gpt_5_6_sol",
+      "frozen_inner_folds": 13,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 3,
+      "train_candidates": 101
+    },
+    {
+      "fold_id": "holdout:agentic_coding:auto_env_scaling:autoenv_qwen3_5_35b_a3b_gpt_5_6_sol",
+      "frozen_inner_folds": 13,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 3,
+      "train_candidates": 101
+    },
+    {
+      "fold_id": "holdout:agentic_coding:auto_env_scaling:autoenv_qwen3_5_35b_a3b_gpt_5_6_sol",
+      "frozen_inner_folds": 13,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 3,
+      "train_candidates": 101
+    },
+    {
+      "fold_id": "holdout:agentic_coding:auto_env_scaling:autoenv_qwen3_5_9b_claude_opus_5",
+      "frozen_inner_folds": 13,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 2,
+      "train_candidates": 102
+    },
+    {
+      "fold_id": "holdout:agentic_coding:auto_env_scaling:autoenv_qwen3_5_9b_claude_opus_5",
+      "frozen_inner_folds": 13,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 2,
+      "train_candidates": 102
+    },
+    {
+      "fold_id": "holdout:agentic_coding:auto_env_scaling:autoenv_qwen3_5_9b_claude_opus_5",
+      "frozen_inner_folds": 13,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 2,
+      "train_candidates": 102
+    },
+    {
+      "fold_id": "holdout:agentic_coding:auto_env_scaling:autoenv_qwen3_5_9b_claude_opus_5",
+      "frozen_inner_folds": 13,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 2,
+      "train_candidates": 102
+    },
+    {
+      "fold_id": "holdout:agentic_coding:auto_env_scaling:autoenv_qwen3_5_9b_gpt_5_6_sol",
+      "frozen_inner_folds": 13,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 2,
+      "train_candidates": 102
+    },
+    {
+      "fold_id": "holdout:agentic_coding:auto_env_scaling:autoenv_qwen3_5_9b_gpt_5_6_sol",
+      "frozen_inner_folds": 13,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 2,
+      "train_candidates": 102
+    },
+    {
+      "fold_id": "holdout:agentic_coding:auto_env_scaling:autoenv_qwen3_5_9b_gpt_5_6_sol",
+      "frozen_inner_folds": 13,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 2,
+      "train_candidates": 102
+    },
+    {
+      "fold_id": "holdout:agentic_coding:auto_env_scaling:autoenv_qwen3_5_9b_gpt_5_6_sol",
+      "frozen_inner_folds": 13,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 2,
+      "train_candidates": 102
+    },
+    {
+      "fold_id": "holdout:agentic_coding:codemidas:codemidas_quality_scale",
+      "frozen_inner_folds": 13,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 12,
+      "train_candidates": 92
+    },
+    {
+      "fold_id": "holdout:agentic_coding:codemidas:codemidas_quality_scale",
+      "frozen_inner_folds": 13,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 12,
+      "train_candidates": 92
+    },
+    {
+      "fold_id": "holdout:agentic_coding:codemidas:codemidas_quality_scale",
+      "frozen_inner_folds": 13,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 12,
+      "train_candidates": 92
+    },
+    {
+      "fold_id": "holdout:agentic_coding:codemidas:codemidas_quality_scale",
+      "frozen_inner_folds": 13,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 12,
+      "train_candidates": 92
+    },
+    {
+      "fold_id": "holdout:agentic_coding:environment_evolution:environment_evolution_qwen3_6_27b",
+      "frozen_inner_folds": 13,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 3,
+      "train_candidates": 101
+    },
+    {
+      "fold_id": "holdout:agentic_coding:environment_evolution:environment_evolution_qwen3_6_27b",
+      "frozen_inner_folds": 13,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 3,
+      "train_candidates": 101
+    },
+    {
+      "fold_id": "holdout:agentic_coding:environment_evolution:environment_evolution_qwen3_6_27b",
+      "frozen_inner_folds": 13,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 3,
+      "train_candidates": 101
+    },
+    {
+      "fold_id": "holdout:agentic_coding:environment_evolution:environment_evolution_qwen3_6_27b",
+      "frozen_inner_folds": 13,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 3,
+      "train_candidates": 101
+    },
+    {
+      "fold_id": "holdout:agentic_coding:environment_evolution:environment_evolution_qwen3_6_35b_a3b",
+      "frozen_inner_folds": 13,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 3,
+      "train_candidates": 101
+    },
+    {
+      "fold_id": "holdout:agentic_coding:environment_evolution:environment_evolution_qwen3_6_35b_a3b",
+      "frozen_inner_folds": 13,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 3,
+      "train_candidates": 101
+    },
+    {
+      "fold_id": "holdout:agentic_coding:environment_evolution:environment_evolution_qwen3_6_35b_a3b",
+      "frozen_inner_folds": 13,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 3,
+      "train_candidates": 101
+    },
+    {
+      "fold_id": "holdout:agentic_coding:environment_evolution:environment_evolution_qwen3_6_35b_a3b",
+      "frozen_inner_folds": 13,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 3,
+      "train_candidates": 101
+    },
+    {
+      "fold_id": "holdout:agentic_coding:envsched:envsched_1p7b",
+      "frozen_inner_folds": 13,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 12,
+      "train_candidates": 92
+    },
+    {
+      "fold_id": "holdout:agentic_coding:envsched:envsched_1p7b",
+      "frozen_inner_folds": 13,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 12,
+      "train_candidates": 92
+    },
+    {
+      "fold_id": "holdout:agentic_coding:envsched:envsched_1p7b",
+      "frozen_inner_folds": 13,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 12,
+      "train_candidates": 92
+    },
+    {
+      "fold_id": "holdout:agentic_coding:envsched:envsched_1p7b",
+      "frozen_inner_folds": 13,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 12,
+      "train_candidates": 92
+    },
+    {
+      "fold_id": "holdout:agentic_coding:envsched:envsched_30b",
+      "frozen_inner_folds": 13,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 6,
+      "train_candidates": 98
+    },
+    {
+      "fold_id": "holdout:agentic_coding:envsched:envsched_30b",
+      "frozen_inner_folds": 13,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 6,
+      "train_candidates": 98
+    },
+    {
+      "fold_id": "holdout:agentic_coding:envsched:envsched_30b",
+      "frozen_inner_folds": 13,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 6,
+      "train_candidates": 98
+    },
+    {
+      "fold_id": "holdout:agentic_coding:envsched:envsched_30b",
+      "frozen_inner_folds": 13,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 6,
+      "train_candidates": 98
+    },
+    {
+      "fold_id": "holdout:agentic_coding:envsched:envsched_4b",
+      "frozen_inner_folds": 13,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 12,
+      "train_candidates": 92
+    },
+    {
+      "fold_id": "holdout:agentic_coding:envsched:envsched_4b",
+      "frozen_inner_folds": 13,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 12,
+      "train_candidates": 92
+    },
+    {
+      "fold_id": "holdout:agentic_coding:envsched:envsched_4b",
+      "frozen_inner_folds": 13,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 12,
+      "train_candidates": 92
+    },
+    {
+      "fold_id": "holdout:agentic_coding:envsched:envsched_4b",
+      "frozen_inner_folds": 13,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 12,
+      "train_candidates": 92
+    },
+    {
+      "fold_id": "holdout:agentic_coding:envsched:envsched_8b",
+      "frozen_inner_folds": 13,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 12,
+      "train_candidates": 92
+    },
+    {
+      "fold_id": "holdout:agentic_coding:envsched:envsched_8b",
+      "frozen_inner_folds": 13,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 12,
+      "train_candidates": 92
+    },
+    {
+      "fold_id": "holdout:agentic_coding:envsched:envsched_8b",
+      "frozen_inner_folds": 13,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 12,
+      "train_candidates": 92
+    },
+    {
+      "fold_id": "holdout:agentic_coding:envsched:envsched_8b",
+      "frozen_inner_folds": 13,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 12,
+      "train_candidates": 92
+    },
+    {
+      "fold_id": "holdout:agentic_coding:rlve:rlve_six_arm_prospective",
+      "frozen_inner_folds": 13,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 12,
+      "train_candidates": 92
+    },
+    {
+      "fold_id": "holdout:agentic_coding:rlve:rlve_six_arm_prospective",
+      "frozen_inner_folds": 13,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 12,
+      "train_candidates": 92
+    },
+    {
+      "fold_id": "holdout:agentic_coding:rlve:rlve_six_arm_prospective",
+      "frozen_inner_folds": 13,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 10.0
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 12,
+      "train_candidates": 92
+    },
+    {
+      "fold_id": "holdout:agentic_coding:rlve:rlve_six_arm_prospective",
+      "frozen_inner_folds": 13,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 12,
+      "train_candidates": 92
+    },
+    {
+      "fold_id": "holdout:agentic_coding:swe_gym_verified:swe_gym_reward_label_quality",
+      "frozen_inner_folds": 13,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 8,
+      "train_candidates": 96
+    },
+    {
+      "fold_id": "holdout:agentic_coding:swe_gym_verified:swe_gym_reward_label_quality",
+      "frozen_inner_folds": 13,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 8,
+      "train_candidates": 96
+    },
+    {
+      "fold_id": "holdout:agentic_coding:swe_gym_verified:swe_gym_reward_label_quality",
+      "frozen_inner_folds": 13,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 8,
+      "train_candidates": 96
+    },
+    {
+      "fold_id": "holdout:agentic_coding:swe_gym_verified:swe_gym_reward_label_quality",
+      "frozen_inner_folds": 13,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 8,
+      "train_candidates": 96
+    },
+    {
+      "fold_id": "holdout:agentic_coding:tmax:tmax_public_pool_comparison",
+      "frozen_inner_folds": 13,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 14,
+      "train_candidates": 90
+    },
+    {
+      "fold_id": "holdout:agentic_coding:tmax:tmax_public_pool_comparison",
+      "frozen_inner_folds": 13,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 14,
+      "train_candidates": 90
+    },
+    {
+      "fold_id": "holdout:agentic_coding:tmax:tmax_public_pool_comparison",
+      "frozen_inner_folds": 13,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 14,
+      "train_candidates": 90
+    },
+    {
+      "fold_id": "holdout:agentic_coding:tmax:tmax_public_pool_comparison",
+      "frozen_inner_folds": 13,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "coding_leave_one_decision_out",
+      "test_candidates": 14,
+      "train_candidates": 90
+    },
+    {
+      "fold_id": "holdout:baghishov_2026_application_specific_mlip",
+      "frozen_inner_folds": 16,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 10.0
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 54,
+      "train_candidates": 2952
+    },
+    {
+      "fold_id": "holdout:baghishov_2026_application_specific_mlip",
+      "frozen_inner_folds": 16,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 54,
+      "train_candidates": 2952
+    },
+    {
+      "fold_id": "holdout:baghishov_2026_application_specific_mlip",
+      "frozen_inner_folds": 16,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 10.0
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 54,
+      "train_candidates": 2952
+    },
+    {
+      "fold_id": "holdout:baghishov_2026_application_specific_mlip",
+      "frozen_inner_folds": 16,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 54,
+      "train_candidates": 2952
+    },
+    {
+      "fold_id": "holdout:bi_elena_2026_budget_crossover",
+      "frozen_inner_folds": 16,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 10.0
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 120,
+      "train_candidates": 2886
+    },
+    {
+      "fold_id": "holdout:bi_elena_2026_budget_crossover",
+      "frozen_inner_folds": 16,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 120,
+      "train_candidates": 2886
+    },
+    {
+      "fold_id": "holdout:bi_elena_2026_budget_crossover",
+      "frozen_inner_folds": 16,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 120,
+      "train_candidates": 2886
+    },
+    {
+      "fold_id": "holdout:bi_elena_2026_budget_crossover",
+      "frozen_inner_folds": 16,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 120,
+      "train_candidates": 2886
+    },
+    {
+      "fold_id": "holdout:dale_2026_active_learning_failure",
+      "frozen_inner_folds": 16,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 10.0
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 161,
+      "train_candidates": 2845
+    },
+    {
+      "fold_id": "holdout:dale_2026_active_learning_failure",
+      "frozen_inner_folds": 16,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 161,
+      "train_candidates": 2845
+    },
+    {
+      "fold_id": "holdout:dale_2026_active_learning_failure",
+      "frozen_inner_folds": 16,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 161,
+      "train_candidates": 2845
+    },
+    {
+      "fold_id": "holdout:dale_2026_active_learning_failure",
+      "frozen_inner_folds": 16,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 161,
+      "train_candidates": 2845
+    },
+    {
+      "fold_id": "holdout:espinosa_castaneda_2026_diversity",
+      "frozen_inner_folds": 16,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 10.0
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 1504,
+      "train_candidates": 1502
+    },
+    {
+      "fold_id": "holdout:espinosa_castaneda_2026_diversity",
+      "frozen_inner_folds": 16,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 1504,
+      "train_candidates": 1502
+    },
+    {
+      "fold_id": "holdout:espinosa_castaneda_2026_diversity",
+      "frozen_inner_folds": 16,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 1504,
+      "train_candidates": 1502
+    },
+    {
+      "fold_id": "holdout:espinosa_castaneda_2026_diversity",
+      "frozen_inner_folds": 16,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 1504,
+      "train_candidates": 1502
+    },
+    {
+      "fold_id": "holdout:haenseroth_2026_generators",
+      "frozen_inner_folds": 16,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 10.0
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 21,
+      "train_candidates": 2985
+    },
+    {
+      "fold_id": "holdout:haenseroth_2026_generators",
+      "frozen_inner_folds": 16,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 21,
+      "train_candidates": 2985
+    },
+    {
+      "fold_id": "holdout:haenseroth_2026_generators",
+      "frozen_inner_folds": 16,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 21,
+      "train_candidates": 2985
+    },
+    {
+      "fold_id": "holdout:haenseroth_2026_generators",
+      "frozen_inner_folds": 16,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 21,
+      "train_candidates": 2985
+    },
+    {
+      "fold_id": "holdout:haenseroth_dressler_2026_data_efficiency",
+      "frozen_inner_folds": 16,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 672,
+      "train_candidates": 2334
+    },
+    {
+      "fold_id": "holdout:haenseroth_dressler_2026_data_efficiency",
+      "frozen_inner_folds": 16,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 672,
+      "train_candidates": 2334
+    },
+    {
+      "fold_id": "holdout:haenseroth_dressler_2026_data_efficiency",
+      "frozen_inner_folds": 16,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 672,
+      "train_candidates": 2334
+    },
+    {
+      "fold_id": "holdout:haenseroth_dressler_2026_data_efficiency",
+      "frozen_inner_folds": 16,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 672,
+      "train_candidates": 2334
+    },
+    {
+      "fold_id": "holdout:kim_2026_density_diversity",
+      "frozen_inner_folds": 16,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 10.0
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 36,
+      "train_candidates": 2970
+    },
+    {
+      "fold_id": "holdout:kim_2026_density_diversity",
+      "frozen_inner_folds": 16,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 36,
+      "train_candidates": 2970
+    },
+    {
+      "fold_id": "holdout:kim_2026_density_diversity",
+      "frozen_inner_folds": 16,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 36,
+      "train_candidates": 2970
+    },
+    {
+      "fold_id": "holdout:kim_2026_density_diversity",
+      "frozen_inner_folds": 16,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 36,
+      "train_candidates": 2970
+    },
+    {
+      "fold_id": "holdout:kulichenko_2023_udd",
+      "frozen_inner_folds": 16,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 10.0
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 16,
+      "train_candidates": 2990
+    },
+    {
+      "fold_id": "holdout:kulichenko_2023_udd",
+      "frozen_inner_folds": 16,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 16,
+      "train_candidates": 2990
+    },
+    {
+      "fold_id": "holdout:kulichenko_2023_udd",
+      "frozen_inner_folds": 16,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 16,
+      "train_candidates": 2990
+    },
+    {
+      "fold_id": "holdout:kulichenko_2023_udd",
+      "frozen_inner_folds": 16,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 16,
+      "train_candidates": 2990
+    },
+    {
+      "fold_id": "holdout:li_2023_redundancy",
+      "frozen_inner_folds": 16,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 10.0
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 156,
+      "train_candidates": 2850
+    },
+    {
+      "fold_id": "holdout:li_2023_redundancy",
+      "frozen_inner_folds": 16,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 156,
+      "train_candidates": 2850
+    },
+    {
+      "fold_id": "holdout:li_2023_redundancy",
+      "frozen_inner_folds": 16,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 156,
+      "train_candidates": 2850
+    },
+    {
+      "fold_id": "holdout:li_2023_redundancy",
+      "frozen_inner_folds": 16,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 156,
+      "train_candidates": 2850
+    },
+    {
+      "fold_id": "holdout:liu_2026_heterogeneous_uq",
+      "frozen_inner_folds": 16,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 10.0
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 12,
+      "train_candidates": 2994
+    },
+    {
+      "fold_id": "holdout:liu_2026_heterogeneous_uq",
+      "frozen_inner_folds": 16,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 12,
+      "train_candidates": 2994
+    },
+    {
+      "fold_id": "holdout:liu_2026_heterogeneous_uq",
+      "frozen_inner_folds": 16,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 12,
+      "train_candidates": 2994
+    },
+    {
+      "fold_id": "holdout:liu_2026_heterogeneous_uq",
+      "frozen_inner_folds": 16,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 12,
+      "train_candidates": 2994
+    },
+    {
+      "fold_id": "holdout:mlip_phonon_environment_selection",
+      "frozen_inner_folds": 16,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 10.0
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 4,
+      "train_candidates": 3002
+    },
+    {
+      "fold_id": "holdout:mlip_phonon_environment_selection",
+      "frozen_inner_folds": 16,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 4,
+      "train_candidates": 3002
+    },
+    {
+      "fold_id": "holdout:mlip_phonon_environment_selection",
+      "frozen_inner_folds": 16,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 4,
+      "train_candidates": 3002
+    },
+    {
+      "fold_id": "holdout:mlip_phonon_environment_selection",
+      "frozen_inner_folds": 16,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 4,
+      "train_candidates": 3002
+    },
+    {
+      "fold_id": "holdout:qi_2024_direct_sampling",
+      "frozen_inner_folds": 16,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 12,
+      "train_candidates": 2994
+    },
+    {
+      "fold_id": "holdout:qi_2024_direct_sampling",
+      "frozen_inner_folds": 16,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 12,
+      "train_candidates": 2994
+    },
+    {
+      "fold_id": "holdout:qi_2024_direct_sampling",
+      "frozen_inner_folds": 16,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 12,
+      "train_candidates": 2994
+    },
+    {
+      "fold_id": "holdout:qi_2024_direct_sampling",
+      "frozen_inner_folds": 16,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 12,
+      "train_candidates": 2994
+    },
+    {
+      "fold_id": "holdout:varga_umbrich_2026_force_aware_ntk",
+      "frozen_inner_folds": 16,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 10.0
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 84,
+      "train_candidates": 2922
+    },
+    {
+      "fold_id": "holdout:varga_umbrich_2026_force_aware_ntk",
+      "frozen_inner_folds": 16,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 84,
+      "train_candidates": 2922
+    },
+    {
+      "fold_id": "holdout:varga_umbrich_2026_force_aware_ntk",
+      "frozen_inner_folds": 16,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 84,
+      "train_candidates": 2922
+    },
+    {
+      "fold_id": "holdout:varga_umbrich_2026_force_aware_ntk",
+      "frozen_inner_folds": 16,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 84,
+      "train_candidates": 2922
+    },
+    {
+      "fold_id": "holdout:wang_2026_dataset_aware_entropy",
+      "frozen_inner_folds": 16,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 10.0
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 90,
+      "train_candidates": 2916
+    },
+    {
+      "fold_id": "holdout:wang_2026_dataset_aware_entropy",
+      "frozen_inner_folds": 16,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 10.0
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 90,
+      "train_candidates": 2916
+    },
+    {
+      "fold_id": "holdout:wang_2026_dataset_aware_entropy",
+      "frozen_inner_folds": 16,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 10.0
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 90,
+      "train_candidates": 2916
+    },
+    {
+      "fold_id": "holdout:wang_2026_dataset_aware_entropy",
+      "frozen_inner_folds": 16,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 10.0,
+        "gamma": 1.0
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 90,
+      "train_candidates": 2916
+    },
+    {
+      "fold_id": "holdout:wong_yang_2026_umlip_bias",
+      "frozen_inner_folds": 16,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 10.0
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 10,
+      "train_candidates": 2996
+    },
+    {
+      "fold_id": "holdout:wong_yang_2026_umlip_bias",
+      "frozen_inner_folds": 16,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 10,
+      "train_candidates": 2996
+    },
+    {
+      "fold_id": "holdout:wong_yang_2026_umlip_bias",
+      "frozen_inner_folds": 16,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 10,
+      "train_candidates": 2996
+    },
+    {
+      "fold_id": "holdout:wong_yang_2026_umlip_bias",
+      "frozen_inner_folds": 16,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 10,
+      "train_candidates": 2996
+    },
+    {
+      "fold_id": "holdout:zaverkin_2024_uncertainty_biased_md",
+      "frozen_inner_folds": 16,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 46,
+      "train_candidates": 2960
+    },
+    {
+      "fold_id": "holdout:zaverkin_2024_uncertainty_biased_md",
+      "frozen_inner_folds": 16,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 46,
+      "train_candidates": 2960
+    },
+    {
+      "fold_id": "holdout:zaverkin_2024_uncertainty_biased_md",
+      "frozen_inner_folds": 16,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 46,
+      "train_candidates": 2960
+    },
+    {
+      "fold_id": "holdout:zaverkin_2024_uncertainty_biased_md",
+      "frozen_inner_folds": 16,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 46,
+      "train_candidates": 2960
+    },
+    {
+      "fold_id": "holdout:zhang_2023_etal",
+      "frozen_inner_folds": 16,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 8,
+      "train_candidates": 2998
+    },
+    {
+      "fold_id": "holdout:zhang_2023_etal",
+      "frozen_inner_folds": 16,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 8,
+      "train_candidates": 2998
+    },
+    {
+      "fold_id": "holdout:zhang_2023_etal",
+      "frozen_inner_folds": 16,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 8,
+      "train_candidates": 2998
+    },
+    {
+      "fold_id": "holdout:zhang_2023_etal",
+      "frozen_inner_folds": 16,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "materials_leave_one_study_out",
+      "test_candidates": 8,
+      "train_candidates": 2998
+    },
+    {
+      "fold_id": "holdout:data_centric_finance",
+      "frozen_inner_folds": 15,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 14,
+      "train_candidates": 524
+    },
+    {
+      "fold_id": "holdout:data_centric_finance",
+      "frozen_inner_folds": 15,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 14,
+      "train_candidates": 524
+    },
+    {
+      "fold_id": "holdout:data_centric_finance",
+      "frozen_inner_folds": 15,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 14,
+      "train_candidates": 524
+    },
+    {
+      "fold_id": "holdout:data_centric_finance",
+      "frozen_inner_folds": 15,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 14,
+      "train_candidates": 524
+    },
+    {
+      "fold_id": "holdout:dianjin_r1_2025",
+      "frozen_inner_folds": 15,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 30,
+      "train_candidates": 508
+    },
+    {
+      "fold_id": "holdout:dianjin_r1_2025",
+      "frozen_inner_folds": 15,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 30,
+      "train_candidates": 508
+    },
+    {
+      "fold_id": "holdout:dianjin_r1_2025",
+      "frozen_inner_folds": 15,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 30,
+      "train_candidates": 508
+    },
+    {
+      "fold_id": "holdout:dianjin_r1_2025",
+      "frozen_inner_folds": 15,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 30,
+      "train_candidates": 508
+    },
+    {
+      "fold_id": "holdout:fin_prm_2026",
+      "frozen_inner_folds": 15,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 10.0
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 5,
+      "train_candidates": 533
+    },
+    {
+      "fold_id": "holdout:fin_prm_2026",
+      "frozen_inner_folds": 15,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 5,
+      "train_candidates": 533
+    },
+    {
+      "fold_id": "holdout:fin_prm_2026",
+      "frozen_inner_folds": 15,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 5,
+      "train_candidates": 533
+    },
+    {
+      "fold_id": "holdout:fin_prm_2026",
+      "frozen_inner_folds": 15,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 5,
+      "train_candidates": 533
+    },
+    {
+      "fold_id": "holdout:fin_sd_2026",
+      "frozen_inner_folds": 15,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 9,
+      "train_candidates": 529
+    },
+    {
+      "fold_id": "holdout:fin_sd_2026",
+      "frozen_inner_folds": 15,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 9,
+      "train_candidates": 529
+    },
+    {
+      "fold_id": "holdout:fin_sd_2026",
+      "frozen_inner_folds": 15,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 9,
+      "train_candidates": 529
+    },
+    {
+      "fold_id": "holdout:fin_sd_2026",
+      "frozen_inner_folds": 15,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 9,
+      "train_candidates": 529
+    },
+    {
+      "fold_id": "holdout:financial_advice_grpo_2026",
+      "frozen_inner_folds": 15,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 2,
+      "train_candidates": 536
+    },
+    {
+      "fold_id": "holdout:financial_advice_grpo_2026",
+      "frozen_inner_folds": 15,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 2,
+      "train_candidates": 536
+    },
+    {
+      "fold_id": "holdout:financial_advice_grpo_2026",
+      "frozen_inner_folds": 15,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 2,
+      "train_candidates": 536
+    },
+    {
+      "fold_id": "holdout:financial_advice_grpo_2026",
+      "frozen_inner_folds": 15,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 2,
+      "train_candidates": 536
+    },
+    {
+      "fold_id": "holdout:findap_2025",
+      "frozen_inner_folds": 15,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 70,
+      "train_candidates": 468
+    },
+    {
+      "fold_id": "holdout:findap_2025",
+      "frozen_inner_folds": 15,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 70,
+      "train_candidates": 468
+    },
+    {
+      "fold_id": "holdout:findap_2025",
+      "frozen_inner_folds": 15,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 70,
+      "train_candidates": 468
+    },
+    {
+      "fold_id": "holdout:findap_2025",
+      "frozen_inner_folds": 15,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 70,
+      "train_candidates": 468
+    },
+    {
+      "fold_id": "holdout:finlcr_2026",
+      "frozen_inner_folds": 15,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 46,
+      "train_candidates": 492
+    },
+    {
+      "fold_id": "holdout:finlcr_2026",
+      "frozen_inner_folds": 15,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 46,
+      "train_candidates": 492
+    },
+    {
+      "fold_id": "holdout:finlcr_2026",
+      "frozen_inner_folds": 15,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 46,
+      "train_candidates": 492
+    },
+    {
+      "fold_id": "holdout:finlcr_2026",
+      "frozen_inner_folds": 15,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 46,
+      "train_candidates": 492
+    },
+    {
+      "fold_id": "holdout:finlmm_r1_2025",
+      "frozen_inner_folds": 15,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 30,
+      "train_candidates": 508
+    },
+    {
+      "fold_id": "holdout:finlmm_r1_2025",
+      "frozen_inner_folds": 15,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 30,
+      "train_candidates": 508
+    },
+    {
+      "fold_id": "holdout:finlmm_r1_2025",
+      "frozen_inner_folds": 15,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 30,
+      "train_candidates": 508
+    },
+    {
+      "fold_id": "holdout:finlmm_r1_2025",
+      "frozen_inner_folds": 15,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 30,
+      "train_candidates": 508
+    },
+    {
+      "fold_id": "holdout:fino1",
+      "frozen_inner_folds": 15,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 8,
+      "train_candidates": 530
+    },
+    {
+      "fold_id": "holdout:fino1",
+      "frozen_inner_folds": 15,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 8,
+      "train_candidates": 530
+    },
+    {
+      "fold_id": "holdout:fino1",
+      "frozen_inner_folds": 15,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 8,
+      "train_candidates": 530
+    },
+    {
+      "fold_id": "holdout:fino1",
+      "frozen_inner_folds": 15,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 8,
+      "train_candidates": 530
+    },
+    {
+      "fold_id": "holdout:harsha2025_synthetic_financial_qa",
+      "frozen_inner_folds": 15,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 55,
+      "train_candidates": 483
+    },
+    {
+      "fold_id": "holdout:harsha2025_synthetic_financial_qa",
+      "frozen_inner_folds": 15,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 55,
+      "train_candidates": 483
+    },
+    {
+      "fold_id": "holdout:harsha2025_synthetic_financial_qa",
+      "frozen_inner_folds": 15,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 10.0
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 55,
+      "train_candidates": 483
+    },
+    {
+      "fold_id": "holdout:harsha2025_synthetic_financial_qa",
+      "frozen_inner_folds": 15,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 55,
+      "train_candidates": 483
+    },
+    {
+      "fold_id": "holdout:oda_fin",
+      "frozen_inner_folds": 15,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 15,
+      "train_candidates": 523
+    },
+    {
+      "fold_id": "holdout:oda_fin",
+      "frozen_inner_folds": 15,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 15,
+      "train_candidates": 523
+    },
+    {
+      "fold_id": "holdout:oda_fin",
+      "frozen_inner_folds": 15,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 15,
+      "train_candidates": 523
+    },
+    {
+      "fold_id": "holdout:oda_fin",
+      "frozen_inner_folds": 15,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 15,
+      "train_candidates": 523
+    },
+    {
+      "fold_id": "holdout:okochi_japanese_finance_2026",
+      "frozen_inner_folds": 15,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 8,
+      "train_candidates": 530
+    },
+    {
+      "fold_id": "holdout:okochi_japanese_finance_2026",
+      "frozen_inner_folds": 15,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 8,
+      "train_candidates": 530
+    },
+    {
+      "fold_id": "holdout:okochi_japanese_finance_2026",
+      "frozen_inner_folds": 15,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 10.0
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 8,
+      "train_candidates": 530
+    },
+    {
+      "fold_id": "holdout:okochi_japanese_finance_2026",
+      "frozen_inner_folds": 15,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 10.0,
+        "gamma": 2.0
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 8,
+      "train_candidates": 530
+    },
+    {
+      "fold_id": "holdout:phogat2024_financial_qa",
+      "frozen_inner_folds": 15,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 80,
+      "train_candidates": 458
+    },
+    {
+      "fold_id": "holdout:phogat2024_financial_qa",
+      "frozen_inner_folds": 15,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 80,
+      "train_candidates": 458
+    },
+    {
+      "fold_id": "holdout:phogat2024_financial_qa",
+      "frozen_inner_folds": 15,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 80,
+      "train_candidates": 458
+    },
+    {
+      "fold_id": "holdout:phogat2024_financial_qa",
+      "frozen_inner_folds": 15,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 80,
+      "train_candidates": 458
+    },
+    {
+      "fold_id": "holdout:quanteval",
+      "frozen_inner_folds": 15,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 10,
+      "train_candidates": 528
+    },
+    {
+      "fold_id": "holdout:quanteval",
+      "frozen_inner_folds": 15,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 10,
+      "train_candidates": 528
+    },
+    {
+      "fold_id": "holdout:quanteval",
+      "frozen_inner_folds": 15,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 10,
+      "train_candidates": 528
+    },
+    {
+      "fold_id": "holdout:quanteval",
+      "frozen_inner_folds": 15,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 10,
+      "train_candidates": 528
+    },
+    {
+      "fold_id": "holdout:select2know_2025",
+      "frozen_inner_folds": 15,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 21,
+      "train_candidates": 517
+    },
+    {
+      "fold_id": "holdout:select2know_2025",
+      "frozen_inner_folds": 15,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 21,
+      "train_candidates": 517
+    },
+    {
+      "fold_id": "holdout:select2know_2025",
+      "frozen_inner_folds": 15,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 1.0
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 21,
+      "train_candidates": 517
+    },
+    {
+      "fold_id": "holdout:select2know_2025",
+      "frozen_inner_folds": 15,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 21,
+      "train_candidates": 517
+    },
+    {
+      "fold_id": "holdout:shin_kim_2026_speech_sft",
+      "frozen_inner_folds": 15,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 100.0
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 135,
+      "train_candidates": 403
+    },
+    {
+      "fold_id": "holdout:shin_kim_2026_speech_sft",
+      "frozen_inner_folds": 15,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 135,
+      "train_candidates": 403
+    },
+    {
+      "fold_id": "holdout:shin_kim_2026_speech_sft",
+      "frozen_inner_folds": 15,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 135,
+      "train_candidates": 403
+    },
+    {
+      "fold_id": "holdout:shin_kim_2026_speech_sft",
+      "frozen_inner_folds": 15,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "finance_leave_one_study_out",
+      "test_candidates": 135,
+      "train_candidates": 403
+    },
+    {
+      "fold_id": "holdout:agentic_coding",
+      "frozen_inner_folds": 4,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 0.1
+      },
+      "suite_id": "leave_one_domain_out",
+      "test_candidates": 104,
+      "train_candidates": 3561
+    },
+    {
+      "fold_id": "holdout:agentic_coding",
+      "frozen_inner_folds": 4,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "leave_one_domain_out",
+      "test_candidates": 104,
+      "train_candidates": 3561
+    },
+    {
+      "fold_id": "holdout:agentic_coding",
+      "frozen_inner_folds": 4,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 10.0
+      },
+      "suite_id": "leave_one_domain_out",
+      "test_candidates": 104,
+      "train_candidates": 3561
+    },
+    {
+      "fold_id": "holdout:agentic_coding",
+      "frozen_inner_folds": 4,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "leave_one_domain_out",
+      "test_candidates": 104,
+      "train_candidates": 3561
+    },
+    {
+      "fold_id": "holdout:finance",
+      "frozen_inner_folds": 4,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 0.1
+      },
+      "suite_id": "leave_one_domain_out",
+      "test_candidates": 538,
+      "train_candidates": 3127
+    },
+    {
+      "fold_id": "holdout:finance",
+      "frozen_inner_folds": 4,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "leave_one_domain_out",
+      "test_candidates": 538,
+      "train_candidates": 3127
+    },
+    {
+      "fold_id": "holdout:finance",
+      "frozen_inner_folds": 4,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "leave_one_domain_out",
+      "test_candidates": 538,
+      "train_candidates": 3127
+    },
+    {
+      "fold_id": "holdout:finance",
+      "frozen_inner_folds": 4,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "leave_one_domain_out",
+      "test_candidates": 538,
+      "train_candidates": 3127
+    },
+    {
+      "fold_id": "holdout:legal",
+      "frozen_inner_folds": 4,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 0.1
+      },
+      "suite_id": "leave_one_domain_out",
+      "test_candidates": 3,
+      "train_candidates": 3662
+    },
+    {
+      "fold_id": "holdout:legal",
+      "frozen_inner_folds": 4,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "leave_one_domain_out",
+      "test_candidates": 3,
+      "train_candidates": 3662
+    },
+    {
+      "fold_id": "holdout:legal",
+      "frozen_inner_folds": 4,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "leave_one_domain_out",
+      "test_candidates": 3,
+      "train_candidates": 3662
+    },
+    {
+      "fold_id": "holdout:legal",
+      "frozen_inner_folds": 4,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "leave_one_domain_out",
+      "test_candidates": 3,
+      "train_candidates": 3662
+    },
+    {
+      "fold_id": "holdout:materials_science",
+      "frozen_inner_folds": 4,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 0.1
+      },
+      "suite_id": "leave_one_domain_out",
+      "test_candidates": 3006,
+      "train_candidates": 659
+    },
+    {
+      "fold_id": "holdout:materials_science",
+      "frozen_inner_folds": 4,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "leave_one_domain_out",
+      "test_candidates": 3006,
+      "train_candidates": 659
+    },
+    {
+      "fold_id": "holdout:materials_science",
+      "frozen_inner_folds": 4,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "leave_one_domain_out",
+      "test_candidates": 3006,
+      "train_candidates": 659
+    },
+    {
+      "fold_id": "holdout:materials_science",
+      "frozen_inner_folds": 4,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "leave_one_domain_out",
+      "test_candidates": 3006,
+      "train_candidates": 659
+    },
+    {
+      "fold_id": "holdout:robotics",
+      "frozen_inner_folds": 4,
+      "method": "measurement_only_ridge",
+      "selected_config": {
+        "alpha": 0.1
+      },
+      "suite_id": "leave_one_domain_out",
+      "test_candidates": 14,
+      "train_candidates": 3651
+    },
+    {
+      "fold_id": "holdout:robotics",
+      "frozen_inner_folds": 4,
+      "method": "structured_pairwise_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "leave_one_domain_out",
+      "test_candidates": 14,
+      "train_candidates": 3651
+    },
+    {
+      "fold_id": "holdout:robotics",
+      "frozen_inner_folds": 4,
+      "method": "structured_plus_tfidf_ranker",
+      "selected_config": {
+        "C": 0.1
+      },
+      "suite_id": "leave_one_domain_out",
+      "test_candidates": 14,
+      "train_candidates": 3651
+    },
+    {
+      "fold_id": "holdout:robotics",
+      "frozen_inner_folds": 4,
+      "method": "empirical_bayes_domain_shrinkage_ranker",
+      "selected_config": {
+        "C": 0.1,
+        "gamma": 0.25
+      },
+      "suite_id": "leave_one_domain_out",
+      "test_candidates": 14,
+      "train_candidates": 3651
+    }
+  ],
+  "inputs_sha256": "b228a9e35885bbb957ee86f83b814270d070e5d259f637dee9fcad5b23c3421c",
+  "nested_splits_sha256": "363dd5a69a72aa22319445b8ef130dea27f8114180668e73f79e0f587c017eff",
+  "predictions_file": "outer_predictions.jsonl.gz",
+  "predictions_rows": 29336,
+  "predictions_sha256": "6a76c01e4a504e2cf3ef7f0d8d956fd18265aee115603bb252cdc791a32a6046",
+  "status": "outer_predictions_hashed_before_test_label_access",
+  "validated_frozen_folds": 57,
+  "validated_frozen_inner_folds": 734
+}

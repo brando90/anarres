@@ -1,0 +1,273 @@
+{
+  "abstention_feature_ablation": {
+    "failure_threshold_regret": 0.1,
+    "feature_ablation": {
+      "cardinality_only": {
+        "coverage_curve": {
+          "100pct": 0.38003368669526655,
+          "60pct": 0.41275337542495694,
+          "70pct": 0.40367856540710356,
+          "80pct": 0.3960799535517267,
+          "90pct": 0.3837490172825947
+        },
+        "panel_aurc": 0.4424184678852768,
+        "panel_e_aurc": 0.2564690296068919,
+        "roc_auc": 0.16692174151400246,
+        "study_macro_aurc": 0.2667253223251656,
+        "study_macro_e_aurc": 0.2045667082877457
+      },
+      "cardinality_plus_domain": {
+        "coverage_curve": {
+          "100pct": 0.38003368669526655,
+          "60pct": 0.42945677459416653,
+          "70pct": 0.4093980122780845,
+          "80pct": 0.3962414473395732,
+          "90pct": 0.3931707053849231
+        },
+        "panel_aurc": 0.3925024243388407,
+        "panel_e_aurc": 0.20655298606045577,
+        "roc_auc": 0.5435873421962325,
+        "study_macro_aurc": 0.13333059362496943,
+        "study_macro_e_aurc": 0.07117197958754952
+      },
+      "domain_only": {
+        "coverage_curve": {
+          "100pct": 0.38003368669526655,
+          "60pct": 0.422187461186922,
+          "70pct": 0.4056696507844332,
+          "80pct": 0.3939735440704156,
+          "90pct": 0.39648449315282774
+        },
+        "panel_aurc": 0.3908698208828786,
+        "panel_e_aurc": 0.20492038260449366,
+        "roc_auc": 0.5297447728691733,
+        "study_macro_aurc": 0.1546737340384767,
+        "study_macro_e_aurc": 0.09251512000105679
+      },
+      "full_logistic_gate": {
+        "coverage_curve": {
+          "100pct": 0.38003368669526655,
+          "60pct": 0.3979326377759502,
+          "70pct": 0.4028026770663666,
+          "80pct": 0.3904016572897401,
+          "90pct": 0.3814590823331447
+        },
+        "panel_aurc": 0.32699354370663203,
+        "panel_e_aurc": 0.1410441054282471,
+        "roc_auc": 0.8915513119222744,
+        "study_macro_aurc": 0.1146415998389413,
+        "study_macro_e_aurc": 0.05248298580152139
+      },
+      "margin_only": {
+        "coverage_curve": {
+          "100pct": 0.38003368669526655,
+          "60pct": 0.3494440119061524,
+          "70pct": 0.3586136405633473,
+          "80pct": 0.36884662479851943,
+          "90pct": 0.37353798658947684
+        },
+        "panel_aurc": 0.3076647900358803,
+        "panel_e_aurc": 0.1217153517574954,
+        "roc_auc": 0.9267059558073308,
+        "study_macro_aurc": 0.1353145905598668,
+        "study_macro_e_aurc": 0.07315597652244689
+      },
+      "tie_indicator_only": {
+        "coverage_curve": {
+          "100pct": 0.38003368669526655,
+          "60pct": 0.3494440119061524,
+          "70pct": 0.3586136405633473,
+          "80pct": 0.36884662479851943,
+          "90pct": 0.37353798658947684
+        },
+        "panel_aurc": 0.3023305437177865,
+        "panel_e_aurc": 0.11638110543940158,
+        "roc_auc": 0.9319978071177304,
+        "study_macro_aurc": 0.09132430181690077,
+        "study_macro_e_aurc": 0.02916568777948085
+      },
+      "uncertainty_only": {
+        "coverage_curve": {
+          "100pct": 0.38003368669526655,
+          "60pct": 0.38619124173553243,
+          "70pct": 0.402520324443043,
+          "80pct": 0.3920753802065014,
+          "90pct": 0.38298930744931453
+        },
+        "panel_aurc": 0.33129699993585104,
+        "panel_e_aurc": 0.14534756165746612,
+        "roc_auc": 0.8957581433596782,
+        "study_macro_aurc": 0.15102874008134312,
+        "study_macro_e_aurc": 0.0888701260439232
+      }
+    },
+    "methodology_caveat": "Combined predictions mix within-domain LOSO (coding, finance, materials) with LODO (legal, robotics, controlled), and outer ranker weights trained across other studies can indirectly reflect a gate-held-out study. Under the valid tie-preserving permutation null and untied-panels-only slice, apparent uncertainty ROC AUC collapses to chance, demonstrating a tie-detection confound rather than genuine calibration.",
+    "n_panels": 985,
+    "n_studies": 51,
+    "n_tied_panels": 788,
+    "n_untied_panels": 197,
+    "naive_single_pick_confounded_null_100x": {
+      "cardinality_plus_domain": {
+        "ci95_roc_auc": [
+          0.5487670313464832,
+          0.6234843801265071
+        ],
+        "fraction_perm_ge_real": 0.98,
+        "mean_roc_auc": 0.5880226400882055,
+        "n_permutations": 100,
+        "real_minus_perm_mean": -0.04443529789197298,
+        "sd_roc_auc": 0.02177616107219819
+      },
+      "full_logistic_gate": {
+        "ci95_roc_auc": [
+          0.48671793247618783,
+          0.6179022371607649
+        ],
+        "fraction_perm_ge_real": 0.0,
+        "mean_roc_auc": 0.5675271065207433,
+        "n_permutations": 100,
+        "real_minus_perm_mean": 0.3240242054015311,
+        "sd_roc_auc": 0.037936265304626335
+      },
+      "uncertainty_only": {
+        "ci95_roc_auc": [
+          0.36115191455756596,
+          0.4762016074062903
+        ],
+        "fraction_perm_ge_real": 0.0,
+        "mean_roc_auc": 0.4102922171171464,
+        "n_permutations": 100,
+        "real_minus_perm_mean": 0.48546592624253176,
+        "sd_roc_auc": 0.029726958315687984
+      }
+    },
+    "real_failure_prevalence": 0.8385786802030457,
+    "tie_preserving_permutation_null_100x": {
+      "cardinality_plus_domain": {
+        "ci95_roc_auc": [
+          0.3780249740621527,
+          0.6364147523742553
+        ],
+        "fraction_perm_ge_real": 0.54,
+        "mean_roc_auc": 0.5333276318051348,
+        "n_permutations": 100,
+        "real_minus_perm_mean": 0.010259710391097743,
+        "sd_roc_auc": 0.06710338603824673
+      },
+      "full_logistic_gate": {
+        "ci95_roc_auc": [
+          0.8566691080445381,
+          0.9291383228398572
+        ],
+        "fraction_perm_ge_real": 0.61,
+        "mean_roc_auc": 0.8952754850059086,
+        "n_permutations": 100,
+        "real_minus_perm_mean": -0.0037241730836341524,
+        "sd_roc_auc": 0.020450055927236897
+      },
+      "margin_only": {
+        "ci95_roc_auc": [
+          0.9019122809497155,
+          0.940638784376576
+        ],
+        "fraction_perm_ge_real": 0.42,
+        "mean_roc_auc": 0.9231244896511979,
+        "n_permutations": 100,
+        "real_minus_perm_mean": 0.003581466156132973,
+        "sd_roc_auc": 0.01152735801648098
+      },
+      "uncertainty_only": {
+        "ci95_roc_auc": [
+          0.8717526028913696,
+          0.936910125452978
+        ],
+        "fraction_perm_ge_real": 0.65,
+        "mean_roc_auc": 0.9037760602120503,
+        "n_permutations": 100,
+        "real_minus_perm_mean": -0.008017916852372076,
+        "sd_roc_auc": 0.019057039293034303
+      }
+    },
+    "untied_failure_prevalence": 0.25380710659898476,
+    "untied_panels_only": {
+      "n_panels": 197,
+      "n_studies": 33,
+      "results": {
+        "full_logistic_gate": {
+          "coverage_curve": {
+            "100pct": 0.18343922335405585,
+            "60pct": 0.14141988094931357,
+            "70pct": 0.14163947366265944,
+            "80pct": 0.14448465159274682,
+            "90pct": 0.1685230223257288
+          },
+          "panel_aurc": 0.1006535091816878,
+          "panel_e_aurc": 0.08061000535161462,
+          "roc_auc": 0.6589795918367346,
+          "study_macro_aurc": 0.06056055367616523,
+          "study_macro_e_aurc": 0.04192253037028142
+        },
+        "margin_only": {
+          "coverage_curve": {
+            "100pct": 0.18343922335405585,
+            "60pct": 0.1884423345857712,
+            "70pct": 0.19736373537044205,
+            "80pct": 0.22402277262084808,
+            "90pct": 0.2012954773306328
+          },
+          "panel_aurc": 0.2143413521633087,
+          "panel_e_aurc": 0.19429784833323555,
+          "roc_auc": 0.4054421768707483,
+          "study_macro_aurc": 0.23188939921865698,
+          "study_macro_e_aurc": 0.21325137591277316
+        },
+        "uncertainty_only": {
+          "coverage_curve": {
+            "100pct": 0.18343922335405585,
+            "60pct": 0.1967866193942288,
+            "70pct": 0.18499835606966666,
+            "80pct": 0.16542738608068988,
+            "90pct": 0.15331936158615253
+          },
+          "panel_aurc": 0.16919119732756488,
+          "panel_e_aurc": 0.1491476934974917,
+          "roc_auc": 0.4068707482993198,
+          "study_macro_aurc": 0.09766376065646278,
+          "study_macro_e_aurc": 0.07902573735057897
+        }
+      }
+    }
+  },
+  "artifact": "anarres_abstention_ablation_and_pi0_motivation_v3",
+  "empirical_pi0_motivation": {
+    "marin_grug_reference_retention": {
+      "n_metrics": 162,
+      "n_mixtures": 915,
+      "n_non_reference_families": 9,
+      "nested_harm_ece_10bin": 0.07820518848218859,
+      "nested_harm_roc_auc": 0.7649879995200727,
+      "reference_type": "already_trained_reference_mixture_not_untrained_pi0",
+      "regret_reduction": 0.126088812265402,
+      "regret_reduction_ci95": [
+        0.047194245653607796,
+        0.2430675202081514
+      ],
+      "regret_with_reference_retention": 0.13301844966249304,
+      "regret_without_reference_retention": 0.259107261927895,
+      "scope_note": "Uses an already-trained reference mixture on Marin Grug (retrospective); does not test prospective pi0 recovery on the 985-panel surrogate archive."
+    },
+    "openr1_math_pi0_regression_audit": {
+      "cells_regressing_below_pi0": 25,
+      "fraction_cells_regressing_below_pi0": 0.5208333333333334,
+      "n_panels": 12,
+      "n_scale_quadrant_budget_cells": 48,
+      "panels_where_all_arms_regress_below_pi0": 0,
+      "panels_with_at_least_one_regressing_arm": 12,
+      "prerl_csv_present": true,
+      "scope_note": "Descriptive audit of OpenR1-Math RL cells vs pi0; motivates absolute pi0 logging.",
+      "worst_single_cell_delta_pp": -5.597110179812702,
+      "worst_single_cell_harm_pp": 5.597110179812702
+    }
+  },
+  "evidence_tier": "retrospective_tie_preserving_ablation_and_empirical_pi0_motivation"
+}

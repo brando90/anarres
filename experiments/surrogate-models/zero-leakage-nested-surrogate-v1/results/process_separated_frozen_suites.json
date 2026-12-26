@@ -1,0 +1,220 @@
+{
+  "artifact": "anarres_process_separated_frozen_suites_v3",
+  "evidence_tier": "retrospective_process_separated_frozen_nested_splits",
+  "fit_receipt_sha256": "e9ea784ed92bf62d26726c5e902c6bb769c74aeb43c9fa55dcc00eb91f1ca209",
+  "predictions_sha256": "6a76c01e4a504e2cf3ef7f0d8d956fd18265aee115603bb252cdc791a32a6046",
+  "suites": {
+    "coding_leave_one_decision_out": {
+      "empirical_bayes_domain_shrinkage_ranker": {
+        "panel_mean_normalized_regret": 0.01717002627233333,
+        "panels": 27,
+        "studies": 14,
+        "study_macro_normalized_regret": 0.016556811048321428,
+        "study_macro_pairwise_ordering": 0.8439909297052154,
+        "study_macro_top_choice_credit": 0.9464285714285714
+      },
+      "measurement_only_ridge": {
+        "panel_mean_normalized_regret": 0.0912441003464074,
+        "panels": 27,
+        "studies": 14,
+        "study_macro_normalized_regret": 0.08798538247689285,
+        "study_macro_pairwise_ordering": 0.8266439909297052,
+        "study_macro_top_choice_credit": 0.875
+      },
+      "random_panel_baseline": {
+        "panel_mean_normalized_regret": 0.5287947013978835,
+        "panels": 27,
+        "studies": 14,
+        "study_macro_normalized_regret": 0.5343893744199979,
+        "study_macro_pairwise_ordering": 0.5,
+        "study_macro_top_choice_credit": 0.3227040816326531
+      },
+      "structured_pairwise_ranker": {
+        "panel_mean_normalized_regret": 0.01717002627233333,
+        "panels": 27,
+        "studies": 14,
+        "study_macro_normalized_regret": 0.016556811048321428,
+        "study_macro_pairwise_ordering": 0.8439909297052154,
+        "study_macro_top_choice_credit": 0.9464285714285714
+      },
+      "structured_plus_tfidf_ranker": {
+        "panel_mean_normalized_regret": 0.0509762496497037,
+        "panels": 27,
+        "studies": 14,
+        "study_macro_normalized_regret": 0.049155669305071426,
+        "study_macro_pairwise_ordering": 0.8583900226757369,
+        "study_macro_top_choice_credit": 0.875
+      }
+    },
+    "controlled_leave_one_study_out": {
+      "empirical_bayes_domain_shrinkage_ranker": {
+        "panel_mean_normalized_regret": 0.5271292235567834,
+        "panels": 5,
+        "studies": 5,
+        "study_macro_normalized_regret": 0.5271292235567834,
+        "study_macro_pairwise_ordering": 0.5,
+        "study_macro_top_choice_credit": 0.25666666666666665
+      },
+      "measurement_only_ridge": {
+        "panel_mean_normalized_regret": 0.5271292235567834,
+        "panels": 5,
+        "studies": 5,
+        "study_macro_normalized_regret": 0.5271292235567834,
+        "study_macro_pairwise_ordering": 0.5,
+        "study_macro_top_choice_credit": 0.25666666666666665
+      },
+      "random_panel_baseline": {
+        "panel_mean_normalized_regret": 0.5271292235567834,
+        "panels": 5,
+        "studies": 5,
+        "study_macro_normalized_regret": 0.5271292235567834,
+        "study_macro_pairwise_ordering": 0.5,
+        "study_macro_top_choice_credit": 0.25666666666666665
+      },
+      "structured_pairwise_ranker": {
+        "panel_mean_normalized_regret": 0.5271292235567834,
+        "panels": 5,
+        "studies": 5,
+        "study_macro_normalized_regret": 0.5271292235567834,
+        "study_macro_pairwise_ordering": 0.5,
+        "study_macro_top_choice_credit": 0.25666666666666665
+      },
+      "structured_plus_tfidf_ranker": {
+        "panel_mean_normalized_regret": 0.4037690202518,
+        "panels": 5,
+        "studies": 5,
+        "study_macro_normalized_regret": 0.4037690202518,
+        "study_macro_pairwise_ordering": 0.68,
+        "study_macro_top_choice_credit": 0.26666666666666666
+      }
+    },
+    "finance_leave_one_study_out": {
+      "empirical_bayes_domain_shrinkage_ranker": {
+        "panel_mean_normalized_regret": 0.39155243125100386,
+        "panels": 149,
+        "studies": 16,
+        "study_macro_normalized_regret": 0.2772141003500622,
+        "study_macro_pairwise_ordering": 0.6978897982804233,
+        "study_macro_top_choice_credit": 0.5561652612433863
+      },
+      "measurement_only_ridge": {
+        "panel_mean_normalized_regret": 0.3911174324938562,
+        "panels": 149,
+        "studies": 16,
+        "study_macro_normalized_regret": 0.31334174585269614,
+        "study_macro_pairwise_ordering": 0.687026703042328,
+        "study_macro_top_choice_credit": 0.5576533564814815
+      },
+      "random_panel_baseline": {
+        "panel_mean_normalized_regret": 0.5243092546985642,
+        "panels": 149,
+        "studies": 16,
+        "study_macro_normalized_regret": 0.49227953943858477,
+        "study_macro_pairwise_ordering": 0.5,
+        "study_macro_top_choice_credit": 0.3067423115079365
+      },
+      "structured_pairwise_ranker": {
+        "panel_mean_normalized_regret": 0.3781296124590576,
+        "panels": 149,
+        "studies": 16,
+        "study_macro_normalized_regret": 0.24596410035006222,
+        "study_macro_pairwise_ordering": 0.7291397982804233,
+        "study_macro_top_choice_credit": 0.5874152612433863
+      },
+      "structured_plus_tfidf_ranker": {
+        "panel_mean_normalized_regret": 0.3875884894470604,
+        "panels": 149,
+        "studies": 16,
+        "study_macro_normalized_regret": 0.2685344308253812,
+        "study_macro_pairwise_ordering": 0.7073454034391535,
+        "study_macro_top_choice_credit": 0.6029100529100528
+      }
+    },
+    "leave_one_domain_out": {
+      "empirical_bayes_domain_shrinkage_ranker": {
+        "panel_mean_normalized_regret": 0.46223581984763507,
+        "panels": 985,
+        "studies": 51,
+        "study_macro_normalized_regret": 0.49103957781722535,
+        "study_macro_pairwise_ordering": 0.5,
+        "study_macro_top_choice_credit": 0.3125608262628723
+      },
+      "measurement_only_ridge": {
+        "panel_mean_normalized_regret": 0.46223581984763507,
+        "panels": 985,
+        "studies": 51,
+        "study_macro_normalized_regret": 0.49103957781722535,
+        "study_macro_pairwise_ordering": 0.5,
+        "study_macro_top_choice_credit": 0.3125608262628723
+      },
+      "random_panel_baseline": {
+        "panel_mean_normalized_regret": 0.46223581984763507,
+        "panels": 985,
+        "studies": 51,
+        "study_macro_normalized_regret": 0.49103957781722535,
+        "study_macro_pairwise_ordering": 0.5,
+        "study_macro_top_choice_credit": 0.3125608262628723
+      },
+      "structured_pairwise_ranker": {
+        "panel_mean_normalized_regret": 0.46223581984763507,
+        "panels": 985,
+        "studies": 51,
+        "study_macro_normalized_regret": 0.49103957781722535,
+        "study_macro_pairwise_ordering": 0.5,
+        "study_macro_top_choice_credit": 0.3125608262628723
+      },
+      "structured_plus_tfidf_ranker": {
+        "panel_mean_normalized_regret": 0.35369685951011687,
+        "panels": 985,
+        "studies": 51,
+        "study_macro_normalized_regret": 0.4263031674481863,
+        "study_macro_pairwise_ordering": 0.5659198650776736,
+        "study_macro_top_choice_credit": 0.3676157872569317
+      }
+    },
+    "materials_leave_one_study_out": {
+      "empirical_bayes_domain_shrinkage_ranker": {
+        "panel_mean_normalized_regret": 0.3895072604445674,
+        "panels": 805,
+        "studies": 17,
+        "study_macro_normalized_regret": 0.32271551911380525,
+        "study_macro_pairwise_ordering": 0.6236763976423904,
+        "study_macro_top_choice_credit": 0.4496853893278326
+      },
+      "measurement_only_ridge": {
+        "panel_mean_normalized_regret": 0.3856709069070711,
+        "panels": 805,
+        "studies": 17,
+        "study_macro_normalized_regret": 0.3181449460916153,
+        "study_macro_pairwise_ordering": 0.6302240166900094,
+        "study_macro_top_choice_credit": 0.45360695795528355
+      },
+      "random_panel_baseline": {
+        "panel_mean_normalized_regret": 0.4483575315414702,
+        "panels": 805,
+        "studies": 17,
+        "study_macro_normalized_regret": 0.4535388720337059,
+        "study_macro_pairwise_ordering": 0.5,
+        "study_macro_top_choice_credit": 0.3224432164170016
+      },
+      "structured_pairwise_ranker": {
+        "panel_mean_normalized_regret": 0.3895072604445674,
+        "panels": 805,
+        "studies": 17,
+        "study_macro_normalized_regret": 0.32271551911380525,
+        "study_macro_pairwise_ordering": 0.6236763976423904,
+        "study_macro_top_choice_credit": 0.4496853893278326
+      },
+      "structured_plus_tfidf_ranker": {
+        "panel_mean_normalized_regret": 0.5788440326597981,
+        "panels": 805,
+        "studies": 17,
+        "study_macro_normalized_regret": 0.35531189031574495,
+        "study_macro_pairwise_ordering": 0.5872816223409654,
+        "study_macro_top_choice_credit": 0.408680936142573
+      }
+    }
+  },
+  "validated_frozen_folds": 57,
+  "validated_frozen_inner_folds": 734
+}
