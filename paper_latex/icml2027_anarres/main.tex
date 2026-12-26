@@ -1,0 +1,162 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{times}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{natbib}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\input{generated/paper_macros.tex}
+
+\newtheorem{proposition}{Proposition}
+
+\title{\textbf{Predictable Post-Training Environment Selection: \\
+Policy-Relative Scaling Laws, Cross-Domain Surrogate Identifiability Limits, \\
+and Qualification Boundaries}}
+
+\author{Anonymous Authors \\
+Working draft (to be formatted in the official ICML 2027 style template prior to submission)}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Equal reinforcement learning (RL) compute can substantially improve a language model, stall, or cause localized regressions depending on which training environment is selected. We investigate whether measurements collected under a fixed starting policy $\pi_0$ can predict downstream post-training utility \emph{before} running full RL. Across an open multi-domain experimental program spanning ten research workstreams, we establish three disciplined empirical results with strict chronology separation between prospective interventions, retrospective audits, and source qualifications. First, in a controlled four-scale OpenR1-Math study (Qwen3 Base 1.7B--14B, 32 GRPO trajectories), environment choice shifts held-out pass@1 by up to 11.4 percentage points (pp) at 4B (27.9M tokens; max 9.08~pp across the three forecast budgets), and a two-coordinate law based on usable signal density $\rho(E)$ and effective coverage $H(E)$ frozen through 8B predicts untouched 14B utility curves with \MathFourteenBRMSE~pp RMSE and \MathFourteenBRegret~pp mean allocation regret (four-scale leave-one-scale-out RMSE \MathFourScaleRMSE~pp), though stress tests show that a fixed HL heuristic matches 14B regret (0.2876~pp, rounded to \MathFourteenBRegret~pp above) and a zero-utility baseline scores 2.3422~pp RMSE. Second, we audit cross-domain surrogate transfer across all \SurrogateTotalStudies~independent studies (\SurrogateTotalPanels~native panels, \SurrogateTotalCandidates~candidate lineages) under a fold-local nested cross-validation protocol with zero cached LLM predictions across six ranking methods: no learned ranker significantly beats measurement-only ridge (best point regret \LosoTfidfRegret~vs.~\LosoRidgeRegret, permutation $p = \LosoTfidfPval$). Under leave-one-domain-out (LODO), structured-only models collapse to random (\LodoZeroShotRegret) due to disjoint feature schemas, while adding shared text (	exttt{structured\_plus\_tfidf\_ranker}) recovers modest above-random transfer (\LodoTfidfRegret~regret, \LodoTfidfOrder~ordering). We diagnose two structural bottlenecks: (i) \SurrogateMissingPiZero/\SurrogateTotalPanels~normalized label panels omit stored $\pi_0$ outcome fields (1/\SurrogateTotalPanels~records native lift upstream) and only \SurrogateCostPanels/\SurrogateTotalPanels~record prediction-time cost, and (ii) a structural-prior confound in logistic failure-risk abstention where a single global label shuffle retains \GateScrambleAUC~ROC AUC (vs.~\GateRealAUC~real). Third, across 915 Marin Grug mixtures, adding a seven-feature entropy/diversity bundle (	exttt{M2}) reduces linear-ridge regret (\CompMOneRegret~$\to$~\CompMTwoRegret, $p=0.0998$), whereas quadratic interaction overfits (\CompMThreeRegret) and nonlinear Hellinger-RBF (	exttt{M5}) reaches \CompMFiveRegret. Finally, deterministic Lean 4.22 + Mathlib source qualification across \LeanQualTotal~validation-only tasks qualifies \LeanQualPassed/\LeanQualTotal~(\LeanQualRate\%; \LeanQualOlympiadPassed/\LeanQualOlympiadTotal~on olympiad under a 20s shared-host cap), freezing \LeanQualFrozenPanel~unique tasks across two nonempty environments.
+\end{abstract}
+
+\section{Introduction}
+Post-training with reinforcement learning (RL) from verifiable rewards has become a primary driver of reasoning and agentic capability \citep{shao2024deepseekmath,yang2025qwen3}. Yet deciding \emph{which} training environment distribution $E$ to allocate finite rollout compute toward remains largely ad hoc. Running full post-training sweeps over candidate environments at 7B--14B+ scale is prohibitively expensive, and retrospective post-hoc comparisons frequently conflate environment quality with prompt-distribution drift, broken verifiers, or hidden data leakage.
+
+We study a concrete pre-training decision problem: \emph{given a fixed starting policy $\pi_0$, a target evaluation panel, and a matched generated-action-token budget $B$, which candidate environment $E \in \mathcal{E}$ will produce the largest held-out utility gain without inducing severe localized regressions?}
+
+Rather than presenting a single optimistic benchmark, this paper enforces strict scientific chronology across ten workstreams: prospective forecasts frozen before outcomes are opened, retrospective cross-study replays, and pre-RL source qualifications are never commingled. Our main contributions are:
+\begin{enumerate}
+  \item \textbf{Policy-relative $(\rho, H)$ scaling law and stress tests (Section~\ref{sec:math}):} Across Qwen3 Base 1.7B, 4B, 8B, and 14B on OpenR1-Math, pre-RL usable signal density $\rho(E)$ and effective coverage $H(E)$ predict untouched 14B utility curves within \MathFourteenBRMSE~pp RMSE, while stress tests expose both an earlier 8B miss (\MathEightBRMSE~pp) and a uniform-mixture composition failure.
+  \item \textbf{Fold-local cross-domain surrogate identifiability audit (Section~\ref{sec:surrogate}):} Fitting six ranking methods and two abstention gates strictly inside outer folds across all \SurrogateTotalStudies~studies and \SurrogateTotalPanels~panels, we show that (a) no learned cross-domain ranker significantly improves over measurement-only ridge ($p \ge \LosoTfidfPval$), (b) LODO structured-only encoders collapse to random (\LodoZeroShotRegret) due to disjoint schemas while shared TF-IDF text recovers modest transfer (\LodoTfidfRegret), (c) missing $\pi_0$ baselines (\SurrogateMissingPiZero/\SurrogateTotalPanels~normalized label panels) block positive-lift identifiability, and (d) logistic failure-risk AUC retains \GateScrambleAUC~under a global label shuffle.
+  \item \textbf{Composition transfer and formal-verification qualification (Sections~\ref{sec:composition}--\ref{sec:formal}):} Across 915 Marin Grug mixtures, adding a seven-feature entropy/diversity bundle (	exttt{M2}) lowers linear-ridge regret (\CompMOneRegret~$\to$~\CompMTwoRegret, $p=0.0998$), while nonlinear Hellinger-RBF (	exttt{M5}) reaches \CompMFiveRegret. In formal verification, Lean 4.22 + Mathlib source qualification passes \LeanQualPassed/\LeanQualTotal~(\LeanQualRate\%) under a 20s per-task cap (\LeanQualOlympiadPassed/\LeanQualOlympiadTotal~on miniF2F olympiad headers), freezing \LeanQualFrozenPanel~unique validation tasks across two nonempty environments for trainable open-weight provers \citep{ren2025deepseekproverv2,lin2025goedelproverv2}.
+\end{enumerate}
+
+\section{Problem Formulation and Scientific Chronology}
+Let $\pi_0$ denote a fixed starting policy and $\mathcal{E} = \{E_1, \dots, E_m\}$ a panel of candidate training environments evaluated under a common rollout, verifier, and optimization contract at generated-token budget $B$. Let $U(\pi_0, E, B)$ denote held-out utility after training on $E$. Given surrogate scores $\hat{s}(E)$ produced strictly from pre-training evidence, selecting $\hat{E} \in \arg\max_{E \in \mathcal{E}} \hat{s}(E)$ incurs within-panel normalized allocation regret:
+\begin{equation}
+  R(\hat{E}; \mathcal{E}) = \max_{E \in \mathcal{E}} \tilde{U}(E) - \tilde{U}(\hat{E}) \in [0, 1],
+\end{equation}
+where $\tilde{U}(E) \in [0, 1]$ normalizes utilities within each native panel $\mathcal{E}$. Under selective abstention \citep{geifman2017selective,geifman2019biasreduced}, a gate assigns confidence $c(\mathcal{E})$ and abstains on low-confidence panels, evaluated by Area Under the Risk-Coverage curve (AURC) and Excess AURC (E-AURC).
+
+\paragraph{Strict chronology discipline.} Every workstream is tagged with one immutable chronology tier (Figure~\ref{fig:chronology}): \emph{prospective} (forecast and manifest hashed before claim-bearing outcomes exist), \emph{prospective with caveat} (e.g., single seed or small panel), \emph{prospective negative} (frozen forecast failed on untouched outcomes), \emph{retrospective} (grouped leave-one-study-out replay), or \emph{source qualification only} (verifier/header integrity audited prior to RL). Infrastructure failures are always tracked separately and never converted into scientific reward zero.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig1_cross_domain_chronology_evidence.pdf}
+  \caption{Cross-domain chronology ledger across all ten Anarres research workstreams. Only one workstream currently provides a gold-standard multi-scale prospective RL intervention (OpenR1-Math 1.7B--14B), motivating our candid assessment of remaining gaps.}
+  \label{fig:chronology}
+\end{figure}
+
+\section{Controlled Four-Scale Environment Utility Law}
+\label{sec:math}
+Under group-relative policy optimization (GRPO) \citep{shao2024deepseekmath}, a prompt contributes nonzero gradient signal only when repeated rollouts exhibit reward variation that survives loss admission. For each candidate environment $E$, we measure two policy-relative pre-RL coordinates from $G$ rollouts per prompt under $\pi_0$:
+\begin{align}
+  \rho(E) &= 10^6 \cdot \frac{\sum_{q \in E} \sum_{i=1}^{G} |A_{q,i}|}{\sum_{q \in E} \sum_{i=1}^{G} T_{q,i}}, \\
+  H(E) &= \frac{1}{|E|} \left(\sum_{q \in E} p_q^2\right)^{-1}, \quad p_q = \frac{\sum_i |A_{q,i}|}{\sum_{q',i} |A_{q',i}|},
+\end{align}
+where $A_{q,i}$ is the admitted leave-one-out advantage and $T_{q,i}$ is generated action tokens. Here $\rho(E)$ measures usable signal density per million generated tokens and $H(E) \in [0,1]$ measures effective prompt coverage.
+
+Across Qwen3 Base 1.7B, 4B, 8B, and 14B on OpenR1-Math (four disjoint balanced 256-prompt quadrants HH/HL/LH/LL per scale, two RL trajectories each, evaluated on a disjoint 1,000-prompt held-out panel), environment choice alters held-out pass@1 by up to 11.4~pp at 4B (27,936,089 tokens; max 9.08~pp across the three forecast budgets). Figure~\ref{fig:comp}(b) summarizes the prospective scale-transfer record: after an initial 8B miss (\MathEightBRMSE~pp RMSE), the recalibrated law frozen through 8B predicts untouched 14B utility curves with \MathFourteenBRMSE~pp RMSE, \MathFourteenBRegret~pp mean regret, 2/3 best-cell wins, and 11/12 cell-budget coverage (four-scale leave-one-scale-out RMSE \MathFourScaleRMSE~pp). Crucially, released stress tests qualify this positive result: always selecting the fixed HL quadrant achieves identical 14B regret (0.2876~pp, rounded to \MathFourteenBRegret~pp above), the starting-policy zero-utility baseline scores 2.3422~pp RMSE, exact 24-labeling permutation $p$-values are 0.1250 (RMSE) and 0.2500 (regret), and a frozen uniform-mixture test failed plug-in extrapolation (4.58~pp observed vs.\ $-2.42$~pp predicted at 24M tokens).
+
+\section{Fold-Local Cross-Domain Surrogate and Identifiability Limits}
+\label{sec:surrogate}
+Can a shared cross-domain surrogate trained on historical post-training records select environments in new studies or new domains? Prior replay audits on an 89-panel subset inherited cached LLM-retrieved predictions (where a hand-specified 	exttt{frozen\_domain\_route} retained the lowest study-macro AURC of \FrozenRouteAURC) or omitted abstention calibration; pairwise ranking models follow \citet{bradley1952rank}.
+
+We conduct a fold-local nested cross-validation audit across all \SurrogateTotalStudies~independent studies (\SurrogateTotalPanels~native panels, \SurrogateTotalCandidates~candidate lineages spanning materials science, finance, agentic coding, robotics, and legal). Inside every outer leave-one-study-out (LOSO-51) and leave-one-domain-out (LODO) fold, we fit all feature encoders, scalers, TF-IDF vocabularies, kNN retrieval indices, hyperparameters (inner grouped CV), and logistic failure-risk abstention calibrators strictly on outer training studies inside a single Python process (a future release will separate outer prediction serialization from scoring for full protocol parity; note also that legal is a single-study, single-panel domain under 5-domain LODO).
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Fold-local LOSO-51 (51 studies, 985 panels, 3,665 candidates) and LODO (5 domains) surrogate results. Paired two-sided cluster permutation $p$-values compare each learned method against measurement-only ridge.}
+  \label{tab:surrogate}
+  \begin{tabular}{lccc}
+    \toprule
+    Method (strictly nested) & Regret ($\downarrow$) & Order ($\uparrow$) & $p$ vs.\ Ridge \\
+    \midrule
+    Random panel baseline & \LosoRandomRegret & 0.5000 & -- \\
+    Measurement-only ridge & \LosoRidgeRegret & \LosoRidgeOrder & -- \\
+    History kNN transfer & \LosoKnnRegret & 0.7113 & 0.9940 \\
+    Structured pairwise ranker & \LosoStructRegret & 0.6963 & 0.8676 \\
+    EB domain shrinkage & \LosoEbRegret & 0.6958 & 0.8676 \\
+    Structured + TF-IDF ranker & \LosoTfidfRegret & \LosoTfidfOrder & \LosoTfidfPval \\
+    \midrule
+    LODO structured-only (3 models) & \LodoZeroShotRegret & 0.5000 & -- \\
+    LODO structured + TF-IDF & \LodoTfidfRegret & \LodoTfidfOrder & -- \\
+    Label-scramble negative control & 0.4932 & \ScrambleRankerOrder & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig2_zero_leakage_surrogate_risk_coverage.pdf}
+  \caption{Fold-local LOSO-51 regret vs.\ LODO structured-only baseline (left) and nested selective risk-coverage curves (right) across all 985 native panels.}
+  \label{fig:surrogate}
+\end{figure}
+
+Table~\ref{tab:surrogate} and Figure~\ref{fig:surrogate} reveal four sharp empirical limits:
+\begin{enumerate}
+  \item \textbf{No statistically significant gain over measurement-only ridge:} While 	exttt{measurement\_only\_ridge} cuts random regret in half (\LosoRandomRegret~$\to$~\LosoRidgeRegret), the best learned ranker (	exttt{structured\_plus\_tfidf\_ranker}, \LosoTfidfRegret) yields a non-significant $-0.0205$ diff ($95\%$ study-clustered CI $[-0.0909, +0.0389]$, $p = \LosoTfidfPval$).
+  \item \textbf{Feature-schema failure vs.\ weak text transfer under LODO:} Holding out an entire domain forces structured-only models to exact random performance (\LodoZeroShotRegret~regret, 0.5000 ordering) because native measurement schemas do not overlap across domains. Adding shared intervention/context TF-IDF text recovers modest transfer (\LodoTfidfRegret~regret, \LodoTfidfOrder~ordering), still far behind within-domain ridge (\LosoRidgeRegret).
+  \item \textbf{The $\pi_0$-baseline identifiability bottleneck:} \SurrogateMissingPiZero/\SurrogateTotalPanels~normalized label panels omit a stored starting-policy $\pi_0$ outcome field (1/\SurrogateTotalPanels~records native lift in the upstream inventory), and only \SurrogateCostPanels/\SurrogateTotalPanels~(13.9\%) record prediction-time cost. Without $\pi_0$, a surrogate can rank arms within a panel but cannot identify whether \emph{any} candidate yields positive lift over $\pi_0$.
+  \item \textbf{Abstention metric reversal and structural-prior confound:} On panel-weighted metrics, a simple 	exttt{margin\_only\_gate} outperforms the learned 	exttt{logistic\_failure\_risk\_gate} (\MarginGateAURC~vs.~\ConformalGateAURC~panel AURC) at every strictly partial coverage tier (60\%--90\%; both equal 0.3789 at 100\%), whereas on study-macro AURC the ordering reverses (\StudyMacroLogisticAURC~vs.~\StudyMacroMarginAURC). Under a single global 51-fold label shuffle, ranker ordering collapses to \ScrambleRankerOrder~(confirming zero ranker leakage), yet logistic failure-risk ROC AUC ($\text{regret} > 0.10$) remains \GateScrambleAUC~(vs.~\GateRealAUC~on real labels), suggesting a structural-prior confound from panel size and domain identity that warrants explicit feature-ablation checks.
+\end{enumerate}
+
+\section{Composition Transfer and Representation Negative Controls}
+\label{sec:composition}
+To examine the uniform-mixture failure observed in Section~\ref{sec:math}, we evaluate five composition-transfer models across 915 Marin Grug mixtures spanning 10 construction families and 162 held-out metrics under leave-one-family-out CV (Figure~\ref{fig:comp}(a)). Adding a seven-feature entropy and diversity bundle (	exttt{M2}, including Shannon entropy $H(w)$) cuts linear-ridge (	exttt{M1}) allocation regret from \CompMOneRegret~to \CompMTwoRegret~(7/10 families improved, $p = 0.0998$; Spearman correlation between $H(w)$ and 	exttt{M1} residuals $+0.4475$, 95\% CI $[+0.0800, +0.5028]$), whereas unconstrained quadratic interactions (	exttt{M3}) overfit to \CompMThreeRegret. Notably, nonlinear Hellinger-RBF (	exttt{M5}) achieves lower regret (\CompMFiveRegret) than 	exttt{M2}, indicating that entropy features capture part but not all nonlinear composition structure. Retaining an already-trained reference mixture cuts allocation regret across the nine non-reference families from $0.2591$ to $0.1330$ ($+0.1261 [+0.0472, +0.2431]$).
+
+In contrast, two tempting richer representations fail controlled ablations: (i) orthogonal Procrustes hidden-state alignment across Marin Mochi scaling ladders on Paloma \citep{magnusson2024paloma} degrades direction accuracy from 79.2\% to 77.1\% (regret $0.00087 \to 0.00121$), and (ii) cross-source agentic trace prefixes (6,584 Wild-Trajectory and 1,794 Failure-as-a-Process traces) exhibit ROC-AUC vs.\ log-loss decoupling on 3/4 holdout axes and 32.5\% step-attrition.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig3_composition_entropy_and_scale_transfer.pdf}
+  \caption{(a) Marin Grug composition transfer across 915 mixtures: Shannon entropy $H(w)$ (	exttt{M2}) improves over linear 	exttt{M1}, while quadratic 	exttt{M3} overfits. (b) Controlled OpenR1-Math scale transfer across 1.7B--14B.}
+  \label{fig:comp}
+\end{figure}
+
+\section{Formal Verification Qualification Boundaries}
+\label{sec:formal}
+Formal verification in Lean 4 offers an ideal kernel-checked frontier domain, yet starting-policy support remains a hard bottleneck (Figure~\ref{fig:formal}(b)): on the Vero development panel (2,776 specification trials), open-weight Leanstral v5 achieved 0/2,776 strict passes under its 50-turn contract, while hosted GPT-5.6 Sol achieved 1,653/2,776 (59.5\%) but cannot be trained.
+
+To prepare a trainable open-weight starting-policy panel for 	exttt{DeepSeek-Prover-V2-7B} \citep{ren2025deepseekproverv2} and 	exttt{Goedel-Prover-V2-8B} \citep{lin2025goedelproverv2}, we executed deterministic Lean 4.22 + Mathlib source qualification across all \LeanQualTotal~validation-only tasks from miniF2F \citep{zheng2022minif2f} and ProofNet \citep{azerbayev2023proofnet} (sealed test splits remain untouched). As shown in Figure~\ref{fig:formal}(a), \LeanQualPassed/\LeanQualTotal~(\LeanQualRate\%) compile cleanly within a 20-second per-task timeout after normalizing legacy granular imports to 	exttt{import Mathlib}: 90.7\% (165/182) on ProofNet undergrad and 64.6\% (106/164) on miniF2F foundations, versus \LeanQualOlympiadPassed/\LeanQualOlympiadTotal~on miniF2F olympiad under shared-host contention (an earlier quieter pass qualified 30/80 olympiad and 142/164 foundations headers, showing both syntax fragility and cold-import timeout sensitivity). We freeze a \LeanQualFrozenPanel-task validation panel and strict kernel-grading harness (rejecting 	exttt{sorry}, 	exttt{admit}, 	exttt{unsafe}, 	exttt{native\_decide}, and unapproved axioms, while keeping infrastructure timeouts separate from reward zero) for upcoming compute-matched RL.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig4_formal_verification_qualification_and_support.pdf}
+  \caption{(a) Lean 4.22 + Mathlib source qualification across 426 validation-only tasks under a 20s per-task cap: ProofNet undergrad (90.7\%) and miniF2F foundations (64.6\%) qualify cleanly, whereas miniF2F olympiad hits 0/80 under shared-host contention. (b) Vero starting-policy gap between open Leanstral v5 and hosted GPT-5.6 Sol.}
+  \label{fig:formal}
+\end{figure}
+
+\section{Limitations and Roadmap}
+We explicitly highlight four boundaries of the present evidence:
+(1) Only OpenR1-Math currently provides a multi-scale prospective RL intervention across one model family (Qwen3) and optimizer (GRPO);
+(2) our cross-domain surrogate audit is retrospective and records zero post-freeze prospective surrogate validations;
+(3) the entropy-augmented composition law (	exttt{M2}) awaits prospective RL validation on a multi-mixture panel; and
+(4) formal verification and chemistry retrosynthesis remain pre-RL (qualified and frozen, with held-out splits sealed).
+Closing these four gaps via a second prospective verifiable RL domain (Lean 4 or chemistry retrosynthesis) and a $\pi_0$-anchored prospective surrogate validation is the direct next step.
+
+\section*{Impact Statement and AI Assistance Disclosure}
+\paragraph{Impact statement.} Predictable post-training environment selection can reduce wasted GPU compute and carbon footprint from unguided reinforcement-learning sweeps, while explicit starting-policy ($\pi_0$) retention and localized-regression audits help prevent silent capability regressions in high-stakes domains such as formal verification, healthcare, legal, and chemistry. Conversely, better environment selection is dual-use and could accelerate capability gains in unsafe domains; our open release excludes offensive cyber/bio tasks and seals all prospective evaluation splits behind deterministic completeness gates.
+\paragraph{AI assistance disclosure.} Coding agents assisted with implementation of analysis scripts, unit tests, and manuscript editing under human and automated adversarial quality-assurance oversight; all numerical results were computed deterministically from released artifacts and verified by automated test suites.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

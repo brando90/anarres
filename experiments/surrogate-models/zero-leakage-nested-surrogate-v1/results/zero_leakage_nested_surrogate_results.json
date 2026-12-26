@@ -1,0 +1,934 @@
+{
+  "advancement_verdict": {
+    "best_learned_loso_regret": 0.22421368290141852,
+    "best_learned_method": "structured_plus_tfidf_ranker",
+    "lodo_eb_regret": 0.49103957781722535,
+    "lodo_tfidf_regret": 0.42630316744818636,
+    "measurement_only_ridge_loso_regret": 0.24473650778598954,
+    "prospective_advancement_gate_open": false,
+    "random_baseline_regret": 0.4910395778172254,
+    "reason": "Retrospective archive only; 0 independent post-freeze prospective surrogate validations exist, and stored starting-policy (pi0) outcome fields are absent on 985/985 normalized utility label panels (1/985 records native lift in the upstream inventory).",
+    "significantly_beats_measurement_ridge": false
+  },
+  "artifact": "anarres_zero_leakage_nested_surrogate_v1",
+  "evidence_tier": "retrospective zero-leakage nested development audit",
+  "inputs": {
+    "inputs_sha256": "b228a9e35885bbb957ee86f83b814270d070e5d259f637dee9fcad5b23c3421c",
+    "labels_sha256": "fd8fb714eed62fa53475c094f59cd54c52739ca07b2f446351b0a4d240bc9037",
+    "manifest_sha256": "c81d9a690f8c1f21769c11a63b72d9107c5ea904736b7cc9b5093cc087b53032",
+    "splits_sha256": "363dd5a69a72aa22319445b8ef130dea27f8114180668e73f79e0f587c017eff"
+  },
+  "label_scramble_negative_control": {
+    "eb_shrinkage_pairwise_ordering": 0.46933380180776013,
+    "eb_shrinkage_regret": 0.49322327069892735,
+    "gate_failure_roc_auc": 0.7564984139825007,
+    "leakage_assertions_passed": 51
+  },
+  "leave_one_domain_out": {
+    "methods": {
+      "empirical_bayes_domain_shrinkage_ranker": {
+        "by_domain": {
+          "agentic_coding": {
+            "panel_mean_normalized_regret": 0.5287947013978835,
+            "panels": 27,
+            "studies": 14,
+            "study_macro_normalized_regret": 0.5343893744199979,
+            "study_macro_pairwise_ordering": 0.5,
+            "study_macro_top_choice_credit": 0.3227040816326531
+          },
+          "finance": {
+            "panel_mean_normalized_regret": 0.5243092546985642,
+            "panels": 149,
+            "studies": 16,
+            "study_macro_normalized_regret": 0.49227953943858477,
+            "study_macro_pairwise_ordering": 0.5,
+            "study_macro_top_choice_credit": 0.3067423115079365
+          },
+          "legal": {
+            "panel_mean_normalized_regret": 0.6111111111109999,
+            "panels": 1,
+            "studies": 1,
+            "study_macro_normalized_regret": 0.6111111111109999,
+            "study_macro_pairwise_ordering": 0.5,
+            "study_macro_top_choice_credit": 0.3333333333333333
+          },
+          "materials_science": {
+            "panel_mean_normalized_regret": 0.4483575315414702,
+            "panels": 805,
+            "studies": 17,
+            "study_macro_normalized_regret": 0.4535388720337059,
+            "study_macro_pairwise_ordering": 0.5,
+            "study_macro_top_choice_credit": 0.3224432164170016
+          },
+          "robotics": {
+            "panel_mean_normalized_regret": 0.4546075533657222,
+            "panels": 3,
+            "studies": 3,
+            "study_macro_normalized_regret": 0.4546075533657222,
+            "study_macro_pairwise_ordering": 0.5,
+            "study_macro_top_choice_credit": 0.2333333333333333
+          }
+        },
+        "panel_mean_normalized_regret": 0.46223581984763507,
+        "panels": 985,
+        "studies": 51,
+        "study_macro_normalized_regret": 0.49103957781722535,
+        "study_macro_pairwise_ordering": 0.5,
+        "study_macro_top_choice_credit": 0.3125608262628723
+      },
+      "measurement_only_ridge": {
+        "by_domain": {
+          "agentic_coding": {
+            "panel_mean_normalized_regret": 0.5287947013978835,
+            "panels": 27,
+            "studies": 14,
+            "study_macro_normalized_regret": 0.5343893744199979,
+            "study_macro_pairwise_ordering": 0.5,
+            "study_macro_top_choice_credit": 0.3227040816326531
+          },
+          "finance": {
+            "panel_mean_normalized_regret": 0.5243092546985642,
+            "panels": 149,
+            "studies": 16,
+            "study_macro_normalized_regret": 0.49227953943858477,
+            "study_macro_pairwise_ordering": 0.5,
+            "study_macro_top_choice_credit": 0.3067423115079365
+          },
+          "legal": {
+            "panel_mean_normalized_regret": 0.6111111111109999,
+            "panels": 1,
+            "studies": 1,
+            "study_macro_normalized_regret": 0.6111111111109999,
+            "study_macro_pairwise_ordering": 0.5,
+            "study_macro_top_choice_credit": 0.3333333333333333
+          },
+          "materials_science": {
+            "panel_mean_normalized_regret": 0.4483575315414702,
+            "panels": 805,
+            "studies": 17,
+            "study_macro_normalized_regret": 0.4535388720337059,
+            "study_macro_pairwise_ordering": 0.5,
+            "study_macro_top_choice_credit": 0.3224432164170016
+          },
+          "robotics": {
+            "panel_mean_normalized_regret": 0.4546075533657222,
+            "panels": 3,
+            "studies": 3,
+            "study_macro_normalized_regret": 0.4546075533657222,
+            "study_macro_pairwise_ordering": 0.5,
+            "study_macro_top_choice_credit": 0.2333333333333333
+          }
+        },
+        "panel_mean_normalized_regret": 0.46223581984763507,
+        "panels": 985,
+        "studies": 51,
+        "study_macro_normalized_regret": 0.49103957781722535,
+        "study_macro_pairwise_ordering": 0.5,
+        "study_macro_top_choice_credit": 0.3125608262628723
+      },
+      "structured_pairwise_ranker": {
+        "by_domain": {
+          "agentic_coding": {
+            "panel_mean_normalized_regret": 0.5287947013978835,
+            "panels": 27,
+            "studies": 14,
+            "study_macro_normalized_regret": 0.5343893744199979,
+            "study_macro_pairwise_ordering": 0.5,
+            "study_macro_top_choice_credit": 0.3227040816326531
+          },
+          "finance": {
+            "panel_mean_normalized_regret": 0.5243092546985642,
+            "panels": 149,
+            "studies": 16,
+            "study_macro_normalized_regret": 0.49227953943858477,
+            "study_macro_pairwise_ordering": 0.5,
+            "study_macro_top_choice_credit": 0.3067423115079365
+          },
+          "legal": {
+            "panel_mean_normalized_regret": 0.6111111111109999,
+            "panels": 1,
+            "studies": 1,
+            "study_macro_normalized_regret": 0.6111111111109999,
+            "study_macro_pairwise_ordering": 0.5,
+            "study_macro_top_choice_credit": 0.3333333333333333
+          },
+          "materials_science": {
+            "panel_mean_normalized_regret": 0.4483575315414702,
+            "panels": 805,
+            "studies": 17,
+            "study_macro_normalized_regret": 0.4535388720337059,
+            "study_macro_pairwise_ordering": 0.5,
+            "study_macro_top_choice_credit": 0.3224432164170016
+          },
+          "robotics": {
+            "panel_mean_normalized_regret": 0.4546075533657222,
+            "panels": 3,
+            "studies": 3,
+            "study_macro_normalized_regret": 0.4546075533657222,
+            "study_macro_pairwise_ordering": 0.5,
+            "study_macro_top_choice_credit": 0.2333333333333333
+          }
+        },
+        "panel_mean_normalized_regret": 0.46223581984763507,
+        "panels": 985,
+        "studies": 51,
+        "study_macro_normalized_regret": 0.49103957781722535,
+        "study_macro_pairwise_ordering": 0.5,
+        "study_macro_top_choice_credit": 0.3125608262628723
+      },
+      "structured_plus_tfidf_ranker": {
+        "by_domain": {
+          "agentic_coding": {
+            "panel_mean_normalized_regret": 0.43162914856599693,
+            "panels": 27,
+            "studies": 14,
+            "study_macro_normalized_regret": 0.4557633458125288,
+            "study_macro_pairwise_ordering": 0.5997732426303856,
+            "study_macro_top_choice_credit": 0.3998015873015873
+          },
+          "finance": {
+            "panel_mean_normalized_regret": 0.5733415262071216,
+            "panels": 149,
+            "studies": 16,
+            "study_macro_normalized_regret": 0.5258828385183777,
+            "study_macro_pairwise_ordering": 0.480859375,
+            "study_macro_top_choice_credit": 0.28059275793650795
+          },
+          "legal": {
+            "panel_mean_normalized_regret": 0.0,
+            "panels": 1,
+            "studies": 1,
+            "study_macro_normalized_regret": 0.0,
+            "study_macro_pairwise_ordering": 1.0,
+            "study_macro_top_choice_credit": 1.0
+          },
+          "materials_science": {
+            "panel_mean_normalized_regret": 0.31091720488858643,
+            "panels": 805,
+            "studies": 17,
+            "study_macro_normalized_regret": 0.34855688330459145,
+            "study_macro_pairwise_ordering": 0.5747845718903504,
+            "study_macro_top_choice_credit": 0.39186463534689236
+          },
+          "robotics": {
+            "panel_mean_normalized_regret": 0.34039408867000004,
+            "panels": 3,
+            "studies": 3,
+            "study_macro_normalized_regret": 0.34039408867000004,
+            "study_macro_pairwise_ordering": 0.6666666666666666,
+            "study_macro_top_choice_credit": 0.3333333333333333
+          }
+        },
+        "panel_mean_normalized_regret": 0.35369685951011687,
+        "panels": 985,
+        "studies": 51,
+        "study_macro_normalized_regret": 0.42630316744818636,
+        "study_macro_pairwise_ordering": 0.5659198650776737,
+        "study_macro_top_choice_credit": 0.36761578725693184
+      }
+    },
+    "protocol": "leave_one_domain_out_5_domains_985_panels"
+  },
+  "localized_regression_audit": {
+    "fit_shared_localized_model": false,
+    "marin_grug_nested_harm_calibration": null,
+    "regression_audit_sha256": "44d4eb25cde2fa56748dbcd674d6edf3357d855bbc3aa41fc6d2ec350f59c008",
+    "sources": [
+      {
+        "chronology": "retrospective reconstruction",
+        "domain": "agentic_coding",
+        "endpoint_class": "localized_absolute_regression",
+        "primary_metrics": {
+          "average_precision": 0.22347,
+          "brier": 0.094187,
+          "roc_auc": 0.73558,
+          "top_20pct_precision": 0.240338,
+          "top_20pct_recall": 0.418067
+        },
+        "result": "signal within one intervention",
+        "shared_model_eligibility": "development_only",
+        "source_id": "coding_task_regressions"
+      },
+      {
+        "chronology": "retrospective reconstruction",
+        "domain": "legal",
+        "endpoint_class": "localized_absolute_regression",
+        "primary_metrics": {
+          "average_precision": 0.260649850706,
+          "brier": 0.123262289832,
+          "roc_auc": 0.653836843379,
+          "top_20pct_recall": 0.296296296296
+        },
+        "result": "signal within one intervention",
+        "shared_model_eligibility": "development_only",
+        "source_id": "legal_lab_task_regressions"
+      },
+      {
+        "chronology": "retrospective leave-source-out audit",
+        "domain": "materials_science",
+        "endpoint_class": "candidate_relative_underperformance",
+        "primary_metrics": {
+          "average_precision": 0.5353893563032804,
+          "average_precision_sources": 10,
+          "brier_score": 0.16178056769234184,
+          "brier_score_sources": 13,
+          "prevalence": 0.24827093245505497,
+          "prevalence_sources": 13,
+          "recall_in_top_risk_20pct": 0.4182349219960148,
+          "recall_in_top_risk_20pct_sources": 10,
+          "roc_auc": 0.708184882530188,
+          "roc_auc_sources": 10
+        },
+        "result": "source-held-out relative-harm signal",
+        "shared_model_eligibility": "utility_safety_comparator",
+        "source_id": "materials_relative_harm"
+      },
+      {
+        "chronology": "prospectively frozen predictions",
+        "domain": "materials_science",
+        "endpoint_class": "localized_absolute_regression",
+        "primary_metrics": {
+          "average_precision": 0.8812064704477569,
+          "roc_auc": 0.49374833732375634
+        },
+        "result": "prospective prediction failed",
+        "shared_model_eligibility": "negative_control_only",
+        "source_id": "materials_target_regressions"
+      },
+      {
+        "chronology": "prospectively frozen risk ordering",
+        "domain": "robotics",
+        "endpoint_class": "localized_change_ordering",
+        "primary_metrics": {
+          "high_minus_low_risk_success_change": 0.07053068391303682,
+          "high_risk_rows": [
+            {
+              "candidate_id": "failure_coverage_short_50",
+              "stratum": 2
+            },
+            {
+              "candidate_id": "length_50",
+              "stratum": 1
+            },
+            {
+              "candidate_id": "length_50",
+              "stratum": 2
+            },
+            {
+              "candidate_id": "random_50",
+              "stratum": 3
+            },
+            {
+              "candidate_id": "length_50",
+              "stratum": 3
+            },
+            {
+              "candidate_id": "coverage_50",
+              "stratum": 6
+            },
+            {
+              "candidate_id": "failure_coverage_50",
+              "stratum": 6
+            },
+            {
+              "candidate_id": "failure_coverage_short_50",
+              "stratum": 6
+            },
+            {
+              "candidate_id": "length_50",
+              "stratum": 6
+            },
+            {
+              "candidate_id": "random_50",
+              "stratum": 6
+            }
+          ],
+          "low_risk_rows": [
+            {
+              "candidate_id": "coverage_50",
+              "stratum": 0
+            },
+            {
+              "candidate_id": "failure_coverage_50",
+              "stratum": 0
+            },
+            {
+              "candidate_id": "failure_coverage_short_50",
+              "stratum": 0
+            },
+            {
+              "candidate_id": "coverage_50",
+              "stratum": 4
+            },
+            {
+              "candidate_id": "failure_coverage_50",
+              "stratum": 4
+            },
+            {
+              "candidate_id": "length_50",
+              "stratum": 0
+            },
+            {
+              "candidate_id": "failure_coverage_short_50",
+              "stratum": 4
+            },
+            {
+              "candidate_id": "coverage_50",
+              "stratum": 5
+            },
+            {
+              "candidate_id": "failure_coverage_50",
+              "stratum": 5
+            },
+            {
+              "candidate_id": "coverage_50",
+              "stratum": 1
+            }
+          ],
+          "spearman_95_interval": [
+            0.12864317018675578,
+            0.4693762659750983
+          ],
+          "spearman_risk_vs_success_change": 0.32150735316525114,
+          "tail_contrast_95_interval": [
+            0.0214150555327026,
+            0.11991944330179621
+          ]
+        },
+        "result": "prospective prediction reversed direction",
+        "shared_model_eligibility": "negative_control_only",
+        "source_id": "robotics_square_stratum_regressions"
+      },
+      {
+        "chronology": "retrospective secondary audit",
+        "domain": "finance",
+        "endpoint_class": "candidate_relative_underperformance",
+        "primary_metrics": {
+          "eligible_sources": 5,
+          "per_source_roc_auc": {
+            "data_centric_finance": 1.0,
+            "dianjin_r1_2025": null,
+            "fin_sd_2026": 0.75,
+            "financial_advice_grpo_2026": null,
+            "fino1": 1.0,
+            "oda_fin": 0.75,
+            "quanteval": null,
+            "shin_kim_2026_speech_sft": 0.575914
+          },
+          "pooled_roc_auc": 0.669206,
+          "source_macro_roc_auc": 0.815183
+        },
+        "result": "source-macro relative-harm signal",
+        "shared_model_eligibility": "utility_safety_comparator",
+        "source_id": "finance_candidate_regressions"
+      }
+    ]
+  },
+  "pi0_and_identifiability_audit": {
+    "by_domain": {
+      "agentic_coding": {
+        "panels": 27,
+        "studies": 14,
+        "with_measurements": 27,
+        "with_pi0_baseline": 0
+      },
+      "finance": {
+        "panels": 149,
+        "studies": 16,
+        "with_measurements": 149,
+        "with_pi0_baseline": 0
+      },
+      "legal": {
+        "panels": 1,
+        "studies": 1,
+        "with_measurements": 1,
+        "with_pi0_baseline": 0
+      },
+      "materials_science": {
+        "panels": 805,
+        "studies": 17,
+        "with_measurements": 805,
+        "with_pi0_baseline": 0
+      },
+      "robotics": {
+        "panels": 3,
+        "studies": 3,
+        "with_measurements": 3,
+        "with_pi0_baseline": 0
+      }
+    },
+    "panels_missing_stored_pi0_outcome": 985,
+    "panels_with_prediction_time_cost": 137,
+    "panels_with_prediction_time_measurements": 985,
+    "panels_with_stored_pi0_outcome": 0,
+    "single_study_domains": [
+      "legal"
+    ],
+    "total_candidates": 3665,
+    "total_panels": 985,
+    "total_studies": 51
+  },
+  "unified_loso_51": {
+    "leakage_assertions_passed": 51,
+    "methods": {
+      "empirical_bayes_domain_shrinkage_ranker": {
+        "by_domain": {
+          "agentic_coding": {
+            "panel_mean_normalized_regret": 0.0509762496497037,
+            "panels": 27,
+            "studies": 14,
+            "study_macro_normalized_regret": 0.049155669305071426,
+            "study_macro_pairwise_ordering": 0.8011337868480725,
+            "study_macro_top_choice_credit": 0.875
+          },
+          "finance": {
+            "panel_mean_normalized_regret": 0.3781296124590576,
+            "panels": 149,
+            "studies": 16,
+            "study_macro_normalized_regret": 0.24596410035006222,
+            "study_macro_pairwise_ordering": 0.7291397982804233,
+            "study_macro_top_choice_credit": 0.5874152612433863
+          },
+          "legal": {
+            "panel_mean_normalized_regret": 0.6111111111109999,
+            "panels": 1,
+            "studies": 1,
+            "study_macro_normalized_regret": 0.6111111111109999,
+            "study_macro_pairwise_ordering": 0.5,
+            "study_macro_top_choice_credit": 0.3333333333333333
+          },
+          "materials_science": {
+            "panel_mean_normalized_regret": 0.3895072604445674,
+            "panels": 805,
+            "studies": 17,
+            "study_macro_normalized_regret": 0.32271551911380525,
+            "study_macro_pairwise_ordering": 0.6236763976423904,
+            "study_macro_top_choice_credit": 0.44968538932783253
+          },
+          "robotics": {
+            "panel_mean_normalized_regret": 0.4546075533657222,
+            "panels": 3,
+            "studies": 3,
+            "study_macro_normalized_regret": 0.4546075533657222,
+            "study_macro_pairwise_ordering": 0.5,
+            "study_macro_top_choice_credit": 0.2333333333333333
+          }
+        },
+        "panel_mean_normalized_regret": 0.3789298978944432,
+        "panels": 985,
+        "studies": 51,
+        "study_macro_normalized_regret": 0.23695495239244807,
+        "study_macro_pairwise_ordering": 0.6957766382015769,
+        "study_macro_top_choice_credit": 0.5946397868980523
+      },
+      "history_knn_transfer_ranker": {
+        "by_domain": {
+          "agentic_coding": {
+            "panel_mean_normalized_regret": 0.0509762496497037,
+            "panels": 27,
+            "studies": 14,
+            "study_macro_normalized_regret": 0.049155669305071426,
+            "study_macro_pairwise_ordering": 0.8561224489795919,
+            "study_macro_top_choice_credit": 0.875
+          },
+          "finance": {
+            "panel_mean_normalized_regret": 0.37833858441158186,
+            "panels": 149,
+            "studies": 16,
+            "study_macro_normalized_regret": 0.24620735676354757,
+            "study_macro_pairwise_ordering": 0.7320229828042328,
+            "study_macro_top_choice_credit": 0.5854621362433863
+          },
+          "legal": {
+            "panel_mean_normalized_regret": 0.6111111111109999,
+            "panels": 1,
+            "studies": 1,
+            "study_macro_normalized_regret": 0.6111111111109999,
+            "study_macro_pairwise_ordering": 0.5,
+            "study_macro_top_choice_credit": 0.3333333333333333
+          },
+          "materials_science": {
+            "panel_mean_normalized_regret": 0.40161486703997473,
+            "panels": 805,
+            "studies": 17,
+            "study_macro_normalized_regret": 0.3462689913076555,
+            "study_macro_pairwise_ordering": 0.6222885236522145,
+            "study_macro_top_choice_credit": 0.442664827479905
+          },
+          "robotics": {
+            "panel_mean_normalized_regret": 0.4546075533657222,
+            "panels": 3,
+            "studies": 3,
+            "study_macro_normalized_regret": 0.4546075533657222,
+            "study_macro_pairwise_ordering": 0.5,
+            "study_macro_top_choice_credit": 0.2333333333333333
+          }
+        },
+        "panel_mean_normalized_regret": 0.3888565579251325,
+        "panels": 985,
+        "studies": 51,
+        "study_macro_normalized_regret": 0.2448824255279622,
+        "study_macro_pairwise_ordering": 0.7113134688758757,
+        "study_macro_top_choice_credit": 0.5916868545173706
+      },
+      "measurement_only_ridge": {
+        "by_domain": {
+          "agentic_coding": {
+            "panel_mean_normalized_regret": 0.01717002627233333,
+            "panels": 27,
+            "studies": 14,
+            "study_macro_normalized_regret": 0.016556811048321428,
+            "study_macro_pairwise_ordering": 0.8439909297052155,
+            "study_macro_top_choice_credit": 0.9464285714285714
+          },
+          "finance": {
+            "panel_mean_normalized_regret": 0.37137256725898377,
+            "panels": 149,
+            "studies": 16,
+            "study_macro_normalized_regret": 0.30414804297770864,
+            "study_macro_pairwise_ordering": 0.6891100363756614,
+            "study_macro_top_choice_credit": 0.6045283564814814
+          },
+          "legal": {
+            "panel_mean_normalized_regret": 0.6111111111109999,
+            "panels": 1,
+            "studies": 1,
+            "study_macro_normalized_regret": 0.6111111111109999,
+            "study_macro_pairwise_ordering": 0.5,
+            "study_macro_top_choice_credit": 0.3333333333333333
+          },
+          "materials_science": {
+            "panel_mean_normalized_regret": 0.3856709069070712,
+            "panels": 805,
+            "studies": 17,
+            "study_macro_normalized_regret": 0.3181449460916153,
+            "study_macro_pairwise_ordering": 0.6302240166900094,
+            "study_macro_top_choice_credit": 0.4536069579552835
+          },
+          "robotics": {
+            "panel_mean_normalized_regret": 0.4546075533657222,
+            "panels": 3,
+            "studies": 3,
+            "study_macro_normalized_regret": 0.4546075533657222,
+            "study_macro_pairwise_ordering": 0.5,
+            "study_macro_top_choice_credit": 0.2333333333333333
+          }
+        },
+        "panel_mean_normalized_regret": 0.37384580412420515,
+        "panels": 985,
+        "studies": 51,
+        "study_macro_normalized_regret": 0.24473650778598954,
+        "study_macro_pairwise_ordering": 0.6971655270904659,
+        "study_macro_top_choice_credit": 0.6209236337701344
+      },
+      "random_panel_baseline": {
+        "by_domain": {
+          "agentic_coding": {
+            "panel_mean_normalized_regret": 0.5287947013978835,
+            "panels": 27,
+            "studies": 14,
+            "study_macro_normalized_regret": 0.5343893744199978,
+            "study_macro_pairwise_ordering": 0.5,
+            "study_macro_top_choice_credit": 0.3137755102040817
+          },
+          "finance": {
+            "panel_mean_normalized_regret": 0.5243092546985642,
+            "panels": 149,
+            "studies": 16,
+            "study_macro_normalized_regret": 0.49227953943858477,
+            "study_macro_pairwise_ordering": 0.5,
+            "study_macro_top_choice_credit": 0.2989298115079365
+          },
+          "legal": {
+            "panel_mean_normalized_regret": 0.6111111111109999,
+            "panels": 1,
+            "studies": 1,
+            "study_macro_normalized_regret": 0.6111111111109999,
+            "study_macro_pairwise_ordering": 0.5,
+            "study_macro_top_choice_credit": 0.3333333333333333
+          },
+          "materials_science": {
+            "panel_mean_normalized_regret": 0.4483575315414702,
+            "panels": 805,
+            "studies": 17,
+            "study_macro_normalized_regret": 0.45353887203370596,
+            "study_macro_pairwise_ordering": 0.5,
+            "study_macro_top_choice_credit": 0.31118697478991597
+          },
+          "robotics": {
+            "panel_mean_normalized_regret": 0.4546075533657222,
+            "panels": 3,
+            "studies": 3,
+            "study_macro_normalized_regret": 0.4546075533657222,
+            "study_macro_pairwise_ordering": 0.5,
+            "study_macro_top_choice_credit": 0.2333333333333333
+          }
+        },
+        "panel_mean_normalized_regret": 0.46223581984763507,
+        "panels": 985,
+        "studies": 51,
+        "study_macro_normalized_regret": 0.4910395778172254,
+        "study_macro_pairwise_ordering": 0.5,
+        "study_macro_top_choice_credit": 0.3125608262628723
+      },
+      "structured_pairwise_ranker": {
+        "by_domain": {
+          "agentic_coding": {
+            "panel_mean_normalized_regret": 0.0509762496497037,
+            "panels": 27,
+            "studies": 14,
+            "study_macro_normalized_regret": 0.049155669305071426,
+            "study_macro_pairwise_ordering": 0.8011337868480725,
+            "study_macro_top_choice_credit": 0.875
+          },
+          "finance": {
+            "panel_mean_normalized_regret": 0.3781296124590576,
+            "panels": 149,
+            "studies": 16,
+            "study_macro_normalized_regret": 0.24596410035006222,
+            "study_macro_pairwise_ordering": 0.7291397982804233,
+            "study_macro_top_choice_credit": 0.5874152612433863
+          },
+          "legal": {
+            "panel_mean_normalized_regret": 0.6111111111109999,
+            "panels": 1,
+            "studies": 1,
+            "study_macro_normalized_regret": 0.6111111111109999,
+            "study_macro_pairwise_ordering": 0.5,
+            "study_macro_top_choice_credit": 0.3333333333333333
+          },
+          "materials_science": {
+            "panel_mean_normalized_regret": 0.3895072604445674,
+            "panels": 805,
+            "studies": 17,
+            "study_macro_normalized_regret": 0.32271551911380525,
+            "study_macro_pairwise_ordering": 0.6252520278944912,
+            "study_macro_top_choice_credit": 0.44968538932783253
+          },
+          "robotics": {
+            "panel_mean_normalized_regret": 0.4546075533657222,
+            "panels": 3,
+            "studies": 3,
+            "study_macro_normalized_regret": 0.4546075533657222,
+            "study_macro_pairwise_ordering": 0.5,
+            "study_macro_top_choice_credit": 0.2333333333333333
+          }
+        },
+        "panel_mean_normalized_regret": 0.3789298978944432,
+        "panels": 985,
+        "studies": 51,
+        "study_macro_normalized_regret": 0.23695495239244807,
+        "study_macro_pairwise_ordering": 0.6963018482856105,
+        "study_macro_top_choice_credit": 0.5946397868980523
+      },
+      "structured_plus_tfidf_ranker": {
+        "by_domain": {
+          "agentic_coding": {
+            "panel_mean_normalized_regret": 0.0509762496497037,
+            "panels": 27,
+            "studies": 14,
+            "study_macro_normalized_regret": 0.049155669305071426,
+            "study_macro_pairwise_ordering": 0.8447845804988663,
+            "study_macro_top_choice_credit": 0.875
+          },
+          "finance": {
+            "panel_mean_normalized_regret": 0.39507924422232044,
+            "panels": 149,
+            "studies": 16,
+            "study_macro_normalized_regret": 0.2745288468582827,
+            "study_macro_pairwise_ordering": 0.7007953042328042,
+            "study_macro_top_choice_credit": 0.5982225529100529
+          },
+          "legal": {
+            "panel_mean_normalized_regret": 0.0,
+            "panels": 1,
+            "studies": 1,
+            "study_macro_normalized_regret": 0.0,
+            "study_macro_pairwise_ordering": 1.0,
+            "study_macro_top_choice_credit": 1.0
+          },
+          "materials_science": {
+            "panel_mean_normalized_regret": 0.45209404331486625,
+            "panels": 805,
+            "studies": 17,
+            "study_macro_normalized_regret": 0.2995926259975777,
+            "study_macro_pairwise_ordering": 0.6191692324574758,
+            "study_macro_top_choice_credit": 0.44461748467502943
+          },
+          "robotics": {
+            "panel_mean_normalized_regret": 0.42039408867,
+            "panels": 3,
+            "studies": 3,
+            "study_macro_normalized_regret": 0.42039408867,
+            "study_macro_pairwise_ordering": 0.7333333333333334,
+            "study_macro_top_choice_credit": 0.0
+          }
+        },
+        "panel_mean_normalized_regret": 0.43191883580116247,
+        "panels": 985,
+        "studies": 51,
+        "study_macro_normalized_regret": 0.22421368290141852,
+        "study_macro_pairwise_ordering": 0.7208938420879625,
+        "study_macro_top_choice_credit": 0.5956874134516931
+      }
+    },
+    "paired_comparisons": {
+      "eb_shrinkage_vs_structured_pairwise": {
+        "pairwise_ordering": {
+          "ci95": [
+            -0.0015756302521008477,
+            0.0
+          ],
+          "diff_b_minus_a": -0.0005252100840336159,
+          "mean_a": 0.6963018482856105,
+          "mean_b": 0.6957766382015769,
+          "n_studies": 51,
+          "two_sided_permutation_p": 1.0
+        },
+        "regret": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "diff_b_minus_a": 0.0,
+          "mean_a": 0.23695495239244807,
+          "mean_b": 0.23695495239244807,
+          "n_studies": 51,
+          "two_sided_permutation_p": 1.0
+        }
+      },
+      "empirical_bayes_domain_shrinkage_ranker_vs_measurement_only_ridge": {
+        "pairwise_ordering": {
+          "ci95": [
+            -0.027206757703081244,
+            0.023650501867413597
+          ],
+          "diff_b_minus_a": -0.0013888888888888959,
+          "mean_a": 0.6971655270904659,
+          "mean_b": 0.6957766382015769,
+          "n_studies": 51,
+          "two_sided_permutation_p": 0.9390304847576212
+        },
+        "regret": {
+          "ci95": [
+            -0.05511653557871998,
+            0.026022908274556056
+          ],
+          "diff_b_minus_a": -0.007781555393541446,
+          "mean_a": 0.24473650778598954,
+          "mean_b": 0.23695495239244807,
+          "n_studies": 51,
+          "two_sided_permutation_p": 0.8675662168915542
+        }
+      },
+      "history_knn_transfer_ranker_vs_measurement_only_ridge": {
+        "pairwise_ordering": {
+          "ci95": [
+            -0.018656785781945642,
+            0.048647533288677776
+          ],
+          "diff_b_minus_a": 0.014147941785409814,
+          "mean_a": 0.6971655270904659,
+          "mean_b": 0.7113134688758757,
+          "n_studies": 51,
+          "two_sided_permutation_p": 0.4382808595702149
+        },
+        "regret": {
+          "ci95": [
+            -0.05422015426451751,
+            0.04784266594557992
+          ],
+          "diff_b_minus_a": 0.00014591774197267478,
+          "mean_a": 0.24473650778598954,
+          "mean_b": 0.2448824255279622,
+          "n_studies": 51,
+          "two_sided_permutation_p": 0.9940029985007496
+        }
+      },
+      "structured_pairwise_ranker_vs_measurement_only_ridge": {
+        "pairwise_ordering": {
+          "ci95": [
+            -0.02649451447245565,
+            0.024509803921568624
+          ],
+          "diff_b_minus_a": -0.00086367880485528,
+          "mean_a": 0.6971655270904659,
+          "mean_b": 0.6963018482856105,
+          "n_studies": 51,
+          "two_sided_permutation_p": 0.9515242378810594
+        },
+        "regret": {
+          "ci95": [
+            -0.05511653557871998,
+            0.026022908274556056
+          ],
+          "diff_b_minus_a": -0.007781555393541446,
+          "mean_a": 0.24473650778598954,
+          "mean_b": 0.23695495239244807,
+          "n_studies": 51,
+          "two_sided_permutation_p": 0.8675662168915542
+        }
+      },
+      "structured_plus_tfidf_ranker_vs_measurement_only_ridge": {
+        "pairwise_ordering": {
+          "ci95": [
+            -0.02858856259895263,
+            0.07640403413780965
+          ],
+          "diff_b_minus_a": 0.023728314997496586,
+          "mean_a": 0.6971655270904659,
+          "mean_b": 0.7208938420879625,
+          "n_studies": 51,
+          "two_sided_permutation_p": 0.3773113443278361
+        },
+        "regret": {
+          "ci95": [
+            -0.0909099763478368,
+            0.038851515044130626
+          ],
+          "diff_b_minus_a": -0.020522824884570995,
+          "mean_a": 0.24473650778598954,
+          "mean_b": 0.22421368290141852,
+          "n_studies": 51,
+          "two_sided_permutation_p": 0.5627186406796602
+        }
+      }
+    },
+    "protocol": "unified_loso_51_studies_985_panels",
+    "scramble_labels": false,
+    "selective_abstention": {
+      "base_model": "empirical_bayes_domain_shrinkage_ranker",
+      "conformal_gate": {
+        "coverage_curve": {
+          "100pct": 0.3789298978944432,
+          "60pct": 0.38774756781514425,
+          "70pct": 0.4029042984355601,
+          "80pct": 0.39547596710350313,
+          "90pct": 0.3834140180779889
+        },
+        "panel_aurc": 0.3243653213927822,
+        "panel_e_aurc": 0.1385935864201588,
+        "panel_oracle_aurc": 0.1857717349726234,
+        "study_macro_aurc": 0.12254742455977183,
+        "study_macro_e_aurc": 0.057404262958506994
+      },
+      "failure_prevalence": 0.8385786802030457,
+      "failure_risk_roc_auc": 0.9057441332785112,
+      "failure_threshold_regret": 0.1,
+      "margin_only_gate": {
+        "coverage_curve": {
+          "100pct": 0.3789298978944432,
+          "60pct": 0.3476043639047801,
+          "70pct": 0.35703794205782413,
+          "80pct": 0.36746688879749023,
+          "90pct": 0.37231086247118
+        },
+        "panel_aurc": 0.30413667538096323,
+        "panel_e_aurc": 0.11836494040833984,
+        "panel_oracle_aurc": 0.1857717349726234,
+        "study_macro_aurc": 0.12464542045813373,
+        "study_macro_e_aurc": 0.0595022588568689
+      }
+    }
+  }
+}

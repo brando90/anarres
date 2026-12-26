@@ -1,0 +1,140 @@
+{
+  "artifact": "anarres_cross_domain_synthesis_v1",
+  "domain_chronology_ledger": [
+    {
+      "chronology": "prospective",
+      "domain": "Mathematics (OpenR1-Math 4-scale)",
+      "headline_metric": "14B RMSE 2.29 pp; regret 0.29 pp; 11.4 pp 4B spread",
+      "independent_units": "4 scales (1.7B-14B), 32 RL trajectories",
+      "status": "verified_positive_prospective"
+    },
+    {
+      "chronology": "prospective_with_caveat",
+      "domain": "Agentic Coding (RLVE prospective; TMax shadow)",
+      "headline_metric": "3/4 best-arm wins; 0.10 pp regret vs 2.355 pp baseline",
+      "independent_units": "1 prospective RLVE decision (1 seed) + 1 shadow TMax decision",
+      "status": "positive_single_seed_and_shadow_caveat"
+    },
+    {
+      "chronology": "prospective_with_caveat",
+      "domain": "Robotics (PushT + 31-panel bridge)",
+      "headline_metric": "Abstention set contains best arm; bridge 65.4% order / 0.272 regret; square regression reversed",
+      "independent_units": "3 arms x 3 seeds (PushT); 31 retrospective panels",
+      "status": "mixed_safe_abstention_regression_failed"
+    },
+    {
+      "chronology": "prospective_with_caveat",
+      "domain": "Legal (SylloGym + LAB)",
+      "headline_metric": "Single-study utility domain (1/51); LAB regression ROC AUC 0.654 (retrospective)",
+      "independent_units": "14 generators (chronology caveat); 180 LAB tasks (1 intervention)",
+      "status": "single_study_abstain"
+    },
+    {
+      "chronology": "prospective_negative",
+      "domain": "Materials Science (MLIP + 17 studies)",
+      "headline_metric": "Prospective target regression failed (ROC AUC 0.494); retrospective relative harm AUC 0.708",
+      "independent_units": "200 candidate-material pairs; 17 retrospective studies",
+      "status": "prospective_negative_control"
+    },
+    {
+      "chronology": "source_qualification_only",
+      "domain": "Formal Verification (Vero + Lean 4.22)",
+      "headline_metric": "Leanstral 0/2,776; Sol 1,653/2,776 (hosted); Lean 4.22 qual 271/426 (63.6%)",
+      "independent_units": "32 Vero dev attempts each (Leanstral/Sol); 426 Lean 4.22 val tasks",
+      "status": "open_weight_gpu_probe_staged"
+    },
+    {
+      "chronology": "retrospective",
+      "domain": "Marin Grug Mixtures (Composition)",
+      "headline_metric": "M2 bundle regret 0.1776 vs M1 0.2000; M5 RBF 0.1539",
+      "independent_units": "915 mixtures, 10 construction families, 162 metrics",
+      "status": "retrospective_positive_unverified_prospective"
+    },
+    {
+      "chronology": "retrospective",
+      "domain": "Cross-Domain Surrogate (LOSO-51 / LODO)",
+      "headline_metric": "LOSO TF-IDF 0.2242 vs ridge 0.2447 (n.s.); LODO TF-IDF 0.4263",
+      "independent_units": "51 studies, 985 panels, 3,665 candidate lineages",
+      "status": "advancement_gate_closed"
+    },
+    {
+      "chronology": "retrospective",
+      "domain": "Agentic Traces (Wild + FaaP)",
+      "headline_metric": "AUC/log-loss decoupled on 3/4 axes; FaaP 32.5% attrition, trails base rate LL",
+      "independent_units": "6,584 Wild-Trajectory + 1,794 FaaP + 299 bridge",
+      "status": "negative_calibration_audit"
+    },
+    {
+      "chronology": "source_qualification_only",
+      "domain": "Finance / Healthcare / Cyber / Chem",
+      "headline_metric": "Finance Qwen3-8B excluded; RetroEnv 24-run protocol frozen (heldout sealed)",
+      "independent_units": "16 retro finance studies; Clinical doc; CyberGym v2; RetroEnv 24-run freeze",
+      "status": "pre_rl_qualification"
+    }
+  ],
+  "evidence_tier": "cross_domain_synthesis_with_chronology_separation",
+  "generated_figures": [
+    "experiments/surrogate-models/cross-domain-synthesis-v1/results/figures/fig1_cross_domain_chronology_evidence.pdf",
+    "experiments/surrogate-models/cross-domain-synthesis-v1/results/figures/fig1_cross_domain_chronology_evidence.png",
+    "experiments/surrogate-models/cross-domain-synthesis-v1/results/figures/fig2_zero_leakage_surrogate_risk_coverage.pdf",
+    "experiments/surrogate-models/cross-domain-synthesis-v1/results/figures/fig2_zero_leakage_surrogate_risk_coverage.png",
+    "experiments/surrogate-models/cross-domain-synthesis-v1/results/figures/fig3_composition_entropy_and_scale_transfer.pdf",
+    "experiments/surrogate-models/cross-domain-synthesis-v1/results/figures/fig3_composition_entropy_and_scale_transfer.png",
+    "experiments/surrogate-models/cross-domain-synthesis-v1/results/figures/fig4_formal_verification_qualification_and_support.pdf",
+    "experiments/surrogate-models/cross-domain-synthesis-v1/results/figures/fig4_formal_verification_qualification_and_support.png"
+  ],
+  "input_provenance": [
+    {
+      "bytes": 635,
+      "path": "experiments/mathematics/environment-utility/results/prospective/summary_scores.json",
+      "sha256": "00da014a3df3a7206da6ac948ccbde7e203bbfe8040875130e41c3c4446c7090"
+    },
+    {
+      "bytes": 2556,
+      "path": "experiments/mathematics/environment-utility/rho-h-stress-test/results/stress_summary.json",
+      "sha256": "f73fc987a7d77112a15205d8bbf1a11a7fb0926ea8268789f143bf4b8f88ba18"
+    },
+    {
+      "bytes": 9718,
+      "path": "experiments/mathematics/environment-utility/composition-transfer-cross-domain/results/composition_cross_domain_summary.json",
+      "sha256": "e6d4b066ccc26d8b294f06b07064d2ece235ff5807f353ef81873e315d114fdc"
+    },
+    {
+      "bytes": 33855,
+      "path": "experiments/surrogate-models/selective-abstention-gate-v1/results/selective_abstention_summary.json",
+      "sha256": "490c2221fd2b506683a5201f7ebf57b3815b2d732d5bd51e32ee259012676708"
+    },
+    {
+      "bytes": 34813,
+      "path": "experiments/surrogate-models/zero-leakage-nested-surrogate-v1/results/zero_leakage_nested_surrogate_results.json",
+      "sha256": "8f4014f6f9dea53859e7364ae44afad6bb0492ca2b2b4d4d7d7cac42b575fd2b"
+    },
+    {
+      "bytes": 12247,
+      "path": "experiments/surrogate-models/REGRESSION_EVIDENCE_AUDIT.json",
+      "sha256": "44d4eb25cde2fa56748dbcd674d6edf3357d855bbc3aa41fc6d2ec350f59c008"
+    },
+    {
+      "bytes": 11095,
+      "path": "experiments/surrogate-models/representation-compatibility-v1/UTILITY_ABLATION_RESULT.json",
+      "sha256": "bd15c0b9dfd55c81b41816538b63c5c92b14de89073b8ab3b9b1d7e328d3058d"
+    },
+    {
+      "bytes": 5492,
+      "path": "experiments/agentic/trace-behavior-environment-prediction/cross-source-prefix-audit/results/trace_cross_source_audit_summary.json",
+      "sha256": "c31569f840be1803170cff4daa3f59e495bfc8f5f6a8d010646e779d8220a5af"
+    },
+    {
+      "bytes": 3240,
+      "path": "data/formal-verification/vero/results/development-policy-measurement.v1.json",
+      "sha256": "8c93cf6b1c345906bfcb83d3af6850f5b8717d303ed9bd33065efb60444ea3cb"
+    },
+    {
+      "bytes": 6361,
+      "path": "experiments/cyber/formal-verification/open-weight-lean-support-probe-v1/results/lean422_source_qualification.json",
+      "sha256": "779c08671b080526e5f08de89203b546e97164a43ce19bd0b0706ba34528c91e"
+    }
+  ],
+  "paper_macros_path": "experiments/surrogate-models/cross-domain-synthesis-v1/results/paper_macros.tex",
+  "paper_macros_sha256": "480fad372f624d3e657a2f69803fd507df59567e5030cb79f8fa42bf3f6faac5"
+}
