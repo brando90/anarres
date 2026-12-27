@@ -69,6 +69,29 @@ class ProcessSeparatedAndAblationTests(unittest.TestCase):
             mg["regret_without_reference_retention"],
         )
 
+    def test_checked_in_untied_abstention_all_rankers(self) -> None:
+        p = STUDY_DIR / "results" / "untied_abstention_all_rankers.json"
+        if not p.is_file():
+            self.skipTest("untied_abstention_all_rankers.json not generated yet")
+        d = json.loads(p.read_text(encoding="utf-8"))
+        self.assertEqual(len(d["suites"]), 4)
+        for sid in (
+            "coding_leave_one_decision_out",
+            "finance_leave_one_study_out",
+            "materials_leave_one_study_out",
+            "leave_one_domain_out",
+        ):
+            u = d["suites"][sid]["structured_plus_tfidf_ranker"]["untied_panels_only"]
+            self.assertIn("cardinality_only", u["metrics"])
+            self.assertIn("raw_margin_only", u["metrics"])
+            self.assertIn("n_untied_size2_panels", u)
+            self.assertIn("margin_only", u["study_clustered_ci95"])
+            # Cardinality alone matches or beats z-scored margin on every suite
+            self.assertGreaterEqual(
+                u["metrics"]["cardinality_only"]["roc_auc"],
+                u["metrics"]["margin_only"]["roc_auc"] - 1e-6,
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -55,6 +55,11 @@
       "sha256": "66cb485b37f593ce0ae2969820366d6f4663ce2a4dea3ad3740d228f59e58caf"
     },
     {
+      "bytes": 67316,
+      "path": "experiments/surrogate-models/zero-leakage-nested-surrogate-v1/results/untied_abstention_all_rankers.json",
+      "sha256": "62066b48e181f0bed8c1e03da8c8a32837430c432e52a60304e937cb90cc452e"
+    },
+    {
       "bytes": 1348,
       "path": "experiments/surrogate-models/identifiability-theory-lean4/results/lean_verification_receipt.json",
       "sha256": "c7c924a61c4dfe3eca34df54c41849f3b476529f228f54c9196305b9b6f9b2ba"
@@ -118,10 +123,35 @@
       "bytes": 2794,
       "path": "experiments/ai-for-science/materials-science/mlip-phonon-environment-selection/PROSPECTIVE_PREDICTION_SCORE.json",
       "sha256": "23f422ba5b38f512deb14a0b00b00e0d992f9066f09384cd2b475b015eea0ae0"
+    },
+    {
+      "bytes": 13625,
+      "path": "experiments/ai-for-science/molecular-design/prospective-antibody-acquisition/RESULTS.json",
+      "sha256": "462ea9245eae49c8ac370f445109b06ab6666661cbe6565af70bae3696dd7bb3"
+    },
+    {
+      "bytes": 15659,
+      "path": "experiments/ai-for-science/molecular-design/prospective-protein-acquisition/RESULTS.json",
+      "sha256": "ab87a255f9fafaa9d82b381c660dac4c2d809290070426d4bd38ac79e31fe319"
+    },
+    {
+      "bytes": 7628,
+      "path": "experiments/ai-for-science/molecular-design/reaction-environment-selection/PROSPECTIVE_RESULTS.json",
+      "sha256": "c227acda48ab6b7e208055936a1d60ab2cee3fd7a09a43e98a46f7b4da79ec8f"
+    },
+    {
+      "bytes": 2775,
+      "path": "experiments/finance/retrospective-post-training/heldout-snfinllm/SCORE.json",
+      "sha256": "4fdfc73b1a2f0a6c580592b8267c33da1704b7a4f25d3c23b92b47a2f02abebf"
+    },
+    {
+      "bytes": 17246,
+      "path": "experiments/finance/retrospective-post-training/strict-task-level/SELECTIVE_SCORE.json",
+      "sha256": "b6cce7d47b56b583cdd51d356d3144f3d8cadc61ef8f568f4604260f74bc8f95"
     }
   ],
   "paper_macros_path": "experiments/surrogate-models/cross-domain-synthesis-v1/results/paper_macros.tex",
-  "paper_macros_sha256": "31fedf303b4c6be0015176ee64325f90634854f4a99fbed49e95d74641d75ab8",
+  "paper_macros_sha256": "45ae0473d0c397e70e08b7db45513f86eb7a0b97b4352299bdc5fd67175f1d56",
   "per_intervention_chronology_ledger": [
     {
       "chronology": "prospective",
@@ -213,6 +243,41 @@
       "headline": "AUC/log-loss decoupled on 3/4 axes",
       "intervention": "Agentic Trace Cross-Source Prefix Audit",
       "units": "6584 Wild-Trajectory + 1794 FaaP traces"
+    },
+    {
+      "chronology": "prospective",
+      "domain": "molecular_design",
+      "headline": "UCB regret 0.2405, pairwise 0.833",
+      "intervention": "Molecular Design Prospective Antibody Acquisition",
+      "units": "6 assays, 150 units"
+    },
+    {
+      "chronology": "prospective",
+      "domain": "molecular_design",
+      "headline": "Greedy regret 0.0559, pairwise 0.893",
+      "intervention": "Molecular Design Prospective Protein Acquisition",
+      "units": "7 datasets, 175 units"
+    },
+    {
+      "chronology": "prospective_with_caveat",
+      "domain": "molecular_design",
+      "headline": "3/3 point-correct (3/3 abstained)",
+      "intervention": "Molecular Design Reaction Environment Selection (Q07820)",
+      "units": "3 prospective budget decisions"
+    },
+    {
+      "chronology": "retrospective",
+      "domain": "finance",
+      "headline": "Compact ridge regret 0.7831; CPT transfers, SFT/DPO do not",
+      "intervention": "Finance Held-Out SNFinLLM Stage Transfer",
+      "units": "7 held-out panels"
+    },
+    {
+      "chronology": "retrospective",
+      "domain": "finance",
+      "headline": "Source-held-out selective abstention calibration (requires prospective validation)",
+      "intervention": "Finance Strict Task-Level Selective Calibration",
+      "units": "309 candidate pairs"
     }
   ]
 }

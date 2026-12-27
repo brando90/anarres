@@ -84,6 +84,10 @@ def load_all_sources() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "experiments/surrogate-models/zero-leakage-nested-surrogate-v1/"
             "results/abstention_ablation_and_pi0_recovery.json"
         ),
+        "untied_abstention": (
+            "experiments/surrogate-models/zero-leakage-nested-surrogate-v1/"
+            "results/untied_abstention_all_rankers.json"
+        ),
         "lean_theory": (
             "experiments/surrogate-models/identifiability-theory-lean4/"
             "results/lean_verification_receipt.json"
@@ -123,6 +127,24 @@ def load_all_sources() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         "materials_prospective": (
             "experiments/ai-for-science/materials-science/"
             "mlip-phonon-environment-selection/PROSPECTIVE_PREDICTION_SCORE.json"
+        ),
+        "mol_antibody": (
+            "experiments/ai-for-science/molecular-design/"
+            "prospective-antibody-acquisition/RESULTS.json"
+        ),
+        "mol_protein": (
+            "experiments/ai-for-science/molecular-design/"
+            "prospective-protein-acquisition/RESULTS.json"
+        ),
+        "mol_reaction": (
+            "experiments/ai-for-science/molecular-design/"
+            "reaction-environment-selection/PROSPECTIVE_RESULTS.json"
+        ),
+        "fin_snfinllm": (
+            "experiments/finance/retrospective-post-training/heldout-snfinllm/SCORE.json"
+        ),
+        "fin_selective": (
+            "experiments/finance/retrospective-post-training/strict-task-level/SELECTIVE_SCORE.json"
         ),
     }
     sources: dict[str, Any] = {}
@@ -339,6 +361,69 @@ def build_per_intervention_ledger(src: dict[str, Any]) -> list[dict[str, Any]]:
             "units": f"{wt_count} Wild-Trajectory + {faap_count} FaaP traces",
             "headline": f"AUC/log-loss decoupled on {n_decoupled}/{len(tr['axis_table'])} axes",
         },
+        {
+            "intervention": "Molecular Design Prospective Antibody Acquisition",
+            "domain": "molecular_design",
+            "chronology": "prospective",
+            "units": (
+                f"{src['mol_antibody']['support']['assays']} assays, "
+                f"{src['mol_antibody']['support']['units']} units"
+            ),
+            "headline": (
+                f"UCB regret "
+                f"{src['mol_antibody']['primary_result']['mean_normalized_regret']:.4f}, "
+                f"pairwise {src['mol_antibody']['primary_result']['mean_pairwise_credit']:.3f}"
+            ),
+        },
+        {
+            "intervention": "Molecular Design Prospective Protein Acquisition",
+            "domain": "molecular_design",
+            "chronology": "prospective",
+            "units": (
+                f"{src['mol_protein']['support']['datasets']} datasets, "
+                f"{src['mol_protein']['support']['units']} units"
+            ),
+            "headline": (
+                f"Greedy regret "
+                f"{src['mol_protein']['primary_result']['mean_normalized_regret']:.4f}, "
+                f"pairwise {src['mol_protein']['primary_result']['mean_pairwise_credit']:.3f}"
+            ),
+        },
+        {
+            "intervention": "Molecular Design Reaction Environment Selection (Q07820)",
+            "domain": "molecular_design",
+            "chronology": "prospective_with_caveat",
+            "units": f"{len(src['mol_reaction']['decisions'])} prospective budget decisions",
+            "headline": (
+                f"{sum(1 for d in src['mol_reaction']['decisions'] if d['point_prediction_correct'])}"  # noqa: E501
+                f"/{len(src['mol_reaction']['decisions'])} point-correct "
+                f"({sum(1 for d in src['mol_reaction']['decisions'] if d['abstain'])}/"
+                f"{len(src['mol_reaction']['decisions'])} abstained)"
+            ),
+        },
+        {
+            "intervention": "Finance Held-Out SNFinLLM Stage Transfer",
+            "domain": "finance",
+            "chronology": "retrospective",
+            "units": f"{src['fin_snfinllm']['metrics']['compact_ridge']['panels']} held-out panels",
+            "headline": (
+                f"Compact ridge regret "
+                f"{src['fin_snfinllm']['metrics']['compact_ridge']['mean_normalized_regret']:.4f}; "
+                "CPT transfers, SFT/DPO do not"
+            ),
+        },
+        {
+            "intervention": "Finance Strict Task-Level Selective Calibration",
+            "domain": "finance",
+            "chronology": "retrospective",
+            "units": (
+                f"{src['fin_selective']['rules']['more_data']['conservative_deployment_point']['candidate_pairs']} "  # noqa: E501
+                "candidate pairs"
+            ),
+            "headline": (
+                "Source-held-out selective abstention calibration (requires prospective validation)"
+            ),
+        },
     ]
 
 
@@ -369,7 +454,7 @@ def generate_figures(src: dict[str, Any], ledger: list[dict[str, Any]]) -> list[
         ("shadow", "Outcome-Blind Shadow", OKABE_ITO["purple"]),
         ("prospective_negative", "Prospective (Negative Control)", OKABE_ITO["red"]),
         ("prospective_with_caveat", "Prospective (Caveated)", OKABE_ITO["orange"]),
-        ("prospective", "Prospective (Multi-Scale Recal.)", OKABE_ITO["green"]),
+        ("prospective", "Prospective (RL + Molecular)", OKABE_ITO["green"]),
     ]
     counts = [sum(1 for r in ledger if r["chronology"] == c) for c, _, _ in chron_spec]
     y_pos = np.arange(len(chron_spec))
@@ -383,7 +468,7 @@ def generate_figures(src: dict[str, Any], ledger: list[dict[str, Any]]) -> list[
     ax.set_yticks(y_pos)
     ax.set_yticklabels([lbl for _, lbl, _ in chron_spec])
     ax.set_xlabel(f"Number of Independent Interventions (Total = {len(ledger)})")
-    ax.set_title("Per-Intervention Chronology Ledger Across 13 Studies")
+    ax.set_title(f"Per-Intervention Chronology Ledger Across {len(ledger)} Studies")
     ax.set_xlim(0, max(counts) + 1.4)
     for bar, cnt in zip(bars, counts, strict=True):
         ax.text(
@@ -403,7 +488,6 @@ def generate_figures(src: dict[str, Any], ledger: list[dict[str, Any]]) -> list[
     # Fig 2: Process-Separated Surrogate + Tie-Preserving Abstention Confound Audit
     zl = src["zero_leakage"]["unified_loso_51"]
     fs = src["frozen_suites"]["suites"]
-    ab = src["abstention_ablation"]["abstention_feature_ablation"]
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.6, 3.5))
 
     m_order = [
@@ -438,46 +522,78 @@ def generate_figures(src: dict[str, Any], ledger: list[dict[str, Any]]) -> list[
     for bar, v in zip(b1, vals, strict=True):
         ax1.text(bar.get_x() + bar.get_width() / 2, v + 0.012, f"{v:.3f}", ha="center", fontsize=7)
 
-    # Panel (b): Tie-preserving confound audit (shows why 0.90 AUC collapses on untied panels!)
-    tp_null = ab["tie_preserving_permutation_null_100x"]["uncertainty_only"]["mean_roc_auc"]
-    untied_n = ab["untied_panels_only"]["n_panels"]
-    ab_items = [
-        ("Tie\nIndic.", ab["feature_ablation"]["tie_indicator_only"]["roc_auc"], OKABE_ITO["red"]),
-        ("Tie-Pres.\nNull", tp_null, OKABE_ITO["gray"]),
-        (
-            "Uncert.\n(All 985)",
-            ab["feature_ablation"]["uncertainty_only"]["roc_auc"],
-            OKABE_ITO["blue"],
-        ),
-        ("Margin\n(All 985)", ab["feature_ablation"]["margin_only"]["roc_auc"], OKABE_ITO["sky"]),
-        (
-            f"Margin\n(Untied {untied_n})",
-            ab["untied_panels_only"]["results"]["margin_only"]["roc_auc"],
-            OKABE_ITO["orange"],
-        ),
-        (
-            f"Uncert.\n(Untied {untied_n})",
-            ab["untied_panels_only"]["results"]["uncertainty_only"]["roc_auc"],
-            OKABE_ITO["purple"],
-        ),
+    # Panel (b): Two-confound diagnostic -- Cardinality vs Margin_z vs Raw Margin on untied TF-IDF
+    ua = src["untied_abstention"]["suites"]
+    suites_plot = [
+        ("coding_leave_one_decision_out", "Coding\n(25)"),
+        ("leave_one_domain_out", "LODO\n(706)"),
+        ("materials_leave_one_study_out", "Materials\n(729)"),
+        ("finance_leave_one_study_out", "Finance\n(114)"),
     ]
-    x2 = np.arange(len(ab_items))
-    b2 = ax2.bar(
-        x2,
-        [v for _, v, _ in ab_items],
-        color=[c for _, _, c in ab_items],
+    x2 = np.arange(len(suites_plot))
+    w = 0.25
+    card_v = [
+        ua[s]["structured_plus_tfidf_ranker"]["untied_panels_only"]["metrics"]["cardinality_only"][
+            "roc_auc"
+        ]
+        for s, _ in suites_plot
+    ]
+    mz_v = [
+        ua[s]["structured_plus_tfidf_ranker"]["untied_panels_only"]["metrics"]["margin_only"][
+            "roc_auc"
+        ]
+        for s, _ in suites_plot
+    ]
+    raw_v = [
+        ua[s]["structured_plus_tfidf_ranker"]["untied_panels_only"]["metrics"]["raw_margin_only"][
+            "roc_auc"
+        ]
+        for s, _ in suites_plot
+    ]
+    b_c = ax2.bar(
+        x2 - w,
+        card_v,
+        width=w,
+        color=OKABE_ITO["red"],
         edgecolor=OKABE_ITO["black"],
         linewidth=0.5,
+        label="Cardinality Only",
     )
-    ax2.axhline(0.50, color=OKABE_ITO["black"], linestyle=":", linewidth=1.0, label="Chance (0.50)")
+    b_m = ax2.bar(
+        x2,
+        mz_v,
+        width=w,
+        color=OKABE_ITO["blue"],
+        edgecolor=OKABE_ITO["black"],
+        linewidth=0.5,
+        label="Margin_z (z-scored)",
+    )
+    b_r = ax2.bar(
+        x2 + w,
+        raw_v,
+        width=w,
+        color=OKABE_ITO["green"],
+        edgecolor=OKABE_ITO["black"],
+        linewidth=0.5,
+        label="Raw Margin",
+    )
+    ax2.axhline(0.50, color=OKABE_ITO["black"], linestyle=":", linewidth=1.0)
     ax2.set_xticks(x2)
-    ax2.set_xticklabels([lbl for lbl, _, _ in ab_items], fontsize=7.0)
-    ax2.set_ylabel("Failure-Risk ROC AUC (↑)")
-    ax2.set_title("(b) Tie-Preserving Abstention Confound Audit")
-    ax2.set_ylim(0, 1.08)
-    ax2.legend(loc="upper right", frameon=False)
-    for bar, (_, v, _) in zip(b2, ab_items, strict=True):
-        ax2.text(bar.get_x() + bar.get_width() / 2, v + 0.02, f"{v:.3f}", ha="center", fontsize=6.8)
+    ax2.set_xticklabels([lbl for _, lbl in suites_plot], fontsize=7.2)
+    ax2.set_ylabel("Untied Failure-Risk ROC AUC (↑)")
+    ax2.set_title("(b) Cardinality Beats Margin_z Across All 4 Suites")
+    ax2.set_ylim(0, 1.12)
+    ax2.legend(loc="upper right", frameon=False, fontsize=6.5)
+    for bars in (b_c, b_m, b_r):
+        for bar in bars:
+            v = bar.get_height()
+            ax2.text(
+                bar.get_x() + bar.get_width() / 2,
+                v + 0.015,
+                f"{v:.2f}",
+                ha="center",
+                fontsize=5.8,
+            )
 
     fig.tight_layout()
     for ext in ("pdf", "png"):
@@ -917,33 +1033,39 @@ def build_latex_macros(src: dict[str, Any]) -> str:
         _mc("CfaMTwoBRegret", f"{cfa_m['M2b_support_size_only']['family_macro_regret']:.4f}"),
         _mc("CfaMTwoBNrmse", f"{cfa_m['M2b_support_size_only']['mean_target_nrmse']:.4f}"),
         _mc("CfaMTwoBPval", f"{cfa_p1['M2b_support_size_only']['exact_two_sided_signflip_p']:.4f}"),
+        _mc("CfaMTwoBHolm", f"{cfa_p1['M2b_support_size_only']['holm_bonferroni_p']:.4f}"),
         _mc("CfaMTwoCRegret", f"{cfa_m['M2c_effective_sources_only']['family_macro_regret']:.4f}"),
         _mc("CfaMTwoCNrmse", f"{cfa_m['M2c_effective_sources_only']['mean_target_nrmse']:.4f}"),
         _mc(
             "CfaMTwoCPval",
             f"{cfa_p1['M2c_effective_sources_only']['exact_two_sided_signflip_p']:.4f}",
         ),
+        _mc("CfaMTwoCHolm", f"{cfa_p1['M2c_effective_sources_only']['holm_bonferroni_p']:.4f}"),
         _mc("CfaMTwoDRegret", f"{cfa_m['M2d_hellinger_shift_only']['family_macro_regret']:.4f}"),
         _mc("CfaMTwoDNrmse", f"{cfa_m['M2d_hellinger_shift_only']['mean_target_nrmse']:.4f}"),
         _mc(
             "CfaMTwoDPval",
             f"{cfa_p1['M2d_hellinger_shift_only']['exact_two_sided_signflip_p']:.4f}",
         ),
+        _mc("CfaMTwoDHolm", f"{cfa_p1['M2d_hellinger_shift_only']['holm_bonferroni_p']:.4f}"),
         _mc("CfaMTwoBundleRegret", f"{cfa_m['M2_full_7feat_bundle']['family_macro_regret']:.4f}"),
         _mc("CfaMTwoBundleNrmse", f"{cfa_m['M2_full_7feat_bundle']['mean_target_nrmse']:.4f}"),
         _mc(
             "CfaMTwoBundlePval",
             f"{cfa_p1['M2_full_7feat_bundle']['exact_two_sided_signflip_p']:.4f}",
         ),
+        _mc("CfaMTwoBundleHolm", f"{cfa_p1['M2_full_7feat_bundle']['holm_bonferroni_p']:.4f}"),
         _mc(
             "CfaMTwoAvsMTwoPval", f"{cfa_dir['M2a_vs_M2_bundle']['exact_two_sided_signflip_p']:.4f}"
         ),
         _mc("CfaMThreeRegret", f"{cfa_m['M3_poly2_quadratic']['family_macro_regret']:.4f}"),
         _mc("CfaMThreeNrmse", f"{cfa_m['M3_poly2_quadratic']['mean_target_nrmse']:.4f}"),
         _mc("CfaMThreePval", f"{cfa_p1['M3_poly2_quadratic']['exact_two_sided_signflip_p']:.4f}"),
+        _mc("CfaMThreeHolm", f"{cfa_p1['M3_poly2_quadratic']['holm_bonferroni_p']:.4f}"),
         _mc("CfaMFourRegret", f"{cfa_m['M4_content_linear']['family_macro_regret']:.4f}"),
         _mc("CfaMFourNrmse", f"{cfa_m['M4_content_linear']['mean_target_nrmse']:.4f}"),
         _mc("CfaMFourPval", f"{cfa_p1['M4_content_linear']['exact_two_sided_signflip_p']:.4f}"),
+        _mc("CfaMFourHolm", f"{cfa_p1['M4_content_linear']['holm_bonferroni_p']:.4f}"),
         _mc("CfaMFiveRegret", f"{cfa_m['M5_content_hellinger_rbf']['family_macro_regret']:.4f}"),
         _mc("CfaMFiveOrder", f"{cfa_m['M5_content_hellinger_rbf']['family_macro_ordering']:.4f}"),
         _mc("CfaMFiveNrmse", f"{cfa_m['M5_content_hellinger_rbf']['mean_target_nrmse']:.4f}"),
@@ -976,6 +1098,63 @@ def build_latex_macros(src: dict[str, Any]) -> str:
             "CfaMSixVsMFivePval",
             f"{cfa_dir['M6_content_vs_M5_content']['exact_two_sided_signflip_p']:.4f}",
         ),
+        # Homogeneous untied-panel TF-IDF abstention macros (cardinality vs margin_z vs raw)
+        _mc(
+            "TfidfUntiedCodingCardAUC",
+            f"{src['untied_abstention']['suites']['coding_leave_one_decision_out']['structured_plus_tfidf_ranker']['untied_panels_only']['metrics']['cardinality_only']['roc_auc']:.4f}",
+        ),
+        _mc(
+            "TfidfUntiedCodingAUC",
+            f"{src['untied_abstention']['suites']['coding_leave_one_decision_out']['structured_plus_tfidf_ranker']['untied_panels_only']['metrics']['margin_only']['roc_auc']:.4f}",
+        ),
+        _mc(
+            "TfidfUntiedLodoCardAUC",
+            f"{src['untied_abstention']['suites']['leave_one_domain_out']['structured_plus_tfidf_ranker']['untied_panels_only']['metrics']['cardinality_only']['roc_auc']:.4f}",
+        ),
+        _mc(
+            "TfidfUntiedLodoAUC",
+            f"{src['untied_abstention']['suites']['leave_one_domain_out']['structured_plus_tfidf_ranker']['untied_panels_only']['metrics']['margin_only']['roc_auc']:.4f}",
+        ),
+        _mc(
+            "TfidfUntiedLodoRawAUC",
+            f"{src['untied_abstention']['suites']['leave_one_domain_out']['structured_plus_tfidf_ranker']['untied_panels_only']['metrics']['raw_margin_only']['roc_auc']:.4f}",
+        ),
+        _mc(
+            "TfidfUntiedMatCardAUC",
+            f"{src['untied_abstention']['suites']['materials_leave_one_study_out']['structured_plus_tfidf_ranker']['untied_panels_only']['metrics']['cardinality_only']['roc_auc']:.4f}",
+        ),
+        _mc(
+            "TfidfUntiedMatAUC",
+            f"{src['untied_abstention']['suites']['materials_leave_one_study_out']['structured_plus_tfidf_ranker']['untied_panels_only']['metrics']['margin_only']['roc_auc']:.4f}",
+        ),
+        _mc(
+            "TfidfUntiedMatRawAUC",
+            f"{src['untied_abstention']['suites']['materials_leave_one_study_out']['structured_plus_tfidf_ranker']['untied_panels_only']['metrics']['raw_margin_only']['roc_auc']:.4f}",
+        ),
+        _mc(
+            "TfidfUntiedFinCardAUC",
+            f"{src['untied_abstention']['suites']['finance_leave_one_study_out']['structured_plus_tfidf_ranker']['untied_panels_only']['metrics']['cardinality_only']['roc_auc']:.4f}",
+        ),
+        _mc(
+            "TfidfUntiedFinAUC",
+            f"{src['untied_abstention']['suites']['finance_leave_one_study_out']['structured_plus_tfidf_ranker']['untied_panels_only']['metrics']['margin_only']['roc_auc']:.4f}",
+        ),
+        _mc(
+            "TfidfUntiedFinRawAUC",
+            f"{src['untied_abstention']['suites']['finance_leave_one_study_out']['structured_plus_tfidf_ranker']['untied_panels_only']['metrics']['raw_margin_only']['roc_auc']:.4f}",
+        ),
+        # Molecular design prospective macros
+        _mc(
+            "MolAntibodyRegret",
+            f"{src['mol_antibody']['primary_result']['mean_normalized_regret']:.4f}",
+        ),
+        _mc("MolAntibodyAssays", src["mol_antibody"]["support"]["assays"]),
+        _mc(
+            "MolProteinRegret",
+            f"{src['mol_protein']['primary_result']['mean_normalized_regret']:.4f}",
+        ),
+        _mc("MolProteinDatasets", src["mol_protein"]["support"]["datasets"]),
+        _mc("MolReactionDecisions", len(src["mol_reaction"]["decisions"])),
         # Other domains
         _mc("FrozenRouteAURC", f"{frozen_aurc:.4f}"),
         _mc("CodingProspWins", cs["prospective_wins"]),

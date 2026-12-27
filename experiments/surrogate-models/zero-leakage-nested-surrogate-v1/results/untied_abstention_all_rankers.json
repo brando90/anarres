@@ -1,0 +1,2027 @@
+{
+  "artifact": "anarres_untied_abstention_all_rankers_v2",
+  "evidence_tier": "retrospective_homogeneous_suite_two_confound_abstention_audit",
+  "n_permutations": 100,
+  "n_study_bootstrap_draws": 2000,
+  "omitted_suite_note": "controlled_leave_one_study_out (5 folds, 5 panels) is omitted because at most 2/5 panels are untied under structured_plus_tfidf_ranker (0/5 for structured-only).",
+  "predictions_sha256": "6a76c01e4a504e2cf3ef7f0d8d956fd18265aee115603bb252cdc791a32a6046",
+  "suites": {
+    "coding_leave_one_decision_out": {
+      "empirical_bayes_domain_shrinkage_ranker": {
+        "all_panels": {
+          "cardinality_only": {
+            "panel_aurc": 0.0058242550747707,
+            "roc_auc": 0.9038461538461539,
+            "study_macro_aurc": 0.0027336716955337187
+          },
+          "margin_only": {
+            "panel_aurc": 0.003636497339520246,
+            "roc_auc": 0.8269230769230769,
+            "study_macro_aurc": 0.0033024231470527208
+          },
+          "raw_margin_only": {
+            "panel_aurc": 0.003636497339520246,
+            "roc_auc": 0.8269230769230769,
+            "study_macro_aurc": 0.0033024231470527208
+          },
+          "tie_indicator_only": {
+            "panel_aurc": 0.004289707869273332,
+            "roc_auc": 0.46153846153846156,
+            "study_macro_aurc": 0.0033024231470527208
+          }
+        },
+        "failure_prevalence": 0.037037037037037035,
+        "n_panels": 27,
+        "n_studies": 14,
+        "n_tied_panels": 2,
+        "n_untied_panels": 25,
+        "tie_preserving_null_100x": {
+          "cardinality_only": {
+            "ci95_roc_auc": [
+              0.421875,
+              0.8284239130434782
+            ],
+            "fraction_perm_ge_real": 0.01,
+            "mean_roc_auc": 0.6378935695692353,
+            "n_permutations": 100,
+            "real_minus_perm_mean": 0.2659525842769186,
+            "sd_roc_auc": 0.11493497089929966
+          },
+          "margin_only": {
+            "ci95_roc_auc": [
+              0.4152544265756985,
+              0.8308234126984126
+            ],
+            "fraction_perm_ge_real": 0.04,
+            "mean_roc_auc": 0.6359091713489344,
+            "n_permutations": 100,
+            "real_minus_perm_mean": 0.19101390557414244,
+            "sd_roc_auc": 0.1083231111913307
+          },
+          "raw_margin_only": {
+            "ci95_roc_auc": [
+              0.4151155462184874,
+              0.8647023809523808
+            ],
+            "fraction_perm_ge_real": 0.08,
+            "mean_roc_auc": 0.6523917790698845,
+            "n_permutations": 100,
+            "real_minus_perm_mean": 0.17453129785319232,
+            "sd_roc_auc": 0.12241298376835448
+          }
+        },
+        "untied_panels_only": {
+          "metrics": {
+            "cardinality_only": {
+              "panel_aurc": 0.0025273995998608407,
+              "roc_auc": 0.8958333333333334,
+              "study_macro_aurc": 0.002282854846955128
+            },
+            "margin_only": {
+              "panel_aurc": 0.0025273995998608407,
+              "roc_auc": 0.8958333333333334,
+              "study_macro_aurc": 0.002282854846955128
+            },
+            "raw_margin_only": {
+              "panel_aurc": 0.0025273995998608407,
+              "roc_auc": 0.8958333333333334,
+              "study_macro_aurc": 0.002282854846955128
+            }
+          },
+          "n_panels": 25,
+          "n_untied_size2_panels": 5,
+          "study_clustered_ci95": {
+            "cardinality_only": {
+              "ci95": [
+                0.6818181818181818,
+                0.9825031928480203
+              ],
+              "n_studies": 13,
+              "valid_draws": 1329
+            },
+            "margin_only": {
+              "ci95": [
+                0.6818181818181818,
+                0.9825031928480203
+              ],
+              "n_studies": 13,
+              "valid_draws": 1329
+            },
+            "raw_margin_only": {
+              "ci95": [
+                0.6818181818181818,
+                0.9825031928480203
+              ],
+              "n_studies": 13,
+              "valid_draws": 1329
+            }
+          },
+          "tie_preserving_null_100x": {
+            "cardinality_only": {
+              "ci95_roc_auc": [
+                0.3887104743083004,
+                0.9043560606060604
+              ],
+              "fraction_perm_ge_real": 0.03,
+              "mean_roc_auc": 0.6501157464135153,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.24571758691981804,
+              "sd_roc_auc": 0.13412565981336244
+            },
+            "margin_only": {
+              "ci95_roc_auc": [
+                0.33541666666666664,
+                0.8909722222222222
+              ],
+              "fraction_perm_ge_real": 0.02,
+              "mean_roc_auc": 0.644563628753577,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.2512697045797564,
+              "sd_roc_auc": 0.13628946504767334
+            },
+            "raw_margin_only": {
+              "ci95_roc_auc": [
+                0.3576232247284879,
+                0.9335317460317456
+              ],
+              "fraction_perm_ge_real": 0.04,
+              "mean_roc_auc": 0.661276354694796,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.23455697863853742,
+              "sd_roc_auc": 0.1412059964562907
+            }
+          }
+        }
+      },
+      "measurement_only_ridge": {
+        "all_panels": {
+          "cardinality_only": {
+            "panel_aurc": 0.00999224072423783,
+            "roc_auc": 0.9930555555555556,
+            "study_macro_aurc": 0.007835712511860249
+          },
+          "margin_only": {
+            "panel_aurc": 0.01579620837187379,
+            "roc_auc": 0.8680555555555556,
+            "study_macro_aurc": 0.015101470660384744
+          },
+          "raw_margin_only": {
+            "panel_aurc": 0.07363457134738059,
+            "roc_auc": 0.5347222222222221,
+            "study_macro_aurc": 0.059796817935058345
+          },
+          "tie_indicator_only": {
+            "panel_aurc": 0.1260602792880826,
+            "roc_auc": 0.4583333333333333,
+            "study_macro_aurc": 0.013898969457884745
+          }
+        },
+        "failure_prevalence": 0.1111111111111111,
+        "n_panels": 27,
+        "n_studies": 14,
+        "n_tied_panels": 2,
+        "n_untied_panels": 25,
+        "tie_preserving_null_100x": {
+          "cardinality_only": {
+            "ci95_roc_auc": [
+              0.4239338235294118,
+              0.8370780892448512
+            ],
+            "fraction_perm_ge_real": 0.0,
+            "mean_roc_auc": 0.6489118953887322,
+            "n_permutations": 100,
+            "real_minus_perm_mean": 0.3441436601668234,
+            "sd_roc_auc": 0.11827558038441059
+          },
+          "margin_only": {
+            "ci95_roc_auc": [
+              0.4521726190476191,
+              0.8287993421052631
+            ],
+            "fraction_perm_ge_real": 0.0,
+            "mean_roc_auc": 0.6458876613809107,
+            "n_permutations": 100,
+            "real_minus_perm_mean": 0.2221678941746449,
+            "sd_roc_auc": 0.10996099638364798
+          },
+          "raw_margin_only": {
+            "ci95_roc_auc": [
+              0.41551198257080607,
+              0.8467083333333333
+            ],
+            "fraction_perm_ge_real": 0.75,
+            "mean_roc_auc": 0.6108467041929212,
+            "n_permutations": 100,
+            "real_minus_perm_mean": -0.0761244819706991,
+            "sd_roc_auc": 0.1191849953466849
+          }
+        },
+        "untied_panels_only": {
+          "metrics": {
+            "cardinality_only": {
+              "panel_aurc": 0.007394066266527506,
+              "roc_auc": 0.9924242424242424,
+              "study_macro_aurc": 0.008200014610268737
+            },
+            "margin_only": {
+              "panel_aurc": 0.009620001474916628,
+              "roc_auc": 0.9469696969696969,
+              "study_macro_aurc": 0.009495015905268737
+            },
+            "raw_margin_only": {
+              "panel_aurc": 0.07208543348846395,
+              "roc_auc": 0.5833333333333334,
+              "study_macro_aurc": 0.05762846681645569
+            }
+          },
+          "n_panels": 25,
+          "n_untied_size2_panels": 5,
+          "study_clustered_ci95": {
+            "cardinality_only": {
+              "ci95": [
+                0.9285714285714286,
+                1.0
+              ],
+              "n_studies": 13,
+              "valid_draws": 1795
+            },
+            "margin_only": {
+              "ci95": [
+                0.6481481481481481,
+                1.0
+              ],
+              "n_studies": 13,
+              "valid_draws": 1795
+            },
+            "raw_margin_only": {
+              "ci95": [
+                0.018518518518518517,
+                1.0
+              ],
+              "n_studies": 13,
+              "valid_draws": 1795
+            }
+          },
+          "tie_preserving_null_100x": {
+            "cardinality_only": {
+              "ci95_roc_auc": [
+                0.3887104743083004,
+                0.9036706349206346
+              ],
+              "fraction_perm_ge_real": 0.0,
+              "mean_roc_auc": 0.6494615719244338,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.34296267049980866,
+              "sd_roc_auc": 0.12538757223997585
+            },
+            "margin_only": {
+              "ci95_roc_auc": [
+                0.4044342105263158,
+                0.8771825396825396
+              ],
+              "fraction_perm_ge_real": 0.0,
+              "mean_roc_auc": 0.6389434882899515,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.3080262086797454,
+              "sd_roc_auc": 0.1239398641449953
+            },
+            "raw_margin_only": {
+              "ci95_roc_auc": [
+                0.3533235294117647,
+                0.8637681159420284
+              ],
+              "fraction_perm_ge_real": 0.56,
+              "mean_roc_auc": 0.607332557010525,
+              "n_permutations": 100,
+              "real_minus_perm_mean": -0.02399922367719165,
+              "sd_roc_auc": 0.1303280199243752
+            }
+          }
+        }
+      },
+      "structured_pairwise_ranker": {
+        "all_panels": {
+          "cardinality_only": {
+            "panel_aurc": 0.0058242550747707,
+            "roc_auc": 0.9038461538461539,
+            "study_macro_aurc": 0.0027336716955337187
+          },
+          "margin_only": {
+            "panel_aurc": 0.003636497339520246,
+            "roc_auc": 0.8076923076923076,
+            "study_macro_aurc": 0.0033024231470527208
+          },
+          "raw_margin_only": {
+            "panel_aurc": 0.003636497339520246,
+            "roc_auc": 0.8269230769230769,
+            "study_macro_aurc": 0.0033024231470527208
+          },
+          "tie_indicator_only": {
+            "panel_aurc": 0.004289707869273332,
+            "roc_auc": 0.46153846153846156,
+            "study_macro_aurc": 0.0033024231470527208
+          }
+        },
+        "failure_prevalence": 0.037037037037037035,
+        "n_panels": 27,
+        "n_studies": 14,
+        "n_tied_panels": 2,
+        "n_untied_panels": 25,
+        "tie_preserving_null_100x": {
+          "cardinality_only": {
+            "ci95_roc_auc": [
+              0.421875,
+              0.8284239130434782
+            ],
+            "fraction_perm_ge_real": 0.01,
+            "mean_roc_auc": 0.6378935695692353,
+            "n_permutations": 100,
+            "real_minus_perm_mean": 0.2659525842769186,
+            "sd_roc_auc": 0.11493497089929966
+          },
+          "margin_only": {
+            "ci95_roc_auc": [
+              0.42828744314489925,
+              0.8277546296296295
+            ],
+            "fraction_perm_ge_real": 0.06,
+            "mean_roc_auc": 0.6350548513225971,
+            "n_permutations": 100,
+            "real_minus_perm_mean": 0.1726374563697105,
+            "sd_roc_auc": 0.1056544379553175
+          },
+          "raw_margin_only": {
+            "ci95_roc_auc": [
+              0.41665966386554626,
+              0.8649019607843137
+            ],
+            "fraction_perm_ge_real": 0.08,
+            "mean_roc_auc": 0.6509443138692561,
+            "n_permutations": 100,
+            "real_minus_perm_mean": 0.17597876305382076,
+            "sd_roc_auc": 0.12200933134353222
+          }
+        },
+        "untied_panels_only": {
+          "metrics": {
+            "cardinality_only": {
+              "panel_aurc": 0.0025273995998608407,
+              "roc_auc": 0.8958333333333334,
+              "study_macro_aurc": 0.002282854846955128
+            },
+            "margin_only": {
+              "panel_aurc": 0.0025273995998608407,
+              "roc_auc": 0.875,
+              "study_macro_aurc": 0.002282854846955128
+            },
+            "raw_margin_only": {
+              "panel_aurc": 0.0025273995998608407,
+              "roc_auc": 0.8958333333333334,
+              "study_macro_aurc": 0.002282854846955128
+            }
+          },
+          "n_panels": 25,
+          "n_untied_size2_panels": 5,
+          "study_clustered_ci95": {
+            "cardinality_only": {
+              "ci95": [
+                0.6818181818181818,
+                0.9825031928480203
+              ],
+              "n_studies": 13,
+              "valid_draws": 1329
+            },
+            "margin_only": {
+              "ci95": [
+                0.65,
+                0.9650063856960408
+              ],
+              "n_studies": 13,
+              "valid_draws": 1329
+            },
+            "raw_margin_only": {
+              "ci95": [
+                0.6818181818181818,
+                0.9825031928480203
+              ],
+              "n_studies": 13,
+              "valid_draws": 1329
+            }
+          },
+          "tie_preserving_null_100x": {
+            "cardinality_only": {
+              "ci95_roc_auc": [
+                0.3887104743083004,
+                0.9043560606060604
+              ],
+              "fraction_perm_ge_real": 0.03,
+              "mean_roc_auc": 0.6501157464135153,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.24571758691981804,
+              "sd_roc_auc": 0.13412565981336244
+            },
+            "margin_only": {
+              "ci95_roc_auc": [
+                0.350712481962482,
+                0.8913690476190474
+              ],
+              "fraction_perm_ge_real": 0.04,
+              "mean_roc_auc": 0.6411312546982489,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.23386874530175106,
+              "sd_roc_auc": 0.13268872563090997
+            },
+            "raw_margin_only": {
+              "ci95_roc_auc": [
+                0.35637009189640767,
+                0.9198863636363633
+              ],
+              "fraction_perm_ge_real": 0.05,
+              "mean_roc_auc": 0.6596018983805564,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.236231434952777,
+              "sd_roc_auc": 0.14141957049107753
+            }
+          }
+        }
+      },
+      "structured_plus_tfidf_ranker": {
+        "all_panels": {
+          "cardinality_only": {
+            "panel_aurc": 0.007564361058253078,
+            "roc_auc": 0.9930555555555556,
+            "study_macro_aurc": 0.005062161571015861
+          },
+          "margin_only": {
+            "panel_aurc": 0.010130811373992044,
+            "roc_auc": 0.8680555555555556,
+            "study_macro_aurc": 0.009341018706323324
+          },
+          "raw_margin_only": {
+            "panel_aurc": 0.010130811373992044,
+            "roc_auc": 0.8680555555555556,
+            "study_macro_aurc": 0.009341018706323324
+          },
+          "tie_indicator_only": {
+            "panel_aurc": 0.049348224354607985,
+            "roc_auc": 0.4583333333333333,
+            "study_macro_aurc": 0.008138517503823325
+          }
+        },
+        "failure_prevalence": 0.1111111111111111,
+        "n_panels": 27,
+        "n_studies": 14,
+        "n_tied_panels": 2,
+        "n_untied_panels": 25,
+        "tie_preserving_null_100x": {
+          "cardinality_only": {
+            "ci95_roc_auc": [
+              0.36770833333333336,
+              0.8370780892448512
+            ],
+            "fraction_perm_ge_real": 0.0,
+            "mean_roc_auc": 0.6399143245173835,
+            "n_permutations": 100,
+            "real_minus_perm_mean": 0.3531412310381721,
+            "sd_roc_auc": 0.11609254684516238
+          },
+          "margin_only": {
+            "ci95_roc_auc": [
+              0.41733766233766234,
+              0.8255338868003341
+            ],
+            "fraction_perm_ge_real": 0.0,
+            "mean_roc_auc": 0.6363811682106624,
+            "n_permutations": 100,
+            "real_minus_perm_mean": 0.2316743873448932,
+            "sd_roc_auc": 0.10720918191033879
+          },
+          "raw_margin_only": {
+            "ci95_roc_auc": [
+              0.3909659090909091,
+              0.8560956790123456
+            ],
+            "fraction_perm_ge_real": 0.01,
+            "mean_roc_auc": 0.6496887220422465,
+            "n_permutations": 100,
+            "real_minus_perm_mean": 0.2183668335133091,
+            "sd_roc_auc": 0.11738229377394221
+          }
+        },
+        "untied_panels_only": {
+          "metrics": {
+            "cardinality_only": {
+              "panel_aurc": 0.004558816104084907,
+              "roc_auc": 0.9924242424242424,
+              "study_macro_aurc": 0.004983351980650395
+            },
+            "margin_only": {
+              "panel_aurc": 0.00678475131247403,
+              "roc_auc": 0.9469696969696969,
+              "study_macro_aurc": 0.0062783532756503935
+            },
+            "raw_margin_only": {
+              "panel_aurc": 0.00678475131247403,
+              "roc_auc": 0.9469696969696969,
+              "study_macro_aurc": 0.0062783532756503935
+            }
+          },
+          "n_panels": 25,
+          "n_untied_size2_panels": 5,
+          "study_clustered_ci95": {
+            "cardinality_only": {
+              "ci95": [
+                0.9285714285714286,
+                1.0
+              ],
+              "n_studies": 13,
+              "valid_draws": 1795
+            },
+            "margin_only": {
+              "ci95": [
+                0.6481481481481481,
+                1.0
+              ],
+              "n_studies": 13,
+              "valid_draws": 1795
+            },
+            "raw_margin_only": {
+              "ci95": [
+                0.6481481481481481,
+                1.0
+              ],
+              "n_studies": 13,
+              "valid_draws": 1795
+            }
+          },
+          "tie_preserving_null_100x": {
+            "cardinality_only": {
+              "ci95_roc_auc": [
+                0.37545289855072467,
+                0.9043560606060604
+              ],
+              "fraction_perm_ge_real": 0.0,
+              "mean_roc_auc": 0.6530044932617822,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.3394197491624602,
+              "sd_roc_auc": 0.12926460716098587
+            },
+            "margin_only": {
+              "ci95_roc_auc": [
+                0.3471252860411899,
+                0.8724184782608695
+              ],
+              "fraction_perm_ge_real": 0.0,
+              "mean_roc_auc": 0.6384779278496215,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.30849176912007537,
+              "sd_roc_auc": 0.1314076014451799
+            },
+            "raw_margin_only": {
+              "ci95_roc_auc": [
+                0.3642955043859649,
+                0.9011724386724387
+              ],
+              "fraction_perm_ge_real": 0.02,
+              "mean_roc_auc": 0.6565980947758812,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.29037160219381575,
+              "sd_roc_auc": 0.13971323317985873
+            }
+          }
+        }
+      }
+    },
+    "finance_leave_one_study_out": {
+      "empirical_bayes_domain_shrinkage_ranker": {
+        "all_panels": {
+          "cardinality_only": {
+            "panel_aurc": 0.31039078567831135,
+            "roc_auc": 0.6653689284390062,
+            "study_macro_aurc": 0.23954614904979563
+          },
+          "margin_only": {
+            "panel_aurc": 0.29445757059439975,
+            "roc_auc": 0.7250648869113829,
+            "study_macro_aurc": 0.22590191495394157
+          },
+          "raw_margin_only": {
+            "panel_aurc": 0.20297902378585134,
+            "roc_auc": 0.8952539859102706,
+            "study_macro_aurc": 0.12353377949426267
+          },
+          "tie_indicator_only": {
+            "panel_aurc": 0.2748151900293519,
+            "roc_auc": 0.7620504263997034,
+            "study_macro_aurc": 0.13121730450515945
+          }
+        },
+        "failure_prevalence": 0.5838926174496645,
+        "n_panels": 149,
+        "n_studies": 16,
+        "n_tied_panels": 48,
+        "n_untied_panels": 101,
+        "tie_preserving_null_100x": {
+          "cardinality_only": {
+            "ci95_roc_auc": [
+              0.5997877497693288,
+              0.7499875688952792
+            ],
+            "fraction_perm_ge_real": 0.52,
+            "mean_roc_auc": 0.6730221075604541,
+            "n_permutations": 100,
+            "real_minus_perm_mean": -0.007653179121447917,
+            "sd_roc_auc": 0.03955150258944207
+          },
+          "margin_only": {
+            "ci95_roc_auc": [
+              0.6366940293302985,
+              0.7744003247138814
+            ],
+            "fraction_perm_ge_real": 0.31,
+            "mean_roc_auc": 0.7093014428097664,
+            "n_permutations": 100,
+            "real_minus_perm_mean": 0.015763444101616564,
+            "sd_roc_auc": 0.03307288818664602
+          },
+          "raw_margin_only": {
+            "ci95_roc_auc": [
+              0.678520805518469,
+              0.822261987696133
+            ],
+            "fraction_perm_ge_real": 0.0,
+            "mean_roc_auc": 0.7533445863471802,
+            "n_permutations": 100,
+            "real_minus_perm_mean": 0.14190939956309045,
+            "sd_roc_auc": 0.03852504046360488
+          }
+        },
+        "untied_panels_only": {
+          "metrics": {
+            "cardinality_only": {
+              "panel_aurc": 0.24044482464302475,
+              "roc_auc": 0.6362704918032787,
+              "study_macro_aurc": 0.2578950126918829
+            },
+            "margin_only": {
+              "panel_aurc": 0.2717248368761528,
+              "roc_auc": 0.41823770491803275,
+              "study_macro_aurc": 0.40456611555479516
+            },
+            "raw_margin_only": {
+              "panel_aurc": 0.13677133712888825,
+              "roc_auc": 0.7944672131147542,
+              "study_macro_aurc": 0.1127085051536536
+            }
+          },
+          "n_panels": 101,
+          "n_untied_size2_panels": 45,
+          "study_clustered_ci95": {
+            "cardinality_only": {
+              "ci95": [
+                0.41380570205438355,
+                0.76752688172043
+              ],
+              "n_studies": 14,
+              "valid_draws": 2000
+            },
+            "margin_only": {
+              "ci95": [
+                0.23966116738457396,
+                0.5993046844754162
+              ],
+              "n_studies": 14,
+              "valid_draws": 2000
+            },
+            "raw_margin_only": {
+              "ci95": [
+                0.5656220738045411,
+                0.932217632815838
+              ],
+              "n_studies": 14,
+              "valid_draws": 2000
+            }
+          },
+          "tie_preserving_null_100x": {
+            "cardinality_only": {
+              "ci95_roc_auc": [
+                0.5306678569267081,
+                0.7247257403613335
+              ],
+              "fraction_perm_ge_real": 0.38,
+              "mean_roc_auc": 0.6215377125964245,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.014732779206854119,
+              "sd_roc_auc": 0.050141494608509266
+            },
+            "margin_only": {
+              "ci95_roc_auc": [
+                0.42854692097519964,
+                0.6129154660174879
+              ],
+              "fraction_perm_ge_real": 0.98,
+              "mean_roc_auc": 0.522598174793214,
+              "n_permutations": 100,
+              "real_minus_perm_mean": -0.10436046987518127,
+              "sd_roc_auc": 0.05131303222157272
+            },
+            "raw_margin_only": {
+              "ci95_roc_auc": [
+                0.47339390743556253,
+                0.6858982024073487
+              ],
+              "fraction_perm_ge_real": 0.0,
+              "mean_roc_auc": 0.58123040146502,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.21323681164973418,
+              "sd_roc_auc": 0.05662201236318641
+            }
+          }
+        }
+      },
+      "measurement_only_ridge": {
+        "all_panels": {
+          "cardinality_only": {
+            "panel_aurc": 0.27502120966347887,
+            "roc_auc": 0.7035595105672969,
+            "study_macro_aurc": 0.21309686358822813
+          },
+          "margin_only": {
+            "panel_aurc": 0.27943065029648095,
+            "roc_auc": 0.8293474230626621,
+            "study_macro_aurc": 0.37009135754402955
+          },
+          "raw_margin_only": {
+            "panel_aurc": 0.2106114738011382,
+            "roc_auc": 0.889599555061179,
+            "study_macro_aurc": 0.13640585743798175
+          },
+          "tie_indicator_only": {
+            "panel_aurc": 0.2608663730890871,
+            "roc_auc": 0.7701149425287357,
+            "study_macro_aurc": 0.2139496221066755
+          }
+        },
+        "failure_prevalence": 0.5838926174496645,
+        "n_panels": 149,
+        "n_studies": 16,
+        "n_tied_panels": 47,
+        "n_untied_panels": 102,
+        "tie_preserving_null_100x": {
+          "cardinality_only": {
+            "ci95_roc_auc": [
+              0.6052486917844061,
+              0.7369960178375392
+            ],
+            "fraction_perm_ge_real": 0.19,
+            "mean_roc_auc": 0.6689582286868045,
+            "n_permutations": 100,
+            "real_minus_perm_mean": 0.034601281880492385,
+            "sd_roc_auc": 0.03662951318261623
+          },
+          "margin_only": {
+            "ci95_roc_auc": [
+              0.6739113691803003,
+              0.8010317821255322
+            ],
+            "fraction_perm_ge_real": 0.0,
+            "mean_roc_auc": 0.74004766727757,
+            "n_permutations": 100,
+            "real_minus_perm_mean": 0.08929975578509208,
+            "sd_roc_auc": 0.033757211075618326
+          },
+          "raw_margin_only": {
+            "ci95_roc_auc": [
+              0.6596358605295257,
+              0.7858985091285977
+            ],
+            "fraction_perm_ge_real": 0.0,
+            "mean_roc_auc": 0.7265524325039433,
+            "n_permutations": 100,
+            "real_minus_perm_mean": 0.16304712255723575,
+            "sd_roc_auc": 0.0362149536863232
+          }
+        },
+        "untied_panels_only": {
+          "metrics": {
+            "cardinality_only": {
+              "panel_aurc": 0.19382388048678822,
+              "roc_auc": 0.6856854838709676,
+              "study_macro_aurc": 0.2264606467578931
+            },
+            "margin_only": {
+              "panel_aurc": 0.2514167047565422,
+              "roc_auc": 0.6288306451612903,
+              "study_macro_aurc": 0.467567546490604
+            },
+            "raw_margin_only": {
+              "panel_aurc": 0.1508867312486395,
+              "roc_auc": 0.7598790322580644,
+              "study_macro_aurc": 0.18392815393432946
+            }
+          },
+          "n_panels": 102,
+          "n_untied_size2_panels": 45,
+          "study_clustered_ci95": {
+            "cardinality_only": {
+              "ci95": [
+                0.5042428903537601,
+                0.847579365079365
+              ],
+              "n_studies": 15,
+              "valid_draws": 2000
+            },
+            "margin_only": {
+              "ci95": [
+                0.3032282116581777,
+                0.7978093961604893
+              ],
+              "n_studies": 15,
+              "valid_draws": 2000
+            },
+            "raw_margin_only": {
+              "ci95": [
+                0.4580664908008658,
+                0.9261506671421196
+              ],
+              "n_studies": 15,
+              "valid_draws": 2000
+            }
+          },
+          "tie_preserving_null_100x": {
+            "cardinality_only": {
+              "ci95_roc_auc": [
+                0.5405928198270833,
+                0.713161767555197
+              ],
+              "fraction_perm_ge_real": 0.1,
+              "mean_roc_auc": 0.62194715167909,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.06373833219187763,
+              "sd_roc_auc": 0.047046837242845876
+            },
+            "margin_only": {
+              "ci95_roc_auc": [
+                0.48244645792476665,
+                0.6446228238538062
+              ],
+              "fraction_perm_ge_real": 0.07,
+              "mean_roc_auc": 0.5620952785585728,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.0667353666027175,
+              "sd_roc_auc": 0.04474768007885901
+            },
+            "raw_margin_only": {
+              "ci95_roc_auc": [
+                0.458296041611863,
+                0.6433510257017718
+              ],
+              "fraction_perm_ge_real": 0.0,
+              "mean_roc_auc": 0.5484492757581821,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.21142975649988227,
+              "sd_roc_auc": 0.046663510591368834
+            }
+          }
+        }
+      },
+      "structured_pairwise_ranker": {
+        "all_panels": {
+          "cardinality_only": {
+            "panel_aurc": 0.2735471666156906,
+            "roc_auc": 0.6808823529411765,
+            "study_macro_aurc": 0.18077336801138957
+          },
+          "margin_only": {
+            "panel_aurc": 0.27656597804536664,
+            "roc_auc": 0.7329963235294117,
+            "study_macro_aurc": 0.1853583005822022
+          },
+          "raw_margin_only": {
+            "panel_aurc": 0.19735401945336556,
+            "roc_auc": 0.879595588235294,
+            "study_macro_aurc": 0.11232029679640493
+          },
+          "tie_indicator_only": {
+            "panel_aurc": 0.25233068319952606,
+            "roc_auc": 0.7686580882352941,
+            "study_macro_aurc": 0.10659630918103914
+          }
+        },
+        "failure_prevalence": 0.5704697986577181,
+        "n_panels": 149,
+        "n_studies": 16,
+        "n_tied_panels": 48,
+        "n_untied_panels": 101,
+        "tie_preserving_null_100x": {
+          "cardinality_only": {
+            "ci95_roc_auc": [
+              0.6088732560311507,
+              0.7480184398934399
+            ],
+            "fraction_perm_ge_real": 0.41,
+            "mean_roc_auc": 0.672768626760202,
+            "n_permutations": 100,
+            "real_minus_perm_mean": 0.008113726180974501,
+            "sd_roc_auc": 0.039561876111149114
+          },
+          "margin_only": {
+            "ci95_roc_auc": [
+              0.6286300938644689,
+              0.7750389194139193
+            ],
+            "fraction_perm_ge_real": 0.25,
+            "mean_roc_auc": 0.7090495954452654,
+            "n_permutations": 100,
+            "real_minus_perm_mean": 0.02394672808414633,
+            "sd_roc_auc": 0.03455372634219893
+          },
+          "raw_margin_only": {
+            "ci95_roc_auc": [
+              0.6768830663106363,
+              0.8136407840362486
+            ],
+            "fraction_perm_ge_real": 0.0,
+            "mean_roc_auc": 0.7528518900238232,
+            "n_permutations": 100,
+            "real_minus_perm_mean": 0.1267436982114708,
+            "sd_roc_auc": 0.036393545335548554
+          }
+        },
+        "untied_panels_only": {
+          "metrics": {
+            "cardinality_only": {
+              "panel_aurc": 0.1919083747549291,
+              "roc_auc": 0.662280701754386,
+              "study_macro_aurc": 0.19533921531465695
+            },
+            "margin_only": {
+              "panel_aurc": 0.2529983372590362,
+              "roc_auc": 0.4189640768588137,
+              "study_macro_aurc": 0.3759388896061406
+            },
+            "raw_margin_only": {
+              "panel_aurc": 0.13614109141539107,
+              "roc_auc": 0.7520885547201336,
+              "study_macro_aurc": 0.11316212098453722
+            }
+          },
+          "n_panels": 101,
+          "n_untied_size2_panels": 45,
+          "study_clustered_ci95": {
+            "cardinality_only": {
+              "ci95": [
+                0.462628678002834,
+                0.8009224960254371
+              ],
+              "n_studies": 14,
+              "valid_draws": 2000
+            },
+            "margin_only": {
+              "ci95": [
+                0.2443738716714307,
+                0.6043187040441175
+              ],
+              "n_studies": 14,
+              "valid_draws": 2000
+            },
+            "raw_margin_only": {
+              "ci95": [
+                0.5259258192524321,
+                0.8957307385663549
+              ],
+              "n_studies": 14,
+              "valid_draws": 2000
+            }
+          },
+          "tie_preserving_null_100x": {
+            "cardinality_only": {
+              "ci95_roc_auc": [
+                0.5308227087952697,
+                0.7295271030139452
+              ],
+              "fraction_perm_ge_real": 0.26,
+              "mean_roc_auc": 0.6271719939297848,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.03510870782460118,
+              "sd_roc_auc": 0.0506705610280414
+            },
+            "margin_only": {
+              "ci95_roc_auc": [
+                0.4266816861929504,
+                0.6118479977728968
+              ],
+              "fraction_perm_ge_real": 0.99,
+              "mean_roc_auc": 0.5228254809930069,
+              "n_permutations": 100,
+              "real_minus_perm_mean": -0.10386140413419315,
+              "sd_roc_auc": 0.05122670298236656
+            },
+            "raw_margin_only": {
+              "ci95_roc_auc": [
+                0.45722073886418313,
+                0.6847677595628415
+              ],
+              "fraction_perm_ge_real": 0.0,
+              "mean_roc_auc": 0.5707805298478745,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.18130802487225905,
+              "sd_roc_auc": 0.055249627342944
+            }
+          }
+        }
+      },
+      "structured_plus_tfidf_ranker": {
+        "all_panels": {
+          "cardinality_only": {
+            "panel_aurc": 0.31221390065517945,
+            "roc_auc": 0.7120551924473493,
+            "study_macro_aurc": 0.2368247522713314
+          },
+          "margin_only": {
+            "panel_aurc": 0.29523226334088903,
+            "roc_auc": 0.7304829339143064,
+            "study_macro_aurc": 0.22105907693296126
+          },
+          "raw_margin_only": {
+            "panel_aurc": 0.2074321735670656,
+            "roc_auc": 0.8384168482207698,
+            "study_macro_aurc": 0.12201560290802217
+          },
+          "tie_indicator_only": {
+            "panel_aurc": 0.28111694886932537,
+            "roc_auc": 0.7160493827160493,
+            "study_macro_aurc": 0.10490482692582948
+          }
+        },
+        "failure_prevalence": 0.5436241610738255,
+        "n_panels": 149,
+        "n_studies": 16,
+        "n_tied_panels": 35,
+        "n_untied_panels": 114,
+        "tie_preserving_null_100x": {
+          "cardinality_only": {
+            "ci95_roc_auc": [
+              0.641058151392945,
+              0.7801372293440232
+            ],
+            "fraction_perm_ge_real": 0.51,
+            "mean_roc_auc": 0.7147467973593148,
+            "n_permutations": 100,
+            "real_minus_perm_mean": -0.002691604911965517,
+            "sd_roc_auc": 0.039845962980177715
+          },
+          "margin_only": {
+            "ci95_roc_auc": [
+              0.6268687895212286,
+              0.761663839668006
+            ],
+            "fraction_perm_ge_real": 0.18,
+            "mean_roc_auc": 0.6961758203501006,
+            "n_permutations": 100,
+            "real_minus_perm_mean": 0.03430711356420579,
+            "sd_roc_auc": 0.03521452467842712
+          },
+          "raw_margin_only": {
+            "ci95_roc_auc": [
+              0.6097348939575831,
+              0.7696533674658674
+            ],
+            "fraction_perm_ge_real": 0.0,
+            "mean_roc_auc": 0.6854754566044455,
+            "n_permutations": 100,
+            "real_minus_perm_mean": 0.15294139161632425,
+            "sd_roc_auc": 0.040512016015476965
+          }
+        },
+        "untied_panels_only": {
+          "metrics": {
+            "cardinality_only": {
+              "panel_aurc": 0.2821216178713714,
+              "roc_auc": 0.6008631713554987,
+              "study_macro_aurc": 0.269415848642337
+            },
+            "margin_only": {
+              "panel_aurc": 0.28001515189790827,
+              "roc_auc": 0.5254156010230179,
+              "study_macro_aurc": 0.4200773721124059
+            },
+            "raw_margin_only": {
+              "panel_aurc": 0.16525889421106887,
+              "roc_auc": 0.7154731457800511,
+              "study_macro_aurc": 0.13046713100835708
+            }
+          },
+          "n_panels": 114,
+          "n_untied_size2_panels": 57,
+          "study_clustered_ci95": {
+            "cardinality_only": {
+              "ci95": [
+                0.4059285714285714,
+                0.7092366352423485
+              ],
+              "n_studies": 15,
+              "valid_draws": 2000
+            },
+            "margin_only": {
+              "ci95": [
+                0.30128086419753086,
+                0.6548967335929702
+              ],
+              "n_studies": 15,
+              "valid_draws": 2000
+            },
+            "raw_margin_only": {
+              "ci95": [
+                0.5186499215070645,
+                0.8477832557369348
+              ],
+              "n_studies": 15,
+              "valid_draws": 2000
+            }
+          },
+          "tie_preserving_null_100x": {
+            "cardinality_only": {
+              "ci95_roc_auc": [
+                0.5194973112824676,
+                0.7167725952782298
+              ],
+              "fraction_perm_ge_real": 0.57,
+              "mean_roc_auc": 0.6110616484161465,
+              "n_permutations": 100,
+              "real_minus_perm_mean": -0.010198477060647804,
+              "sd_roc_auc": 0.05194023196826069
+            },
+            "margin_only": {
+              "ci95_roc_auc": [
+                0.45693678373485946,
+                0.6390839998428437
+              ],
+              "fraction_perm_ge_real": 0.74,
+              "mean_roc_auc": 0.5568866906571128,
+              "n_permutations": 100,
+              "real_minus_perm_mean": -0.03147108963409495,
+              "sd_roc_auc": 0.049190126545626114
+            },
+            "raw_margin_only": {
+              "ci95_roc_auc": [
+                0.42466207109353865,
+                0.62915687596302
+              ],
+              "fraction_perm_ge_real": 0.0,
+              "mean_roc_auc": 0.5348769095879015,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.1805962361921496,
+              "sd_roc_auc": 0.05116389645546092
+            }
+          }
+        }
+      }
+    },
+    "leave_one_domain_out": {
+      "empirical_bayes_domain_shrinkage_ranker": {
+        "all_panels": {
+          "cardinality_only": {
+            "panel_aurc": null,
+            "roc_auc": null,
+            "study_macro_aurc": null
+          },
+          "margin_only": {
+            "panel_aurc": null,
+            "roc_auc": null,
+            "study_macro_aurc": null
+          },
+          "raw_margin_only": {
+            "panel_aurc": null,
+            "roc_auc": null,
+            "study_macro_aurc": null
+          },
+          "tie_indicator_only": {
+            "panel_aurc": null,
+            "roc_auc": null,
+            "study_macro_aurc": null
+          }
+        },
+        "failure_prevalence": 1.0,
+        "n_panels": 985,
+        "n_studies": 51,
+        "n_tied_panels": 985,
+        "n_untied_panels": 0,
+        "tie_preserving_null_100x": {},
+        "untied_panels_only": {
+          "metrics": {},
+          "n_panels": 0,
+          "n_untied_size2_panels": 0,
+          "study_clustered_ci95": {},
+          "tie_preserving_null_100x": {}
+        }
+      },
+      "measurement_only_ridge": {
+        "all_panels": {
+          "cardinality_only": {
+            "panel_aurc": null,
+            "roc_auc": null,
+            "study_macro_aurc": null
+          },
+          "margin_only": {
+            "panel_aurc": null,
+            "roc_auc": null,
+            "study_macro_aurc": null
+          },
+          "raw_margin_only": {
+            "panel_aurc": null,
+            "roc_auc": null,
+            "study_macro_aurc": null
+          },
+          "tie_indicator_only": {
+            "panel_aurc": null,
+            "roc_auc": null,
+            "study_macro_aurc": null
+          }
+        },
+        "failure_prevalence": 1.0,
+        "n_panels": 985,
+        "n_studies": 51,
+        "n_tied_panels": 985,
+        "n_untied_panels": 0,
+        "tie_preserving_null_100x": {},
+        "untied_panels_only": {
+          "metrics": {},
+          "n_panels": 0,
+          "n_untied_size2_panels": 0,
+          "study_clustered_ci95": {},
+          "tie_preserving_null_100x": {}
+        }
+      },
+      "structured_pairwise_ranker": {
+        "all_panels": {
+          "cardinality_only": {
+            "panel_aurc": null,
+            "roc_auc": null,
+            "study_macro_aurc": null
+          },
+          "margin_only": {
+            "panel_aurc": null,
+            "roc_auc": null,
+            "study_macro_aurc": null
+          },
+          "raw_margin_only": {
+            "panel_aurc": null,
+            "roc_auc": null,
+            "study_macro_aurc": null
+          },
+          "tie_indicator_only": {
+            "panel_aurc": null,
+            "roc_auc": null,
+            "study_macro_aurc": null
+          }
+        },
+        "failure_prevalence": 1.0,
+        "n_panels": 985,
+        "n_studies": 51,
+        "n_tied_panels": 985,
+        "n_untied_panels": 0,
+        "tie_preserving_null_100x": {},
+        "untied_panels_only": {
+          "metrics": {},
+          "n_panels": 0,
+          "n_untied_size2_panels": 0,
+          "study_clustered_ci95": {},
+          "tie_preserving_null_100x": {}
+        }
+      },
+      "structured_plus_tfidf_ranker": {
+        "all_panels": {
+          "cardinality_only": {
+            "panel_aurc": 0.37119841673756954,
+            "roc_auc": 0.7063564192349843,
+            "study_macro_aurc": 0.4309775136273626
+          },
+          "margin_only": {
+            "panel_aurc": 0.36742817525203,
+            "roc_auc": 0.7906475813708982,
+            "study_macro_aurc": 0.38536278437800187
+          },
+          "raw_margin_only": {
+            "panel_aurc": 0.3075459213314262,
+            "roc_auc": 0.8161926527848316,
+            "study_macro_aurc": 0.36962613474056105
+          },
+          "tie_indicator_only": {
+            "panel_aurc": 0.3298061002115104,
+            "roc_auc": 0.6983529799613304,
+            "study_macro_aurc": 0.34706210034549384
+          }
+        },
+        "failure_prevalence": 0.6365482233502539,
+        "n_panels": 985,
+        "n_studies": 51,
+        "n_tied_panels": 279,
+        "n_untied_panels": 706,
+        "tie_preserving_null_100x": {
+          "cardinality_only": {
+            "ci95_roc_auc": [
+              0.5805578786772709,
+              0.650227668820369
+            ],
+            "fraction_perm_ge_real": 0.0,
+            "mean_roc_auc": 0.6139847663194159,
+            "n_permutations": 100,
+            "real_minus_perm_mean": 0.09237165291556837,
+            "sd_roc_auc": 0.01723970755694571
+          },
+          "margin_only": {
+            "ci95_roc_auc": [
+              0.7025263467283018,
+              0.7514076310857589
+            ],
+            "fraction_perm_ge_real": 0.0,
+            "mean_roc_auc": 0.7279458445405421,
+            "n_permutations": 100,
+            "real_minus_perm_mean": 0.06270173683035607,
+            "sd_roc_auc": 0.012736195459279852
+          },
+          "raw_margin_only": {
+            "ci95_roc_auc": [
+              0.707107723301884,
+              0.7600846749626797
+            ],
+            "fraction_perm_ge_real": 0.0,
+            "mean_roc_auc": 0.7337685531816112,
+            "n_permutations": 100,
+            "real_minus_perm_mean": 0.08242409960322039,
+            "sd_roc_auc": 0.013314140205022406
+          }
+        },
+        "untied_panels_only": {
+          "metrics": {
+            "cardinality_only": {
+              "panel_aurc": 0.3456070204183167,
+              "roc_auc": 0.6967159817938076,
+              "study_macro_aurc": 0.3206331150003449
+            },
+            "margin_only": {
+              "panel_aurc": 0.37993146575432424,
+              "roc_auc": 0.6663040947877951,
+              "study_macro_aurc": 0.49614199435215056
+            },
+            "raw_margin_only": {
+              "panel_aurc": 0.29638469505773113,
+              "roc_auc": 0.712333330657526,
+              "study_macro_aurc": 0.29718243623999824
+            }
+          },
+          "n_panels": 706,
+          "n_untied_size2_panels": 402,
+          "study_clustered_ci95": {
+            "cardinality_only": {
+              "ci95": [
+                0.5144989228170184,
+                0.8380410447761194
+              ],
+              "n_studies": 21,
+              "valid_draws": 2000
+            },
+            "margin_only": {
+              "ci95": [
+                0.4239272533022533,
+                0.7544557125903548
+              ],
+              "n_studies": 21,
+              "valid_draws": 2000
+            },
+            "raw_margin_only": {
+              "ci95": [
+                0.4663356515011714,
+                0.8717214287866462
+              ],
+              "n_studies": 21,
+              "valid_draws": 2000
+            }
+          },
+          "tie_preserving_null_100x": {
+            "cardinality_only": {
+              "ci95_roc_auc": [
+                0.5611815849375592,
+                0.6223105504367987
+              ],
+              "fraction_perm_ge_real": 0.0,
+              "mean_roc_auc": 0.591051507654493,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.10566447413931457,
+              "sd_roc_auc": 0.017414808935657625
+            },
+            "margin_only": {
+              "ci95_roc_auc": [
+                0.5478795771987448,
+                0.6116498488613158
+              ],
+              "fraction_perm_ge_real": 0.0,
+              "mean_roc_auc": 0.5802797578529745,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.08602433693482059,
+              "sd_roc_auc": 0.016736530178071717
+            },
+            "raw_margin_only": {
+              "ci95_roc_auc": [
+                0.5512481768743485,
+                0.6203945036684404
+              ],
+              "fraction_perm_ge_real": 0.0,
+              "mean_roc_auc": 0.5907577960616454,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.12157553459588066,
+              "sd_roc_auc": 0.017471236899579117
+            }
+          }
+        }
+      }
+    },
+    "materials_leave_one_study_out": {
+      "empirical_bayes_domain_shrinkage_ranker": {
+        "all_panels": {
+          "cardinality_only": {
+            "panel_aurc": 0.43472853285283103,
+            "roc_auc": 0.6604559235522125,
+            "study_macro_aurc": 0.31277315686651
+          },
+          "margin_only": {
+            "panel_aurc": 0.3307574641304429,
+            "roc_auc": 0.9296925969988871,
+            "study_macro_aurc": 0.2031699688349546
+          },
+          "raw_margin_only": {
+            "panel_aurc": 0.32216232808199174,
+            "roc_auc": 0.9316882219749012,
+            "study_macro_aurc": 0.20050993821121682
+          },
+          "tie_indicator_only": {
+            "panel_aurc": 0.33118311534012007,
+            "roc_auc": 0.9304889281191234,
+            "study_macro_aurc": 0.2031699688349546
+          }
+        },
+        "failure_prevalence": 0.9118012422360249,
+        "n_panels": 805,
+        "n_studies": 17,
+        "n_tied_panels": 734,
+        "n_untied_panels": 71,
+        "tie_preserving_null_100x": {
+          "cardinality_only": {
+            "ci95_roc_auc": [
+              0.6490408139869872,
+              0.7273227124183006
+            ],
+            "fraction_perm_ge_real": 0.94,
+            "mean_roc_auc": 0.6909667750891454,
+            "n_permutations": 100,
+            "real_minus_perm_mean": -0.030510851536932893,
+            "sd_roc_auc": 0.019754466524491664
+          },
+          "margin_only": {
+            "ci95_roc_auc": [
+              0.91180572368716,
+              0.9769308939352183
+            ],
+            "fraction_perm_ge_real": 0.82,
+            "mean_roc_auc": 0.9475741048704543,
+            "n_permutations": 100,
+            "real_minus_perm_mean": -0.01788150787156728,
+            "sd_roc_auc": 0.01793654202576117
+          },
+          "raw_margin_only": {
+            "ci95_roc_auc": [
+              0.9115445016126557,
+              0.9770310047259088
+            ],
+            "fraction_perm_ge_real": 0.78,
+            "mean_roc_auc": 0.9467219389348631,
+            "n_permutations": 100,
+            "real_minus_perm_mean": -0.015033716959961918,
+            "sd_roc_auc": 0.01854176010569862
+          }
+        },
+        "untied_panels_only": {
+          "metrics": {
+            "cardinality_only": {
+              "panel_aurc": 0.173576818971828,
+              "roc_auc": 0.47759856630824377,
+              "study_macro_aurc": 0.10205298560741898
+            },
+            "margin_only": {
+              "panel_aurc": 0.16249512514647357,
+              "roc_auc": 0.4256272401433691,
+              "study_macro_aurc": 0.11838964425146799
+            },
+            "raw_margin_only": {
+              "panel_aurc": 0.06504323051262635,
+              "roc_auc": 0.6120071684587812,
+              "study_macro_aurc": 0.09001594857038193
+            }
+          },
+          "n_panels": 71,
+          "n_untied_size2_panels": 61,
+          "study_clustered_ci95": {
+            "cardinality_only": {
+              "ci95": [
+                0.28125,
+                0.7222222222222222
+              ],
+              "n_studies": 6,
+              "valid_draws": 1973
+            },
+            "margin_only": {
+              "ci95": [
+                0.05172413793103448,
+                0.5
+              ],
+              "n_studies": 6,
+              "valid_draws": 1973
+            },
+            "raw_margin_only": {
+              "ci95": [
+                0.328125,
+                0.8610402751812538
+              ],
+              "n_studies": 6,
+              "valid_draws": 1973
+            }
+          },
+          "tie_preserving_null_100x": {
+            "cardinality_only": {
+              "ci95_roc_auc": [
+                0.4548032833394675,
+                0.5854166666666667
+              ],
+              "fraction_perm_ge_real": 0.89,
+              "mean_roc_auc": 0.527243226082808,
+              "n_permutations": 100,
+              "real_minus_perm_mean": -0.04964465977456428,
+              "sd_roc_auc": 0.03914417634651455
+            },
+            "margin_only": {
+              "ci95_roc_auc": [
+                0.44571939149560125,
+                0.6063806946546884
+              ],
+              "fraction_perm_ge_real": 0.99,
+              "mean_roc_auc": 0.5381480466105663,
+              "n_permutations": 100,
+              "real_minus_perm_mean": -0.11252080646719714,
+              "sd_roc_auc": 0.043042776703071106
+            },
+            "raw_margin_only": {
+              "ci95_roc_auc": [
+                0.42865570558827143,
+                0.6405483260019548
+              ],
+              "fraction_perm_ge_real": 0.09,
+              "mean_roc_auc": 0.5293297139089975,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.0826774545497837,
+              "sd_roc_auc": 0.06024470765101927
+            }
+          }
+        }
+      },
+      "measurement_only_ridge": {
+        "all_panels": {
+          "cardinality_only": {
+            "panel_aurc": 0.4297258078163816,
+            "roc_auc": 0.665757755019041,
+            "study_macro_aurc": 0.3049487812072589
+          },
+          "margin_only": {
+            "panel_aurc": 0.3169662656994363,
+            "roc_auc": 0.9410100935408733,
+            "study_macro_aurc": 0.1991757953538283
+          },
+          "raw_margin_only": {
+            "panel_aurc": 0.3077284524439149,
+            "roc_auc": 0.9436259104521758,
+            "study_macro_aurc": 0.19063341178891408
+          },
+          "tie_indicator_only": {
+            "panel_aurc": 0.31840764419776163,
+            "roc_auc": 0.9411579842496395,
+            "study_macro_aurc": 0.19496095340946903
+          }
+        },
+        "failure_prevalence": 0.9080745341614906,
+        "n_panels": 805,
+        "n_studies": 17,
+        "n_tied_panels": 732,
+        "n_untied_panels": 73,
+        "tie_preserving_null_100x": {
+          "cardinality_only": {
+            "ci95_roc_auc": [
+              0.6443578581836541,
+              0.7235210796734234
+            ],
+            "fraction_perm_ge_real": 0.87,
+            "mean_roc_auc": 0.6886572211988049,
+            "n_permutations": 100,
+            "real_minus_perm_mean": -0.022899466179763905,
+            "sd_roc_auc": 0.020548422600612584
+          },
+          "margin_only": {
+            "ci95_roc_auc": [
+              0.9132142498493673,
+              0.9791666666666667
+            ],
+            "fraction_perm_ge_real": 0.71,
+            "mean_roc_auc": 0.9497819515848432,
+            "n_permutations": 100,
+            "real_minus_perm_mean": -0.00877185804396996,
+            "sd_roc_auc": 0.01777862627179551
+          },
+          "raw_margin_only": {
+            "ci95_roc_auc": [
+              0.9128296869988503,
+              0.9778147230534369
+            ],
+            "fraction_perm_ge_real": 0.68,
+            "mean_roc_auc": 0.9487207460945792,
+            "n_permutations": 100,
+            "real_minus_perm_mean": -0.005094835642403428,
+            "sd_roc_auc": 0.017996047909168096
+          }
+        },
+        "untied_panels_only": {
+          "metrics": {
+            "cardinality_only": {
+              "panel_aurc": 0.14552682356299068,
+              "roc_auc": 0.5692640692640693,
+              "study_macro_aurc": 0.09193848108482061
+            },
+            "margin_only": {
+              "panel_aurc": 0.1285127841593718,
+              "roc_auc": 0.48268398268398266,
+              "study_macro_aurc": 0.11197884343257332
+            },
+            "raw_margin_only": {
+              "panel_aurc": 0.02664374757451269,
+              "roc_auc": 0.788961038961039,
+              "study_macro_aurc": 0.0626211023443287
+            }
+          },
+          "n_panels": 73,
+          "n_untied_size2_panels": 61,
+          "study_clustered_ci95": {
+            "cardinality_only": {
+              "ci95": [
+                0.5,
+                0.85
+              ],
+              "n_studies": 6,
+              "valid_draws": 1996
+            },
+            "margin_only": {
+              "ci95": [
+                0.3271604938271605,
+                0.7424242424242424
+              ],
+              "n_studies": 6,
+              "valid_draws": 1996
+            },
+            "raw_margin_only": {
+              "ci95": [
+                0.4870967741935484,
+                0.8454106280193237
+              ],
+              "n_studies": 6,
+              "valid_draws": 1996
+            }
+          },
+          "tie_preserving_null_100x": {
+            "cardinality_only": {
+              "ci95_roc_auc": [
+                0.4702456840324487,
+                0.6093307593307592
+              ],
+              "fraction_perm_ge_real": 0.22,
+              "mean_roc_auc": 0.542663048585784,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.026601020678285292,
+              "sd_roc_auc": 0.03596818028704508
+            },
+            "margin_only": {
+              "ci95_roc_auc": [
+                0.4800893986091354,
+                0.6122503840245775
+              ],
+              "fraction_perm_ge_real": 0.96,
+              "mean_roc_auc": 0.5511638156009271,
+              "n_permutations": 100,
+              "real_minus_perm_mean": -0.06847983291694443,
+              "sd_roc_auc": 0.035873020186830966
+            },
+            "raw_margin_only": {
+              "ci95_roc_auc": [
+                0.4092865157078744,
+                0.6600323932926828
+              ],
+              "fraction_perm_ge_real": 0.0,
+              "mean_roc_auc": 0.5331867725795388,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.25577426638150014,
+              "sd_roc_auc": 0.06579033735021174
+            }
+          }
+        }
+      },
+      "structured_pairwise_ranker": {
+        "all_panels": {
+          "cardinality_only": {
+            "panel_aurc": 0.43472853285283103,
+            "roc_auc": 0.6604559235522125,
+            "study_macro_aurc": 0.31277315686651
+          },
+          "margin_only": {
+            "panel_aurc": 0.33103554103879107,
+            "roc_auc": 0.9294623325785778,
+            "study_macro_aurc": 0.2031699688349546
+          },
+          "raw_margin_only": {
+            "panel_aurc": 0.32216232808199174,
+            "roc_auc": 0.9316882219749012,
+            "study_macro_aurc": 0.20050993821121682
+          },
+          "tie_indicator_only": {
+            "panel_aurc": 0.33118311534012007,
+            "roc_auc": 0.9304889281191234,
+            "study_macro_aurc": 0.2031699688349546
+          }
+        },
+        "failure_prevalence": 0.9118012422360249,
+        "n_panels": 805,
+        "n_studies": 17,
+        "n_tied_panels": 734,
+        "n_untied_panels": 71,
+        "tie_preserving_null_100x": {
+          "cardinality_only": {
+            "ci95_roc_auc": [
+              0.6490408139869872,
+              0.7273227124183006
+            ],
+            "fraction_perm_ge_real": 0.94,
+            "mean_roc_auc": 0.6909667750891454,
+            "n_permutations": 100,
+            "real_minus_perm_mean": -0.030510851536932893,
+            "sd_roc_auc": 0.019754466524491664
+          },
+          "margin_only": {
+            "ci95_roc_auc": [
+              0.9116453868179152,
+              0.9773877791730848
+            ],
+            "fraction_perm_ge_real": 0.81,
+            "mean_roc_auc": 0.9474864391764882,
+            "n_permutations": 100,
+            "real_minus_perm_mean": -0.018024106597910428,
+            "sd_roc_auc": 0.017920605305083125
+          },
+          "raw_margin_only": {
+            "ci95_roc_auc": [
+              0.9115445016126557,
+              0.9770310047259088
+            ],
+            "fraction_perm_ge_real": 0.78,
+            "mean_roc_auc": 0.9467219389348631,
+            "n_permutations": 100,
+            "real_minus_perm_mean": -0.015033716959961918,
+            "sd_roc_auc": 0.01854176010569862
+          }
+        },
+        "untied_panels_only": {
+          "metrics": {
+            "cardinality_only": {
+              "panel_aurc": 0.173576818971828,
+              "roc_auc": 0.47759856630824377,
+              "study_macro_aurc": 0.10205298560741898
+            },
+            "margin_only": {
+              "panel_aurc": 0.16564796896647804,
+              "roc_auc": 0.4041218637992831,
+              "study_macro_aurc": 0.11838964425146799
+            },
+            "raw_margin_only": {
+              "panel_aurc": 0.06504323051262635,
+              "roc_auc": 0.6120071684587812,
+              "study_macro_aurc": 0.09001594857038193
+            }
+          },
+          "n_panels": 71,
+          "n_untied_size2_panels": 61,
+          "study_clustered_ci95": {
+            "cardinality_only": {
+              "ci95": [
+                0.28125,
+                0.7222222222222222
+              ],
+              "n_studies": 6,
+              "valid_draws": 1973
+            },
+            "margin_only": {
+              "ci95": [
+                0.05172413793103448,
+                0.48828125
+              ],
+              "n_studies": 6,
+              "valid_draws": 1973
+            },
+            "raw_margin_only": {
+              "ci95": [
+                0.328125,
+                0.8610402751812538
+              ],
+              "n_studies": 6,
+              "valid_draws": 1973
+            }
+          },
+          "tie_preserving_null_100x": {
+            "cardinality_only": {
+              "ci95_roc_auc": [
+                0.4548032833394675,
+                0.5854166666666667
+              ],
+              "fraction_perm_ge_real": 0.89,
+              "mean_roc_auc": 0.527243226082808,
+              "n_permutations": 100,
+              "real_minus_perm_mean": -0.04964465977456428,
+              "sd_roc_auc": 0.03914417634651455
+            },
+            "margin_only": {
+              "ci95_roc_auc": [
+                0.43866869261606106,
+                0.6372586382113821
+              ],
+              "fraction_perm_ge_real": 1.0,
+              "mean_roc_auc": 0.5413784307264119,
+              "n_permutations": 100,
+              "real_minus_perm_mean": -0.1372565669271288,
+              "sd_roc_auc": 0.05051276735858932
+            },
+            "raw_margin_only": {
+              "ci95_roc_auc": [
+                0.42865570558827143,
+                0.6405483260019548
+              ],
+              "fraction_perm_ge_real": 0.09,
+              "mean_roc_auc": 0.5293297139089975,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.0826774545497837,
+              "sd_roc_auc": 0.06024470765101927
+            }
+          }
+        }
+      },
+      "structured_plus_tfidf_ranker": {
+        "all_panels": {
+          "cardinality_only": {
+            "panel_aurc": 0.5646847987452139,
+            "roc_auc": 0.6925252858729254,
+            "study_macro_aurc": 0.37913858318713606
+          },
+          "margin_only": {
+            "panel_aurc": 0.5918307282148318,
+            "roc_auc": 0.6674420000600257,
+            "study_macro_aurc": 0.357645632777582
+          },
+          "raw_margin_only": {
+            "panel_aurc": 0.5182903625563231,
+            "roc_auc": 0.5242354212311293,
+            "study_macro_aurc": 0.250259806030091
+          },
+          "tie_indicator_only": {
+            "panel_aurc": 0.5711341281154484,
+            "roc_auc": 0.5543533719499385,
+            "study_macro_aurc": 0.45423115172630096
+          }
+        },
+        "failure_prevalence": 0.7105590062111802,
+        "n_panels": 805,
+        "n_studies": 17,
+        "n_tied_panels": 76,
+        "n_untied_panels": 729,
+        "tie_preserving_null_100x": {
+          "cardinality_only": {
+            "ci95_roc_auc": [
+              0.5701110196085427,
+              0.6415377768049606
+            ],
+            "fraction_perm_ge_real": 0.0,
+            "mean_roc_auc": 0.6039922245458746,
+            "n_permutations": 100,
+            "real_minus_perm_mean": 0.08853306132705074,
+            "sd_roc_auc": 0.017309917360736452
+          },
+          "margin_only": {
+            "ci95_roc_auc": [
+              0.5994790681344406,
+              0.6670620339361998
+            ],
+            "fraction_perm_ge_real": 0.02,
+            "mean_roc_auc": 0.6304518819196335,
+            "n_permutations": 100,
+            "real_minus_perm_mean": 0.036990118140392214,
+            "sd_roc_auc": 0.015861577751779127
+          },
+          "raw_margin_only": {
+            "ci95_roc_auc": [
+              0.4982540196569966,
+              0.5666343685363605
+            ],
+            "fraction_perm_ge_real": 0.57,
+            "mean_roc_auc": 0.528231124888436,
+            "n_permutations": 100,
+            "real_minus_perm_mean": -0.003995703657306726,
+            "sd_roc_auc": 0.017561207449193254
+          }
+        },
+        "untied_panels_only": {
+          "metrics": {
+            "cardinality_only": {
+              "panel_aurc": 0.5632309041444464,
+              "roc_auc": 0.6777947598253276,
+              "study_macro_aurc": 0.3248294297390794
+            },
+            "margin_only": {
+              "panel_aurc": 0.5929569268689526,
+              "roc_auc": 0.6316331877729258,
+              "study_macro_aurc": 0.39935298035188743
+            },
+            "raw_margin_only": {
+              "panel_aurc": 0.5117498015533154,
+              "roc_auc": 0.4649432314410481,
+              "study_macro_aurc": 0.198743498259116
+            }
+          },
+          "n_panels": 729,
+          "n_untied_size2_panels": 397,
+          "study_clustered_ci95": {
+            "cardinality_only": {
+              "ci95": [
+                0.4489871885355536,
+                0.849112389018164
+              ],
+              "n_studies": 14,
+              "valid_draws": 2000
+            },
+            "margin_only": {
+              "ci95": [
+                0.2638189616909543,
+                0.7755528924797924
+              ],
+              "n_studies": 14,
+              "valid_draws": 2000
+            },
+            "raw_margin_only": {
+              "ci95": [
+                0.278378008142981,
+                0.8258734830389092
+              ],
+              "n_studies": 14,
+              "valid_draws": 2000
+            }
+          },
+          "tie_preserving_null_100x": {
+            "cardinality_only": {
+              "ci95_roc_auc": [
+                0.5496278462981136,
+                0.6222154343573162
+              ],
+              "fraction_perm_ge_real": 0.0,
+              "mean_roc_auc": 0.5858466965142936,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.091948063311034,
+              "sd_roc_auc": 0.019340180126620178
+            },
+            "margin_only": {
+              "ci95_roc_auc": [
+                0.5412393572434165,
+                0.6104529168440701
+              ],
+              "fraction_perm_ge_real": 0.0,
+              "mean_roc_auc": 0.5755382492693634,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.0560949385035624,
+              "sd_roc_auc": 0.019261163900587047
+            },
+            "raw_margin_only": {
+              "ci95_roc_auc": [
+                0.4150023421751879,
+                0.4812701576738263
+              ],
+              "fraction_perm_ge_real": 0.16,
+              "mean_roc_auc": 0.44764548899143625,
+              "n_permutations": 100,
+              "real_minus_perm_mean": 0.017297742449611853,
+              "sd_roc_auc": 0.018229057105927805
+            }
+          }
+        }
+      }
+    }
+  }
+}

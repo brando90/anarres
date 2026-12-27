@@ -4,8 +4,8 @@
 
 ## Purpose
 
-Aggregates verified results across all 13 independent Anarres interventions
-directly from 21 authoritative SHA-256-hashed JSON artifacts (zero hardcoded
+Aggregates verified results across all 18 independent Anarres interventions
+across 10 domains directly from 27 authoritative SHA-256-hashed JSON artifacts (zero hardcoded
 numbers), enforces strict per-intervention chronology separation
 (`prospective`, `prospective_with_caveat`, `prospective_negative`, `shadow`,
 `retrospective`, `source_qualification_only`), renders five publication-ready

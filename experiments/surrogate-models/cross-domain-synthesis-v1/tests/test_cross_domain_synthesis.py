@@ -39,7 +39,7 @@ class CrossDomainSynthesisTests(unittest.TestCase):
             "source_qualification_only",
         }
         ledger = summary["per_intervention_chronology_ledger"]
-        self.assertEqual(len(ledger), 13)
+        self.assertEqual(len(ledger), 18)
         for row in ledger:
             self.assertIn(row["chronology"], allowed)
 
