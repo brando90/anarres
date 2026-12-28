@@ -704,9 +704,26 @@ def main() -> int:
                     d += 1
         denom = math.sqrt((c + d + tx) * (c + d + ty))
         tau_val = (c - d) / denom if denom > 0 else None
-        rx = np.argsort(np.argsort(np.asarray(x, dtype=float))).astype(float)
-        ry = np.argsort(np.argsort(np.asarray(y, dtype=float))).astype(float)
-        sp_val = None if np.std(rx) == 0 or np.std(ry) == 0 else float(np.corrcoef(rx, ry)[0, 1])
+
+        def _average_ranks(vals: list[float]) -> np.ndarray:
+            arr = np.asarray(vals, dtype=float)
+            order = np.argsort(arr, kind="mergesort")
+            ranks = np.empty(len(arr), dtype=float)
+            i = 0
+            while i < len(arr):
+                j = i
+                while j + 1 < len(arr) and abs(arr[order[j + 1]] - arr[order[i]]) <= 1e-12:
+                    j += 1
+                avg_r = 0.5 * (i + j)
+                ranks[order[i : j + 1]] = avg_r
+                i = j + 1
+            return ranks
+
+        rx = _average_ranks(x)
+        ry = _average_ranks(y)
+        sp_val = (
+            None if np.std(rx) <= 1e-12 or np.std(ry) <= 1e-12 else float(np.corrcoef(rx, ry)[0, 1])
+        )
         return (float(tau_val) if tau_val is not None else None), sp_val
 
     p_ids = [m["policy_id"] for m in models_to_run]

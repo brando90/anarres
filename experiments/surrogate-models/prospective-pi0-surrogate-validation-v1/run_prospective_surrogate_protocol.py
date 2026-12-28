@@ -453,8 +453,10 @@ def _score_panel_set(
         orders: list[float] = []
         lifts: list[float] = []
         harms: list[float] = []
-        wins: list[int] = []
+        wins: list[float] = []
+        neg_probs: list[float] = []
         abstain_rows: list[dict[str, Any]] = []
+        regret_fail_eps = 1e-12
 
         for pr in panel_records:
             u_map = pr["outcomes"][metric_key]
@@ -469,13 +471,16 @@ def _score_panel_set(
                 reg = float(norm_u.max() - norm_u.mean())
                 ord_acc = 0.5
                 lift = float(u_vec.mean() - u0)
-                harm = float(max(0.0, u0 - u_vec.mean()))
-                win = int(np.mean(np.isclose(u_vec, u_max, atol=1e-12)))
+                # Expected harm and win probability of deploying a uniformly random arm
+                harm = float(np.mean(np.maximum(0.0, u0 - u_vec)))
+                win = float(np.mean(np.isclose(u_vec, u_max, rtol=0.0, atol=1e-12)))
+                neg_prob = float(np.mean(u_vec < u0 - 1e-12))
                 regs.append(reg)
                 orders.append(ord_acc)
                 lifts.append(lift)
                 harms.append(harm)
                 wins.append(win)
+                neg_probs.append(neg_prob)
                 continue
 
             fpred = pr["forecast"]["predictors"][pname]
@@ -485,8 +490,9 @@ def _score_panel_set(
             chosen_norm = float(norm_u[chosen_idx].mean())
             reg = float(norm_u.max() - chosen_norm)
             lift = float(chosen_u - u0)
-            harm = float(max(0.0, u0 - chosen_u))
-            win = int(reg <= 1e-12)
+            harm = float(np.mean(np.maximum(0.0, u0 - u_vec[chosen_idx])))
+            win = float(np.mean(np.isclose(u_vec[chosen_idx], u_max, rtol=0.0, atol=1e-12)))
+            neg_prob = float(np.mean(u_vec[chosen_idx] < u0 - 1e-12))
 
             # Pairwise ordering accuracy
             n_pairs = 0
@@ -509,6 +515,7 @@ def _score_panel_set(
             lifts.append(lift)
             harms.append(harm)
             wins.append(win)
+            neg_probs.append(neg_prob)
             abstain_rows.append(
                 {
                     "panel_key": pr["panel_key"],
@@ -517,7 +524,7 @@ def _score_panel_set(
                     "chosen_indices": [int(x) for x in chosen_idx],
                     "actual_norm": norm_u.tolist(),
                     "normalized_regret": reg,
-                    "fail_gt_010": int(reg > 0.10),
+                    "fail_gt_010": int(reg > 0.10 + regret_fail_eps),
                     "raw_margin": float(fpred["raw_margin"]),
                     "margin_z": float(fpred["margin_z"]),
                     "is_tied": int(fpred["is_tied"]),
@@ -557,7 +564,7 @@ def _score_panel_set(
                         for idx_r, r in enumerate(abstain_rows):
                             perm_u = rng.permutation(np.asarray(r["actual_norm"], dtype=float))
                             p_reg = float(perm_u.max() - perm_u[r["chosen_indices"]].mean())
-                            p_y[idx_r] = int(p_reg > 0.10)
+                            p_y[idx_r] = int(p_reg > 0.10 + regret_fail_eps)
                         if len(np.unique(p_y)) == 2:
                             perm_aucs.append(float(roc_auc_score(p_y, risk)))
                     scored_rc = [
@@ -570,6 +577,7 @@ def _score_panel_set(
                         for r in abstain_rows
                     ]
                     rc = zls.compute_aurc_and_rc(scored_rc, "conf")
+                    n_ge = int(np.sum(np.asarray(perm_aucs) >= obs_auc - 1e-12)) if perm_aucs else 0
                     abstention[feat] = {
                         "roc_auc": obs_auc,
                         "panel_aurc": float(rc["panel_aurc"]),
@@ -578,19 +586,20 @@ def _score_panel_set(
                             float(np.mean(perm_aucs)) if perm_aucs else None
                         ),
                         "tie_preserving_perm_p_ge": (
-                            float(np.mean(np.asarray(perm_aucs) >= obs_auc - 1e-12))
-                            if perm_aucs
-                            else None
+                            float((n_ge + 1) / (len(perm_aucs) + 1)) if perm_aucs else None
                         ),
                         "n_valid_perms": len(perm_aucs),
                     }
 
+        win_sum = float(sum(wins))
         by_pred[pname] = {
             "n_panels": len(reg_arr),
             "mean_normalized_regret": float(reg_arr.mean()),
             "regret_ci95": [float(np.percentile(boot_r, 2.5)), float(np.percentile(boot_r, 97.5))],
             "mean_ordering_accuracy": float(np.mean(orders)),
-            "best_arm_win_count": int(sum(wins)),
+            "best_arm_win_count": (
+                int(round(win_sum)) if abs(win_sum - round(win_sum)) <= 1e-9 else round(win_sum, 4)
+            ),
             "best_arm_win_rate": float(np.mean(wins)),
             "mean_abs_lift_over_pi0": float(lift_arr.mean()),
             "abs_lift_ci95": [
@@ -599,11 +608,14 @@ def _score_panel_set(
             ],
             "mean_harm_below_pi0": float(np.mean(harms)),
             "worst_harm_below_pi0": float(np.max(harms)) if harms else 0.0,
-            "negative_lift_panels": int(np.sum(lift_arr < 0.0)),
+            "negative_lift_panels": int(np.sum(lift_arr < -1e-12)),
+            "expected_negative_lift_rate": float(np.mean(neg_probs)),
             "abstention": abstention,
         }
 
     # Exact sign-flip paired tests: anarres_rho vs every comparator
+    # Plus cohort-blocked sensitivity test (3 independent cohort blocks, min attainable p=0.125)
+    cohorts_unique = sorted({pr["cohort_id"] for pr in panel_records})
     paired_tests: dict[str, Any] = {}
     ref_reg = regrets_by_pred["anarres_rho"]
     ref_lift = lifts_by_pred["anarres_rho"]
@@ -630,16 +642,63 @@ def _score_panel_set(
             p_one_l = ge_l / n_tot
             method_tag = f"exact_sign_flip_2^{n_p}"
         else:
-            signs = rng.choice([-1.0, 1.0], size=(10000, n_p))
-            p_one_r = float(np.mean((signs @ diff_reg) / n_p >= obs_r - 1e-12))
-            p_one_l = float(np.mean((signs @ diff_lift) / n_p >= obs_l - 1e-12))
-            method_tag = "mc_sign_flip_10000"
+            n_mc = 10000
+            signs = rng.choice([-1.0, 1.0], size=(n_mc, n_p))
+            ge_r = int(np.sum((signs @ diff_reg) / n_p >= obs_r - 1e-12))
+            ge_l = int(np.sum((signs @ diff_lift) / n_p >= obs_l - 1e-12))
+            p_one_r = float((ge_r + 1) / (n_mc + 1))
+            p_one_l = float((ge_l + 1) / (n_mc + 1))
+            method_tag = "mc_sign_flip_10000_phipson_smyth"
+
+        # Cohort-blocked sensitivity test (jointly flips all records sharing a cohort)
+        c_diffs_r = np.asarray(
+            [
+                float(
+                    np.mean(
+                        [
+                            diff_reg[i]
+                            for i, pr in enumerate(panel_records)
+                            if pr["cohort_id"] == cid
+                        ]
+                    )
+                )
+                for cid in cohorts_unique
+            ],
+            dtype=float,
+        )
+        c_diffs_l = np.asarray(
+            [
+                float(
+                    np.mean(
+                        [
+                            diff_lift[i]
+                            for i, pr in enumerate(panel_records)
+                            if pr["cohort_id"] == cid
+                        ]
+                    )
+                )
+                for cid in cohorts_unique
+            ],
+            dtype=float,
+        )
+        n_c = len(cohorts_unique)
+        c_tot = 1 << n_c
+        c_ge_r = 0
+        c_ge_l = 0
+        for mask in range(c_tot):
+            csigns = np.asarray([1.0 if (mask >> b) & 1 else -1.0 for b in range(n_c)])
+            if float((c_diffs_r * csigns).mean()) >= float(c_diffs_r.mean()) - 1e-12:
+                c_ge_r += 1
+            if float((c_diffs_l * csigns).mean()) >= float(c_diffs_l.mean()) - 1e-12:
+                c_ge_l += 1
         paired_tests[f"anarres_rho_vs_{comp}"] = {
             "test": method_tag,
             "regret_reduction": obs_r,
             "p_one_sided_regret_lower": float(p_one_r),
             "abs_lift_gain": obs_l,
             "p_one_sided_lift_higher": float(p_one_l),
+            "cohort_blocked_p_regret_lower": float(c_ge_r / c_tot),
+            "cohort_blocked_p_lift_higher": float(c_ge_l / c_tot),
             "wins_ties_losses_regret": [
                 int(np.sum(diff_reg > 1e-12)),
                 int(np.sum(np.abs(diff_reg) <= 1e-12)),
@@ -680,30 +739,50 @@ def run_score(args: argparse.Namespace) -> int:
     worst_delta_sampled = 0.0
     total_train_infra_errors = 0
 
+    # Fail-closed Cartesian completeness validation across expected policies, cohorts, envs, seeds
+    seen_arm_keys: set[tuple[str, str, str, int]] = set()
     for a in arms:
         pid, cid, ename, seed = a["policy_id"], a["cohort_id"], a["env_name"], int(a["seed"])
+        akey = (pid, cid, ename, seed)
+        if akey in seen_arm_keys:
+            raise ValueError(f"Duplicate RL arm record detected: {akey}")
+        seen_arm_keys.add(akey)
+        for bk in BUDGET_KEYS:
+            if bk not in a["checkpoints"]:
+                raise ValueError(f"Missing checkpoint {bk} in arm {akey}")
         by_pcs[(pid, cid, seed)][ename] = a
         by_pc[(pid, cid)][ename].append(a)
         total_train_infra_errors += int(a.get("train_infra_errors", 0))
         pi0_s = float(a["pi0_eval_sampled_pass_at_1"])
         pi0_g = float(a["pi0_eval_greedy_pass_at_1"])
         for bk in BUDGET_KEYS:
-            if bk not in a["checkpoints"]:
-                continue
             total_arm_cells += 1
             ds = float(a["checkpoints"][bk]["eval_sampled_g4"]["pass_at_1"]) - pi0_s
             dg = float(a["checkpoints"][bk]["eval_greedy"]["pass_at_1"]) - pi0_g
-            if ds < 0.0:
+            if ds < -1e-12:
                 neg_lift_cells_sampled += 1
-            if dg < 0.0:
+            if dg < -1e-12:
                 neg_lift_cells_greedy += 1
             worst_delta_sampled = min(worst_delta_sampled, ds)
 
+    expected_pc = sorted({(fp["policy_id"], fp["cohort_id"]) for fp in forecast["panels"].values()})
+    declared_seeds = sorted({int(a["seed"]) for a in arms})
+    expected_grid = {
+        (pid, cid, ename, seed)
+        for pid, cid in expected_pc
+        for ename in ENV_NAMES
+        for seed in declared_seeds
+    }
+    if seen_arm_keys != expected_grid:
+        missing = sorted(expected_grid - seen_arm_keys)
+        extra = sorted(seen_arm_keys - expected_grid)
+        raise ValueError(f"Incomplete or unexpected RL arm grid: missing={missing}, extra={extra}")
+
     # Construct equal-cardinality m=4 panel sets:
     # 1. Primary 6 seed-averaged final-budget panels (B2_final)
-    # 2. All 12 seed-averaged panels (B1_mid + B2_final)
-    # 3. All seed-level final-budget panels (18 panels for 3 seeds x 6 cohorts)
-    # 4. All seed-level panels (36 panels across B1_mid + B2_final)
+    # 2. Exploratory 12 seed-averaged panels (B1_mid + B2_final; dependent checkpoints)
+    # 3. Exploratory seed-level final-budget panels (12 panels for 2 seeds x 6 cohorts)
+    # 4. Exploratory all seed-level panels (24 panels across B1_mid + B2_final)
     primary_b2_panels: list[dict[str, Any]] = []
     all_avg_panels: list[dict[str, Any]] = []
     seed_b2_panels: list[dict[str, Any]] = []
@@ -799,8 +878,18 @@ def run_score(args: argparse.Namespace) -> int:
         "random_uniform",
     ]
 
+    per_family_primary_sampled = {
+        pid: _score_panel_set(
+            [r for r in primary_b2_panels if r["policy_id"] == pid],
+            pred_names,
+            metric_key="sampled_pass_at_1",
+        )["predictors"]
+        for pid in sorted({r["policy_id"] for r in primary_b2_panels})
+    }
+
     summary = {
         "artifact": "anarres_prospective_pi0_surrogate_validation_score_v1",
+        "scoring_amendment": "v2_post_qa_fp_eps_random_expectation_and_cohort_blocked",
         "chronology_tier": "prospective",
         "forecast_sha256_verified": True,
         "forecast_file_sha256": sha256_file(forecast_path),
@@ -810,6 +899,7 @@ def run_score(args: argparse.Namespace) -> int:
         "completed_rl_arms": len(arms),
         "total_arm_budget_cells": total_arm_cells,
         "total_train_infra_errors": total_train_infra_errors,
+        "per_family_primary_B2_sampled": per_family_primary_sampled,
         "pi0_negative_lift_audit": {
             "cells_with_pi0_logged": total_arm_cells,
             "total_cells": total_arm_cells,

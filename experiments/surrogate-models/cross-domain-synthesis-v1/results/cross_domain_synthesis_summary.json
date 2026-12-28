@@ -11,7 +11,9 @@
     "experiments/surrogate-models/cross-domain-synthesis-v1/results/figures/fig4_formal_verification_qualification_and_support.pdf",
     "experiments/surrogate-models/cross-domain-synthesis-v1/results/figures/fig4_formal_verification_qualification_and_support.png",
     "experiments/surrogate-models/cross-domain-synthesis-v1/results/figures/fig5_pi0_recovery_intervention.pdf",
-    "experiments/surrogate-models/cross-domain-synthesis-v1/results/figures/fig5_pi0_recovery_intervention.png"
+    "experiments/surrogate-models/cross-domain-synthesis-v1/results/figures/fig5_pi0_recovery_intervention.png",
+    "experiments/surrogate-models/cross-domain-synthesis-v1/results/figures/fig6_mbpp_prospective_pi0_surrogate.pdf",
+    "experiments/surrogate-models/cross-domain-synthesis-v1/results/figures/fig6_mbpp_prospective_pi0_surrogate.png"
   ],
   "input_provenance": [
     {
@@ -90,9 +92,24 @@
       "sha256": "0d008411b5ff52090545da3fcf9145a6e13bed176e5b073e25ffcc5cffafec1e"
     },
     {
-      "bytes": 6361,
+      "bytes": 10078,
       "path": "experiments/cyber/formal-verification/open-weight-lean-support-probe-v1/results/lean422_source_qualification.json",
-      "sha256": "779c08671b080526e5f08de89203b546e97164a43ce19bd0b0706ba34528c91e"
+      "sha256": "74c11fd2e363151ba6765fecd2cb2b4c01fd53e87099c4c36af02b4d1d6f8c5b"
+    },
+    {
+      "bytes": 8850,
+      "path": "experiments/cyber/formal-verification/open-weight-lean-support-probe-v1/results/open_weight_lean_probe_results.json",
+      "sha256": "75decbe1bba9bc186bf4cecf64c744b6d479e32b476f3236a624bd57657ed9ce"
+    },
+    {
+      "bytes": 63385,
+      "path": "experiments/surrogate-models/prospective-pi0-surrogate-validation-v1/results/FROZEN_PROSPECTIVE_FORECAST.json",
+      "sha256": "da428170218b994222b1a8baf503ee8fcec9d403eec5e485bc6a1578e2e992e4"
+    },
+    {
+      "bytes": 135052,
+      "path": "experiments/surrogate-models/prospective-pi0-surrogate-validation-v1/results/PROSPECTIVE_SURROGATE_VALIDATION_SCORE.json",
+      "sha256": "2222525e80b395a658306cc2804f4deacd92bd422ccb4045a4c4570cdf9f618b"
     },
     {
       "bytes": 2710,
@@ -151,7 +168,7 @@
     }
   ],
   "paper_macros_path": "experiments/surrogate-models/cross-domain-synthesis-v1/results/paper_macros.tex",
-  "paper_macros_sha256": "45ae0473d0c397e70e08b7db45513f86eb7a0b97b4352299bdc5fd67175f1d56",
+  "paper_macros_sha256": "32cc4ef5285337277ee9a995666fdba395a65c8d6ca614abc0ca4a85f3130ae1",
   "per_intervention_chronology_ledger": [
     {
       "chronology": "prospective",
@@ -159,6 +176,13 @@
       "headline": "RMSE 2.29 pp (zero-util 2.34 pp, 8B miss 3.06 pp); regret 0.2876 pp (ties Always-HL 0.2876 pp); perm p=0.125/0.250",
       "intervention": "OpenR1-Math 14B Prospective Scale Forecast",
       "units": "4 scales (1.7B-14B), 32 trajectories, 1,000-prompt held-out"
+    },
+    {
+      "chronology": "prospective",
+      "domain": "agentic_coding",
+      "headline": "Sampled regret 0.2255 (+3.28 pp, 4/6 wins); greedy regret 0.1111 (+3.65 pp, 6/6 sweep vs Always-Uniform/Random/Hardest p=0.0156); 25/96 cells < pi0",
+      "intervention": "MBPP Dual-Family Prospective RL & pi0-Anchored Surrogate Validation",
+      "units": "2 families (Qwen2.5-1.5B, SmolLM2-1.7B), 48 GRPO runs, 3 disjoint cohorts, m=4, 96/96 pi0-logged"
     },
     {
       "chronology": "prospective_with_caveat",
@@ -219,9 +243,9 @@
     {
       "chronology": "source_qualification_only",
       "domain": "formal_verification",
-      "headline": "271/426 (63.6%) qualified under 20s cap; 95 unique tasks frozen",
-      "intervention": "Formal Verification Lean 4.22 Open-Weight Qualification",
-      "units": "426 validation-only tasks (0 test)"
+      "headline": "363/426 (85.2%) RAMDISK qualified; Goedel-Prover-V2-8B 416/1137 (36.6%, olympiad peak rho=239.5) vs DeepSeek-Prover-V2-7B 0/1152",
+      "intervention": "Formal Verification Lean 4.22 Dual-Prover Support Probe",
+      "units": "426 val tasks (144 probed), 2 open provers (G=8, 2,289 scored rollouts)"
     },
     {
       "chronology": "retrospective",

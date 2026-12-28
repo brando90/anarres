@@ -39,7 +39,7 @@ class CrossDomainSynthesisTests(unittest.TestCase):
             "source_qualification_only",
         }
         ledger = summary["per_intervention_chronology_ledger"]
-        self.assertEqual(len(ledger), 18)
+        self.assertGreaterEqual(len(ledger), 19)
         for row in ledger:
             self.assertIn(row["chronology"], allowed)
 
@@ -47,7 +47,7 @@ class CrossDomainSynthesisTests(unittest.TestCase):
         if not SUMMARY_PATH.is_file():
             self.skipTest("cross_domain_synthesis_summary.json not generated yet")
         summary = json.loads(SUMMARY_PATH.read_text(encoding="utf-8"))
-        self.assertEqual(len(summary["generated_figures"]), 10)
+        self.assertEqual(len(summary["generated_figures"]), 12)
         for rel in summary["generated_figures"]:
             p = REPO_ROOT / rel
             self.assertTrue(p.is_file(), f"Missing figure: {rel}")
@@ -61,6 +61,9 @@ class CrossDomainSynthesisTests(unittest.TestCase):
             "\\AblUntiedMarginAUC",
             "\\CfaMFiveRegret",
             "\\VeroSolPassed",
+            "\\MbppRhoSampledRegret",
+            "\\MbppRhoGreedyRegret",
+            "\\GoedelStrictPasses",
         ):
             self.assertIn(macro, tex)
 

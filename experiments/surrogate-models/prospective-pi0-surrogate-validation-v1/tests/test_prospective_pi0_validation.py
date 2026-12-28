@@ -80,6 +80,51 @@ class ProspectivePi0ValidationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 proto.run_score(Args())
 
+    def test_exact_010_regret_and_random_expectations(self) -> None:
+        # Exact (220 - 219) / (220 - 210) == 0.10 must NOT trigger fail_gt_010
+        rec = {
+            "panel_key": "p0",
+            "study_key": "s0",
+            "cohort_id": "cohort_A",
+            "pi0": {"sampled_pass_at_1": 215.0 / 640.0},
+            "outcomes": {
+                "sampled_pass_at_1": {
+                    "E_high_rho": 219.0 / 640.0,
+                    "E_easy_saturated": 220.0 / 640.0,
+                    "E_uniform_mix": 218.0 / 640.0,
+                    "E_hard_frontier": 210.0 / 640.0,
+                }
+            },
+            "forecast": {
+                "predictors": {
+                    "anarres_rho": {
+                        "scores_by_env": {
+                            "E_high_rho": 100.0,
+                            "E_easy_saturated": 50.0,
+                            "E_uniform_mix": 70.0,
+                            "E_hard_frontier": 10.0,
+                        },
+                        "raw_margin": 30.0,
+                        "margin_z": 1.0,
+                        "is_tied": False,
+                    }
+                }
+            },
+        }
+        res = proto._score_panel_set(
+            [rec], ["anarres_rho", "random_uniform"], metric_key="sampled_pass_at_1"
+        )
+        self.assertEqual(res["predictors"]["anarres_rho"]["abstention"]["n_fail_gt_010"], 0)
+        # Random uniform win rate must be 0.25 (not truncated to 0) and expected harm > 0
+        self.assertAlmostEqual(
+            res["predictors"]["random_uniform"]["best_arm_win_count"], 0.25, places=6
+        )
+        self.assertAlmostEqual(
+            res["predictors"]["random_uniform"]["mean_harm_below_pi0"],
+            (5.0 / 640.0) / 4.0,
+            places=9,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

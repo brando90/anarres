@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Zero-hardcoding cross-domain synthesis, SHA-256 provenance audit, 5 publication figures,
-and auto-generated LaTeX macros (Round-3 v3).
+"""Zero-hardcoding cross-domain synthesis, SHA-256 provenance audit, 6 publication figures,
+and auto-generated LaTeX macros (Round-5 Wave 12-28).
 
 Reads every headline numerical claim programmatically from authoritative released JSON
 artifacts, assigns one strict chronology tag per independent intervention (strictly separating
-prospective-only Coding RLVE from TMax shadow), renders 5 TrueType Type-42 (zero Type-3 fonts)
-Okabe-Ito vector figures (PDF + PNG), and emits one unified results/paper_macros.tex.
+prospective-only Coding RLVE from TMax shadow, and incorporating post-freeze MBPP dual-family RL
++ equal-cardinality pi0 surrogate validation and Dual-Prover Lean 4.22 probe/RL), renders 6
+TrueType Type-42 (zero Type-3 fonts) Okabe-Ito vector figures (PDF + PNG), and emits one unified
+results/paper_macros.tex.
 """
 
 from __future__ import annotations
@@ -112,6 +114,18 @@ def load_all_sources() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "experiments/cyber/formal-verification/open-weight-lean-support-probe-v1/"
             "results/lean422_source_qualification.json"
         ),
+        "open_lean_probe": (
+            "experiments/cyber/formal-verification/open-weight-lean-support-probe-v1/"
+            "results/open_weight_lean_probe_results.json"
+        ),
+        "mbpp_forecast": (
+            "experiments/surrogate-models/prospective-pi0-surrogate-validation-v1/"
+            "results/FROZEN_PROSPECTIVE_FORECAST.json"
+        ),
+        "mbpp_prospective": (
+            "experiments/surrogate-models/prospective-pi0-surrogate-validation-v1/"
+            "results/PROSPECTIVE_SURROGATE_VALIDATION_SCORE.json"
+        ),
         "coding_summary": "experiments/agentic/coding-environment-selection/results/summary.json",
         "robotics_pusht": (
             "experiments/robotics/environment-selection/prospective-pusht/results/summary.json"
@@ -153,6 +167,14 @@ def load_all_sources() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         data, meta = read_json(rp)
         sources[key] = data
         provenance.append(meta)
+    lean4_rl_rel = (
+        "experiments/cyber/formal-verification/prospective-lean4-grpo-v1/"
+        "results/LEAN4_PROSPECTIVE_GRPO_SCORE.json"
+    )
+    if (REPO_ROOT / lean4_rl_rel).is_file():
+        data, meta = read_json(lean4_rl_rel)
+        sources["lean4_prospective"] = data
+        provenance.append(meta)
     return sources, provenance
 
 
@@ -190,6 +212,14 @@ def build_per_intervention_ledger(src: dict[str, Any]) -> list[dict[str, Any]]:
     v_sol = src["vero_sol"]["support"]
     v_lean = src["vero_leanstral"]["execution"]
     olq = src["open_lean_qual"]["totals"]
+    olp_g = src["open_lean_probe"]["policies"]["goedel_prover_v2_8b"]["environments"]
+    olp_ds = src["open_lean_probe"]["policies"]["deepseek_prover_v2_7b"]["environments"]
+    mbpp = src["mbpp_prospective"]
+    mbpp_s = mbpp["panel_sets"]["primary_seed_averaged_B2_final_sampled"]["predictors"]
+    mbpp_g = mbpp["panel_sets"]["primary_seed_averaged_B2_final_greedy"]["predictors"]
+    mbpp_g_p = mbpp["panel_sets"]["primary_seed_averaged_B2_final_greedy"][
+        "paired_tests_vs_anarres_rho"
+    ]["anarres_rho_vs_heuristic_always_uniform"]["p_one_sided_regret_lower"]
     cfa = src["comp_ablation"]
     zl = src["zero_leakage"]["unified_loso_51"]
     pi0 = src["zero_leakage"]["pi0_and_identifiability_audit"]
@@ -207,13 +237,17 @@ def build_per_intervention_ledger(src: dict[str, Any]) -> list[dict[str, Any]]:
         "study_macro_normalized_regret"
     ]
     olq_pct = 100.0 * olq["lean422_header_qualified"] / olq["pool_total"]
+    goedel_passes = sum(int(e["strict_passes"]) for e in olp_g.values())
+    goedel_scored = sum(int(e["scored_attempts"]) for e in olp_g.values())
+    ds_passes = sum(int(e["strict_passes"]) for e in olp_ds.values())
+    ds_scored = sum(int(e["scored_attempts"]) for e in olp_ds.values())
     n_decoupled = sum(
         1 for row in tr["axis_table"] if row.get("auc_up_but_logloss_worse_decoupled")
     )
     wt_count = tr["axis_table"][0]["record_count"]
     faap_count = tr["prefix_attrition_audit"]["total_trajectories"]
 
-    return [
+    rows = [
         {
             "intervention": "OpenR1-Math 14B Prospective Scale Forecast",
             "domain": "mathematics",
@@ -226,6 +260,28 @@ def build_per_intervention_ledger(src: dict[str, Any]) -> list[dict[str, Any]]:
                 f"regret {ms['through_8b_rho_H_mean_regret_pp']:.4f} pp "
                 f"(ties Always-HL {ms['through_8b_always_hl_mean_regret_pp']:.4f} pp); "
                 f"perm p={ms['frozen_exact_rmse_p']:.3f}/{ms['frozen_exact_regret_p']:.3f}"
+            ),
+        },
+        {
+            "intervention": "MBPP Dual-Family Prospective RL & pi0-Anchored Surrogate Validation",
+            "domain": "agentic_coding",
+            "chronology": "prospective",
+            "units": (
+                f"2 families (Qwen2.5-1.5B, SmolLM2-1.7B), {mbpp['completed_rl_arms']} GRPO runs, "
+                f"3 disjoint cohorts, m={mbpp['equal_cardinality_m']}, "
+                f"{mbpp['pi0_negative_lift_audit']['cells_with_pi0_logged']}/"
+                f"{mbpp['pi0_negative_lift_audit']['total_cells']} pi0-logged"
+            ),
+            "headline": (
+                f"Sampled regret {mbpp_s['anarres_rho']['mean_normalized_regret']:.4f} "
+                f"(+{100.0 * mbpp_s['anarres_rho']['mean_abs_lift_over_pi0']:.2f} pp, "
+                f"{mbpp_s['anarres_rho']['best_arm_win_count']}/"
+                f"{mbpp_s['anarres_rho']['n_panels']} wins); "
+                f"greedy regret {mbpp_g['anarres_rho']['mean_normalized_regret']:.4f} "
+                f"(+{100.0 * mbpp_g['anarres_rho']['mean_abs_lift_over_pi0']:.2f} pp, "
+                f"6/6 sweep vs Always-Uniform/Random/Hardest p={mbpp_g_p:.4f}); "
+                f"{mbpp['pi0_negative_lift_audit']['negative_lift_cells_sampled']}/"
+                f"{mbpp['pi0_negative_lift_audit']['total_cells']} cells < pi0"
             ),
         },
         {
@@ -317,13 +373,19 @@ def build_per_intervention_ledger(src: dict[str, Any]) -> list[dict[str, Any]]:
             ),
         },
         {
-            "intervention": "Formal Verification Lean 4.22 Open-Weight Qualification",
+            "intervention": "Formal Verification Lean 4.22 Dual-Prover Support Probe",
             "domain": "formal_verification",
             "chronology": "source_qualification_only",
-            "units": f"{olq['pool_total']} validation-only tasks (0 test)",
+            "units": (
+                f"{olq['pool_total']} val tasks ({olq['selected_for_probe']} probed), "
+                f"2 open provers (G=8, {goedel_scored + ds_scored:,} scored rollouts)"
+            ),
             "headline": (
                 f"{olq['lean422_header_qualified']}/{olq['pool_total']} ({olq_pct:.1f}%) "
-                f"qualified under 20s cap; {olq['selected_for_probe']} unique tasks frozen"
+                f"RAMDISK qualified; Goedel-Prover-V2-8B {goedel_passes}/{goedel_scored} "
+                f"({100.0 * goedel_passes / goedel_scored:.1f}%, olympiad peak "
+                f"rho={olp_g['minif2f_val_olympiad']['rho_per_1m_tokens']:.1f}) vs "
+                f"DeepSeek-Prover-V2-7B {ds_passes}/{ds_scored}"
             ),
         },
         {
@@ -425,6 +487,26 @@ def build_per_intervention_ledger(src: dict[str, Any]) -> list[dict[str, Any]]:
             ),
         },
     ]
+    if "lean4_prospective" in src:
+        l4 = src["lean4_prospective"]
+        l4_rho = l4["predictors"]["anarres_rho"]
+        rows.append(
+            {
+                "intervention": "Formal Verification Goedel-8B Lean 4.22 Prospective GRPO RL",
+                "domain": "formal_verification",
+                "chronology": "prospective",
+                "units": (
+                    f"Goedel-Prover-V2-8B, {l4['completed_rl_arms']} GRPO runs, "
+                    f"4 natural envs (n={l4['env_size']}), D_eval={l4['eval_size']}"
+                ),
+                "headline": (
+                    f"anarres_rho regret {l4_rho['normalized_regret']:.4f}, "
+                    f"ordering {l4_rho['pairwise_ordering_accuracy']:.3f}, "
+                    f"lift {100.0 * l4_rho['abs_lift_over_pi0']:+.2f} pp vs pi0"
+                ),
+            }
+        )
+    return rows
 
 
 def generate_figures(src: dict[str, Any], ledger: list[dict[str, Any]]) -> list[str]:
@@ -671,10 +753,15 @@ def generate_figures(src: dict[str, Any], ledger: list[dict[str, Any]]) -> list[
         saved.append(out.relative_to(REPO_ROOT).as_posix())
     plt.close(fig)
 
-    # Fig 4: Lean 4.22 Source Qualification & Vero Starting-Policy Gap
+    # Fig 4: Lean 4.22 RAMDISK Source Qualification & Dual-Prover Support Probe
     olq = src["open_lean_qual"]["source_qualification"]
-    v_sol = src["vero_sol"]["support"]
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.2, 3.3))
+    olq_tot = src["open_lean_qual"]["totals"]
+    olp_g = src["open_lean_probe"]["policies"]["goedel_prover_v2_8b"]["environments"]
+    olp_ds = src["open_lean_probe"]["policies"]["deepseek_prover_v2_7b"]["environments"]
+    ds_passes = sum(int(e["strict_passes"]) for e in olp_ds.values())
+    ds_scored = sum(int(e["scored_attempts"]) for e in olp_ds.values())
+    q_tot_pct = 100.0 * olq_tot["lean422_header_qualified"] / olq_tot["pool_total"]
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.6, 3.4))
 
     envs = [
         ("minif2f_val_olympiad", "MiniF2F Val\nOlympiad"),
@@ -686,15 +773,18 @@ def generate_figures(src: dict[str, Any], ledger: list[dict[str, Any]]) -> list[
     bars = ax1.bar(
         x,
         q_rates,
-        color=[OKABE_ITO["red"], OKABE_ITO["blue"], OKABE_ITO["green"]],
+        color=[OKABE_ITO["orange"], OKABE_ITO["blue"], OKABE_ITO["green"]],
         edgecolor=OKABE_ITO["black"],
         linewidth=0.5,
     )
     ax1.set_xticks(x)
     ax1.set_xticklabels([lbl for _, lbl in envs])
     ax1.set_ylabel("Lean 4.22 + Mathlib Qualification (%)")
-    ax1.set_title("(a) Lean 4.22 Qualification (426 Val Tasks, 20s Cap)")
-    ax1.set_ylim(0, 108)
+    ax1.set_title(
+        f"(a) Lean 4.22 RAMDISK Qualification "
+        f"({olq_tot['lean422_header_qualified']}/{olq_tot['pool_total']} = {q_tot_pct:.1f}%)"
+    )
+    ax1.set_ylim(0, 112)
     for bar, (k, _), r in zip(bars, envs, q_rates, strict=True):
         ax1.text(
             bar.get_x() + bar.get_width() / 2,
@@ -704,41 +794,66 @@ def generate_figures(src: dict[str, Any], ledger: list[dict[str, Any]]) -> list[
             fontsize=7.3,
         )
 
-    sol_rate = 100.0 * v_sol["pooled_strict_success_rate"]
-    vero_labels = ["Leanstral v5\n(Open, 50-turn)", "GPT-5.6 Sol\n(Hosted, Untrainable)"]
-    x2 = np.arange(2)
-    ax2.bar(
-        x2,
-        [0.0, sol_rate],
-        color=[OKABE_ITO["red"], OKABE_ITO["sky"]],
+    # Panel (b): Dual-Prover GPU Probe -- Goedel-8B pass@1 vs non-monotone rho peak
+    p_envs = [
+        ("minif2f_val_foundations", "MiniF2F\nFound."),
+        ("minif2f_val_olympiad", "MiniF2F\nOlymp."),
+        ("proofnet_val_undergrad", "ProofNet\nUnder."),
+    ]
+    x2 = np.arange(len(p_envs))
+    w2 = 0.34
+    g_p1 = [100.0 * olp_g[k]["pass_at_1"] for k, _ in p_envs]
+    g_rho = [olp_g[k]["rho_per_1m_tokens"] for k, _ in p_envs]
+    b_p1 = ax2.bar(
+        x2 - w2 / 2,
+        g_p1,
+        width=w2,
+        color=OKABE_ITO["sky"],
         edgecolor=OKABE_ITO["black"],
         linewidth=0.5,
-        width=0.5,
+        label="Goedel-8B pass@1 (%)",
     )
     ax2.set_xticks(x2)
-    ax2.set_xticklabels(vero_labels)
-    ax2.set_ylabel("Strict Confirmed Pass Rate (%)")
-    ax2.set_title(f"(b) Vero Dev Panel ({v_sol['pooled_strict_trials']:,} Spec Trials)")
-    ax2.set_ylim(0, 75)
-    ax2.text(
-        0,
-        2.5,
-        f"0.0%\n(0 / {v_sol['pooled_strict_trials']:,})",
-        ha="center",
-        fontsize=7.5,
-        fontweight="bold",
+    ax2.set_xticklabels([lbl for _, lbl in p_envs])
+    ax2.set_ylabel("Goedel-8B Strict pass@1 (%)", color=OKABE_ITO["blue"])
+    ax2.set_ylim(0, 92)
+    ax2.set_title(f"(b) Dual-Prover Probe (DeepSeek-V2-7B: {ds_passes}/{ds_scored:,})")
+    for bar, v in zip(b_p1, g_p1, strict=True):
+        ax2.text(
+            bar.get_x() + bar.get_width() / 2,
+            v + 2.0,
+            f"{v:.1f}%",
+            ha="center",
+            fontsize=6.8,
+            color=OKABE_ITO["blue"],
+        )
+    ax2r = ax2.twinx()
+    ax2r.spines["top"].set_visible(False)
+    b_rho = ax2r.bar(
+        x2 + w2 / 2,
+        g_rho,
+        width=w2,
+        color=OKABE_ITO["green"],
+        edgecolor=OKABE_ITO["black"],
+        linewidth=0.5,
+        label=r"Goedel-8B $\rho$ / 1M tok",
     )
-    ax2.text(
-        1,
-        sol_rate + 2.5,
-        (
-            f"{sol_rate:.1f}%\n"
-            f"({v_sol['pooled_strict_successes']:,} / {v_sol['pooled_strict_trials']:,})"
-        ),
-        ha="center",
-        fontsize=7.5,
-        fontweight="bold",
-    )
+    ax2r.set_ylabel(r"Usable Signal Density $\rho$ / 1M tok", color=OKABE_ITO["green"])
+    ax2r.set_ylim(0, 295)
+    for bar, v in zip(b_rho, g_rho, strict=True):
+        ax2r.text(
+            bar.get_x() + bar.get_width() / 2,
+            v + 6.0,
+            f"{v:.1f}",
+            ha="center",
+            fontsize=6.8,
+            fontweight="bold",
+            color=OKABE_ITO["green"],
+        )
+    lines1, labels1 = ax2.get_legend_handles_labels()
+    lines2, labels2 = ax2r.get_legend_handles_labels()
+    ax2.legend(lines1 + lines2, labels1 + labels2, loc="upper right", frameon=False, fontsize=6.5)
+
     fig.tight_layout()
     for ext in ("pdf", "png"):
         out = FIGURES_DIR / f"fig4_formal_verification_qualification_and_support.{ext}"
@@ -796,10 +911,117 @@ def generate_figures(src: dict[str, Any], ledger: list[dict[str, Any]]) -> list[
         saved.append(out.relative_to(REPO_ROOT).as_posix())
     plt.close(fig)
 
+    # Fig 6: Dual-Family MBPP Prospective RL & Equal-Cardinality pi0 Validation
+    mbpp = src["mbpp_prospective"]
+    ps_s = mbpp["panel_sets"]["primary_seed_averaged_B2_final_sampled"]["predictors"]
+    ps_g = mbpp["panel_sets"]["primary_seed_averaged_B2_final_greedy"]["predictors"]
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.8, 3.5))
+
+    sel_spec = [
+        ("anarres_rho", "Signal $\\rho$\n(+4 Surr.)"),
+        ("heuristic_always_easiest", "Always-\nEasiest"),
+        ("heuristic_always_uniform", "Always-\nUniform"),
+        ("random_uniform", "Random\nUniform"),
+        ("heuristic_always_hardest", "Always-\nHardest"),
+    ]
+    x6 = np.arange(len(sel_spec))
+    w6 = 0.36
+    reg_s = [ps_s[k]["mean_normalized_regret"] for k, _ in sel_spec]
+    reg_g = [ps_g[k]["mean_normalized_regret"] for k, _ in sel_spec]
+    b_rs = ax1.bar(
+        x6 - w6 / 2,
+        reg_s,
+        width=w6,
+        color=OKABE_ITO["blue"],
+        edgecolor=OKABE_ITO["black"],
+        linewidth=0.5,
+        label="Sampled (G=4)",
+    )
+    b_rg = ax1.bar(
+        x6 + w6 / 2,
+        reg_g,
+        width=w6,
+        color=OKABE_ITO["green"],
+        edgecolor=OKABE_ITO["black"],
+        linewidth=0.5,
+        label="Greedy (T=0)",
+    )
+    ax1.set_xticks(x6)
+    ax1.set_xticklabels([lbl for _, lbl in sel_spec], fontsize=7.0)
+    ax1.set_ylabel("Mean Normalized Regret (↓)")
+    n_arms = mbpp["completed_rl_arms"]
+    n_primary = ps_s["anarres_rho"]["n_panels"]
+    ax1.set_title(f"(a) MBPP {n_arms}-Arm Regret ({n_primary} Primary Panels)")
+    ax1.set_ylim(0, 1.12)
+    ax1.legend(loc="upper left", frameon=False, fontsize=7.0)
+    for bars in (b_rs, b_rg):
+        for bar in bars:
+            v = bar.get_height()
+            ax1.text(
+                bar.get_x() + bar.get_width() / 2,
+                v + 0.02,
+                f"{v:.2f}",
+                ha="center",
+                fontsize=6.2,
+            )
+
+    lift_s = [100.0 * ps_s[k]["mean_abs_lift_over_pi0"] for k, _ in sel_spec]
+    lift_g = [100.0 * ps_g[k]["mean_abs_lift_over_pi0"] for k, _ in sel_spec]
+    b_ls = ax2.bar(
+        x6 - w6 / 2,
+        lift_s,
+        width=w6,
+        color=OKABE_ITO["blue"],
+        edgecolor=OKABE_ITO["black"],
+        linewidth=0.5,
+        label="Sampled (G=4)",
+    )
+    b_lg = ax2.bar(
+        x6 + w6 / 2,
+        lift_g,
+        width=w6,
+        color=OKABE_ITO["green"],
+        edgecolor=OKABE_ITO["black"],
+        linewidth=0.5,
+        label="Greedy (T=0)",
+    )
+    ax2.axhline(0.0, color=OKABE_ITO["black"], linewidth=0.8)
+    ax2.set_xticks(x6)
+    ax2.set_xticklabels([lbl for _, lbl in sel_spec], fontsize=7.0)
+    ax2.set_ylabel(r"Mean Lift Over $\pi_0$ (pp, ↑)")
+    ax2.set_title(rf"(b) $\pi_0$-Anchored Lift ({n_primary} Primary Panels)")
+    ax2.set_ylim(-0.9, 4.7)
+    ax2.legend(loc="upper right", frameon=False, fontsize=7.0)
+    for bars in (b_ls, b_lg):
+        for bar in bars:
+            v = bar.get_height()
+            y_txt = v + 0.12 if v >= 0 else v - 0.30
+            ax2.text(
+                bar.get_x() + bar.get_width() / 2,
+                y_txt,
+                f"{v:+.2f}",
+                ha="center",
+                fontsize=6.0,
+            )
+
+    fig.tight_layout()
+    for ext in ("pdf", "png"):
+        out = FIGURES_DIR / f"fig6_mbpp_prospective_pi0_surrogate.{ext}"
+        fig.savefig(out, bbox_inches="tight")
+        saved.append(out.relative_to(REPO_ROOT).as_posix())
+    plt.close(fig)
+
     return saved
 
 
-def build_latex_macros(src: dict[str, Any]) -> str:
+def build_latex_macros(
+    src: dict[str, Any],
+    *,
+    n_interventions: int,
+    n_domains: int,
+    n_prospective_strict: int,
+    n_provenance_inputs: int,
+) -> str:
     mp = src["math_prospective"]
     ms = src["math_stress"]
     zl = src["zero_leakage"]
@@ -813,6 +1035,21 @@ def build_latex_macros(src: dict[str, Any]) -> str:
     cfa = src["comp_ablation"]
     sa = src["selective_gate"]
     olq = src["open_lean_qual"]
+    olp_g = src["open_lean_probe"]["policies"]["goedel_prover_v2_8b"]["environments"]
+    olp_ds = src["open_lean_probe"]["policies"]["deepseek_prover_v2_7b"]["environments"]
+    mbpp_fc = src["mbpp_forecast"]
+    mbpp = src["mbpp_prospective"]
+    mbpp_ps_s = mbpp["panel_sets"]["primary_seed_averaged_B2_final_sampled"]
+    mbpp_ps_g = mbpp["panel_sets"]["primary_seed_averaged_B2_final_greedy"]
+    mbpp_all_avg = mbpp["panel_sets"]["all_seed_averaged_B1_B2_sampled"]
+    mbpp_all_seed = mbpp["panel_sets"]["all_seed_level_B1_B2_sampled"]
+    mbpp_pi0 = mbpp["pi0_negative_lift_audit"]
+    goedel_passes = sum(int(e["strict_passes"]) for e in olp_g.values())
+    goedel_scored = sum(int(e["scored_attempts"]) for e in olp_g.values())
+    ps_s = mbpp_ps_s["predictors"]
+    ps_g = mbpp_ps_g["predictors"]
+    fam_q = mbpp["per_family_primary_B2_sampled"]["qwen25_1p5b_instruct"]
+    fam_s = mbpp["per_family_primary_B2_sampled"]["smollm2_1p7b_instruct"]
     v_sol = src["vero_sol"]["support"]
     lt = src["lean_theory"]
     cs = _coding_split_metrics(src["coding_summary"])
@@ -1185,7 +1422,296 @@ def build_latex_macros(src: dict[str, Any]) -> str:
             f"{100.0 * olq_pn['lean422_header_qualified'] / olq_pn['pool_total']:.1f}",
         ),
         _mc("LeanQualFrozenPanel", olq_tot["selected_for_probe"]),
+        # Synthesis counts
+        _mc("TotalInterventions", n_interventions),
+        _mc("TotalDomains", n_domains),
+        _mc("TotalProspectiveStrict", n_prospective_strict),
+        _mc("TotalProvenanceInputs", n_provenance_inputs),
+        # Dual-prover Lean 4.22 GPU support probe macros
+        _mc("GoedelStrictPasses", goedel_passes),
+        _mc("GoedelScoredAttempts", f"{goedel_scored:,}"),
+        _mc("GoedelPassRate", f"{100.0 * goedel_passes / goedel_scored:.1f}"),
+        _mc("GoedelInfraFails", sum(int(e["infra_failures"]) for e in olp_g.values())),
+        _mc("GoedelTaints", sum(int(e["integrity_taints"]) for e in olp_g.values())),
+        _mc("GoedelFndPassOne", f"{100.0 * olp_g['minif2f_val_foundations']['pass_at_1']:.1f}"),
+        _mc("GoedelFndPassEight", f"{100.0 * olp_g['minif2f_val_foundations']['pass_at_8']:.1f}"),
+        _mc("GoedelFndMixed", olp_g["minif2f_val_foundations"]["mixed_group_count"]),
+        _mc("GoedelFndRho", f"{olp_g['minif2f_val_foundations']['rho_per_1m_tokens']:.1f}"),
+        _mc("GoedelFndH", f"{olp_g['minif2f_val_foundations']['H_effective_coverage']:.3f}"),
+        _mc("GoedelOlyPassOne", f"{100.0 * olp_g['minif2f_val_olympiad']['pass_at_1']:.1f}"),
+        _mc("GoedelOlyPassEight", f"{100.0 * olp_g['minif2f_val_olympiad']['pass_at_8']:.1f}"),
+        _mc("GoedelOlyMixed", olp_g["minif2f_val_olympiad"]["mixed_group_count"]),
+        _mc("GoedelOlyRho", f"{olp_g['minif2f_val_olympiad']['rho_per_1m_tokens']:.1f}"),
+        _mc("GoedelOlyH", f"{olp_g['minif2f_val_olympiad']['H_effective_coverage']:.3f}"),
+        _mc("GoedelPnPassOne", f"{100.0 * olp_g['proofnet_val_undergrad']['pass_at_1']:.1f}"),
+        _mc("GoedelPnPassEight", f"{100.0 * olp_g['proofnet_val_undergrad']['pass_at_8']:.1f}"),
+        _mc("GoedelPnMixed", olp_g["proofnet_val_undergrad"]["mixed_group_count"]),
+        _mc("GoedelPnRho", f"{olp_g['proofnet_val_undergrad']['rho_per_1m_tokens']:.1f}"),
+        _mc("GoedelPnH", f"{olp_g['proofnet_val_undergrad']['H_effective_coverage']:.3f}"),
+        _mc("DeepSeekStrictPasses", sum(int(e["strict_passes"]) for e in olp_ds.values())),
+        _mc(
+            "DeepSeekScoredAttempts",
+            f"{sum(int(e['scored_attempts']) for e in olp_ds.values()):,}",
+        ),
+        # MBPP 48-arm post-freeze dual-family RL & equal-cardinality pi0 surrogate validation macros
+        _mc("MbppCompletedArms", mbpp["completed_rl_arms"]),
+        _mc("MbppQualPassed", mbpp_fc["mbpp_qualified_total"]),
+        _mc("MbppQualTotal", mbpp_fc["mbpp_raw_total"]),
+        _mc(
+            "MbppQualRate",
+            f"{100.0 * mbpp_fc['mbpp_qualified_total'] / mbpp_fc['mbpp_raw_total']:.1f}",
+        ),
+        _mc("MbppEqualM", mbpp["equal_cardinality_m"]),
+        _mc(
+            "MbppRhoSampledRegret",
+            f"{mbpp_ps_s['predictors']['anarres_rho']['mean_normalized_regret']:.4f}",
+        ),
+        _mc(
+            "MbppRhoSampledOrder",
+            f"{mbpp_ps_s['predictors']['anarres_rho']['mean_ordering_accuracy']:.4f}",
+        ),
+        _mc(
+            "MbppRhoSampledLift",
+            f"{100.0 * mbpp_ps_s['predictors']['anarres_rho']['mean_abs_lift_over_pi0']:+.2f}",
+        ),
+        _mc("MbppRhoSampledWins", mbpp_ps_s["predictors"]["anarres_rho"]["best_arm_win_count"]),
+        _mc(
+            "MbppEasiestSampledRegret",
+            f"{mbpp_ps_s['predictors']['heuristic_always_easiest']['mean_normalized_regret']:.4f}",
+        ),
+        _mc(
+            "MbppEasiestSampledLift",
+            f"{100.0 * ps_s['heuristic_always_easiest']['mean_abs_lift_over_pi0']:+.2f}",
+        ),
+        _mc(
+            "MbppUniformSampledRegret",
+            f"{ps_s['heuristic_always_uniform']['mean_normalized_regret']:.4f}",
+        ),
+        _mc(
+            "MbppUniformSampledLift",
+            f"{100.0 * ps_s['heuristic_always_uniform']['mean_abs_lift_over_pi0']:+.2f}",
+        ),
+        _mc(
+            "MbppHardestSampledRegret",
+            f"{ps_s['heuristic_always_hardest']['mean_normalized_regret']:.4f}",
+        ),
+        _mc(
+            "MbppHardestSampledLift",
+            f"{100.0 * ps_s['heuristic_always_hardest']['mean_abs_lift_over_pi0']:+.2f}",
+        ),
+        _mc(
+            "MbppRandomSampledRegret",
+            f"{mbpp_ps_s['predictors']['random_uniform']['mean_normalized_regret']:.4f}",
+        ),
+        _mc(
+            "MbppRandomSampledLift",
+            f"{100.0 * mbpp_ps_s['predictors']['random_uniform']['mean_abs_lift_over_pi0']:+.2f}",
+        ),
+        _mc(
+            "MbppSampledPvsEasiest",
+            f"{mbpp_ps_s['paired_tests_vs_anarres_rho']['anarres_rho_vs_heuristic_always_easiest']['p_one_sided_regret_lower']:.4f}",
+        ),
+        _mc(
+            "MbppSampledPvsUniform",
+            f"{mbpp_ps_s['paired_tests_vs_anarres_rho']['anarres_rho_vs_heuristic_always_uniform']['p_one_sided_regret_lower']:.4f}",
+        ),
+        _mc(
+            "MbppSampledPvsHardest",
+            f"{mbpp_ps_s['paired_tests_vs_anarres_rho']['anarres_rho_vs_heuristic_always_hardest']['p_one_sided_regret_lower']:.4f}",
+        ),
+        _mc(
+            "MbppSampledPvsRandom",
+            f"{mbpp_ps_s['paired_tests_vs_anarres_rho']['anarres_rho_vs_random_uniform']['p_one_sided_regret_lower']:.4f}",
+        ),
+        _mc(
+            "MbppSampledCohortPvsUniform",
+            f"{mbpp_ps_s['paired_tests_vs_anarres_rho']['anarres_rho_vs_heuristic_always_uniform']['cohort_blocked_p_regret_lower']:.4f}",
+        ),
+        _mc(
+            "MbppSampledCohortPvsRandom",
+            f"{mbpp_ps_s['paired_tests_vs_anarres_rho']['anarres_rho_vs_random_uniform']['cohort_blocked_p_regret_lower']:.4f}",
+        ),
+        _mc(
+            "MbppRandomSampledWins",
+            f"{ps_s['random_uniform']['best_arm_win_count']:.2f}",
+        ),
+        _mc(
+            "MbppRandomSampledHarm",
+            f"{100.0 * ps_s['random_uniform']['mean_harm_below_pi0']:.4f}",
+        ),
+        _mc("MbppQwenSampledRegret", f"{fam_q['anarres_rho']['mean_normalized_regret']:.4f}"),
+        _mc(
+            "MbppQwenEasiestSampledRegret",
+            f"{fam_q['heuristic_always_easiest']['mean_normalized_regret']:.4f}",
+        ),
+        _mc("MbppSmolSampledRegret", f"{fam_s['anarres_rho']['mean_normalized_regret']:.4f}"),
+        _mc(
+            "MbppSmolEasiestSampledRegret",
+            f"{fam_s['heuristic_always_easiest']['mean_normalized_regret']:.4f}",
+        ),
+        _mc("MbppSmolLift", f"{100.0 * fam_s['anarres_rho']['mean_abs_lift_over_pi0']:+.2f}"),
+        _mc(
+            "MbppSmolEasiestLift",
+            f"{100.0 * fam_s['heuristic_always_easiest']['mean_abs_lift_over_pi0']:+.2f}",
+        ),
+        _mc(
+            "MbppRhoGreedyRegret",
+            f"{mbpp_ps_g['predictors']['anarres_rho']['mean_normalized_regret']:.4f}",
+        ),
+        _mc(
+            "MbppRhoGreedyOrder",
+            f"{mbpp_ps_g['predictors']['anarres_rho']['mean_ordering_accuracy']:.4f}",
+        ),
+        _mc(
+            "MbppRhoGreedyLift",
+            f"{100.0 * mbpp_ps_g['predictors']['anarres_rho']['mean_abs_lift_over_pi0']:+.2f}",
+        ),
+        _mc("MbppRhoGreedyWins", mbpp_ps_g["predictors"]["anarres_rho"]["best_arm_win_count"]),
+        _mc(
+            "MbppRandomGreedyWins",
+            f"{ps_g['random_uniform']['best_arm_win_count']:.2f}",
+        ),
+        _mc(
+            "MbppRandomGreedyHarm",
+            f"{100.0 * ps_g['random_uniform']['mean_harm_below_pi0']:.4f}",
+        ),
+        _mc(
+            "MbppEasiestGreedyRegret",
+            f"{mbpp_ps_g['predictors']['heuristic_always_easiest']['mean_normalized_regret']:.4f}",
+        ),
+        _mc(
+            "MbppEasiestGreedyLift",
+            f"{100.0 * ps_g['heuristic_always_easiest']['mean_abs_lift_over_pi0']:+.2f}",
+        ),
+        _mc(
+            "MbppUniformGreedyRegret",
+            f"{ps_g['heuristic_always_uniform']['mean_normalized_regret']:.4f}",
+        ),
+        _mc(
+            "MbppUniformGreedyLift",
+            f"{100.0 * ps_g['heuristic_always_uniform']['mean_abs_lift_over_pi0']:+.2f}",
+        ),
+        _mc(
+            "MbppHardestGreedyRegret",
+            f"{ps_g['heuristic_always_hardest']['mean_normalized_regret']:.4f}",
+        ),
+        _mc(
+            "MbppHardestGreedyLift",
+            f"{100.0 * ps_g['heuristic_always_hardest']['mean_abs_lift_over_pi0']:+.2f}",
+        ),
+        _mc(
+            "MbppRandomGreedyRegret",
+            f"{mbpp_ps_g['predictors']['random_uniform']['mean_normalized_regret']:.4f}",
+        ),
+        _mc(
+            "MbppRandomGreedyLift",
+            f"{100.0 * mbpp_ps_g['predictors']['random_uniform']['mean_abs_lift_over_pi0']:+.2f}",
+        ),
+        _mc(
+            "MbppGreedyPvsUniform",
+            f"{mbpp_ps_g['paired_tests_vs_anarres_rho']['anarres_rho_vs_heuristic_always_uniform']['p_one_sided_regret_lower']:.4f}",
+        ),
+        _mc(
+            "MbppGreedyPvsRandom",
+            f"{mbpp_ps_g['paired_tests_vs_anarres_rho']['anarres_rho_vs_random_uniform']['p_one_sided_regret_lower']:.4f}",
+        ),
+        _mc(
+            "MbppGreedyPvsHardest",
+            f"{mbpp_ps_g['paired_tests_vs_anarres_rho']['anarres_rho_vs_heuristic_always_hardest']['p_one_sided_regret_lower']:.4f}",
+        ),
+        _mc(
+            "MbppGreedyCohortPvsUniform",
+            f"{mbpp_ps_g['paired_tests_vs_anarres_rho']['anarres_rho_vs_heuristic_always_uniform']['cohort_blocked_p_regret_lower']:.4f}",
+        ),
+        _mc(
+            "MbppGreedyPvsEasiest",
+            f"{mbpp_ps_g['paired_tests_vs_anarres_rho']['anarres_rho_vs_heuristic_always_easiest']['p_one_sided_regret_lower']:.4f}",
+        ),
+        _mc(
+            "MbppAbstFailsTwelve",
+            mbpp_all_avg["predictors"]["anarres_rho"]["abstention"]["n_fail_gt_010"],
+        ),
+        _mc(
+            "MbppTwelveRhoRegret",
+            f"{mbpp_all_avg['predictors']['anarres_rho']['mean_normalized_regret']:.4f}",
+        ),
+        _mc(
+            "MbppTwelveRandomRegret",
+            f"{mbpp_all_avg['predictors']['random_uniform']['mean_normalized_regret']:.4f}",
+        ),
+        _mc(
+            "MbppTwelveRandomP",
+            f"{mbpp_all_avg['paired_tests_vs_anarres_rho']['anarres_rho_vs_random_uniform']['p_one_sided_regret_lower']:.4f}",
+        ),
+        _mc(
+            "MbppTwelveRandomLiftP",
+            f"{mbpp_all_avg['paired_tests_vs_anarres_rho']['anarres_rho_vs_random_uniform']['p_one_sided_lift_higher']:.4f}",
+        ),
+        _mc(
+            "MbppSeedRandomP",
+            f"{mbpp_all_seed['paired_tests_vs_anarres_rho']['anarres_rho_vs_random_uniform']['p_one_sided_regret_lower']:.4f}",
+        ),
+        _mc(
+            "MbppSeedRandomLiftP",
+            f"{mbpp_all_seed['paired_tests_vs_anarres_rho']['anarres_rho_vs_random_uniform']['p_one_sided_lift_higher']:.4f}",
+        ),
+        _mc("MbppNegCellsSampled", mbpp_pi0["negative_lift_cells_sampled"]),
+        _mc("MbppNegCellsGreedy", mbpp_pi0["negative_lift_cells_greedy"]),
+        _mc("MbppTotalCells", mbpp_pi0["total_cells"]),
+        _mc("MbppNegPctSampled", f"{100.0 * mbpp_pi0['negative_lift_rate_sampled']:.1f}"),
+        _mc("MbppNegPctGreedy", f"{100.0 * mbpp_pi0['negative_lift_rate_greedy']:.1f}"),
+        _mc("MbppWorstDeltaSampled", f"{100.0 * mbpp_pi0['worst_delta_sampled']:.2f}"),
+        _mc(
+            "MbppAbstRawAucTwelve",
+            f"{mbpp_all_avg['predictors']['anarres_rho']['abstention']['raw_margin']['roc_auc']:.4f}",
+        ),
+        _mc(
+            "MbppAbstRawPTwelve",
+            f"{mbpp_all_avg['predictors']['anarres_rho']['abstention']['raw_margin']['tie_preserving_perm_p_ge']:.3f}",
+        ),
+        _mc(
+            "MbppAbstMzAucTwelve",
+            f"{mbpp_all_avg['predictors']['anarres_rho']['abstention']['margin_z']['roc_auc']:.4f}",
+        ),
+        _mc(
+            "MbppAbstRawAucSeed",
+            f"{mbpp_all_seed['predictors']['anarres_rho']['abstention']['raw_margin']['roc_auc']:.4f}",
+        ),
+        _mc(
+            "MbppAbstMzAucSeed",
+            f"{mbpp_all_seed['predictors']['anarres_rho']['abstention']['margin_z']['roc_auc']:.4f}",
+        ),
     ]
+    if "lean4_prospective" in src:
+        l4 = src["lean4_prospective"]
+        l4p = l4["predictors"]
+        macros.extend(
+            [
+                _mc("LeanFourRlArms", l4["completed_rl_arms"]),
+                _mc("LeanFourRlPiZero", f"{100.0 * l4['pi0_probe_eval_pass_at_1_g8']:.1f}"),
+                _mc("LeanFourRlRhoRegret", f"{l4p['anarres_rho']['normalized_regret']:.4f}"),
+                _mc(
+                    "LeanFourRlRhoOrder",
+                    f"{l4p['anarres_rho']['pairwise_ordering_accuracy']:.3f}",
+                ),
+                _mc(
+                    "LeanFourRlRhoLift",
+                    f"{100.0 * l4p['anarres_rho']['abs_lift_over_pi0']:+.2f}",
+                ),
+                _mc(
+                    "LeanFourRlEasiestRegret",
+                    f"{l4p['heuristic_always_easiest']['normalized_regret']:.4f}",
+                ),
+                _mc(
+                    "LeanFourRlHardestRegret",
+                    f"{l4p['heuristic_always_hardest']['normalized_regret']:.4f}",
+                ),
+                _mc(
+                    "LeanFourRlRandomRegret",
+                    f"{l4p['random_uniform']['normalized_regret']:.4f}",
+                ),
+            ]
+        )
     return "\n".join(macros) + "\n"
 
 
@@ -1194,7 +1720,13 @@ def run_synthesis() -> dict[str, Any]:
     src, provenance = load_all_sources()
     ledger = build_per_intervention_ledger(src)
     figures = generate_figures(src, ledger)
-    macros_tex = build_latex_macros(src)
+    macros_tex = build_latex_macros(
+        src,
+        n_interventions=len(ledger),
+        n_domains=len({r["domain"] for r in ledger}),
+        n_prospective_strict=sum(1 for r in ledger if r["chronology"] == "prospective"),
+        n_provenance_inputs=len(provenance),
+    )
 
     macros_path = RESULTS_DIR / "paper_macros.tex"
     macros_path.write_text(macros_tex, encoding="utf-8")

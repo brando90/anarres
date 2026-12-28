@@ -7,7 +7,7 @@
       "minif2f_val_olympiad",
       "proofnet_val_undergrad"
     ],
-    "spearman_r": -0.5
+    "spearman_r": null
   },
   "elapsed_seconds": 1258.06,
   "policies": {

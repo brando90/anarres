@@ -193,7 +193,7 @@
       "task_ids_sha256": "78aa756bf36ae7a7cb9872414202f5916b0a39395a3c1249119cc48aefe6134c"
     }
   },
-  "status": "source_qualified_awaiting_free_gpu",
+  "status": "dual_prover_gpu_probe_complete",
   "totals": {
     "lean422_header_qualified": 363,
     "pool_total": 426,

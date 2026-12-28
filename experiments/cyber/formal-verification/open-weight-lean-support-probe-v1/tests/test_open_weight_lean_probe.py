@@ -172,6 +172,14 @@ class OpenWeightLeanProbeTests(unittest.TestCase):
             all_ids.extend(tids)
         self.assertEqual(len(all_ids), len(set(all_ids)), "Duplicate task_id in frozen panel")
 
+    def test_checked_in_probe_constant_zero_spearman_is_null(self) -> None:
+        p_path = STUDY_DIR / "results" / "open_weight_lean_probe_results.json"
+        if not p_path.is_file():
+            self.skipTest("open_weight_lean_probe_results.json not generated yet")
+        doc = json.loads(p_path.read_text(encoding="utf-8"))
+        self.assertIsNone(doc["cross_policy_rho_agreement"]["spearman_r"])
+        self.assertIsNone(doc["cross_policy_rho_agreement"]["kendall_tau"])
+
 
 if __name__ == "__main__":
     unittest.main()
