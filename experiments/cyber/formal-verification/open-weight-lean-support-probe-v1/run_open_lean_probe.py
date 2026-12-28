@@ -413,7 +413,11 @@ def main() -> int:
             prefix = tid.split("_")[0]
             env_id = (
                 "minif2f_val_olympiad"
-                if (prefix.startswith("amc") or prefix.startswith("aime") or prefix.startswith("imo"))
+                if (
+                    prefix.startswith("amc")
+                    or prefix.startswith("aime")
+                    or prefix.startswith("imo")
+                )
                 else "minif2f_val_foundations"
             )
             stmt_prefix = strip_trailing_sorry(row["formal_statement"])
@@ -702,10 +706,7 @@ def main() -> int:
         tau_val = (c - d) / denom if denom > 0 else None
         rx = np.argsort(np.argsort(np.asarray(x, dtype=float))).astype(float)
         ry = np.argsort(np.argsort(np.asarray(y, dtype=float))).astype(float)
-        if np.std(rx) == 0 or np.std(ry) == 0:
-            sp_val = None
-        else:
-            sp_val = float(np.corrcoef(rx, ry)[0, 1])
+        sp_val = None if np.std(rx) == 0 or np.std(ry) == 0 else float(np.corrcoef(rx, ry)[0, 1])
         return (float(tau_val) if tau_val is not None else None), sp_val
 
     p_ids = [m["policy_id"] for m in models_to_run]

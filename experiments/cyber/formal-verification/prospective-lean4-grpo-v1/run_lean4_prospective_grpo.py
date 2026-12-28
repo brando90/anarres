@@ -129,15 +129,21 @@ def construct_lean_disjoint_split(
         # Deterministic hash permutation (independent of pi0 outcomes!)
         pool = sorted(by_src[src_id], key=lambda t: sha256_str(f"{seed}::{t['task_id']}"))
         if len(pool) < eval_per_src + env_size + uni_per_src:
-            raise ValueError(f"Source {src_id} has {len(pool)} tasks, need {eval_per_src + env_size + uni_per_src}")
+            raise ValueError(
+                f"Source {src_id} has {len(pool)} tasks, need {eval_per_src + env_size + uni_per_src}"
+            )
         eval_tasks.extend(pool[:eval_per_src])
-        envs[env_key] = sorted(pool[eval_per_src : eval_per_src + env_size], key=lambda t: t["task_id"])
+        envs[env_key] = sorted(
+            pool[eval_per_src : eval_per_src + env_size], key=lambda t: t["task_id"]
+        )
         envs["env_uniform_source_mix"].extend(
             pool[eval_per_src + env_size : eval_per_src + env_size + uni_per_src]
         )
 
     eval_tasks = sorted(eval_tasks, key=lambda t: t["task_id"])
-    envs["env_uniform_source_mix"] = sorted(envs["env_uniform_source_mix"], key=lambda t: t["task_id"])
+    envs["env_uniform_source_mix"] = sorted(
+        envs["env_uniform_source_mix"], key=lambda t: t["task_id"]
+    )
 
     all_ids = [t["task_id"] for t in eval_tasks] + [r["task_id"] for v in envs.values() for r in v]
     if len(all_ids) != len(set(all_ids)):
@@ -179,7 +185,9 @@ def generate_batch_hf(
     with torch.no_grad():
         for start in range(0, len(prompts), eff_bs):
             chunk = prompts[start : start + eff_bs]
-            enc = tokenizer(chunk, return_tensors="pt", padding=True, truncation=True, max_length=1536)
+            enc = tokenizer(
+                chunk, return_tensors="pt", padding=True, truncation=True, max_length=1536
+            )
             enc = {k: v.to(first_dev) for k, v in enc.items()}
             in_len = enc["input_ids"].shape[1]
             gen_kwargs: dict[str, Any] = {
@@ -262,7 +270,9 @@ def run_build_and_freeze(args: argparse.Namespace) -> int:
     rec_doc = json.loads(args.task_records_json.read_text(encoding="utf-8"))
     pi0_list = rec_doc[POLICY_ID]
     pi0_by_tid = {r["task_id"]: r for r in pi0_list}
-    all_tasks = [t for eid in sorted(qdoc["qualified_selected"]) for t in qdoc["qualified_selected"][eid]]
+    all_tasks = [
+        t for eid in sorted(qdoc["qualified_selected"]) for t in qdoc["qualified_selected"][eid]
+    ]
 
     split = construct_lean_disjoint_split(
         all_tasks, pi0_by_tid, eval_size=args.eval_size, env_size=args.env_size, seed=SEED
@@ -270,14 +280,20 @@ def run_build_and_freeze(args: argparse.Namespace) -> int:
 
     # Summarize pi0 baseline on D_eval and pre-RL coordinates on each of the 4 disjoint envs
     eval_recs = [pi0_by_tid[t["task_id"]] for t in split["eval_tasks"]]
-    pi0_eval_p1 = float(np.mean([float(r["pass_at_1"]) for r in eval_recs if r["pass_at_1"] is not None]))
-    pi0_eval_p8 = float(np.mean([float(r["pass_at_8"]) for r in eval_recs if r["pass_at_8"] is not None]))
+    pi0_eval_p1 = float(
+        np.mean([float(r["pass_at_1"]) for r in eval_recs if r["pass_at_1"] is not None])
+    )
+    pi0_eval_p8 = float(
+        np.mean([float(r["pass_at_8"]) for r in eval_recs if r["pass_at_8"] is not None])
+    )
 
     env_coords: dict[str, Any] = {}
     for ename in ENV_NAMES:
         items = split["environments"][ename]
         tot_toks = sum(int(pi0_by_tid[t["task_id"]]["total_tokens"]) for t in items)
-        masses = np.asarray([float(pi0_by_tid[t["task_id"]]["advantage_mass"]) for t in items], dtype=float)
+        masses = np.asarray(
+            [float(pi0_by_tid[t["task_id"]]["advantage_mass"]) for t in items], dtype=float
+        )
         p1s = [float(pi0_by_tid[t["task_id"]]["pass_at_1"] or 0.0) for t in items]
         p8s = [float(pi0_by_tid[t["task_id"]]["pass_at_8"] or 0.0) for t in items]
         m_toks = [float(pi0_by_tid[t["task_id"]]["mean_tokens"] or MAX_NEW_TOKENS) for t in items]
@@ -302,10 +318,14 @@ def run_build_and_freeze(args: argparse.Namespace) -> int:
     predictors = {
         "anarres_rho": {e: env_coords[e]["rho_per_1m_tokens"] for e in ENV_NAMES},
         "anarres_rho_sqrt_H": {e: env_coords[e]["rho_sqrt_H"] for e in ENV_NAMES},
-        "heuristic_always_uniform": {e: (1.0 if e == "env_uniform_source_mix" else 0.0) for e in ENV_NAMES},
+        "heuristic_always_uniform": {
+            e: (1.0 if e == "env_uniform_source_mix" else 0.0) for e in ENV_NAMES
+        },
         "heuristic_always_easiest": {e: env_coords[e]["pass_at_1"] for e in ENV_NAMES},
         "heuristic_always_hardest": {e: -env_coords[e]["pass_at_1"] for e in ENV_NAMES},
-        "heuristic_always_shortest": {e: -env_coords[e]["mean_tokens_per_rollout"] for e in ENV_NAMES},
+        "heuristic_always_shortest": {
+            e: -env_coords[e]["mean_tokens_per_rollout"] for e in ENV_NAMES
+        },
     }
 
     split_path = args.output_dir / "lean4_prospective_split.json"
@@ -348,7 +368,9 @@ def run_train_arm(args: argparse.Namespace) -> int:
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     t0 = time.time()
-    split = json.loads((args.output_dir / "lean4_prospective_split.json").read_text(encoding="utf-8"))
+    split = json.loads(
+        (args.output_dir / "lean4_prospective_split.json").read_text(encoding="utf-8")
+    )
     train_tasks = split["environments"][args.env_name]
     eval_tasks = split["eval_tasks"]
 
@@ -371,7 +393,15 @@ def run_train_arm(args: argparse.Namespace) -> int:
         r=16,
         lora_alpha=32,
         lora_dropout=0.05,
-        target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+        target_modules=[
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj",
+        ],
         bias="none",
         task_type="CAUSAL_LM",
     )
@@ -379,7 +409,9 @@ def run_train_arm(args: argparse.Namespace) -> int:
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
     first_dev = next(model.parameters()).device
 
-    def _seq_logprobs(m: Any, full_ids: torch.Tensor, prompt_len: int, attn_mask: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    def _seq_logprobs(
+        m: Any, full_ids: torch.Tensor, prompt_len: int, attn_mask: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor]:
         logits = m(input_ids=full_ids, attention_mask=attn_mask).logits[:, :-1, :]
         labels = full_ids[:, 1:].to(logits.device)
         log_probs = F.log_softmax(logits.float(), dim=-1)
@@ -402,7 +434,9 @@ def run_train_arm(args: argparse.Namespace) -> int:
 
     while consumed_tokens < args.token_budget and step < args.max_steps:
         step += 1
-        pick = rng.choice(len(train_tasks), size=min(args.prompts_per_step, len(train_tasks)), replace=False)
+        pick = rng.choice(
+            len(train_tasks), size=min(args.prompts_per_step, len(train_tasks)), replace=False
+        )
         batch_tasks = [train_tasks[int(i)] for i in pick]
         prompts = [make_prompt(t, tokenizer) for t in batch_tasks]
 
@@ -460,14 +494,15 @@ def run_train_arm(args: argparse.Namespace) -> int:
                     continue
                 full = torch.tensor([p_ids + c_ids], dtype=torch.long, device=first_dev)
                 attn = torch.ones_like(full)
-                with torch.no_grad():
-                    with model.disable_adapter():
-                        ref_lp, mask = _seq_logprobs(model, full, len(p_ids), attn)
+                with torch.no_grad(), model.disable_adapter():
+                    ref_lp, mask = _seq_logprobs(model, full, len(p_ids), attn)
                 cur_lp, mask = _seq_logprobs(model, full, len(p_ids), attn)
                 denom = mask.sum().clamp_min(1.0)
                 log_ratio = (ref_lp - cur_lp).clamp(-10.0, 10.0)
                 kl = (torch.exp(log_ratio) - log_ratio - 1.0) * mask
-                loss = (-(adv * cur_lp * mask).sum() / denom + args.kl_beta * kl.sum() / denom) / n_s
+                loss = (
+                    -(adv * cur_lp * mask).sum() / denom + args.kl_beta * kl.sum() / denom
+                ) / n_s
                 loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             optimizer.step()
@@ -507,7 +542,10 @@ def run_train_arm(args: argparse.Namespace) -> int:
     }
     out_file = arms_dir / f"lean4_arm_{args.env_name}_s{arm_seed}.json"
     out_file.write_text(json.dumps(out, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"[lean4-rl] DONE {out_file.name}: eval_p1={eval_metrics['pass_at_1']:.4f} in {out['elapsed_seconds']}s", flush=True)
+    print(
+        f"[lean4-rl] DONE {out_file.name}: eval_p1={eval_metrics['pass_at_1']:.4f} in {out['elapsed_seconds']}s",
+        flush=True,
+    )
     return 0
 
 
@@ -581,14 +619,20 @@ def run_score(args: argparse.Namespace) -> int:
     per_env_detail = {
         e: {
             "n_seeds": len(by_env[e]),
-            "seed_pass_at_1": [float(a["eval_g4"]["pass_at_1"]) for a in sorted(by_env[e], key=lambda x: x["seed"])],
+            "seed_pass_at_1": [
+                float(a["eval_g4"]["pass_at_1"]) for a in sorted(by_env[e], key=lambda x: x["seed"])
+            ],
             "mean_pass_at_1": mean_u[e],
             "sd_pass_at_1": float(np.std([float(a["eval_g4"]["pass_at_1"]) for a in by_env[e]])),
             "abs_lift_over_pi0": mean_u[e] - u0,
             "normalized_utility": norm_u[e],
             "mean_consumed_tokens": float(np.mean([int(a["consumed_tokens"]) for a in by_env[e]])),
-            "total_train_infra_failures": int(sum(int(a["train_infra_failures"]) for a in by_env[e])),
-            "total_eval_infra_failures": int(sum(int(a["eval_g4"]["infra_failures"]) for a in by_env[e])),
+            "total_train_infra_failures": int(
+                sum(int(a["train_infra_failures"]) for a in by_env[e])
+            ),
+            "total_eval_infra_failures": int(
+                sum(int(a["eval_g4"]["infra_failures"]) for a in by_env[e])
+            ),
         }
         for e in ENV_NAMES
     }
@@ -612,7 +656,9 @@ def run_score(args: argparse.Namespace) -> int:
     print(f"[lean4-score] Verified & wrote {out_path} ({len(arms)} arms, pi0={u0:.4f}):")
     for e in ENV_NAMES:
         d = per_env_detail[e]
-        print(f"  {e:24s} p1={d['mean_pass_at_1']:.4f} (delta={d['abs_lift_over_pi0']:+.4f}, seeds={d['seed_pass_at_1']})")
+        print(
+            f"  {e:24s} p1={d['mean_pass_at_1']:.4f} (delta={d['abs_lift_over_pi0']:+.4f}, seeds={d['seed_pass_at_1']})"
+        )
     return 0
 
 
