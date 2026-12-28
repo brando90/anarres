@@ -69,3 +69,7 @@ extend-exclude = [
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# Frozen forecast text is hashed; long literals stay byte-identical.
+"experiments/surrogate-models/prospective-pi0-surrogate-validation-v1/*.py" = ["E501"]

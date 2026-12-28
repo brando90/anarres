@@ -734,7 +734,7 @@ def run_train_arm(args: argparse.Namespace) -> int:
 
         # 3. Compute GRPO leave-one-out advantages per prompt group (skip infra_error!)
         train_samples: list[tuple[str, str, float]] = []
-        for p_idx, (task, p_text) in enumerate(zip(batch_tasks, prompts, strict=True)):
+        for p_idx, (_task, p_text) in enumerate(zip(batch_tasks, prompts, strict=True)):
             g_rows = graded[p_idx * GROUP_SIZE : (p_idx + 1) * GROUP_SIZE]
             scored = [r for r in g_rows if r["strict_pass"] is not None]
             total_infra += len(g_rows) - len(scored)
@@ -766,9 +766,8 @@ def run_train_arm(args: argparse.Namespace) -> int:
                     continue
                 full = torch.tensor([p_ids + c_ids], dtype=torch.long, device=model.device)
                 attn = torch.ones_like(full)
-                with torch.no_grad():
-                    with model.disable_adapter():
-                        ref_lp, mask = _seq_logprobs(model, full, len(p_ids), attn)
+                with torch.no_grad(), model.disable_adapter():
+                    ref_lp, mask = _seq_logprobs(model, full, len(p_ids), attn)
                 cur_lp, mask = _seq_logprobs(model, full, len(p_ids), attn)
                 denom = mask.sum().clamp_min(1.0)
                 # KL penalty per token (Schulman unbiased estimator clipped for stability)
