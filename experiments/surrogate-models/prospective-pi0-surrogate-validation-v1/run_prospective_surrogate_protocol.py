@@ -320,11 +320,15 @@ def run_freeze_forecast(args: argparse.Namespace) -> int:
         1.0 if r["env_name"] == "E_uniform_mix" else 0.0 for r in rows
     ]
     all_predictors["heuristic_always_easiest"] = [
-        float(r["feature_views"]["structured"]["prediction_time_measurements"]["pi0_train_pass_at_1"])
+        float(
+            r["feature_views"]["structured"]["prediction_time_measurements"]["pi0_train_pass_at_1"]
+        )
         for r in rows
     ]
     all_predictors["heuristic_always_hardest"] = [
-        -float(r["feature_views"]["structured"]["prediction_time_measurements"]["pi0_train_pass_at_1"])
+        -float(
+            r["feature_views"]["structured"]["prediction_time_measurements"]["pi0_train_pass_at_1"]
+        )
         for r in rows
     ]
     all_predictors["heuristic_always_shortest"] = [
@@ -422,7 +426,9 @@ def run_freeze_forecast(args: argparse.Namespace) -> int:
     }
     forecast_payload["forecast_content_sha256"] = sha256_obj(forecast_payload["panels"])
     out_path = results_dir / "FROZEN_PROSPECTIVE_FORECAST.json"
-    out_path.write_text(json.dumps(forecast_payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    out_path.write_text(
+        json.dumps(forecast_payload, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
     print(
         f"[freeze] Wrote {out_path} ({len(panel_forecasts)} equal-cardinality m=4 panels, "
         f"inputs_sha={inputs_sha[:12]}, forecast_sha={forecast_payload['forecast_content_sha256'][:12]})",
@@ -588,7 +594,10 @@ def _score_panel_set(
             "best_arm_win_count": int(sum(wins)),
             "best_arm_win_rate": float(np.mean(wins)),
             "mean_abs_lift_over_pi0": float(lift_arr.mean()),
-            "abs_lift_ci95": [float(np.percentile(boot_l, 2.5)), float(np.percentile(boot_l, 97.5))],
+            "abs_lift_ci95": [
+                float(np.percentile(boot_l, 2.5)),
+                float(np.percentile(boot_l, 97.5)),
+            ],
             "mean_harm_below_pi0": float(np.mean(harms)),
             "worst_harm_below_pi0": float(np.max(harms)) if harms else 0.0,
             "negative_lift_panels": int(np.sum(lift_arr < 0.0)),
@@ -649,7 +658,9 @@ def run_score(args: argparse.Namespace) -> int:
 
     # Strict SHA-256 verification BEFORE opening outcomes!
     if sha256_file(inputs_path) != forecast["prospective_inputs_sha256"]:
-        raise ValueError("PROSPECTIVE_INPUTS.jsonl SHA-256 mismatch against FROZEN_PROSPECTIVE_FORECAST.json")
+        raise ValueError(
+            "PROSPECTIVE_INPUTS.jsonl SHA-256 mismatch against FROZEN_PROSPECTIVE_FORECAST.json"
+        )
     if sha256_obj(forecast["panels"]) != forecast["forecast_content_sha256"]:
         raise ValueError("FROZEN_PROSPECTIVE_FORECAST.json internal content SHA-256 mismatch")
 
@@ -710,11 +721,17 @@ def run_score(args: argparse.Namespace) -> int:
             if not all(all(bk in a["checkpoints"] for a in env_map[e]) for e in ENV_NAMES):
                 continue
             out_s = {
-                e: float(np.mean([a["checkpoints"][bk]["eval_sampled_g4"]["pass_at_1"] for a in env_map[e]]))
+                e: float(
+                    np.mean(
+                        [a["checkpoints"][bk]["eval_sampled_g4"]["pass_at_1"] for a in env_map[e]]
+                    )
+                )
                 for e in ENV_NAMES
             }
             out_g = {
-                e: float(np.mean([a["checkpoints"][bk]["eval_greedy"]["pass_at_1"] for a in env_map[e]]))
+                e: float(
+                    np.mean([a["checkpoints"][bk]["eval_greedy"]["pass_at_1"] for a in env_map[e]])
+                )
                 for e in ENV_NAMES
             }
             rec = {
@@ -838,7 +855,9 @@ def run_score(args: argparse.Namespace) -> int:
     out_path = results_dir / "PROSPECTIVE_SURROGATE_VALIDATION_SCORE.json"
     out_path.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     p_b2 = summary["panel_sets"]["primary_seed_averaged_B2_final_sampled"]["predictors"]
-    print(f"[score] Verified & wrote {out_path} ({len(arms)} RL arms, {len(primary_b2_panels)} primary B2 panels):")
+    print(
+        f"[score] Verified & wrote {out_path} ({len(arms)} RL arms, {len(primary_b2_panels)} primary B2 panels):"
+    )
     for m in pred_names:
         row = p_b2[m]
         print(

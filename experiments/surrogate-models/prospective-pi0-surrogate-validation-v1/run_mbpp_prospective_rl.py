@@ -153,7 +153,10 @@ def format_prompt(tokenizer: Any, task: dict[str, Any]) -> str:
         f"Respond with only a single ```python ... ``` code block containing the implementation."
     )
     messages = [
-        {"role": "system", "content": "You are an expert Python programmer. Output concise, correct Python code."},
+        {
+            "role": "system",
+            "content": "You are an expert Python programmer. Output concise, correct Python code.",
+        },
         {"role": "user", "content": user_msg},
     ]
     return tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
@@ -168,7 +171,9 @@ def compute_group_advantage_mass(rewards: list[int]) -> float:
     return float(2.0 * k * (g - k) / (g - 1))
 
 
-def compute_env_coordinates(task_records: list[dict[str, Any]], *, seed: int = SEED) -> dict[str, Any]:
+def compute_env_coordinates(
+    task_records: list[dict[str, Any]], *, seed: int = SEED
+) -> dict[str, Any]:
     """Compute pre-RL Anarres coordinates (rho, H, pass@1, pass@8, mixed_frac, mean_tokens)."""
     total_attempts = 0
     scored_attempts = 0
@@ -354,7 +359,9 @@ def generate_batch_hf(
     with torch.no_grad():
         for start in range(0, len(prompts), eff_bs):
             chunk = prompts[start : start + eff_bs]
-            enc = tokenizer(chunk, return_tensors="pt", padding=True, truncation=True, max_length=768)
+            enc = tokenizer(
+                chunk, return_tensors="pt", padding=True, truncation=True, max_length=768
+            )
             enc = {k: v.to(model.device) for k, v in enc.items()}
             in_len = enc["input_ids"].shape[1]
             gen_kwargs: dict[str, Any] = {
@@ -517,7 +524,9 @@ def run_qualify_and_probe(args: argparse.Namespace) -> int:
             "qualified_total": len(qualified),
             "cohorts": cohorts,
         }
-        qual_cache.write_text(json.dumps(cohort_doc, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        qual_cache.write_text(
+            json.dumps(cohort_doc, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
         print(
             f"[qualify] {len(qualified)}/{len(raw_tasks)} MBPP tasks qualified -> 3 disjoint cohorts",
             flush=True,
@@ -604,8 +613,10 @@ def run_qualify_and_probe(args: argparse.Namespace) -> int:
             torch.cuda.empty_cache()
 
         out_path = args.output_dir / f"probe_{pid}.json"
-        out_path.write_text(json.dumps(policy_out, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-        print(f"[probe] Saved {out_path} ({round(time.time()-t0, 1)}s)", flush=True)
+        out_path.write_text(
+            json.dumps(policy_out, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
+        print(f"[probe] Saved {out_path} ({round(time.time() - t0, 1)}s)", flush=True)
     return 0
 
 
@@ -617,8 +628,12 @@ def run_train_arm(args: argparse.Namespace) -> int:
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     t0 = time.time()
-    cohort_doc = json.loads((args.output_dir / "mbpp_qualified_cohorts.json").read_text(encoding="utf-8"))
-    probe_doc = json.loads((args.output_dir / f"probe_{args.policy_id}.json").read_text(encoding="utf-8"))
+    cohort_doc = json.loads(
+        (args.output_dir / "mbpp_qualified_cohorts.json").read_text(encoding="utf-8")
+    )
+    probe_doc = json.loads(
+        (args.output_dir / f"probe_{args.policy_id}.json").read_text(encoding="utf-8")
+    )
     pcfg = probe_doc["policy"]
     c_data = cohort_doc["cohorts"][args.cohort_id]
     task_by_id = {t["task_id"]: t for t in c_data["candidate_pool"]}
@@ -645,7 +660,15 @@ def run_train_arm(args: argparse.Namespace) -> int:
         r=16,
         lora_alpha=32,
         lora_dropout=0.05,
-        target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+        target_modules=[
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj",
+        ],
         bias="none",
         task_type="CAUSAL_LM",
     )
@@ -663,7 +686,9 @@ def run_train_arm(args: argparse.Namespace) -> int:
     checkpoints: dict[str, Any] = {}
     mid_done = False
 
-    def _seq_logprobs(m: Any, full_ids: torch.Tensor, prompt_len: int, attn_mask: torch.Tensor) -> torch.Tensor:
+    def _seq_logprobs(
+        m: Any, full_ids: torch.Tensor, prompt_len: int, attn_mask: torch.Tensor
+    ) -> torch.Tensor:
         logits = m(input_ids=full_ids, attention_mask=attn_mask).logits[:, :-1, :]
         labels = full_ids[:, 1:]
         log_probs = F.log_softmax(logits.float(), dim=-1)
@@ -761,10 +786,24 @@ def run_train_arm(args: argparse.Namespace) -> int:
         if not mid_done and consumed_tokens >= mid_tokens:
             mid_done = True
             _, ev_mid_g = evaluate_policy_on_tasks(
-                model, tokenizer, eval_tasks, group_size=1, temperature=0.0, workers=args.workers, batch_size=32, seed=SEED
+                model,
+                tokenizer,
+                eval_tasks,
+                group_size=1,
+                temperature=0.0,
+                workers=args.workers,
+                batch_size=32,
+                seed=SEED,
             )
             _, ev_mid_s = evaluate_policy_on_tasks(
-                model, tokenizer, eval_tasks, group_size=4, temperature=TEMPERATURE, workers=args.workers, batch_size=32, seed=SEED
+                model,
+                tokenizer,
+                eval_tasks,
+                group_size=4,
+                temperature=TEMPERATURE,
+                workers=args.workers,
+                batch_size=32,
+                seed=SEED,
             )
             checkpoints["B1_mid"] = {
                 "step": step,
@@ -780,10 +819,24 @@ def run_train_arm(args: argparse.Namespace) -> int:
 
     # Final budget checkpoint evaluation (matched token budget B2)
     _, ev_fin_g = evaluate_policy_on_tasks(
-        model, tokenizer, eval_tasks, group_size=1, temperature=0.0, workers=args.workers, batch_size=32, seed=SEED
+        model,
+        tokenizer,
+        eval_tasks,
+        group_size=1,
+        temperature=0.0,
+        workers=args.workers,
+        batch_size=32,
+        seed=SEED,
     )
     _, ev_fin_s = evaluate_policy_on_tasks(
-        model, tokenizer, eval_tasks, group_size=4, temperature=TEMPERATURE, workers=args.workers, batch_size=32, seed=SEED
+        model,
+        tokenizer,
+        eval_tasks,
+        group_size=4,
+        temperature=TEMPERATURE,
+        workers=args.workers,
+        batch_size=32,
+        seed=SEED,
     )
     checkpoints["B2_final"] = {
         "step": step,
@@ -819,8 +872,8 @@ def run_train_arm(args: argparse.Namespace) -> int:
     out_file.write_text(json.dumps(arm_result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(
         f"[rl] DONE {out_file.name}: B2_p1={ev_fin_s['pass_at_1']:.4f} "
-        f"(delta={ev_fin_s['pass_at_1']-pi0_s:+.4f}), greedy={ev_fin_g['pass_at_1']:.4f} "
-        f"(delta={ev_fin_g['pass_at_1']-pi0_g:+.4f}) in {arm_result['elapsed_seconds']}s",
+        f"(delta={ev_fin_s['pass_at_1'] - pi0_s:+.4f}), greedy={ev_fin_g['pass_at_1']:.4f} "
+        f"(delta={ev_fin_g['pass_at_1'] - pi0_g:+.4f}) in {arm_result['elapsed_seconds']}s",
         flush=True,
     )
     return 0

@@ -33,7 +33,9 @@ class ProspectivePi0ValidationTests(unittest.TestCase):
         self.assertEqual(ok["status"], "confirmed_pass")
         self.assertEqual(ok["strict_pass"], 1)
 
-        bad = rl.execute_python_tests("def add(a, b):\n    return a - b\n", "", ["assert add(2, 3) == 5"])
+        bad = rl.execute_python_tests(
+            "def add(a, b):\n    return a - b\n", "", ["assert add(2, 3) == 5"]
+        )
         self.assertEqual(bad["status"], "test_fail")
         self.assertEqual(bad["strict_pass"], 0)
 
