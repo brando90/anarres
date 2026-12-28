@@ -60,7 +60,7 @@ all three 48-task probe environments (`144` unique tasks).
 3. **Starting-policy failure mode caught before spending RL compute:** Under the
    exact same 1,024-token non-CoT Lean 4.22 contract (even with its native chat
    template), `DeepSeek-Prover-V2-7B` collapses (`0 / 1,152` passes, `0` infra
-   failures) due to repetitive `<;> norm_num <;> ring` tactic loops—directly
+   failures) due to repetitive `<;> norm_num <;> ring` tactic loops, directly
    demonstrating why Anarres's pre-RL support probe prevents wasted RL sweeps.
 
 ## Reproduce and test

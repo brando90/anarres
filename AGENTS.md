@@ -40,7 +40,7 @@ If the relevant integration environment is unavailable, state exactly which chec
 
 ### Lint before every push
 
-Quality fails on any Python file that `ruff format --check` or `ruff check` flags, and it has gone red repeatedly after experiment commits (3a43549, 77a5bf9). On a fresh clone run `make install-hooks` once (`make setup` does it): a pre-push hook then runs `make lint` and blocks a push that would fail. Before committing Python, run `make format`, then `make lint`. Never push with `--no-verify` to get around a failing lint.
+Quality fails on any Python file that `ruff format --check` or `ruff check` flags, and on any em dash or contrast framing in .md, .rst or .txt files (prose style check). It has gone red repeatedly after experiment commits (3a43549, 77a5bf9, 65f6b58). On a fresh clone run `make install-hooks` once (`make setup` does it): a pre-push hook then runs `make prepush` (lint, hygiene, prose) and blocks a push that would fail. Before committing Python, run `make format`, then `make prepush`. Never push with `--no-verify` to get around a failing lint.
 
 ## Scientific integrity
 

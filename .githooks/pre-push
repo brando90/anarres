@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Block a push whose Python would fail the Quality workflow (ruff format and ruff check).
+# Block a push whose Python would fail the Quality workflow (ruff format, ruff check, repo hygiene and the prose style check).
 # Installed by `make install-hooks` (also run by `make setup`). Bypass in an emergency: git push --no-verify
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 if ! command -v uv >/dev/null 2>&1; then
-  echo "pre-push: uv is not installed, so 'make lint' cannot run. Install uv, or push with --no-verify." >&2
+  echo "pre-push: uv is not installed, so 'make prepush' cannot run. Install uv, or push with --no-verify." >&2
   exit 1
 fi
-if ! make lint; then
-  echo "pre-push: lint failed. Run 'make format', commit the result, then push again." >&2
+if ! make prepush; then
+  echo "pre-push: checks failed. For ruff errors run 'make format'; for prose errors fix the lines listed (no em dashes). Commit, then push again." >&2
   exit 1
 fi

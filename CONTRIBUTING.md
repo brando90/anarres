@@ -41,9 +41,10 @@ GPU, sandbox, and full-domain integration tests run separately in trusted
 environments.
 
 `make setup` also installs the repository's git hooks (`make install-hooks`). The
-pre-push hook runs `make lint` (`ruff format --check` and `ruff check`) and
+pre-push hook runs `make prepush` (`ruff format --check`, `ruff check`, the
+repository hygiene check and the prose style check) and
 blocks a push that would turn the Quality workflow red. Run `make format` to fix
-what it reports. The `.pre-commit-config.yaml` ruff hooks do the same at commit
+ruff findings; fix prose findings by hand (no em dashes). The `.pre-commit-config.yaml` ruff hooks do the same at commit
 time for contributors who use `pre-commit install`.
 
 `make check` covers maintained software interfaces and schemas.

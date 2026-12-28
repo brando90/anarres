@@ -5,7 +5,7 @@ UV_CACHE_DIR ?= .uv-cache
 export PYTHONPATH
 export UV_CACHE_DIR
 
-.PHONY: setup install-hooks format lint test rust-format rust-lint rust-test schemas hygiene prose check study-check study-check-extended materials-check release-smoke adapter-smoke benchmark example docs docs-serve clean
+.PHONY: setup install-hooks format lint prepush test rust-format rust-lint rust-test schemas hygiene prose check study-check study-check-extended materials-check release-smoke adapter-smoke benchmark example docs docs-serve clean
 
 setup: install-hooks
 	uv sync --all-packages --dev
@@ -55,6 +55,8 @@ hygiene:
 
 prose:
 	$(PYTHON) tools/check_prose_style.py
+
+prepush: lint hygiene prose
 
 check: lint rust-format rust-lint test rust-test schemas hygiene prose
 
