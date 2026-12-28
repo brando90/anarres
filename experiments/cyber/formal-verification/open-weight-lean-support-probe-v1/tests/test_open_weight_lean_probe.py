@@ -71,6 +71,12 @@ class OpenWeightLeanProbeTests(unittest.TestCase):
         self.assertIn("have h : True := by trivial", body)
         self.assertIn("exact h", body)
 
+    def test_unmatched_closing_fence_stripped(self) -> None:
+        proof = "  omega\n```"
+        body = olp.extract_proof_body(proof)
+        self.assertNotIn("```", body)
+        self.assertIn("omega", body)
+
     def test_infra_timeout_never_folds_into_scientific_reward_zero(self) -> None:
         task = {
             "header": "import Mathlib\n",
