@@ -1,0 +1,104 @@
+{
+  "artifact": "anarres_lean4_prospective_grpo_forecast_v1",
+  "chronology_tier": "prospective",
+  "env_size": 27,
+  "environment_coordinates": {
+    "env_minif2f_foundations": {
+      "H_effective_coverage": 0.29148568492830784,
+      "mean_tokens_per_rollout": 481.787037037037,
+      "mixed_group_fraction": 0.3333333333333333,
+      "n_tasks": 27,
+      "pass_at_1": 0.7638888888888888,
+      "pass_at_8": 0.8888888888888888,
+      "rho_per_1m_tokens": 216.89532192482244,
+      "rho_sqrt_H": 117.10051380720883,
+      "task_ids_sha256": "4b1e889e0339263c7e0b4f7710dd7b52bce441a6475fbf086f2a7aa0be8d0b82"
+    },
+    "env_minif2f_olympiad": {
+      "H_effective_coverage": 0.348618321626849,
+      "mean_tokens_per_rollout": 805.1735008818342,
+      "mixed_group_fraction": 0.37037037037037035,
+      "n_tasks": 27,
+      "pass_at_1": 0.29894179894179895,
+      "pass_at_8": 0.48148148148148145,
+      "rho_per_1m_tokens": 216.66024900526244,
+      "rho_sqrt_H": 127.92468074379346,
+      "task_ids_sha256": "e96905ebaf565f12187e7f6c4d3a2a0628e1bc163e40923453ef3d38ae06f3fb"
+    },
+    "env_proofnet_undergrad": {
+      "H_effective_coverage": 0.1394490575985238,
+      "mean_tokens_per_rollout": 767.4814814814815,
+      "mixed_group_fraction": 0.14814814814814814,
+      "n_tasks": 27,
+      "pass_at_1": 0.08333333333333333,
+      "pass_at_8": 0.14814814814814814,
+      "rho_per_1m_tokens": 79.28081955685468,
+      "rho_sqrt_H": 29.60574013492705,
+      "task_ids_sha256": "c20959d68c65c387181d66dc7dfcdb2e935087868f010038c7f8c4e5d4074277"
+    },
+    "env_uniform_source_mix": {
+      "H_effective_coverage": 0.3329793618003877,
+      "mean_tokens_per_rollout": 676.9854497354497,
+      "mixed_group_fraction": 0.37037037037037035,
+      "n_tasks": 27,
+      "pass_at_1": 0.41468253968253976,
+      "pass_at_8": 0.5555555555555556,
+      "rho_per_1m_tokens": 227.88475336072545,
+      "rho_sqrt_H": 131.49944744865033,
+      "task_ids_sha256": "c9d6a2a6a7ec3656c5bbdfd4a5ef68d98d801f72d182cdf7886b40c1837aad15"
+    }
+  },
+  "equal_cardinality_m": 4,
+  "eval_size": 36,
+  "eval_task_ids_sha256": "7db2b2ca61e5e74a05c119e458d91e9cc0fd91dfcf82768023728efeb5434549",
+  "forecast_content_sha256": "45f614d6dd71f6154fa6734740159d06d5a815fc77f7ce460fd874a2a05a82d8",
+  "lean_toolchain": "leanprover/lean4:v4.22.0",
+  "pi0_probe_eval_pass_at_1_g8": 0.2916666666666667,
+  "pi0_probe_eval_pass_at_8_g8": 0.3888888888888889,
+  "policy": {
+    "hf_repo": "Goedel-LM/Goedel-Prover-V2-8B",
+    "policy_id": "goedel_prover_v2_8b",
+    "revision": "dfd02e6271a58375dfbf3ece0175277cf6b6a89a"
+  },
+  "predictors": {
+    "anarres_rho": {
+      "env_minif2f_foundations": 216.89532192482244,
+      "env_minif2f_olympiad": 216.66024900526244,
+      "env_proofnet_undergrad": 79.28081955685468,
+      "env_uniform_source_mix": 227.88475336072545
+    },
+    "anarres_rho_sqrt_H": {
+      "env_minif2f_foundations": 117.10051380720883,
+      "env_minif2f_olympiad": 127.92468074379346,
+      "env_proofnet_undergrad": 29.60574013492705,
+      "env_uniform_source_mix": 131.49944744865033
+    },
+    "heuristic_always_easiest": {
+      "env_minif2f_foundations": 0.7638888888888888,
+      "env_minif2f_olympiad": 0.29894179894179895,
+      "env_proofnet_undergrad": 0.08333333333333333,
+      "env_uniform_source_mix": 0.41468253968253976
+    },
+    "heuristic_always_hardest": {
+      "env_minif2f_foundations": -0.7638888888888888,
+      "env_minif2f_olympiad": -0.29894179894179895,
+      "env_proofnet_undergrad": -0.08333333333333333,
+      "env_uniform_source_mix": -0.41468253968253976
+    },
+    "heuristic_always_shortest": {
+      "env_minif2f_foundations": -481.787037037037,
+      "env_minif2f_olympiad": -805.1735008818342,
+      "env_proofnet_undergrad": -767.4814814814815,
+      "env_uniform_source_mix": -676.9854497354497
+    },
+    "heuristic_always_uniform": {
+      "env_minif2f_foundations": 0.0,
+      "env_minif2f_olympiad": 0.0,
+      "env_proofnet_undergrad": 0.0,
+      "env_uniform_source_mix": 1.0
+    }
+  },
+  "split_file_sha256": "3234bd6c9a03824c6ea98ab398272feebb21c4101bb24018333904e5136f0276",
+  "status": "FROZEN_BEFORE_RL_EXECUTION",
+  "token_budget_target": 24000
+}

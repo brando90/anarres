@@ -106,6 +106,11 @@ def extract_proof_body(completion: str) -> str:
     blocks = re.findall(r"```(?:lean4?|)\s*\n(.*?)```", text, flags=re.DOTALL)
     if blocks:
         text = blocks[-1].strip()
+    else:
+        # Strip any unmatched opening/closing markdown fences if model continued an open block
+        text = re.sub(r"^```(?:lean4?|)\s*\n?", "", text)
+        text = re.sub(r"\n?```\s*$", "", text)
+        text = text.strip()
     # Only strip a repeated theorem/lemma signature; never split on intermediate `:= by`
     # inside a tactic body (e.g. `have h : ... := by`).
     if re.search(r"^\s*(?:theorem|lemma|example)\b", text, flags=re.MULTILINE):
@@ -117,7 +122,7 @@ def extract_proof_body(completion: str) -> str:
             body = text
     else:
         body = text
-    lines = [ln.rstrip() for ln in body.splitlines()]
+    lines = [ln.rstrip() for ln in body.splitlines() if not ln.strip().startswith("```")]
     while lines and not lines[0].strip():
         lines.pop(0)
     if not lines:
@@ -375,95 +380,126 @@ def main() -> int:
     parser.add_argument("--max-per-env", type=int, default=DEFAULT_MAX_PER_ENV)
     parser.add_argument("--workers", type=int, default=VERIFY_WORKERS)
     parser.add_argument("--qualify-only", action="store_true")
-    parser.add_argument("--gpu-memory-utilization", type=float, default=0.45)
+    parser.add_argument("--qualify-timeout", type=int, default=20)
+    parser.add_argument("--load-qualified-json", type=Path, default=None)
+    parser.add_argument("--save-qualified-tasks", action="store_true")
+    parser.add_argument("--save-task-records", action="store_true")
+    parser.add_argument("--tensor-parallel-size", type=int, default=1)
+    parser.add_argument("--max-model-len", type=int, default=4096)
+    parser.add_argument("--policy-filter", type=str, default=None)
+    parser.add_argument("--gpu-memory-utilization", type=float, default=0.80)
     args = parser.parse_args()
-
-    from datasets import load_dataset
-    from scipy.stats import kendalltau, spearmanr
 
     t0 = time.time()
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    m2f = load_dataset("UDACA/minif2f-lean4", split="validation")
-    pn = load_dataset("UDACA/proofnet-v3-lean4", split="validation")
+    if args.load_qualified_json is not None:
+        loaded = json.loads(args.load_qualified_json.read_text(encoding="utf-8"))
+        qualified = loaded["qualified_selected"]
+        qual_stats = loaded["source_qualification"]
+    else:
+        from datasets import load_dataset
 
-    raw_pools: dict[str, list[dict[str, Any]]] = {
-        "minif2f_val_olympiad": [],
-        "minif2f_val_foundations": [],
-        "proofnet_val_undergrad": [],
-    }
-    seen_stmt_hashes: set[str] = set()
-    for row_idx, row in enumerate(m2f):
-        tid = str(row["id"])
-        prefix = tid.split("_")[0]
-        env_id = (
-            "minif2f_val_olympiad"
-            if (prefix.startswith("amc") or prefix.startswith("aime") or prefix.startswith("imo"))
-            else "minif2f_val_foundations"
-        )
-        stmt_prefix = strip_trailing_sorry(row["formal_statement"])
-        sh = sha256_str(stmt_prefix)[:12]
-        if sh in seen_stmt_hashes:
-            continue
-        seen_stmt_hashes.add(sh)
-        raw_pools[env_id].append(
-            {
-                "task_id": f"minif2f_val::{tid}::r{row_idx}_{sh}",
-                "source_dataset": "UDACA/minif2f-lean4",
-                "source_split": "validation",
-                "environment_id": env_id,
-                "header": clean_header(row.get("header", "import Mathlib\n")),
-                "statement_prefix": stmt_prefix,
-                "theorem_name": extract_theorem_name(stmt_prefix),
-                "nl_statement": str(row.get("nl_statement", "") or ""),
-            }
-        )
-    for row_idx, row in enumerate(pn):
-        tid = str(row.get("name", f"pn_{row_idx}"))
-        stmt_prefix = strip_trailing_sorry(row["formal_statement"])
-        sh = sha256_str(stmt_prefix)[:12]
-        if sh in seen_stmt_hashes:
-            continue
-        seen_stmt_hashes.add(sh)
-        raw_pools["proofnet_val_undergrad"].append(
-            {
-                "task_id": f"proofnet_val::{tid}::r{row_idx}_{sh}",
-                "source_dataset": "UDACA/proofnet-v3-lean4",
-                "source_split": "validation",
-                "environment_id": "proofnet_val_undergrad",
-                "header": clean_header(row.get("header", "import Mathlib\n")),
-                "statement_prefix": stmt_prefix,
-                "theorem_name": extract_theorem_name(stmt_prefix),
-                "nl_statement": str(row.get("nl_statement", "") or ""),
-            }
-        )
+        m2f = load_dataset("UDACA/minif2f-lean4", split="validation")
+        pn = load_dataset("UDACA/proofnet-v3-lean4", split="validation")
 
-    rng = np.random.default_rng(SEED)
-    qualified: dict[str, list[dict[str, Any]]] = {}
-    qual_stats: dict[str, Any] = {}
-    for env_id, items in raw_pools.items():
-        ordered_base = sorted(items, key=lambda x: x["task_id"])
-        ordered = [ordered_base[i] for i in rng.permutation(len(ordered_base))]
-
-        def _check(item: dict[str, Any]) -> bool:
-            st, _ = lean_check_file(
-                item["header"] + item["statement_prefix"] + "\n  sorry\n",
-                lean_project=args.lean_project,
-                elan_bin=args.elan_bin,
-                timeout_s=20,
-            )
-            return st == "ok"
-
-        with ThreadPoolExecutor(max_workers=args.workers) as ex:
-            flags = list(ex.map(_check, ordered))
-        ok_items = [it for it, ok in zip(ordered, flags, strict=True) if ok]
-        selected = sorted(ok_items[: args.max_per_env], key=lambda x: x["task_id"])
-        qualified[env_id] = selected
-        qual_stats[env_id] = {
-            "pool_total": len(ordered),
-            "lean422_header_qualified": len(ok_items),
-            "selected_for_probe": len(selected),
-            "task_ids_sha256": sha256_str("\n".join(x["task_id"] for x in selected)),
+        raw_pools: dict[str, list[dict[str, Any]]] = {
+            "minif2f_val_olympiad": [],
+            "minif2f_val_foundations": [],
+            "proofnet_val_undergrad": [],
         }
+        seen_stmt_hashes: set[str] = set()
+        for row_idx, row in enumerate(m2f):
+            tid = str(row["id"])
+            prefix = tid.split("_")[0]
+            env_id = (
+                "minif2f_val_olympiad"
+                if (prefix.startswith("amc") or prefix.startswith("aime") or prefix.startswith("imo"))
+                else "minif2f_val_foundations"
+            )
+            stmt_prefix = strip_trailing_sorry(row["formal_statement"])
+            sh = sha256_str(stmt_prefix)[:12]
+            if sh in seen_stmt_hashes:
+                continue
+            seen_stmt_hashes.add(sh)
+            raw_pools[env_id].append(
+                {
+                    "task_id": f"minif2f_val::{tid}::r{row_idx}_{sh}",
+                    "source_dataset": "UDACA/minif2f-lean4",
+                    "source_split": "validation",
+                    "environment_id": env_id,
+                    "header": clean_header(row.get("header", "import Mathlib\n")),
+                    "statement_prefix": stmt_prefix,
+                    "theorem_name": extract_theorem_name(stmt_prefix),
+                    "nl_statement": str(row.get("nl_statement", "") or ""),
+                }
+            )
+        for row_idx, row in enumerate(pn):
+            tid = str(row.get("name", f"pn_{row_idx}"))
+            stmt_prefix = strip_trailing_sorry(row["formal_statement"])
+            sh = sha256_str(stmt_prefix)[:12]
+            if sh in seen_stmt_hashes:
+                continue
+            seen_stmt_hashes.add(sh)
+            raw_pools["proofnet_val_undergrad"].append(
+                {
+                    "task_id": f"proofnet_val::{tid}::r{row_idx}_{sh}",
+                    "source_dataset": "UDACA/proofnet-v3-lean4",
+                    "source_split": "validation",
+                    "environment_id": "proofnet_val_undergrad",
+                    "header": clean_header(row.get("header", "import Mathlib\n")),
+                    "statement_prefix": stmt_prefix,
+                    "theorem_name": extract_theorem_name(stmt_prefix),
+                    "nl_statement": str(row.get("nl_statement", "") or ""),
+                }
+            )
+
+        rng = np.random.default_rng(SEED)
+        qualified: dict[str, list[dict[str, Any]]] = {}
+        qualified_all: dict[str, list[dict[str, Any]]] = {}
+        qual_stats: dict[str, Any] = {}
+        for env_id, items in raw_pools.items():
+            ordered_base = sorted(items, key=lambda x: x["task_id"])
+            ordered = [ordered_base[i] for i in rng.permutation(len(ordered_base))]
+
+            def _check(item: dict[str, Any]) -> bool:
+                st, _ = lean_check_file(
+                    item["header"] + item["statement_prefix"] + "\n  sorry\n",
+                    lean_project=args.lean_project,
+                    elan_bin=args.elan_bin,
+                    timeout_s=args.qualify_timeout,
+                )
+                return st == "ok"
+
+            with ThreadPoolExecutor(max_workers=args.workers) as ex:
+                flags = list(ex.map(_check, ordered))
+            ok_items = [it for it, ok in zip(ordered, flags, strict=True) if ok]
+            qualified_all[env_id] = sorted(ok_items, key=lambda x: x["task_id"])
+            selected = sorted(ok_items[: args.max_per_env], key=lambda x: x["task_id"])
+            qualified[env_id] = selected
+            qual_stats[env_id] = {
+                "pool_total": len(ordered),
+                "lean422_header_qualified": len(ok_items),
+                "selected_for_probe": len(selected),
+                "task_ids_sha256": sha256_str("\n".join(x["task_id"] for x in selected)),
+            }
+
+        if args.save_qualified_tasks:
+            (args.output_dir / "lean422_qualified_tasks.json").write_text(
+                json.dumps(
+                    {
+                        "lean_toolchain": "leanprover/lean4:v4.22.0",
+                        "seed": SEED,
+                        "max_per_env": args.max_per_env,
+                        "source_qualification": qual_stats,
+                        "qualified_selected": qualified,
+                        "qualified_all": qualified_all,
+                    },
+                    indent=2,
+                    sort_keys=True,
+                )
+                + "\n",
+                encoding="utf-8",
+            )
 
     if args.qualify_only:
         out_path = args.output_dir / "lean422_source_qualification.json"
@@ -504,26 +540,46 @@ def main() -> int:
     from vllm import LLM, SamplingParams
 
     all_tasks = [t for env_id in sorted(qualified) for t in qualified[env_id]]
-    prompts = [
+    user_messages = [
         (
-            "Complete the following Lean 4 proof. Output only a Lean 4 code block completing "
-            "the proof without using sorry, admit, or custom axioms.\n\n"
-            f"```lean4\n{t['header']}{t['statement_prefix']}\n"
+            "Complete the following Lean 4 code:\n\n"
+            f"```lean4\n{t['header']}{t['statement_prefix']}\n  sorry\n```\n\n"
+            "Provide the complete Lean 4 proof inside a single ```lean4 ... ``` code block "
+            "without using sorry, admit, or custom axioms."
         )
         for t in all_tasks
     ]
+    models_to_run = (
+        [m for m in NOMINATED_MODELS if m["policy_id"] == args.policy_filter]
+        if args.policy_filter
+        else NOMINATED_MODELS
+    )
     policy_summaries: dict[str, Any] = {}
-    for mcfg in NOMINATED_MODELS:
+    task_records_out: dict[str, Any] = {}
+    for mcfg in models_to_run:
         pid = mcfg["policy_id"]
         llm = LLM(
             model=mcfg["hf_repo"],
             revision=mcfg["revision"],
             dtype="bfloat16",
+            tensor_parallel_size=args.tensor_parallel_size,
             gpu_memory_utilization=args.gpu_memory_utilization,
-            max_model_len=4096,
+            max_model_len=args.max_model_len,
             seed=SEED,
             trust_remote_code=True,
         )
+        tok = llm.get_tokenizer()
+        if getattr(tok, "chat_template", None):
+            prompts = [
+                tok.apply_chat_template(
+                    [{"role": "user", "content": msg}],
+                    tokenize=False,
+                    add_generation_prompt=True,
+                )
+                for msg in user_messages
+            ]
+        else:
+            prompts = user_messages
         params = SamplingParams(
             n=GROUP_SIZE,
             temperature=TEMPERATURE,
@@ -581,31 +637,104 @@ def main() -> int:
             for env_id in sorted(qualified)
         }
         policy_summaries[pid] = {"policy": mcfg, "environments": env_metrics}
+        if args.save_task_records:
+            per_task: list[dict[str, Any]] = []
+            for env_id in sorted(qualified):
+                for t in qualified[env_id]:
+                    atts = by_et[env_id][t["task_id"]]
+                    scored = [a for a in atts if a["strict_pass"] is not None]
+                    k_win = sum(int(a["strict_pass"]) for a in scored)
+                    n_sc = len(scored)
+                    toks = sum(int(a["generated_tokens"]) for a in scored)
+                    mass = (
+                        float(2.0 * k_win * (n_sc - k_win) / (n_sc - 1))
+                        if (n_sc >= 2 and 0 < k_win < n_sc)
+                        else 0.0
+                    )
+                    per_task.append(
+                        {
+                            "task_id": t["task_id"],
+                            "environment_id": env_id,
+                            "k_pass": k_win,
+                            "n_scored": n_sc,
+                            "infra_failures": len(atts) - n_sc,
+                            "total_tokens": toks,
+                            "mean_tokens": (toks / n_sc) if n_sc else None,
+                            "pass_at_1": (k_win / n_sc) if n_sc else None,
+                            "pass_at_8": (1.0 if k_win > 0 else 0.0) if n_sc else None,
+                            "advantage_mass": mass,
+                            "rho_per_1m_tokens": (1e6 * mass / toks) if toks > 0 else 0.0,
+                        }
+                    )
+            task_records_out[pid] = per_task
 
-    p_ids = [m["policy_id"] for m in NOMINATED_MODELS]
-    nonempty_envs = [
-        e
-        for e in sorted(qualified)
-        if policy_summaries[p_ids[0]]["environments"][e]["rho_per_1m_tokens"] is not None
-        and policy_summaries[p_ids[1]]["environments"][e]["rho_per_1m_tokens"] is not None
-    ]
-    if len(nonempty_envs) >= 2:
+    if args.save_task_records:
+        rec_name = (
+            f"open_weight_lean_probe_task_records_{args.policy_filter}.json"
+            if args.policy_filter
+            else "open_weight_lean_probe_task_records.json"
+        )
+        (args.output_dir / rec_name).write_text(
+            json.dumps(task_records_out, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+
+    def _kendall_spearman(x: list[float], y: list[float]) -> tuple[float | None, float | None]:
+        n = len(x)
+        if n < 2:
+            return None, None
+        c = d = tx = ty = 0
+        for i in range(n):
+            for j in range(i + 1, n):
+                dx = x[i] - x[j]
+                dy = y[i] - y[j]
+                if dx == 0 and dy == 0:
+                    continue
+                if dx == 0:
+                    tx += 1
+                elif dy == 0:
+                    ty += 1
+                elif dx * dy > 0:
+                    c += 1
+                else:
+                    d += 1
+        denom = math.sqrt((c + d + tx) * (c + d + ty))
+        tau_val = (c - d) / denom if denom > 0 else None
+        rx = np.argsort(np.argsort(np.asarray(x, dtype=float))).astype(float)
+        ry = np.argsort(np.argsort(np.asarray(y, dtype=float))).astype(float)
+        if np.std(rx) == 0 or np.std(ry) == 0:
+            sp_val = None
+        else:
+            sp_val = float(np.corrcoef(rx, ry)[0, 1])
+        return (float(tau_val) if tau_val is not None else None), sp_val
+
+    p_ids = [m["policy_id"] for m in models_to_run]
+    if len(p_ids) >= 2:
+        nonempty_envs = [
+            e
+            for e in sorted(qualified)
+            if policy_summaries[p_ids[0]]["environments"][e]["rho_per_1m_tokens"] is not None
+            and policy_summaries[p_ids[1]]["environments"][e]["rho_per_1m_tokens"] is not None
+        ]
         r0 = [
-            policy_summaries[p_ids[0]]["environments"][e]["rho_per_1m_tokens"]
+            float(policy_summaries[p_ids[0]]["environments"][e]["rho_per_1m_tokens"])
             for e in nonempty_envs
         ]
         r1 = [
-            policy_summaries[p_ids[1]]["environments"][e]["rho_per_1m_tokens"]
+            float(policy_summaries[p_ids[1]]["environments"][e]["rho_per_1m_tokens"])
             for e in nonempty_envs
         ]
-        tau, _ = kendalltau(r0, r1)
-        sp, _ = spearmanr(r0, r1)
-        tau_out = float(tau) if not math.isnan(tau) else None
-        sp_out = float(sp) if not math.isnan(sp) else None
+        tau_out, sp_out = _kendall_spearman(r0, r1)
     else:
+        nonempty_envs = []
         tau_out = None
         sp_out = None
-    (args.output_dir / "open_weight_lean_probe_results.json").write_text(
+    out_name = (
+        f"open_weight_lean_probe_results_{args.policy_filter}.json"
+        if args.policy_filter
+        else "open_weight_lean_probe_results.json"
+    )
+    (args.output_dir / out_name).write_text(
         json.dumps(
             {
                 "artifact": "anarres_open_weight_lean_support_probe_v1",

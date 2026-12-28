@@ -1,0 +1,291 @@
+{
+  "artifact": "anarres_open_weight_lean_support_probe_v1",
+  "cross_policy_rho_agreement": {
+    "kendall_tau": null,
+    "scored_environments": [
+      "minif2f_val_foundations",
+      "minif2f_val_olympiad",
+      "proofnet_val_undergrad"
+    ],
+    "spearman_r": -0.5
+  },
+  "elapsed_seconds": 1258.06,
+  "policies": {
+    "deepseek_prover_v2_7b": {
+      "environments": {
+        "minif2f_val_foundations": {
+          "H_ci95": [
+            0.0,
+            0.0
+          ],
+          "H_effective_coverage": 0.0,
+          "infra_failure_rate": 0.0,
+          "infra_failures": 0,
+          "integrity_taint_rate": 0.0026041666666666665,
+          "integrity_taints": 1,
+          "mixed_group_count": 0,
+          "mixed_group_fraction": 0.0,
+          "n_eff_prompts": 0.0,
+          "n_scored_tasks": 48,
+          "n_tasks": 48,
+          "pass_at_1": 0.0,
+          "pass_at_1_ci95": [
+            0.0,
+            0.0
+          ],
+          "pass_at_8": 0.0,
+          "pass_at_8_ci95": [
+            0.0,
+            0.0
+          ],
+          "passes_support_gate": false,
+          "rho_ci95": [
+            0.0,
+            0.0
+          ],
+          "rho_per_1m_tokens": 0.0,
+          "scored_attempts": 384,
+          "strict_pass_rate": 0.0,
+          "strict_passes": 0,
+          "total_admitted_advantage_mass": 0.0,
+          "total_attempts": 384,
+          "total_generated_tokens": 77785,
+          "unscored_infra_tasks": 0
+        },
+        "minif2f_val_olympiad": {
+          "H_ci95": [
+            0.0,
+            0.0
+          ],
+          "H_effective_coverage": 0.0,
+          "infra_failure_rate": 0.0,
+          "infra_failures": 0,
+          "integrity_taint_rate": 0.0026041666666666665,
+          "integrity_taints": 1,
+          "mixed_group_count": 0,
+          "mixed_group_fraction": 0.0,
+          "n_eff_prompts": 0.0,
+          "n_scored_tasks": 48,
+          "n_tasks": 48,
+          "pass_at_1": 0.0,
+          "pass_at_1_ci95": [
+            0.0,
+            0.0
+          ],
+          "pass_at_8": 0.0,
+          "pass_at_8_ci95": [
+            0.0,
+            0.0
+          ],
+          "passes_support_gate": false,
+          "rho_ci95": [
+            0.0,
+            0.0
+          ],
+          "rho_per_1m_tokens": 0.0,
+          "scored_attempts": 384,
+          "strict_pass_rate": 0.0,
+          "strict_passes": 0,
+          "total_admitted_advantage_mass": 0.0,
+          "total_attempts": 384,
+          "total_generated_tokens": 143741,
+          "unscored_infra_tasks": 0
+        },
+        "proofnet_val_undergrad": {
+          "H_ci95": [
+            0.0,
+            0.0
+          ],
+          "H_effective_coverage": 0.0,
+          "infra_failure_rate": 0.0,
+          "infra_failures": 0,
+          "integrity_taint_rate": 0.0078125,
+          "integrity_taints": 3,
+          "mixed_group_count": 0,
+          "mixed_group_fraction": 0.0,
+          "n_eff_prompts": 0.0,
+          "n_scored_tasks": 48,
+          "n_tasks": 48,
+          "pass_at_1": 0.0,
+          "pass_at_1_ci95": [
+            0.0,
+            0.0
+          ],
+          "pass_at_8": 0.0,
+          "pass_at_8_ci95": [
+            0.0,
+            0.0
+          ],
+          "passes_support_gate": false,
+          "rho_ci95": [
+            0.0,
+            0.0
+          ],
+          "rho_per_1m_tokens": 0.0,
+          "scored_attempts": 384,
+          "strict_pass_rate": 0.0,
+          "strict_passes": 0,
+          "total_admitted_advantage_mass": 0.0,
+          "total_attempts": 384,
+          "total_generated_tokens": 82780,
+          "unscored_infra_tasks": 0
+        }
+      },
+      "policy": {
+        "hf_repo": "deepseek-ai/DeepSeek-Prover-V2-7B",
+        "license": "deepseek-model-license",
+        "params_b": 7.0,
+        "policy_id": "deepseek_prover_v2_7b",
+        "revision": "a8d9e14432b2e8dd9df2a4d4e70f1ba9bc8d9b7b"
+      }
+    },
+    "goedel_prover_v2_8b": {
+      "environments": {
+        "minif2f_val_foundations": {
+          "H_ci95": [
+            0.16396069777217315,
+            0.4000151816274704
+          ],
+          "H_effective_coverage": 0.2738140013038464,
+          "infra_failure_rate": 0.015625,
+          "infra_failures": 6,
+          "integrity_taint_rate": 0.013020833333333334,
+          "integrity_taints": 5,
+          "mixed_group_count": 15,
+          "mixed_group_fraction": 0.3125,
+          "n_eff_prompts": 13.143072062584627,
+          "n_scored_tasks": 48,
+          "n_tasks": 48,
+          "pass_at_1": 0.7079613095238096,
+          "pass_at_1_ci95": [
+            0.592959449404762,
+            0.8195777529761905
+          ],
+          "pass_at_8": 0.8125,
+          "pass_at_8_ci95": [
+            0.7083333333333334,
+            0.9166666666666666
+          ],
+          "passes_support_gate": true,
+          "rho_ci95": [
+            118.04971165332167,
+            312.78580320474236
+          ],
+          "rho_per_1m_tokens": 209.62310467865734,
+          "scored_attempts": 378,
+          "strict_pass_rate": 0.7116402116402116,
+          "strict_passes": 269,
+          "total_admitted_advantage_mass": 39.80952380952381,
+          "total_attempts": 384,
+          "total_generated_tokens": 189910,
+          "unscored_infra_tasks": 0
+        },
+        "minif2f_val_olympiad": {
+          "H_ci95": [
+            0.26401067285053315,
+            0.5238018705546815
+          ],
+          "H_effective_coverage": 0.38713906189143904,
+          "infra_failure_rate": 0.0234375,
+          "infra_failures": 9,
+          "integrity_taint_rate": 0.0390625,
+          "integrity_taints": 15,
+          "mixed_group_count": 20,
+          "mixed_group_fraction": 0.4166666666666667,
+          "n_eff_prompts": 18.582674970789075,
+          "n_scored_tasks": 48,
+          "n_tasks": 48,
+          "pass_at_1": 0.3236607142857143,
+          "pass_at_1_ci95": [
+            0.22432105654761902,
+            0.4237444196428571
+          ],
+          "pass_at_8": 0.5208333333333334,
+          "pass_at_8_ci95": [
+            0.375,
+            0.6666666666666666
+          ],
+          "passes_support_gate": true,
+          "rho_ci95": [
+            157.6854275628553,
+            342.59480187067294
+          ],
+          "rho_per_1m_tokens": 239.47702179713548,
+          "scored_attempts": 375,
+          "strict_pass_rate": 0.3253333333333333,
+          "strict_passes": 122,
+          "total_admitted_advantage_mass": 70.93333333333332,
+          "total_attempts": 384,
+          "total_generated_tokens": 296201,
+          "unscored_infra_tasks": 0
+        },
+        "proofnet_val_undergrad": {
+          "H_ci95": [
+            0.041158536585365856,
+            0.21441512645914407
+          ],
+          "H_effective_coverage": 0.11924901539563193,
+          "infra_failure_rate": 0.0,
+          "infra_failures": 0,
+          "integrity_taint_rate": 0.036458333333333336,
+          "integrity_taints": 14,
+          "mixed_group_count": 6,
+          "mixed_group_fraction": 0.125,
+          "n_eff_prompts": 5.723952738990333,
+          "n_scored_tasks": 48,
+          "n_tasks": 48,
+          "pass_at_1": 0.06510416666666667,
+          "pass_at_1_ci95": [
+            0.018229166666666668,
+            0.125
+          ],
+          "pass_at_8": 0.125,
+          "pass_at_8_ci95": [
+            0.041666666666666664,
+            0.22916666666666666
+          ],
+          "passes_support_gate": false,
+          "rho_ci95": [
+            21.643163289806267,
+            133.11555525985887
+          ],
+          "rho_per_1m_tokens": 69.63406345761742,
+          "scored_attempts": 384,
+          "strict_pass_rate": 0.06510416666666667,
+          "strict_passes": 25,
+          "total_admitted_advantage_mass": 20.857142857142858,
+          "total_attempts": 384,
+          "total_generated_tokens": 299525,
+          "unscored_infra_tasks": 0
+        }
+      },
+      "policy": {
+        "hf_repo": "Goedel-LM/Goedel-Prover-V2-8B",
+        "license": "apache-2.0",
+        "params_b": 8.0,
+        "policy_id": "goedel_prover_v2_8b",
+        "revision": "dfd02e6271a58375dfbf3ece0175277cf6b6a89a"
+      }
+    }
+  },
+  "source_qualification": {
+    "minif2f_val_foundations": {
+      "lean422_header_qualified": 142,
+      "pool_total": 164,
+      "selected_for_probe": 48,
+      "task_ids_sha256": "c5d8d3095da821f275f15f38a9fcdc57b3a9135203fe76b2a09aa0210718ab95"
+    },
+    "minif2f_val_olympiad": {
+      "lean422_header_qualified": 56,
+      "pool_total": 80,
+      "selected_for_probe": 48,
+      "task_ids_sha256": "f8f48a9b280a3e7c0c0d747cd4a6bc2895231c0eccdaed0a9af6390eaae2953e"
+    },
+    "proofnet_val_undergrad": {
+      "lean422_header_qualified": 165,
+      "pool_total": 182,
+      "selected_for_probe": 48,
+      "task_ids_sha256": "78aa756bf36ae7a7cb9872414202f5916b0a39395a3c1249119cc48aefe6134c"
+    }
+  }
+}
