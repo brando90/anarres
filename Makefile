@@ -5,11 +5,14 @@ UV_CACHE_DIR ?= .uv-cache
 export PYTHONPATH
 export UV_CACHE_DIR
 
-.PHONY: setup format lint test rust-format rust-lint rust-test schemas hygiene prose check study-check study-check-extended materials-check release-smoke adapter-smoke benchmark example docs docs-serve clean
+.PHONY: setup install-hooks format lint test rust-format rust-lint rust-test schemas hygiene prose check study-check study-check-extended materials-check release-smoke adapter-smoke benchmark example docs docs-serve clean
 
-setup:
+setup: install-hooks
 	uv sync --all-packages --dev
 	$(CARGO) fetch --locked
+
+install-hooks:
+	git config core.hooksPath .githooks
 
 format:
 	uv run ruff format .
