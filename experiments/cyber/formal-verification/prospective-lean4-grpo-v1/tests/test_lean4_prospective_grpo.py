@@ -61,6 +61,19 @@ class Lean4ProspectiveGrpoTests(unittest.TestCase):
         self.assertEqual(fc["split_file_sha256"], l4.sha256_file(sp_path))
         self.assertEqual(fc["forecast_content_sha256"], l4.sha256_obj(fc["predictors"]))
 
+    def test_harvested_score_matches_frozen_forecast_and_8_arms(self) -> None:
+        res_dir = STUDY_DIR / "results"
+        fc_path = res_dir / "FROZEN_LEAN4_PROSPECTIVE_FORECAST.json"
+        sc_path = res_dir / "LEAN4_PROSPECTIVE_GRPO_SCORE.json"
+        if not sc_path.is_file():
+            self.skipTest("Harvested Lean 4 GRPO score not present yet")
+        sc = json.loads(sc_path.read_text(encoding="utf-8"))
+        self.assertTrue(sc["forecast_sha256_verified"])
+        self.assertEqual(sc["forecast_file_sha256"], l4.sha256_file(fc_path))
+        self.assertEqual(sc["completed_rl_arms"], 8)
+        arm_files = sorted((res_dir / "rl_arms").glob("lean4_arm_*.json"))
+        self.assertEqual(len(arm_files), 8)
+
     def test_tampered_split_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             d = Path(td)

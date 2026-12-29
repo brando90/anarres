@@ -1,0 +1,142 @@
+{
+  "artifact": "anarres_lean4_prospective_grpo_score_v1",
+  "chronology_tier": "prospective",
+  "completed_rl_arms": 8,
+  "env_size": 27,
+  "eval_size": 36,
+  "forecast_file_sha256": "e5797b6a278b653436225c6a08d09dafd3c5ecf03c776151f7c9e5b6f267f96e",
+  "forecast_sha256_verified": true,
+  "lean_toolchain": "leanprover/lean4:v4.22.0",
+  "per_environment_outcomes": {
+    "env_minif2f_foundations": {
+      "abs_lift_over_pi0": -0.05555555555555558,
+      "mean_consumed_tokens": 27865.0,
+      "mean_pass_at_1": 0.2361111111111111,
+      "n_seeds": 2,
+      "normalized_utility": 1.0,
+      "sd_pass_at_1": 0.020833333333333315,
+      "seed_pass_at_1": [
+        0.2569444444444444,
+        0.2152777777777778
+      ],
+      "total_eval_infra_failures": 3,
+      "total_train_infra_failures": 0
+    },
+    "env_minif2f_olympiad": {
+      "abs_lift_over_pi0": -0.07291666666666669,
+      "mean_consumed_tokens": 32539.5,
+      "mean_pass_at_1": 0.21875,
+      "n_seeds": 2,
+      "normalized_utility": 0.11764705882352991,
+      "sd_pass_at_1": 0.010416666666666657,
+      "seed_pass_at_1": [
+        0.20833333333333334,
+        0.22916666666666666
+      ],
+      "total_eval_infra_failures": 0,
+      "total_train_infra_failures": 11
+    },
+    "env_proofnet_undergrad": {
+      "abs_lift_over_pi0": -0.06944444444444448,
+      "mean_consumed_tokens": 29272.5,
+      "mean_pass_at_1": 0.2222222222222222,
+      "n_seeds": 2,
+      "normalized_utility": 0.2941176470588234,
+      "sd_pass_at_1": 0.006944444444444434,
+      "seed_pass_at_1": [
+        0.22916666666666666,
+        0.2152777777777778
+      ],
+      "total_eval_infra_failures": 1,
+      "total_train_infra_failures": 0
+    },
+    "env_uniform_source_mix": {
+      "abs_lift_over_pi0": -0.07523148148148151,
+      "mean_consumed_tokens": 27044.5,
+      "mean_pass_at_1": 0.21643518518518517,
+      "n_seeds": 2,
+      "normalized_utility": 0.0,
+      "sd_pass_at_1": 0.005787037037037035,
+      "seed_pass_at_1": [
+        0.2222222222222222,
+        0.21064814814814814
+      ],
+      "total_eval_infra_failures": 2,
+      "total_train_infra_failures": 0
+    }
+  },
+  "pi0_probe_eval_pass_at_1_g8": 0.2916666666666667,
+  "policy": {
+    "hf_repo": "Goedel-LM/Goedel-Prover-V2-8B",
+    "policy_id": "goedel_prover_v2_8b",
+    "revision": "dfd02e6271a58375dfbf3ece0175277cf6b6a89a"
+  },
+  "predictors": {
+    "anarres_rho": {
+      "abs_lift_over_pi0": -0.07523148148148151,
+      "chosen_envs": [
+        "env_uniform_source_mix"
+      ],
+      "chosen_eval_pass_at_1": 0.21643518518518517,
+      "normalized_regret": 1.0,
+      "pairwise_ordering_accuracy": 0.3333333333333333
+    },
+    "anarres_rho_sqrt_H": {
+      "abs_lift_over_pi0": -0.07523148148148151,
+      "chosen_envs": [
+        "env_uniform_source_mix"
+      ],
+      "chosen_eval_pass_at_1": 0.21643518518518517,
+      "normalized_regret": 1.0,
+      "pairwise_ordering_accuracy": 0.16666666666666666
+    },
+    "heuristic_always_easiest": {
+      "abs_lift_over_pi0": -0.05555555555555558,
+      "chosen_envs": [
+        "env_minif2f_foundations"
+      ],
+      "chosen_eval_pass_at_1": 0.2361111111111111,
+      "normalized_regret": 0.0,
+      "pairwise_ordering_accuracy": 0.5
+    },
+    "heuristic_always_hardest": {
+      "abs_lift_over_pi0": -0.06944444444444448,
+      "chosen_envs": [
+        "env_proofnet_undergrad"
+      ],
+      "chosen_eval_pass_at_1": 0.2222222222222222,
+      "normalized_regret": 0.7058823529411766,
+      "pairwise_ordering_accuracy": 0.5
+    },
+    "heuristic_always_shortest": {
+      "abs_lift_over_pi0": -0.05555555555555558,
+      "chosen_envs": [
+        "env_minif2f_foundations"
+      ],
+      "chosen_eval_pass_at_1": 0.2361111111111111,
+      "normalized_regret": 0.0,
+      "pairwise_ordering_accuracy": 0.6666666666666666
+    },
+    "heuristic_always_uniform": {
+      "abs_lift_over_pi0": -0.07523148148148151,
+      "chosen_envs": [
+        "env_uniform_source_mix"
+      ],
+      "chosen_eval_pass_at_1": 0.21643518518518517,
+      "normalized_regret": 1.0,
+      "pairwise_ordering_accuracy": 0.25
+    },
+    "random_uniform": {
+      "abs_lift_over_pi0": -0.06828703703703709,
+      "chosen_envs": [
+        "env_minif2f_olympiad",
+        "env_minif2f_foundations",
+        "env_proofnet_undergrad",
+        "env_uniform_source_mix"
+      ],
+      "chosen_eval_pass_at_1": 0.2233796296296296,
+      "normalized_regret": 0.6470588235294117,
+      "pairwise_ordering_accuracy": 0.5
+    }
+  }
+}
