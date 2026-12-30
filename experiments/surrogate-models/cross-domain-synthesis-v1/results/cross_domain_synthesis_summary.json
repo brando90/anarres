@@ -165,10 +165,20 @@
       "bytes": 17246,
       "path": "experiments/finance/retrospective-post-training/strict-task-level/SELECTIVE_SCORE.json",
       "sha256": "b6cce7d47b56b583cdd51d356d3144f3d8cadc61ef8f568f4604260f74bc8f95"
+    },
+    {
+      "bytes": 4476,
+      "path": "experiments/cyber/formal-verification/prospective-lean4-grpo-v1/results/LEAN4_PROSPECTIVE_GRPO_SCORE.json",
+      "sha256": "7915f7d9e9090b43b7f15b3795de86dc9a52fdc3db594681517fb46664d912be"
+    },
+    {
+      "bytes": 56168,
+      "path": "experiments/surrogate-models/prospective-natural-math-rl-v2/results/NATURAL_MATH_PROSPECTIVE_SCORE.json",
+      "sha256": "b491d9074c2dfcca665767ad571310e8b2cd5e5c2f9197ec9ef06f9ef8daa5b3"
     }
   ],
   "paper_macros_path": "experiments/surrogate-models/cross-domain-synthesis-v1/results/paper_macros.tex",
-  "paper_macros_sha256": "32cc4ef5285337277ee9a995666fdba395a65c8d6ca614abc0ca4a85f3130ae1",
+  "paper_macros_sha256": "181624fea095e77c7775ce1a9e3119cdb78e1683672d0406815a0e625faae403",
   "per_intervention_chronology_ledger": [
     {
       "chronology": "prospective",
@@ -302,6 +312,20 @@
       "headline": "Source-held-out selective abstention calibration (requires prospective validation)",
       "intervention": "Finance Strict Task-Level Selective Calibration",
       "units": "309 candidate pairs"
+    },
+    {
+      "chronology": "prospective",
+      "domain": "formal_verification",
+      "headline": "anarres_rho regret 1.0000, ordering 0.333, under-budgeted (0-3 updates/arm); lift -7.52 pp is vs an unmatched-decoding pi0 probe (matched zero-update control 21.53%)",
+      "intervention": "Formal Verification Goedel-8B Lean 4.22 Prospective GRPO RL",
+      "units": "Goedel-Prover-V2-8B, 8 GRPO runs, 4 natural envs (n=27), D_eval=36"
+    },
+    {
+      "chronology": "prospective",
+      "domain": "mathematics",
+      "headline": "anarres_rho sampled regret 0.2406; cohort-blocked Holm-4 p in [0.1250, 0.1250] vs the 4 primary baselines (pre-registered H1 not confirmed at 0.05)",
+      "intervention": "Natural-Environment Prospective Math GRPO RL (3 open families x 6 cohorts)",
+      "units": "144 GRPO runs, 18 panels (3 families x 6 disjoint cohorts), m=4"
     }
   ]
 }

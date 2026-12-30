@@ -1,0 +1,32 @@
+%% title: Pre-registered natural-environment math GRPO RL, 144 arms across 3 model families (12-30-2026)
+%% result-date: 12-30-2026
+%% result-time: 10:30
+%% experiment: experiments/surrogate-models/prospective-natural-math-rl-v2
+%% headline: Primary H1 not confirmed after Holm (raw p=0.0312, Holm-4 p=0.125); rho regret 0.2406 vs 0.4038-0.6405 but indistinguishable from max-H (0.2355); probing costs 2.2x the target tokens of one training sweep.
+
+\subsection*{Bottom line}
+Across 144 LoRA GRPO runs (Qwen2.5-1.5B, SmolLM2-1.7B, Granite-3.3-2B; 6 disjoint cohorts; 4 metadata-only natural environments; 2 seeds; 60k generated tokens per arm; 0 infrastructure errors), \texttt{anarres\_rho} has the lowest sampled regret among the four pre-registered primary baselines (0.2406 vs.\ 0.4038--0.6405) and wins 5/6 cohorts against each, but the pre-registered cohort-blocked sign-flip test gives raw $p=0.0312$ and Holm-4 $p=0.125$, so $H_1$ is \emph{not} confirmed. With six blocks the smallest attainable Holm-4 $p$ is $0.0625$, so the design could not confirm $H_1$ at 0.05. Simple \texttt{max-}$H$ / max mixed-group-fraction rules are nominally lower (regret 0.2355; 3/6 cohorts tied) and statistically indistinguishable from \texttt{anarres\_rho}. Abstention is unsupported (AUC 0.525), 43/144 arms finish below $\pi_0$ (worst sampled $-7.19$ pp, greedy $-10.00$ pp), and probing costs 2.2$\times$ the target tokens of one training seed of every candidate (2.0$\times$ realized).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+Selector & Sampled regret & Lift (pp) & Cohorts won & Raw $p$ & Holm-4 $p$ \\ \midrule
+\texttt{anarres\_rho} & 0.2406 & +2.14 & -- & -- & -- \\
+\texttt{closest\_to\_50pct} & 0.4038 & +1.21 & 5/6 & 0.0312 & 0.125 \\
+\texttt{always\_easiest} & 0.4296 & +1.35 & 5/6 & 0.0312 & 0.125 \\
+\texttt{always\_uniform} & 0.6405 & +0.94 & 5/6 & 0.0312 & 0.125 \\
+\texttt{random\_uniform} & 0.5211 & +1.10 & 5/6 & 0.0312 & 0.125 \\
+\texttt{max\_H} (not primary) & 0.2355 & +2.08 & 2/6 (3 ties) & 0.6250 & -- \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Primary test has $K=6$ blocks (design floor above); a replication needs at least 8 new cohorts and \texttt{max-}$H$ as a fifth primary comparator.
+  \item $\rho\sqrt{H}$ (regret 0.1909) is post-hoc and exploratory. Token accounting counts generated tokens only.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Frozen \texttt{PREREG.md} and forecast SHA-256 \texttt{ca3ada67...} committed in \texttt{7ec1ecf} before RL; scored in a separate process; local rescoring equals the mercury2 score. HF \texttt{transformers} bf16, LoRA $r=16$, $G=8$, KL $\beta=0.02$, mercury2 GPUs 2, 3, 8, 9; cost \$0.00. Source: the experiment's \texttt{results.md}.
+\end{itemize}

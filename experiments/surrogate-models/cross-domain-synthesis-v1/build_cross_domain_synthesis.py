@@ -175,6 +175,14 @@ def load_all_sources() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         data, meta = read_json(lean4_rl_rel)
         sources["lean4_prospective"] = data
         provenance.append(meta)
+    natmath_rel = (
+        "experiments/surrogate-models/prospective-natural-math-rl-v2/"
+        "results/NATURAL_MATH_PROSPECTIVE_SCORE.json"
+    )
+    if (REPO_ROOT / natmath_rel).is_file():
+        data, meta = read_json(natmath_rel)
+        sources["natmath_prospective"] = data
+        provenance.append(meta)
     return sources, provenance
 
 
@@ -502,11 +510,46 @@ def build_per_intervention_ledger(src: dict[str, Any]) -> list[dict[str, Any]]:
                 "headline": (
                     f"anarres_rho regret {l4_rho['normalized_regret']:.4f}, "
                     f"ordering {l4_rho['pairwise_ordering_accuracy']:.3f}, "
-                    f"lift {100.0 * l4_rho['abs_lift_over_pi0']:+.2f} pp vs pi0"
+                    "under-budgeted (0-3 updates/arm); lift "
+                    f"{100.0 * l4_rho['abs_lift_over_pi0']:+.2f} pp is vs an unmatched-decoding "
+                    "pi0 probe (matched zero-update control 21.53%)"
+                ),
+            }
+        )
+    if "natmath_prospective" in src:
+        nm = src["natmath_prospective"]
+        reg = _natmath_pooled(nm, "primary_sampled_g4", "anarres_rho", "mean_normalized_regret")
+        holm4 = [
+            v["cohort_blocked_holm_primary4"]
+            for v in nm["primary_sampled_g4"]["paired_tests_vs_anarres_rho"].values()
+            if "cohort_blocked_holm_primary4" in v
+        ]
+        rows.append(
+            {
+                "intervention": (
+                    "Natural-Environment Prospective Math GRPO RL (3 open families x 6 cohorts)"
+                ),
+                "domain": "mathematics",
+                "chronology": "prospective",
+                "units": (
+                    f"{nm['completed_rl_arms']} GRPO runs, {nm['n_panels']} panels "
+                    f"({nm['n_families']} families x {nm['n_cohorts']} disjoint cohorts), "
+                    f"m={nm['equal_cardinality_m']}"
+                ),
+                "headline": (
+                    f"anarres_rho sampled regret {reg:.4f}; cohort-blocked Holm-4 "
+                    f"p in [{min(holm4):.4f}, {max(holm4):.4f}] vs the 4 primary baselines "
+                    f"(pre-registered H1 not confirmed at 0.05)"
                 ),
             }
         )
     return rows
+
+
+def _natmath_pooled(nm: dict[str, Any], tier: str, pred: str, key: str) -> float:
+    """Pooled (panel-mean) value over the three families, equal weight per family."""
+    by_pol = nm[tier]["predictors"][pred]["by_policy"]
+    return sum(v[key] for v in by_pol.values()) / len(by_pol)
 
 
 def generate_figures(src: dict[str, Any], ledger: list[dict[str, Any]]) -> list[str]:
@@ -1712,7 +1755,70 @@ def build_latex_macros(
                 ),
             ]
         )
+    if "natmath_prospective" in src:
+        macros.extend(_natmath_macros(src["natmath_prospective"], _mc))
     return "\n".join(macros) + "\n"
+
+
+def _natmath_macros(nm: dict[str, Any], mc: Any) -> list[str]:
+    """LaTeX macros for the pre-registered natural-environment math RL study (144 GRPO arms)."""
+    names = {
+        "anarres_rho": "Rho",
+        "baseline_closest_to_50pct": "Fifty",
+        "heuristic_always_easiest": "Easiest",
+        "heuristic_always_uniform": "Uniform",
+        "random_uniform": "Random",
+        "baseline_max_H": "MaxH",
+        "anarres_rho_sqrt_H": "SqrtH",
+    }
+    audit = nm["budget_and_pi0_audit"]
+    probe_tok = audit["mean_probe_tokens_per_panel"]
+    arm_target = audit["rl_tokens_per_arm_target"]
+    out = [
+        mc("NatMathArms", nm["completed_rl_arms"]),
+        mc("NatMathPanels", nm["n_panels"]),
+        mc("NatMathCohorts", nm["n_cohorts"]),
+        mc("NatMathFamilies", nm["n_families"]),
+        mc("NatMathEqualM", nm["equal_cardinality_m"]),
+        mc("NatMathInfraErrors", nm["budget_and_pi0_audit"]["total_train_infra_errors"]),
+        mc("NatMathProbeTokK", f"{probe_tok / 1000.0:.0f}"),
+        mc("NatMathProbeRatio", f"{probe_tok / (4.0 * arm_target):.1f}"),
+        mc("NatMathNegArmsSampled", nm["budget_and_pi0_audit"]["negative_lift_arms_sampled"]),
+        mc("NatMathNegArmsGreedy", nm["budget_and_pi0_audit"]["negative_lift_arms_greedy"]),
+        mc(
+            "NatMathWorstDeltaSampled",
+            f"{nm['budget_and_pi0_audit']['worst_delta_sampled_pp']:.2f}",
+        ),
+        mc(
+            "NatMathAbstAuc",
+            f"{nm['primary_sampled_g4']['abstention_audit_anarres_rho']['raw_margin_roc_auc']:.3f}",
+        ),
+        mc(
+            "NatMathAbstFails",
+            nm["primary_sampled_g4"]["abstention_audit_anarres_rho"]["n_failures_regret_gt_0p10"],
+        ),
+    ]
+    for tier, tag in (("primary_sampled_g4", "S"), ("secondary_greedy", "G")):
+        tests = nm[tier]["paired_tests_vs_anarres_rho"]
+        for pred, short in names.items():
+            pr = nm[tier]["predictors"][pred]
+            by_pol = pr["by_policy"]
+            reg = sum(v["mean_normalized_regret"] for v in by_pol.values()) / len(by_pol)
+            lift = sum(v["mean_abs_lift_over_pi0"] for v in by_pol.values()) / len(by_pol)
+            out.append(mc(f"NatMath{short}{tag}Regret", f"{reg:.4f}"))
+            out.append(mc(f"NatMath{short}{tag}Lift", f"{100.0 * lift:+.2f}"))
+            t = tests.get(f"anarres_rho_vs_{pred}")
+            if t is not None:
+                out.append(mc(f"NatMath{short}{tag}PRaw", f"{t['cohort_blocked_p_one_sided']:.4f}"))
+                holm = t.get("cohort_blocked_holm_primary4")
+                out.append(mc(f"NatMath{short}{tag}PHolm", "--" if holm is None else f"{holm:.3f}"))
+                out.append(
+                    mc(
+                        f"NatMath{short}{tag}Wins",
+                        sum(1 for d in t["cohort_diffs"] if d < 0),
+                    )
+                )
+    return out
 
 
 def run_synthesis() -> dict[str, Any]:

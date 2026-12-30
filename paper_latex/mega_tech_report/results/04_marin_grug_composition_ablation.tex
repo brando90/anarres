@@ -1,0 +1,32 @@
+%% title: Marin Grug 10-model 915-lineage composition feature ablation (12-27-2026)
+%% result-date: 12-27-2026
+%% result-time: 16:00
+%% experiment: experiments/mathematics/environment-utility/composition-feature-ablation-v1
+%% headline: M5 content Hellinger-RBF best regret 0.1539 (raw p=0.0273 vs M1 0.2000, Holm p=0.2461); M6 does not beat M5.
+
+\subsection*{Bottom line}
+Across 915 lineage-deduplicated Marin Grug pretraining mixtures (934 raw rows, 10 families, 162 metrics) under nested 10-family leave-one-family-out CV, content-projected Hellinger-RBF (\texttt{M5}) achieves the lowest regret (0.1539 vs.\ \texttt{M1} 0.2000; exact $2^{10}$ sign-flip raw $p=0.0273$, Holm-Bonferroni $p=0.2461$ across 9 comparisons). Adding scalar Shannon entropy (\texttt{M6}, 0.1654) does not improve over \texttt{M5} ($p=0.5859$), and \texttt{M2a} entropy alone (0.1768) matches the full 7-feature bundle \texttt{M2} (0.1776, $p=0.7422$).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Model & Regret ($\downarrow$) & NRMSE ($\downarrow$) & Raw $p$ vs M1 & Holm $p$ \\ \midrule
+\texttt{M1\_linear\_weights} & 0.2000 & 1.0499 & -- & -- \\
+\texttt{M2a\_shannon\_entropy\_only} & 0.1768 & 0.9800 & 0.0547 & 0.3828 \\
+\texttt{M2\_full\_7feat\_bundle} & 0.1776 & 0.9759 & 0.0977 & 0.4922 \\
+\texttt{M3\_poly2\_quadratic} & 0.2694 & 1.0072 & 0.0273 & 0.2461 \\
+\texttt{M5\_content\_hellinger\_rbf} & 0.1539 & 0.9479 & 0.0273 & 0.2461 \\
+\texttt{M6\_content\_hellinger\_rbf\_plus\_entropy} & 0.1654 & 0.9426 & 0.1602 & 0.6406 \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item No model achieves $p < 0.05$ after Holm-Bonferroni correction across the 10 families.
+  \item Retaining a trained reference mixture across 9 non-reference families cuts regret from 0.2591 to 0.1330 ($+0.1261$, 95\% CI $[+0.0472, +0.2431]$).
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Source: \texttt{experiments/mathematics/environment-utility/composition-feature-ablation-v1/results/composition\_feature\_ablation\_results.json}.
+\end{itemize}

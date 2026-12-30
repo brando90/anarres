@@ -1,0 +1,32 @@
+%% title: Process-separated 51-study surrogate and two-confound abstention audit (12-27-2026)
+%% result-date: 12-27-2026
+%% result-time: 14:00
+%% experiment: experiments/surrogate-models/zero-leakage-nested-surrogate-v1
+%% headline: LOSO-51 TF-IDF 0.2242 vs ridge 0.2447 (p=0.5627); EB tie confound (0.4054 untied); cardinality beats margin\_z on 4/4 suites.
+
+\subsection*{Bottom line}
+Under strict two-process \texttt{--predict}/\texttt{--score} isolation across 51 studies, 985 panels, and 3,665 candidates (57 outer / 734 frozen inner folds), no learned cross-domain ranker significantly beats \texttt{measurement\_only\_ridge} on unified LOSO-51 (0.2242 vs.\ 0.2447, $p=0.5627$), while LODO structured-only encoders collapse to exact random (0.4910 vs.\ 0.4263 TF-IDF). Selective abstention exhibits two confounds: EB tie detection (788/985 tied; \texttt{tie\_indicator\_only} AUC 0.9320 vs.\ untied \texttt{margin\_only} 0.4054) and within-panel z-score cardinality pinning (\texttt{cardinality\_only} beats \texttt{margin\_z} across Coding 0.9924 vs.\ 0.9470, LODO 0.6967 vs.\ 0.6663, Materials 0.6778 vs.\ 0.6316, Finance 0.6009 vs.\ 0.5254).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Benchmark / Suite & Random & Ridge & Struct.\ / EB & Struct.+TF-IDF \\ \midrule
+Coding (14 outer folds) & 0.5344 & 0.0880 & 0.0166 & 0.0492 \\
+Controlled (5 outer folds) & 0.5271 & 0.5271 & 0.5271 & 0.4038 \\
+Finance (16 outer folds) & 0.4923 & 0.3133 & 0.2460 / 0.2772 & 0.2685 \\
+Materials (17 outer folds) & 0.4535 & 0.3181 & 0.3227 & 0.3553 \\
+LODO (5 domains) & 0.4910 & 0.4910 & 0.4910 & 0.4263 \\
+Unified LOSO-51 (985 panels) & 0.4910 & 0.2447 & 0.2370 & 0.2242 \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Retrospective grouped cross-validation archive; 985/985 normalized panels omit stored $u_0$ baseline outcomes.
+  \item 656 untied panels overlap between Materials and LODO suites; study-clustered 95\% CIs cross 0.50.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Sources: \texttt{zero\_leakage\_nested\_surrogate\_results.json}, \texttt{process\_separated\_frozen\_suites.json}, \texttt{abstention\_ablation\_and\_pi0\_recovery.json}, \texttt{untied\_abstention\_all\_rankers.json}.
+\end{itemize}

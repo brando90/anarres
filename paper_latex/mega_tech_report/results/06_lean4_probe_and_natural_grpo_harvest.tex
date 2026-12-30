@@ -1,0 +1,30 @@
+%% title: Lean 4.22 dual-prover probe and 8-arm natural-env Goedel-8B GRPO harvest (12-29-2026)
+%% result-date: 12-29-2026
+%% result-time: 12:25
+%% experiment: experiments/cyber/formal-verification/prospective-lean4-grpo-v1
+%% headline: 363/426 RAMDISK qualified; Goedel-8B 416/1,137 vs DeepSeek-7B 0/1,152; 8-arm 24k-tok natural GRPO prospective negative (rho regret 1.0000, 0-3 updates, matched zero-update control 21.53\%).
+
+\subsection*{Bottom line}
+Quiet RAMDISK Lean~4.22 + Mathlib qualification recovered 363/426 (85.2\%) validation headers (144 unique probed tasks; 0 test tasks). In full $G=8$ GPU probes (2,304 rollouts), \texttt{Goedel-Prover-V2-8B} achieved 416/1,137 (36.6\%) strict kernel passes (observed $\rho=239.5$ olympiad vs.\ 209.6 foundations, overlapping 95\% CIs) whereas \texttt{DeepSeek-Prover-V2-7B} scored 0/1,152. Following the pre-RL freeze (\texttt{77a5bf9}), all 8/8 natural-environment \texttt{Goedel-Prover-V2-8B} GRPO runs ($n=27$ per env, $D_{\text{eval}}=36$, 24,000-token target, 2 seeds) completed: frozen \texttt{anarres\_rho} selected \texttt{env\_uniform\_source\_mix} (21.64\%, regret 1.0000, ordering 0.3333) while \texttt{Always-Easiest}/\texttt{Shortest} selected \texttt{env\_minif2f\_foundations} (23.61\%, regret 0.0000). At 24,000 tokens, arms executed only 0--3 non-zero-advantage updates (\texttt{pass@4}=33.33\% on 8/8 arms), and the 0-update \texttt{env\_proofnet\_undergrad s43} control (21.53\%) confirmed that the apparent drop vs.\ the unmatched vLLM $G=8$ probe (29.17\%) stems from decoding-contract shift.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Natural Environment & Pre-RL $\rho$ & Mean \texttt{eval\_g4} & Non-Zero Updates & Norm.\ Utility \\ \midrule
+\texttt{env\_minif2f\_foundations} & 216.9 & 23.61\% & 3, 1 & 1.0000 \\
+\texttt{env\_proofnet\_undergrad} & 79.3 & 22.22\% & 1, 0 (matched $\pi_0$) & 0.2941 \\
+\texttt{env\_minif2f\_olympiad} & 216.7 & 21.88\% & 1, 2 & 0.1176 \\
+\texttt{env\_uniform\_source\_mix} & 227.9 & 21.64\% & 2, 2 & 0.0000 \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Severe under-budgeting (0--3 gradient updates per arm; inter-env spread 1.97~pp $<$ within-env seed spread 4.17~pp on foundations).
+  \item Unmatched vLLM $G=8$ probe baseline (29.17\%) differs from matched HF \texttt{eval\_g4} zero-update control (21.53\%).
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Freeze commit \texttt{77a5bf9}; harvest commit \texttt{909d234}; receipt \texttt{LEAN4\_PROSPECTIVE\_GRPO\_SCORE.json}; RAMDISK cleaned and GPUs released.
+\end{itemize}

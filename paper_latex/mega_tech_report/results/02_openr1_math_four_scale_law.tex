@@ -1,0 +1,31 @@
+%% title: OpenR1-Math four-scale prospective utility law and stress tests (12-26-2026)
+%% result-date: 12-26-2026
+%% result-time: 12:15
+%% experiment: experiments/mathematics/environment-utility
+%% headline: 14B prospective curve RMSE 2.29 pp (zero-util 2.3422 pp), regret 0.2876 pp (ties Always-HL), 25/48 cells < pi0.
+
+\subsection*{Bottom line}
+Across four Qwen3 Base scales (1.7B, 4B, 8B, 14B; 32 GRPO trajectories; 1,000-prompt held-out panel), recalibrating the $(\rho, H)$ utility law through 8B forecasts untouched 14B curves at 2.29~pp RMSE (vs.\ 2.3422~pp zero-utility baseline; 4-scale LOSO 2.09~pp; earlier 8B miss 3.06~pp) and 0.2876~pp mean regret. Stress tests show fixed \texttt{Always-HL} ties 14B regret (0.2876~pp), exact 24-labeling permutation $p$-values are 0.1250 (RMSE) and 0.2500 (regret), and 25/48 (52.1\%) scale$\times$quadrant$\times$budget cells regress below $\pi_0$ (worst $-5.60$~pp).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r@{}}
+\toprule
+Evaluation Slice & Curve RMSE (pp) & Mean Regret (pp) & Exact Perm.\ $p$ \\ \midrule
+8B Frozen (Prior Miss) & 3.06 & -- & -- \\
+14B Prospective (Frozen through 8B) & 2.29 & 0.2876 & 0.1250 / 0.2500 \\
+14B Starting-Policy Zero-Utility Baseline & 2.3422 & -- & -- \\
+14B Fixed \texttt{Always-HL} Comparator & -- & 0.2876 & ties law \\
+4-Scale Leave-One-Scale-Out (LOSO) & 2.09 & -- & -- \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Single model family (Qwen3 Base 1.7B--14B); \texttt{Always-HL} ties 14B allocation regret.
+  \item Plug-in uniform mixture extrapolation failed (4.58~pp observed vs.\ $-2.42$~pp predicted at 24M tokens).
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Sources: \texttt{experiments/mathematics/environment-utility/results/prospective/summary\_scores.json} and \texttt{rho-h-stress-test/results/stress\_summary.json}.
+\end{itemize}

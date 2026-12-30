@@ -1,0 +1,32 @@
+%% title: Post-freeze 48-arm dual-family MBPP prospective RL and pi0 audit (12-28-2026)
+%% result-date: 12-28-2026
+%% result-time: 15:00
+%% experiment: experiments/surrogate-models/prospective-pi0-surrogate-validation-v1
+%% headline: Sampled regret 0.2255 (+3.28 pp, Qwen 0.0000 vs SmolLM2 0.4510, p=0.375/0.297/0.125); greedy 0.1111 (6/6 p=0.0156, cohort p=0.125); abstention AUC 0.3125.
+
+\subsection*{Bottom line}
+Across 48 post-freeze pure-\texttt{bfloat16} LoRA GRPO runs (Qwen2.5-1.5B-Instruct and SmolLM2-1.7B-Instruct, 3 disjoint cohorts, $m=4$, 96/96 $\pi_0$-logged cells), \texttt{anarres\_rho} attained the lowest pooled primary sampled regret (0.2255, $+3.28$~pp, 4/6 wins) and secondary greedy regret (0.1111, $+3.65$~pp, 6/6 sweep vs.\ Uniform/Random/Hardest $p=0.0156$ 6-pair / $p=0.1250$ cohort-blocked). Family outcomes diverged sharply (Qwen 3/3 wins 0.0000 vs.\ Easiest 0.5569; SmolLM2 trailed Easiest 0.4510 vs.\ 0.0417), 25/96 (26.0\%) sampled cells regressed below $\pi_0$, and equal-cardinality abstention was unsupported (\texttt{raw\_margin} ROC AUC 0.3125, $p=0.809$).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+Selector & Samp.\ Reg.\ & Samp.\ Lift & Samp.\ $p$ & Greedy Reg.\ & Greedy $p$ \\ \midrule
+\texttt{anarres\_rho} (+4 surr.\textsuperscript{*}) & 0.2255 & +3.28 pp & -- & 0.1111 & -- \\
+\texttt{Always-Easiest} / \texttt{Shortest} & 0.2993 & +2.37 pp & 0.3750 & 0.5524 & 0.0781 \\
+\texttt{Always-Uniform} & 0.3607 & +2.29 pp & 0.2969 & 0.7262 & 0.0156 \\
+\texttt{Random Uniform} & 0.4398 & +1.95 pp & 0.1250 & 0.5811 & 0.0156 \\
+\texttt{Always-Hardest} & 0.8737 & -0.16 pp & 0.0312 & 0.9345 & 0.0156 \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item 6/12 \texttt{E\_easy\_saturated} arms hit the 40-step cap early (35.5k--42.6k tokens vs.\ 45k target).
+  \item Preferential $\pi_0$ curriculum construction tied $\rho$, $\max H$, max mixed-group fraction, and closest-to-50\% on 6/6 panels; historical surrogates collapsed to $\rho$ via a 5,000$\times$ feature-scale mismatch and indicator cues.
+  \item First scored assertion appeared in prompts, and one duplicate description (\texttt{mbpp::0217}/\texttt{0602}) crossed train/eval in \texttt{cohort\_C}.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Freeze commit \texttt{3a435496}; score receipt \texttt{PROSPECTIVE\_SURROGATE\_VALIDATION\_SCORE.json}; post-QA amendment \texttt{da1ffff}.
+\end{itemize}

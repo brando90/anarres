@@ -1,5 +1,17 @@
 # Honest ICML 2027 Submission and Award Readiness Assessment (Round-5 Wave 12-28 Post-QA Update, 12-28-2026)
 
+## Wave 3 Update (12-30-2026, after Light QA: 1 model, 1 stage)
+
+Light QA by `personal-codex` (opposite family, read-only) returned `5` findings (`3` medium, `2` low). All `5` were verified against the data and fixed: target versus realized probe-cost ratio, "ties" wording for `max_H`, the Holm-5 floor, the worst greedy delta, and the observed runtime per arm. The scores below are a single-pass author estimate calibrated by that pass, not a four-reviewer QA.
+
+As of 12-30-2026, the pre-registered 144-arm natural-environment math RL study (`experiments/surrogate-models/prospective-natural-math-rl-v2/`) is harvested, scored and folded into Section 7 of the 9-page manuscript (body plus references on pages 1-8, appendix on page 9, `0` overfull boxes, `0` undefined references, `0` anonymity hits).
+
+- **What the study found.** `anarres_rho` has the lowest sampled regret among the four primary baselines (`0.2406` vs `0.4038` to `0.6405`) and wins `5/6` cohorts against each. The pre-registered cohort-blocked test gives raw `p=0.0312` and Holm-4 `p=0.125`, so the primary hypothesis is not confirmed. With six blocks the smallest attainable Holm-4 `p` is `0.0625`, so the design could not confirm it at `0.05` even with a perfect sweep. Simple `max_H` and max mixed-group-fraction rules are nominally lower (`0.2355`) and statistically indistinguishable from `rho`. Abstention is unsupported (AUC `0.525`). Probing costs `2.2x` the target tokens of one training seed of every candidate (`2.0x` the realized mean), and `43/144` arms finish below `pi0`.
+- **Lean 4.22 correction.** The earlier harvest showed an apparent `5.6` to `7.5` pp drop below `pi0`. The matched zero-update control (`21.53%`) shows this comes from an unmatched decoding contract, and each arm had only `0-3` gradient updates, so that panel is a boundary and not a test.
+- **Submit to ICML 2027 main track today?** **Weak borderline, below the 12-28 estimate: `5.0-5.5 / 10` (ICML scale about `2.5-3/6`).** The empirical core is now honest and pre-registered, and the paper reads as a careful audit with a mostly null confirmatory test. A reviewer can reasonably call the central claim unsupported, since `rho` does not separate from `max_H`, probing is more expensive than training one seed of each candidate, and the primary test was under-powered by design. The strongest fit today is a methodology or negative-results track or an ICML 2027 workshop; the main track is possible but unlikely without the replication below.
+- **Oral or Best Paper Award?** **No (`<1.5 / 10`).** No replicated, statistically decisive prospective gain over strong simple baselines exists.
+- **Highest-leverage next step [p 9/10]:** a new pre-registered replication on at least `8` fresh disjoint cohorts and `max_H` as a fifth primary comparator (minimum Holm-5 `p = 5/256 = 0.0195`), and compute-matched probing cost as a registered secondary endpoint. About `190` more GRPO arms at the observed mean of `9.0` min per arm (`144` arms took about `5.5` hours of wall clock on `4` GPUs), so roughly `3` to `4` hours on `10` free mercury GPUs including new probes; `$0.00` of paid API spend.
+
 As of 12-28-2026 (post dual-family adversarial QA by `agy` Gemini Carbon High and `codexd` OpenAI Codex, with all verified QA blockers fixed and re-verified).
 
 ## Bottom-line verdict

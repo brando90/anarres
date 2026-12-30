@@ -1,0 +1,30 @@
+%% title: Lean 4.18.0 formal identifiability and signal lemmas (12-26-2026)
+%% result-date: 12-26-2026
+%% result-time: 12:00
+%% experiment: experiments/surrogate-models/identifiability-theory-lean4
+%% headline: 8/8 Lean 4.18.0 theorems compiled (0 sorry, standard axioms only, 1,301 exact Fraction checks).
+
+\subsection*{Bottom line}
+Eight machine-checked integer and natural-number algebraic lemmas in \texttt{identifiability\_theorems.lean} compile under Lean~4.18.0 with zero placeholder proofs and standard axioms (\texttt{propext}, \texttt{Quot.sound}) only, cross-checked by 1,301 exact Python \texttt{Fraction} evaluations. They establish $\pi_0$-lift non-identifiability under min-max normalization, positive-part harm bounds for reference retention, exact binary GRPO leave-one-out advantage mass $2k(G-k)/(G-1)$, and cardinality-driven non-optimal selection monotonicity.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l l r@{}}
+\toprule
+Theorem Group & Lean Declarations & Status \\ \midrule
+$\pi_0$ Non-Identifiability & \texttt{minmax\_shift\_invariant}, \texttt{pi0\_positive\_lift\_nonidentifiable} & Verified (0 sorry) \\
+Reference-Retention Harm & \texttt{reference\_retention\_zero\_harm}, \texttt{reference\_retention\_harm\_bound} & Verified (0 sorry) \\
+Binary GRPO Advantage Mass & \texttt{grpo\_loo\_advantage\_mass\_exact}, \texttt{zero\_iff\_saturated}, \texttt{upper\_bound} & Verified (0 sorry) \\
+Cardinality Monotonicity & \texttt{random\_panel\_failure\_prob\_monotone} & Verified (0 sorry) \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Proofs formalize integer/natural-number algebraic identities with scaled rational/real interpretations stated in prose.
+  \item Cardinality monotonicity governs non-optimal selection rather than the empirical threshold $\text{regret} > 0.10$.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Toolchain: Lean~4.18.0; exact \texttt{Fraction} checker (1,301 checks); receipt \texttt{experiments/surrogate-models/identifiability-theory-lean4/results/lean\_verification\_receipt.json}.
+\end{itemize}
