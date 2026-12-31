@@ -1,0 +1,12 @@
+% !TEX root = main.tex
+\section{Related work}
+Group Relative Policy Optimization (GRPO) estimates relative advantages from multiple answers to a prompt~\citep{shao2024deepseekmath}.
+The same groups can reveal which questions yield both successes and failures before a model update.
+We study how these observations inform a choice between training sets.
+This question differs from evaluating existing models on benchmarks such as MBPP~\citep{austin2021mbpp}, miniF2F~\citep{zheng2022minif2f} or ProofNet~\citep{azerbayev2023proofnet}.
+
+Pairwise ranking~\citep{bradley1952rank} addresses which candidate to prefer.
+Selective prediction~\citep{geifman2017selective,geifman2019biasreduced} asks when to abstain.
+Our experiments examine whether apparent confidence can instead come from the number of candidates or a tie.
+We use the step-down procedure of \citet{holm1979simple} for families of comparisons.
+Its interaction with the discreteness of cohort-level tests motivates our design check.

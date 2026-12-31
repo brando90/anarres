@@ -1,0 +1,68 @@
+% !TEX root = main.tex
+\section{Choosing a programming curriculum}
+\label{sec:mbpp}
+We first constructed curricula using the very signal we wished to test.
+Of \MbppQualTotal~MBPP Python tasks, \MbppQualPassed~passed qualification with a two-second timeout.
+We allocated 969 tasks to three cohorts with 80 evaluation tasks per cohort.
+For each cohort and model (Qwen2.5-1.5B~\citealp{yang2024qwen25} or SmolLM2-1.7B~\citealp{allal2025smollm2}), we built four disjoint 48-task curricula favoring high density, a uniform mix, easy questions or difficult questions.
+
+We froze the forecast and verified its digest in a separate scoring process.
+The \MbppCompletedArms~runs used rank-16 adapters, eight responses per group, standardized rewards, a KL penalty of 0.02 and seeds 42 and 43.
+The final budget $B_2$ targeted 45,000 generated tokens with a limit of 40 steps.
+Six of 12 easy arms stopped early at 35,500--42,600 tokens.
+We recorded starting accuracy and token counts in all \MbppTotalCells~cells.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{The programming study compares six decisions.} Each row reports regret $R$ and lift in pp for sampled and greedy evaluation.
+  Values of $p$ use one-sided sign flips over the six panels after a scoring correction.
+  We report the comparison blocked by cohort below.}
+  \label{tab:mbpp}
+  \footnotesize
+  \setlength{\tabcolsep}{2.1pt}
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    & \multicolumn{3}{c}{Sampled} & \multicolumn{3}{c}{Greedy} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+    Choice & $R$ & Lift & $p$ & $R$ & Lift & $p$ \\
+    \midrule
+    Density & \MbppRhoSampledRegret & \MbppRhoSampledLift & -- & \MbppRhoGreedyRegret & \MbppRhoGreedyLift & -- \\
+    Easiest & \MbppEasiestSampledRegret & \MbppEasiestSampledLift & \MbppSampledPvsEasiest & \MbppEasiestGreedyRegret & \MbppEasiestGreedyLift & \MbppGreedyPvsEasiest \\
+    Mixture & \MbppUniformSampledRegret & \MbppUniformSampledLift & \MbppSampledPvsUniform & \MbppUniformGreedyRegret & \MbppUniformGreedyLift & \MbppGreedyPvsUniform \\
+    Random & \MbppRandomSampledRegret & \MbppRandomSampledLift & \MbppSampledPvsRandom & \MbppRandomGreedyRegret & \MbppRandomGreedyLift & \MbppGreedyPvsRandom \\
+    Hardest & \MbppHardestSampledRegret & \MbppHardestSampledLift & \MbppSampledPvsHardest & \MbppHardestGreedyRegret & \MbppHardestGreedyLift & \MbppGreedyPvsHardest \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig6_mbpp_prospective_pi0_surrogate.pdf}
+  \caption{Post-freeze MBPP curriculum study (\MbppCompletedArms~GRPO runs, 6 primary $B_2$ panels, $m=\MbppEqualM$): (a) pooled normalized regret ($\downarrow$) and (b) $\pi_0$-anchored lift ($\uparrow$).
+  Family-specific splits diverge: Qwen2.5-1.5B wins 3/3 (\MbppQwenSampledRegret~vs.~\MbppQwenEasiestSampledRegret~easiest) whereas SmolLM2-1.7B trails \texttt{Always-Easiest} (\MbppSmolSampledRegret~vs.~\MbppSmolEasiestSampledRegret).}
+  \label{fig:mbpp}
+\end{figure}
+
+\paragraph{Which choice did we test?}
+Signal density, coverage, the fraction of mixed groups and proximity to 50\% success picked the same curriculum on all six panels.
+Four historical predictors also matched this choice.
+Their inputs had a 5,000-fold scale mismatch, an explicit indicator of the high-density curriculum and unseen budget features.
+These results cannot distinguish the four rules or validate transfer of the learned predictors.
+
+\paragraph{How well did it work?}
+On the primary four-sample endpoint, the shared choice won \MbppRhoSampledWins/6 panels and gained \MbppRhoSampledLift~pp on average (Table~\ref{tab:mbpp}).
+Qwen won all three cohorts, whereas SmolLM2 performed worse than choosing the easiest curriculum (Figure~\ref{fig:mbpp}).
+The sampled comparisons with easiest, mixture and random gave $p=\MbppSampledPvsEasiest$, $\MbppSampledPvsUniform$ and $\MbppSampledPvsRandom$.
+For greedy decoding, the comparison with the mixture gave $p=\MbppGreedyPvsUniform$ when treating all six pairs as independent.
+Flipping signs by cohort gave $p=\MbppGreedyCohortPvsUniform$, the smallest possible value with three cohorts.
+
+\paragraph{Limitations.}
+The prompt included the first scored assertion.
+One duplicate description crossed the training--evaluation split in the third cohort.
+We counted 46 sampled and two greedy timeouts as failures.
+Accuracy fell below the starting score in \MbppNegCellsSampled/\MbppTotalCells~sampled and \MbppNegCellsGreedy/\MbppTotalCells~greedy cells (worst sampled change \MbppWorstDeltaSampled~pp).
+An exploratory analysis reused the same six margins at two budgets.
+With a corrected threshold of regret above $0.10+10^{-12}$, we found \MbppAbstFailsTwelve/12 failures.
+The raw margin had area \MbppAbstRawAucTwelve~under the receiver operating characteristic curve ($p_{\rm perm}=\MbppAbstRawPTwelve$).
+The standardized margin scored \MbppAbstMzAucTwelve.
+Neither supports abstention.

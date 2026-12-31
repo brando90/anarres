@@ -15,6 +15,11 @@ utility, regressions, and cost under a fixed research budget. Its current
 artifacts specify a replay benchmark and learned multimodal model program; they
 do not release a validated general predictor.
 
+The [12-30-2026 math design check](08_math_selector_feasibility_start_30Dec2026/results.md)
+tests whether a cheaper probe makes five comparisons possible before training.
+Density and coverage differed in four of eight cohorts, too few to establish
+superiority at the planned significance threshold.
+
 The [healthcare program](healthcare/) begins with clinical-documentation
 environment selection on public synthetic and mock encounters. It currently
 releases source and evaluation-data qualification, starting-model measurement

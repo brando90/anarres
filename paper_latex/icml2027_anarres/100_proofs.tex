@@ -1,0 +1,37 @@
+% !TEX root = main.tex
+\section{Can a proof model generate signal?}
+\label{sec:formal}
+Greater task difficulty can remove the signal altogether.
+On the Vero formal specification development set, Leanstral v5 passed 0/\VeroSolTrials~trials under a 50-turn limit.
+A hosted model unavailable for training (GPT-5.6 Sol) passed \VeroSolPassed/\VeroSolTrials.
+
+\paragraph{Which tasks could we score?}
+We checked \LeanQualTotal~validation tasks in Lean~4.22 with Mathlib, leaving the test splits closed.
+We rejected placeholders, unsafe code, native decision shortcuts and unapproved or missing axiom reports.
+A first pass under resource contention qualified 271 tasks.
+Rerunning on an isolated RAM disk qualified \LeanQualPassed, including \LeanQualFoundationsPassed/\LeanQualFoundationsTotal~foundations, \LeanQualOlympiadPassed/\LeanQualOlympiadTotal~olympiad and \LeanQualProofNetPassed/\LeanQualProofNetTotal~undergraduate tasks.
+We froze 48 per environment.
+
+\paragraph{Which models produced proofs?}
+We sampled eight answers per task with native templates and a 1,024-token cap (Figure~\ref{fig:formal}).
+Goedel-Prover-V2-8B~\citep{lin2025goedelproverv2} passed \GoedelStrictPasses/\GoedelScoredAttempts~scored attempts, with \GoedelInfraFails~infrastructure timeouts excluded and \GoedelTaints~integrity violations rejected.
+Olympiad tasks gave higher observed density than foundations, but the task-bootstrap interval for the difference included zero ($+29.9$, 95\% interval $[-102.1,165.3]$).
+Only \GoedelPnMixed/48 undergraduate tasks had mixed outcomes.
+DeepSeek-Prover-V2-7B~\citep{ren2025deepseekproverv2} passed \DeepSeekStrictPasses/\DeepSeekScoredAttempts~attempts under the same cap.
+Cross-model rank correlation is undefined.
+
+\paragraph{A training attempt with too few updates.}
+We also ran \LeanFourRlArms~Goedel training runs on four environments with 27 tasks each and 36 evaluation tasks.
+Density chose the worst environment (regret \LeanFourRlRhoRegret), and easiest won.
+Each run made only zero to three updates.
+Variation across seeds exceeded variation across environments.
+The apparent loss of 5.6--7.5~pp against a starting score measured with another decoder disappeared with matched decoding at zero updates (21.53\%).
+This experiment cannot isolate a training effect.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig4_formal_verification_qualification_and_support.pdf}
+  \caption{(a) Lean 4.22 + Mathlib RAMDISK qualification (\LeanQualPassed/\LeanQualTotal~=~\LeanQualRate\%, 0 test tasks).
+  (b) Completed dual-prover GPU probe ($G=8$, 1,152 attempts/policy): \texttt{Goedel-Prover-V2-8B} passes the support gate on both miniF2F slices (observed $\rho=\GoedelOlyRho$ olympiad vs.\ \GoedelFndRho~foundations, overlapping 95\% CIs), while \texttt{DeepSeek-Prover-V2-7B} scores \DeepSeekStrictPasses/\DeepSeekScoredAttempts.}
+  \label{fig:formal}
+\end{figure}

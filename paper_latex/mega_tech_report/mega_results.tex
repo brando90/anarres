@@ -9,6 +9,7 @@
 5 & 12-28-2026 & 5 & Sampled regret 0.2255 (+3.28 pp, Qwen 0.0000 vs SmolLM2 0.4510, p=0.375/0.297/0.125); greedy 0.1111 (6/6 p=0.0156, cohort p=0.125); abstention AUC 0.3125. \\
 6 & 12-29-2026 & 6 & 363/426 RAMDISK qualified; Goedel-8B 416/1,137 vs DeepSeek-7B 0/1,152; 8-arm 24k-tok natural GRPO prospective negative (rho regret 1.0000, 0-3 updates, matched zero-update control 21.53\%). \\
 7 & 12-30-2026 & 7 & Primary H1 not confirmed after Holm (raw p=0.0312, Holm-4 p=0.125); rho regret 0.2406 vs 0.4038-0.6405 but indistinguishable from max-H (0.2355); probing costs 2.2x the target tokens of one training sweep. \\
+8 & 12-30-2026 & 8 & Density and coverage differed in four of eight cohorts. Even ideal outcomes give a minimum p of 0.0625. We stopped before 192 training runs. \\
 \bottomrule
 \end{longtable}
 
@@ -46,3 +47,8 @@
 \section{Pre-registered natural-environment math GRPO RL, 144 arms across 3 model families (12-30-2026)}
 \ResultMeta{7}{7}{12-30-2026 10:30}{experiments/surrogate-models/prospective-natural-math-rl-v2}
 \input{results/07_natural_math_prospective_rl_144_arms}
+
+\clearpage
+\section{Eight math cohorts cannot distinguish all five rules (12-30-2026)}
+\ResultMeta{8}{8}{12-30-2026 20:18}{experiments/08_math_selector_feasibility_start_30Dec2026}
+\input{results/08_math_selector_feasibility}

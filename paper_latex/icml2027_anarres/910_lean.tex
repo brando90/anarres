@@ -1,0 +1,10 @@
+% !TEX root = main.tex
+\section{Machine-Checked Lean 4 Proof Summary}
+\label{app:lean}
+All \LeanTheoremsVerified~theorems in our Lean~4 proof module (\texttt{AnarresIdentifiability.lean}) compile cleanly under Lean~4.18.0 with zero placeholder proofs and standard axioms only (\texttt{propext}, \texttt{Quot.sound}), cross-checked by \LeanExactFractionChecks~exact \texttt{Fraction} evaluations:
+\begin{itemize}
+  \item \texttt{minmax\_shift\_invariant},\\ \texttt{pi0\_positive\_lift\_nonidentifiable} (Theorem~\ref{thm:pi0})
+  \item \texttt{reference\_retention\_zero\_harm},\\ \texttt{reference\_retention\_harm\_bound} (Theorem~\ref{thm:retention})
+  \item \texttt{grpo\_loo\_advantage\_mass\_exact},\\ \texttt{grpo\_loo\_zero\_iff\_saturated},\\ \texttt{grpo\_loo\_upper\_bound} (Theorem~\ref{thm:grpo})
+  \item \texttt{random\_panel\_failure\_prob\_monotone} (Theorem~\ref{thm:card})
+\end{itemize}

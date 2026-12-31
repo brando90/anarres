@@ -5,7 +5,7 @@
 %% headline: 8/8 Lean 4.18.0 theorems compiled (0 sorry, standard axioms only, 1,301 exact Fraction checks).
 
 \subsection*{Bottom line}
-Eight machine-checked integer and natural-number algebraic lemmas in \texttt{identifiability\_theorems.lean} compile under Lean~4.18.0 with zero placeholder proofs and standard axioms (\texttt{propext}, \texttt{Quot.sound}) only, cross-checked by 1,301 exact Python \texttt{Fraction} evaluations. They establish $\pi_0$-lift non-identifiability under min-max normalization, positive-part harm bounds for reference retention, exact binary GRPO leave-one-out advantage mass $2k(G-k)/(G-1)$, and cardinality-driven non-optimal selection monotonicity.
+The eight identities in \texttt{AnarresIdentifiability.lean} compile with Lean~4.18.0. The proofs use only \texttt{propext} and \texttt{Quot.sound}, with no placeholders. We also checked 1,301 examples using exact rational arithmetic. They establish $\pi_0$-lift non-identifiability under min-max normalization, positive-part harm bounds for reference retention, exact binary GRPO leave-one-out advantage mass $2k(G-k)/(G-1)$, and cardinality-driven non-optimal selection monotonicity.
 
 \subsection*{Results}
 \FitWidth{\begin{tabular}{@{}l l r@{}}
@@ -26,5 +26,5 @@ Cardinality Monotonicity & \texttt{random\_panel\_failure\_prob\_monotone} & Ver
 
 \subsection*{Appendix: methods, harness and model}
 \begin{itemize}
-  \item Toolchain: Lean~4.18.0; exact \texttt{Fraction} checker (1,301 checks); receipt \texttt{experiments/surrogate-models/identifiability-theory-lean4/results/lean\_verification\_receipt.json}.
+  \item We verified all eight declarations with Lean 4.18.0. See the \href{https://github.com/brando90/anarres/blob/bd6a5913ae2f80070b71bfc71af1bbdfc1ada6b1/experiments/surrogate-models/identifiability-theory-lean4/results/lean_verification_receipt.json}{verification record}.
 \end{itemize}

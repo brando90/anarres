@@ -1,0 +1,39 @@
+% !TEX root = main.tex
+\section{What can be inferred from a panel?}
+\label{sec:theory}
+Four elementary facts motivate the controls below.
+We checked their integer and natural-number identities in Lean~4 and ran \LeanExactFractionChecks~exact rational checks (Supplement A).
+We give the corresponding real-valued interpretations here.
+
+\begin{theorem}[$\pi_0$-Baseline Non-Identifiability]
+\label{thm:pi0}
+For any non-degenerate panel $u = (u_1,\dots,u_m) \in \mathbb{R}^m$ with $u_{\min} < u_{\max}$ and any starting-policy baseline utility $u_0 \in \mathbb{R}$, the unnormalized min-max coordinates $(u_j - u_{\min}, u_{\max} - u_{\min})$ (and hence their quotient $\tilde{u}_j$) are invariant under any additive shift $c \in \mathbb{R}$.
+Moreover, there exist shifts $c_+$ and $c_-$ yielding identical normalized coordinates such that $\min_j (u_j + c_+) > u_0$ (every arm improves over $\pi_0$) while $\max_j (u_j + c_-) < u_0$ (every arm regresses below $\pi_0$).
+\end{theorem}
+
+Theorem~\ref{thm:pi0} explains why archives omitting stored $u_0$ outcomes (\SurrogateMissingPiZero/\SurrogateTotalPanels~panels in Section~\ref{sec:surrogate}, even though all \SurrogateTotalCandidates~candidate records retain raw \texttt{native\_mean}) cannot identify whether \emph{any} arm yields positive lift over $\pi_0$.
+
+\begin{theorem}[Reference-Retention Harm Bound]
+\label{thm:retention}
+Suppose an observed reference or starting-policy arm has utility $u_{\mathrm{ref}}$, a candidate has utility $u_{\mathrm{cand}}$ with true lift $\Delta = u_{\mathrm{cand}} - u_{\mathrm{ref}}$, and the selector deploys $u_{\mathrm{chosen}} := u_{\mathrm{cand}}\,\mathbb{I}[\hat{\Delta} > 0] + u_{\mathrm{ref}}\,\mathbb{I}[\hat{\Delta} \le 0]$ using predicted lift $\hat{\Delta}$.
+Define non-negative harm as $h := \max(0, u_{\mathrm{ref}} - u_{\mathrm{chosen}})$.
+If $\hat{\Delta} > 0 \implies \Delta \ge 0$, then $u_{\mathrm{chosen}} \ge u_{\mathrm{ref}}$ and hence harm $h = 0$.
+In every case, $h \le |\hat{\Delta} - \Delta|$.
+\end{theorem}
+
+\begin{theorem}[Exact Binary GRPO LOO Advantage Mass]
+\label{thm:grpo}
+For a binary verifiable reward group $r_1,\dots,r_G \in \{0,1\}$ of size $G \ge 2$ with $k = \sum_{i=1}^G r_i \le G$ passing rollouts, the leave-one-out (LOO) absolute advantage mass satisfies the closed-form count identity
+\begin{equation}
+  \sum_{i=1}^{G} \left|r_i - \frac{k - r_i}{G - 1}\right| = \frac{2\,k\,(G - k)}{G - 1} \le \frac{G^2}{2(G - 1)},
+\end{equation}
+which vanishes if and only if $k \in \{0, G\}$ (all-fail or all-pass saturation).
+\end{theorem}
+\noindent The Lean script verifies the closed-form count algebra $2k(G-k)/(G-1)$, saturation equivalence and upper bound.
+The reduction from $\sum_i |r_i - (k-r_i)/(G-1)|$ follows by splitting $k$ terms with $r_i=1$ and $G-k$ terms with $r_i=0$.
+
+\begin{theorem}[Cardinality Non-Optimal Selection Monotonicity]
+\label{thm:card}
+On panels with unique optima and distinct cardinalities $2 \le m_1 < m_2$, the uniform random-selector probability of choosing a non-optimal arm satisfies $(m_1 - 1)/m_1 < (m_2 - 1)/m_2$.
+\end{theorem}
+\noindent Note that Theorem~\ref{thm:card} governs non-optimal arm selection rather than the empirical threshold $\text{regret} > 0.10$, motivating cardinality- and tie-preserving permutation controls on heterogeneous panels.

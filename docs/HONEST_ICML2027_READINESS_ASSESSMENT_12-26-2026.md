@@ -1,4 +1,20 @@
-# Honest ICML 2027 Submission and Award Readiness Assessment (Round-5 Wave 12-28 Post-QA Update, 12-28-2026)
+# ICML 2027 submission and award readiness
+
+## Wave 4 assessment, 12-30-2026
+
+**As of 12-30-2026, ICML 2027 main track readiness is 5.5/10. I would not submit yet. Award NO (1/10).** These are judgment scores. The strongest current fit is a workshop on evaluation methodology or negative results. The paper shows how a study can fail before training begins, but the 144 earlier runs did not establish a gain over simple rules. The cheaper probe still costs 2.21 times the token target of training one candidate.
+
+**#1 blocker experiment [p 8/10].** Preregister a larger, fixed sample of independent math cohorts with the same five comparators, including maximum coverage. Plan the sample for a meaningful regret reduction before collecting more data. Retain every cohort. Check the attainable bounds before training and stop if any exceed 0.05. Otherwise train all four candidates with matched seeds and score held-out regret, starting-model lift and total cost including the probe. Require lower regret against all five rules after Holm at 0.05 to support the primary claim. The eight cohorts below fail at coverage even with perfect outcomes. More training seeds on them cannot fix this.
+
+### What the new evidence changes
+
+The [frozen feasibility study](../experiments/08_math_selector_feasibility_start_30Dec2026/results.md) rules out the specific eight-cohort replication recommended in Wave 3. All four original comparisons could in principle clear Holm after adding coverage as a fifth comparator. Coverage itself differs from density on only five panels across four cohorts, forcing the smallest possible p to 0.0625. None of these values estimate an effect. The eight-cohort bound of 5/256 proposed in Wave 3 assumed an informative contrast in every cohort.
+
+The probe used 55.3% of the target generated tokens for one seed of each candidate, compared with about 220% for the older full-pool probe. These are different task samples. Halving the new sample changed 8/24 density choices and 10/24 coverage choices. We measured no utility on these cohorts, and input processing and optimization costs remain outside the token comparison.
+
+The strongest contribution is the prospective decision to stop before 192 runs, supported by a bound attainable simultaneously for all comparisons. It prevents a repeat of an impossible test. The current evidence cannot establish lower training regret, positive lift or net compute savings for the new rule. The [anonymous paper](../paper_latex/icml2027_anarres/anarres_icml2027_draft.pdf) fits eight pages including references. The [extended copy](../paper_latex/icml2027_anarres/00_main_arxiv.pdf) contains the full decision table.
+
+### Historical assessments
 
 ## Wave 3 Update (12-30-2026, after Light QA: 1 model, 1 stage)
 

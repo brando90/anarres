@@ -1,0 +1,19 @@
+% !TEX root = main.tex
+\begin{abstract}
+% Motivation. Probe cost and downstream utility are both uncertain.
+Choosing a training environment by probing the starting model can cost more generated tokens than training on every candidate.
+% Assumption. A large number of trained models need not mean many independent contrasts.
+Even a large training sweep can leave too few independent comparisons to establish which selection rule works better.
+% Alternative. Check the decisions before training.
+We show how to count informative comparisons from the choices alone, before training.
+% Measurement. Freeze first, then run all candidate arms.
+We compare usable learning signal per token with simpler selection rules in \NatMathArms~reinforcement learning runs across three model families and six math cohorts.
+% Evidence. Keep both the corrected result and the stronger comparator visible.
+The signal rule incurred lower mean normalized regret than four primary baselines (\NatMathRhoSRegret\ versus \NatMathFiftySRegret--\NatMathUniformSRegret), yet none of the differences survived Holm correction ($p=\NatMathFiftySPHolm$).
+A simple coverage rule achieved \NatMathMaxHSRegret.
+On eight new cohorts, density and coverage chose different environments in only four cohorts.
+Even ideal outcomes could yield no smaller one-sided $p$ than 0.0625 for that comparison.
+We therefore stopped before a planned 192-run replication.
+We also identify cases where low regret hides a decline relative to the starting model.
+These results motivate checking probe cost, selector disagreement and absolute improvement separately.
+\end{abstract}

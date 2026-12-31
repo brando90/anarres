@@ -5,7 +5,18 @@
 %% headline: 363/426 RAMDISK qualified; Goedel-8B 416/1,137 vs DeepSeek-7B 0/1,152; 8-arm 24k-tok natural GRPO prospective negative (rho regret 1.0000, 0-3 updates, matched zero-update control 21.53\%).
 
 \subsection*{Bottom line}
-Quiet RAMDISK Lean~4.22 + Mathlib qualification recovered 363/426 (85.2\%) validation headers (144 unique probed tasks; 0 test tasks). In full $G=8$ GPU probes (2,304 rollouts), \texttt{Goedel-Prover-V2-8B} achieved 416/1,137 (36.6\%) strict kernel passes (observed $\rho=239.5$ olympiad vs.\ 209.6 foundations, overlapping 95\% CIs) whereas \texttt{DeepSeek-Prover-V2-7B} scored 0/1,152. Following the pre-RL freeze (\texttt{77a5bf9}), all 8/8 natural-environment \texttt{Goedel-Prover-V2-8B} GRPO runs ($n=27$ per env, $D_{\text{eval}}=36$, 24,000-token target, 2 seeds) completed: frozen \texttt{anarres\_rho} selected \texttt{env\_uniform\_source\_mix} (21.64\%, regret 1.0000, ordering 0.3333) while \texttt{Always-Easiest}/\texttt{Shortest} selected \texttt{env\_minif2f\_foundations} (23.61\%, regret 0.0000). At 24,000 tokens, arms executed only 0--3 non-zero-advantage updates (\texttt{pass@4}=33.33\% on 8/8 arms), and the 0-update \texttt{env\_proofnet\_undergrad s43} control (21.53\%) confirmed that the apparent drop vs.\ the unmatched vLLM $G=8$ probe (29.17\%) stems from decoding-contract shift.
+On an isolated RAM disk, Lean~4.22 and Mathlib qualified 363/426 validation tasks (85.2\%).
+The probe used 144 distinct validation tasks and no test tasks.
+With eight answers per task per model (2,304 attempts), Goedel-Prover-V2-8B passed 416/1,137 scored attempts (36.6\%) and DeepSeek-Prover-V2-7B passed 0/1,152.
+Goedel's density estimates of 239.5 on olympiad and 209.6 on foundations had overlapping 95\% intervals.
+
+We completed all eight Goedel GRPO runs with 27 tasks per environment, 36 evaluation tasks and two seeds.
+Density chose the mixture (21.64\%, regret 1.0000, ordering 0.3333).
+The easiest and shortest rules chose foundations (23.61\%, regret 0.0000).
+With a target of 24,000 tokens, each run made zero to three updates with nonzero advantage.
+All eight runs achieved 33.33\% pass@4.
+The zero-update undergraduate arm with seed 43 achieved 21.53\% under matched decoding.
+The earlier vLLM estimate of 29.17\% used a different decoding procedure, making the apparent drop unreliable.
 
 \subsection*{Results}
 \FitWidth{\begin{tabular}{@{}l r r r r@{}}
@@ -26,5 +37,5 @@ Natural Environment & Pre-RL $\rho$ & Mean \texttt{eval\_g4} & Non-Zero Updates 
 
 \subsection*{Appendix: methods, harness and model}
 \begin{itemize}
-  \item Freeze commit \texttt{77a5bf9}; harvest commit \texttt{909d234}; receipt \texttt{LEAN4\_PROSPECTIVE\_GRPO\_SCORE.json}; RAMDISK cleaned and GPUs released.
+  \item The forecast was frozen at \texttt{77a5bf9}. The \href{https://github.com/brando90/anarres/blob/bd6a5913ae2f80070b71bfc71af1bbdfc1ada6b1/experiments/cyber/formal-verification/prospective-lean4-grpo-v1/results/LEAN4_PROSPECTIVE_GRPO_SCORE.json}{training scores} landed at \texttt{909d234}. GPU and RAM resources were released.
 \end{itemize}

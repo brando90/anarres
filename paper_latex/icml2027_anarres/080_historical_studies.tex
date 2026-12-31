@@ -1,0 +1,103 @@
+% !TEX root = main.tex
+\section{Can historical studies predict new choices?}
+\label{sec:surrogate}
+We tested whether a model trained on historical studies can rank environments in a new study.
+Our archive comprises \SurrogateTotalStudies~studies, \SurrogateTotalPanels~panels and \SurrogateTotalCandidates~candidates.
+A prior analysis of 89 panels reused cached language model predictions.
+We evaluated five fixed suites in separate prediction and scoring processes, validating \FrozenValidatedFolds~outer and \FrozenValidatedInnerFolds~inner folds.
+The prediction process used split identifiers, discarded outcomes and costs before creating candidates, and loaded utilities only for training folds.
+The scoring process verified the digest of 29,336 predictions before reading test outcomes.
+The unified leave-one-study-out (LOSO) analysis and the abstention analysis are retrospective.
+
+\begin{table}[t]
+  \centering
+  \scriptsize
+  \caption{Process-separated frozen-suite study-macro normalized regret ($\downarrow$) across all 5 suites (\FrozenValidatedFolds~outer, \FrozenValidatedInnerFolds~inner folds) and unified LOSO-51.
+  EB denotes Empirical Bayes domain shrinkage.}
+  \label{tab:surrogate}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{lccccc}
+    \toprule
+    Suite & Rand. & Ridge & Struct. & EB & +TF-IDF \\
+    \midrule
+    Coding (14 folds) & \FsCodingRand & \FsCodingRidge & \textbf{\FsCodingStruct} & \textbf{\FsCodingEb} & \FsCodingTfidf \\
+    Controlled (5 folds) & \FsCtrlRand & \FsCtrlRand & \FsCtrlRand & \FsCtrlRand & \textbf{\FsCtrlTfidf} \\
+    Finance (16 folds) & \FsFinRand & \FsFinRidge & \textbf{\FsFinStruct} & \FsFinEb & \FsFinTfidf \\
+    Materials (17 folds) & \FsMatRand & \textbf{\FsMatRidge} & \FsMatStruct & \FsMatEb & \FsMatTfidf \\
+    LODO (5 domains) & \LodoZeroShotRegret & \LodoZeroShotRegret & \LodoZeroShotRegret & \LodoZeroShotRegret & \textbf{\LodoTfidfRegret} \\
+    \midrule
+    Unified LOSO-51 & \LosoRandomRegret & \LosoRidgeRegret & \LosoStructRegret & \LosoEbRegret & \textbf{\LosoTfidfRegret} \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\paragraph{Transfer.}
+Adding text features reduced LOSO regret from \LosoRidgeRegret~for ridge regression to \LosoTfidfRegret~(difference 0.0205, 95\% confidence interval $[-0.0389,0.0909]$, $p=\LosoTfidfPval$).
+No ranker led all five suites (Table~\ref{tab:surrogate}).
+In leave-one-domain-out (LODO) evaluation, the structured features had disjoint schemas and yielded random performance (\LodoZeroShotRegret).
+Shared term frequencies improved regret to \LodoTfidfRegret.
+
+\paragraph{Ties.}
+The structured empirical Bayes (EB) model tied for first on \AblTiedPanels/\SurrogateTotalPanels~panels.
+A tie indicator alone gave the lowest area under the risk--coverage curve (AURC) by panel and study (Table~\ref{tab:ablation}).
+Uncertainty alone scored \AblUncertAUC, below its permutation control preserving ties (\AblUncertTpNull).
+On the \AblUntiedPanels~untied panels the margin alone scored \AblUntiedMarginAUC.
+
+\paragraph{Candidate count.}
+Standardizing two distinct scores within a panel gives a margin of exactly two under population normalization.
+Two-candidate panels account for 402/706 untied LODO panels, 397/729 in materials and 57/114 in finance.
+For the text ranker, candidate count alone predicted failure better than standardized margin in all four sufficiently populated suites (Figure~\ref{fig:surrogate}).
+Only two of five controlled panels were untied.
+The LODO and materials suites share 656 untied panels.
+Study-level intervals for the standardized margin include 0.50 on LODO, materials and finance.
+Raw margin outperformed candidate count on finance (\TfidfUntiedFinRawAUC) and LODO (\TfidfUntiedLodoRawAUC) but fell below chance on materials (\TfidfUntiedMatRawAUC).
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+    \caption{\textbf{Ties account for much of the apparent ability to abstain.} We report ROC area and its null value under 100 permutations preserving ties, then risk--coverage area by panel and study.
+    The last two rows use only the \AblUntiedPanels~untied panels.}
+  \label{tab:ablation}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Feature & ROC & Null & Panel & Study \\
+\midrule
+    Count & \AblCardOnlyAUC & -- & \AblCardOnlyPanelAURC & \AblCardOnlyStudyAURC \\
+    Domain & \AblDomOnlyAUC & -- & \AblDomOnlyPanelAURC & \AblDomOnlyStudyAURC \\
+    Count and domain & \AblCardDomAUC & \AblCardDomTpNull & \AblCardDomPanelAURC & \AblCardDomStudyAURC \\
+    Tie indicator & \textbf{\AblTieIndAUC} & -- & \textbf{\AblTieIndPanelAURC} & \textbf{\AblTieIndStudyAURC} \\
+    Uncertainty & \AblUncertAUC & \AblUncertTpNull & \AblUncertPanelAURC & \AblUncertStudyAURC \\
+    Margin & \AblMarginAUC & \AblMarginTpNull & \AblMarginPanelAURC & \AblMarginStudyAURC \\
+    Logistic model & \AblFullAUC & \AblFullTpNull & \AblFullPanelAURC & \AblFullStudyAURC \\
+    \midrule
+    Margin, untied & \AblUntiedMarginAUC & -- & -- & -- \\
+    Uncertainty, untied & \AblUntiedUncertAUC & -- & -- & -- \\
+
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig2_zero_leakage_surrogate_risk_coverage.pdf}
+  \caption{(a) Unified LOSO-51 regret vs.\ LODO TF-IDF across \SurrogateTotalPanels~panels.
+  (b) Within-panel z-score cardinality confound on untied TF-IDF panels: monotone \texttt{cardinality\_only} strictly beats \texttt{margin\_z} across all four homogeneous suites (Coding \TfidfUntiedCodingCardAUC, LODO \TfidfUntiedLodoCardAUC, Materials \TfidfUntiedMatCardAUC, Finance \TfidfUntiedFinCardAUC).}
+  \label{fig:surrogate}
+\end{figure}
+
+\paragraph{When can we measure harm?}
+The archive lacks a stored starting score in \SurrogateMissingPiZero/\SurrogateTotalPanels~panels.
+Only \SurrogateCostPanels/\SurrogateTotalPanels~record cost.
+In a separate analysis of 915 Marin Grug mixture lineages, retaining an already trained reference as a candidate reduced regret from \MarinRetNoRef~to \MarinRetWithRef~(95\% interval for the reduction $[0.0472,0.2431]$).
+In OpenR1-Math, \MathNegCells/\MathTotalCells~evaluations fell below the starting score (Figure~\ref{fig:pi0}).
+Neither study recovers the missing baselines in the archive.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig5_pi0_recovery_intervention.pdf}
+  \caption{Absolute performance motivates retaining a reference.
+  (a) Retaining a trained reference mixture cuts Marin Grug regret by $+\MarinRetGain$; (b) \MathNegCells/\MathTotalCells~(\MathNegPct\%) of OpenR1-Math RL cells regress below $\pi_0$.}
+  \label{fig:pi0}
+\end{figure}

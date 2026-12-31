@@ -1,0 +1,36 @@
+% !TEX root = main.tex
+\section{Reproducing the comparison design}
+\label{app:design}
+% Provenance: Experiment 08, PREREG.md and observations/manifest.json.
+We rebuilt the original ordered split using the same random seed and required exact equality for all six earlier cohorts.
+The combined split contained 4,704 unique task identifiers and normalized problem texts.
+The eight new cohorts contain 2,048 candidate tasks and 640 reserved test tasks.
+We sent only the candidate subset to the generator.
+
+Within each environment we ordered task identifiers by the SHA-256 digest of the identifier prefixed by \texttt{w4::}.
+Each model received the same first 16 questions from each pool.
+We used native chat templates and instructed models to put the final numeric answer in a box.
+We sampled eight answers per question at temperature 0.7 and nucleus probability 0.95 with a maximum of 384 new tokens.
+An exact rational parser scored the final answer, with invalid answers counted as failures.
+We kept infrastructure failures separate.
+
+For the fresh analysis, ties go to the first candidate in the order short GSM8K, MATH levels 1--2, MATH levels 4--5, mixture.
+Applying this forecast convention to the earlier six cohorts gives $D_j=6,4,6,6,3$ for closest, easiest, mixture, random and coverage respectively.
+The smallest attainable maximum adjusted value is $0.0625$ for the original four and $0.125$ for all five.
+These are design calculations.
+The original training analysis averaged outcomes of tied maxima.
+On one SmolLM2 panel the two easiest environments both scored $0.4609375$.
+Averaging their utilities lets a fifth cohort contribute to that comparison.
+We retain the original scoring results in Table~\ref{tab:natmath}.
+
+The sign-flip calculation counts every assignment, including assignments tied with the observed statistic.
+For example, with eight cohorts and three forced zeros, eight of 256 assignments tie at the most favorable possible statistic.
+More training seeds on those panels could improve precision within a cohort, but the three zeros would remain.
+The supplementary table records all individual choices.
+
+\paragraph{How much does selection cost?}
+For a deployment that probes once and trains one candidate, the generated-token cost is the probe plus the training run.
+At the 60,000-token target, the new mean of 132,612 probe tokens would bring this total to 192,612 tokens.
+The comparison is with 240,000 target tokens for training four candidates once.
+A fixed curriculum requires no probe and only one training run.
+These are budget comparisons, with no assumption that these strategies attain the same test accuracy.

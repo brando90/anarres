@@ -1,0 +1,27 @@
+% !TEX root = main.tex
+\section{What a selection rule must predict}
+\label{sec:setup}
+Let $\pi_0$ be the starting policy with held-out utility $u_0$.
+A panel $\mathcal E=\{E_1,\ldots,E_m\}$ contains candidate environments with a common rollout, verifier and optimization protocol.
+For a generated-token budget $B$, let $u_j=U(\pi_0,E_j,B)$ denote held-out utility after training on $E_j$.
+Write $u_{\min}$ and $u_{\max}$ for the worst and best candidate utilities.
+For $u_{\max}>u_{\min}$, define $\tilde u_j=(u_j-u_{\min})/(u_{\max}-u_{\min})$.
+A rule choosing $E_j$ incurs normalized allocation regret $1-\tilde u_j$.
+If all candidates tie, regret is zero.
+A random choice incurs the mean regret of the four candidates in our math study.
+We report absolute lift $u_j-u_0$ in percentage points (pp) for accuracy.
+
+\paragraph{When did the forecast exist?}
+The evidence ledger distinguishes prospective forecasts, caveated forecasts, prospective negative controls, outcome-blind reconstructions, retrospective analyses and source qualification (Supplement B).
+We note exceptions to matched budgets or scoring below.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig1_cross_domain_chronology_evidence.pdf}
+  \caption{\textbf{Six of \TotalInterventions~entries have forecasts recorded before outcomes in the primary prospective category.} They cover two math studies, programming, theorem proving and two molecular acquisition studies.
+  The categories describe evidence across \TotalDomains~domains.
+  They do not count independent replications.
+  The new feasibility analysis uses no training outcomes.}
+
+\label{fig:chronology}
+\end{figure}

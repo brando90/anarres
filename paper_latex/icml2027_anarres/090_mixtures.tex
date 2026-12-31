@@ -1,0 +1,53 @@
+% !TEX root = main.tex
+\section{Does richer mixture information help?}
+\label{sec:composition}
+We investigated a possible explanation for the extrapolation failure in Section~\ref{sec:math}.
+Mixture weights alone may miss important content differences.
+We used the Marin Grug data to compare 10 models on \CfaLineages~distinct lineages (\CfaRawRows~rows, 162 metrics).
+We held out one family at a time, tuned within the remaining families, and enumerated all 1,024 sign flips across 10 families.
+We applied Holm correction to nine comparisons against linear weights (Table~\ref{tab:comp}, Figure~\ref{fig:comp}a).
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+    \caption{\textbf{No mixture model beats linear weights after correction.} We report regret, normalized root mean squared error (NRMSE), and exact tests against M1.
+    M3 has higher regret than M1.}
+  \label{tab:comp}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Model & Regret & NRMSE & Raw $p$ & Holm $p$ \\
+\midrule
+    M1 weights & \CfaMOneRegret & \CfaMOneNrmse & -- & -- \\
+    M2a entropy & \CfaMTwoARegret & \CfaMTwoANrmse & \CfaMTwoAPval & \CfaMTwoAHolm \\
+    M2b support & \CfaMTwoBRegret & \CfaMTwoBNrmse & \CfaMTwoBPval & \CfaMTwoBHolm \\
+    M2c sources & \CfaMTwoCRegret & \CfaMTwoCNrmse & \CfaMTwoCPval & \CfaMTwoCHolm \\
+    M2d shift & \CfaMTwoDRegret & \CfaMTwoDNrmse & \CfaMTwoDPval & \CfaMTwoDHolm \\
+    M2 all seven & \CfaMTwoBundleRegret & \CfaMTwoBundleNrmse & \CfaMTwoBundlePval & \CfaMTwoBundleHolm \\
+    M3 quadratic & \CfaMThreeRegret & \CfaMThreeNrmse & \CfaMThreePval & \CfaMThreeHolm \\
+    M4 content & \CfaMFourRegret & \CfaMFourNrmse & \CfaMFourPval & \CfaMFourHolm \\
+    M5 kernel & \textbf{\CfaMFiveRegret} & \CfaMFiveNrmse & \textbf{\CfaMFivePval} & \CfaMFiveHolm \\
+    M6 + entropy & \CfaMSixRegret & \textbf{\CfaMSixNrmse} & \CfaMSixPval & \CfaMSixHolm \\
+
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Two entropy features gave regret \CfaMTwoARegret~compared with \CfaMTwoBundleRegret~for seven diversity features ($p=\CfaMTwoAvsMTwoPval$).
+A radial basis kernel on content distributions using Hellinger distance (M5) achieved the lowest regret (\CfaMFiveRegret, raw $p=\CfaMFivePval$, adjusted $p=\CfaMFiveHolm$).
+Adding entropy (M6) improved normalized root mean squared error but yielded no detectable gain in regret over M5 ($p=\CfaMSixVsMFivePval$).
+No comparison against linear weights survived correction.
+
+\paragraph{Other representations.}
+Aligning hidden states by orthogonal Procrustes on Marin Mochi scaling ladders reduced direction accuracy on Paloma~\citep{magnusson2024paloma} from 79.2\% to 77.1\%.
+In \TraceWtCount~Wild-Trajectory and \TraceFaapCount~Failure-as-a-Process traces, ranking and log loss diverged on three of four holdout axes.
+The analysis excluded 32.5\% of steps.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig3_composition_entropy_and_scale_transfer.pdf}
+  \caption{(a) For \CfaLineages~Marin Grug lineages, \texttt{M5} content Hellinger-RBF (\CfaMFiveRegret) remains best on regret.
+  \texttt{M6} does not improve over \texttt{M5}.
+  (b) OpenR1-Math scale transfer vs.\ the zero-utility baseline (\MathZeroUtilRMSE~pp).}
+  \label{fig:comp}
+\end{figure}

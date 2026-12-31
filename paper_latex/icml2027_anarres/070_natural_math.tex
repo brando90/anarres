@@ -1,0 +1,143 @@
+% !TEX root = main.tex
+\section{Can a probe select a math environment?}
+\label{sec:natmath}
+% Provenance: prospective-natural-math-rl-v2/PREREG.md and results/NATURAL_MATH_PROSPECTIVE_SCORE.json
+We used source metadata to define four training environments, avoiding the engineered curricula of Section~\ref{sec:mbpp}.
+Each contained 64 tasks from short-solution GSM8K~\citep{cobbe2021training}, MATH~\citep{hendrycks2021measuring} levels 1--2, MATH levels 4--5, or a mixture.
+We assigned each of six disjoint cohorts a separate 80-task evaluation set, for 2,016 distinct problems in total.
+
+We froze the forecast and analysis plan before training Qwen2.5-1.5B, SmolLM2-1.7B and Granite-3.3-2B.
+For each model and cohort we probed all four environments with eight responses per question.
+We ran two training seeds per environment using low-rank adaptation and group relative policy optimization, targeting 60,000 generated tokens per run.
+The \NatMathArms~runs had \NatMathInfraErrors~training infrastructure errors.
+We averaged sampled test accuracy across seeds before normalizing, with four responses per test question.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{The preregistered comparisons did not establish lower regret.} We report mean sampled regret $R$, lift from $\pi_0$ in pp, and exact one-sided $p$-values for lower regret with $\rho$.
+  Holm adjusts the four primary comparisons.
+  Coverage was secondary and $\rho\sqrt H$ exploratory.}
+  \label{tab:natmath}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Rule & $R$ & Lift & Raw $p$ & Holm $p$ \\
+    \midrule
+    Signal density $\rho$ & \NatMathRhoSRegret & \NatMathRhoSLift & -- & -- \\
+    Closest to 50\% & \NatMathFiftySRegret & \NatMathFiftySLift & \NatMathFiftySPRaw & \NatMathFiftySPHolm \\
+    Easiest & \NatMathEasiestSRegret & \NatMathEasiestSLift & \NatMathEasiestSPRaw & \NatMathEasiestSPHolm \\
+    Uniform mixture & \NatMathUniformSRegret & \NatMathUniformSLift & \NatMathUniformSPRaw & \NatMathUniformSPHolm \\
+    Random & \NatMathRandomSRegret & \NatMathRandomSLift & \NatMathRandomSPRaw & \NatMathRandomSPHolm \\
+    \midrule
+    Coverage $H$ & \NatMathMaxHSRegret & \NatMathMaxHSLift & \NatMathMaxHSPRaw & -- \\
+    $\rho\sqrt{H}$ & \NatMathSqrtHSRegret & \NatMathSqrtHSLift & -- & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{The original hypothesis.}
+We tested whether maximizing $\rho$ lowers regret relative to each of four rules (Table~\ref{tab:natmath}).
+Two use probe accuracy, choosing the candidate closest to 50\% or the easiest.
+The others always choose the mixture or select uniformly at random.
+We averaged paired differences over models within each cohort and enumerated all $2^6$ sign assignments.
+The one-sided test assumes independent, sign-symmetric differences under the null.
+
+Signal density won five of six cohorts against each comparator.
+The smallest possible raw $p$ was $1/64$, above the first Holm cutoff of $0.05/4$.
+The raw one-sided value was $2/64=0.03125$ for each comparison, giving $\NatMathFiftySPHolm$ after adjustment.
+The primary hypothesis remains unconfirmed.
+Maximizing coverage or the fraction of mixed groups produced slightly lower regret than maximizing density, with three cohort ties and raw $p=\NatMathMaxHSPRaw$.
+Greedy decoding gave $\rho$ regret \NatMathRhoGRegret, with no adjusted comparison below 0.05.
+The margin between the top two scores poorly identified high regret (area under the receiver operating characteristic curve \NatMathAbstAuc, \NatMathAbstFails/\NatMathPanels~failures).
+
+\paragraph{Cost and regressions.}
+The probe consumed about \NatMathProbeTokK,000 generated tokens per panel, \NatMathProbeRatio~times the target for one seed of all four candidates and 2.0 times their realized mean total.
+Sampled accuracy fell below the starting score in \NatMathNegArmsSampled/\NatMathArms~runs and greedy accuracy in \NatMathNegArmsGreedy/\NatMathArms.
+The largest drops were \NatMathWorstDeltaSampled~pp and $-10.00$~pp respectively.
+
+\subsection{Which comparisons are possible before training?}
+\label{sec:feasibility}
+% Provenance: experiments/08_math_selector_feasibility_start_30Dec2026/PREREG.md
+For a comparator $j$, let $D_j$ count cohorts where at least one model receives a different choice from $\rho$.
+An agreement across all models forces the paired regret difference to zero for every possible training outcome.
+With $K$ cohorts, flipping these zero differences gives at least $2^{K-D_j}$ assignments as favorable as the observed one.
+The minimum attainable one-sided $p$ is therefore $2^{-D_j}$.
+
+For the random comparator we count the choice distribution, which differs from a point mass on every panel.
+This lower bound is sharp for all five comparisons at once.
+For a proof, assign utility one to the candidate chosen by $\rho$ on each panel and zero to every other candidate.
+Every differing deterministic choice then incurs regret one, while a uniform random choice incurs $3/4$.
+Every cohort with disagreement strictly favors $\rho$.
+Only flips of zero differences preserve the maximum.
+These hypothetical utilities establish attainability and carry no evidence of training benefit.
+
+Order the five bounds as $b_{(1)}\le\cdots\le b_{(5)}$.
+Since ordered $p$-values increase monotonically in each input, all five rejections are possible exactly when
+\[
+  \max_{1\le r\le 5}(6-r)b_{(r)}\le 0.05.
+\]
+Eight cohorts alone cannot guarantee this.
+The choices themselves determine how many cohorts can contribute to each comparison.
+
+\subsection{A prospective check on eight fresh cohorts}
+% Provenance: experiments/08_math_selector_feasibility_start_30Dec2026/summary.json.
+We froze a cheaper probe before drawing new responses and added maximum coverage as the fifth comparator.
+We retained the four 64-question pools per cohort.
+A deterministic subsample of 16 questions from each pool kept the probe below the token target for training each candidate once.
+The three models produced 12,288 responses on 512 distinct questions.
+We reserved all 640 new test questions for a future study (Supplement C).
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Four comparisons could pass, but the comparison with coverage cannot.} Panels count different choices from $\rho$.
+  The $D_j$ column counts cohorts with any such difference.
+  Raw and Holm are the smallest attainable one-sided values under ideal hypothetical outcomes.
+  These values describe test resolution only.}
+  \label{tab:feasible}
+  \small
+  \setlength{\tabcolsep}{3.0pt}
+  \input{generated/feasibility}
+\end{table}
+
+The five-comparison design failed our prespecified check (Table~\ref{tab:feasible}).
+Density and coverage selected the same environment on 19 of 24 panels.
+The five disagreements occurred in only four cohorts (Figure~\ref{fig:paired}).
+In cohort 9 the rules differed for two models, but both models saw the same set of tasks.
+These two decisions therefore contribute one sign to the exact test.
+For each of the other four comparisons, an ideal training result would give a raw bound of $1/256$ and an adjusted bound of $5/256$.
+For coverage, even the unadjusted bound is $1/16=0.0625$.
+Enumerating the 256 assignments confirmed that all five bounds can hold simultaneously.
+We therefore stopped before the proposed 192 training runs ($8$ cohorts, $3$ models, $4$ candidates, $2$ seeds).
+
+\begin{figure}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \input{generated/disagreements}
+  \caption{\textbf{Five differing choices yield four informative cohorts.} Each column is a cohort.
+  A single letter marks agreement.
+  Bold pairs give the choices of density and coverage in that order.
+  G denotes short GSM8K, L and H denote the two MATH difficulties, and U denotes the mixture.
+  In cohorts 8, 10, 11 and 12, every model receives the same choice under both rules.}
+  \label{fig:paired}
+\end{figure}
+
+\paragraph{Probe cost and stability.}
+The probe used 132,612 generated tokens per panel on average.
+This is 0.553 times the 240,000-token target for training each candidate once (95\% interval [0.543, 0.562]), or 2.210 times the target for one candidate.
+The units exclude input tokens, gradient computation and wall time.
+Reducing the sample from 16 questions to its first eight preserved 16/24 density choices (95\% interval [0.417, 0.917]) and 14/24 coverage choices (95\% interval [0.417, 0.792]).
+We resampled eight whole cohorts 10,000 times, keeping the three models together.
+The intervals describe variation across this small task sample, conditional on models and sampled answers.
+Agreement on nested subsets does not establish that either budget identifies the environment with highest utility.
+
+\paragraph{Consequences for a replication.}
+Why did moving from six to eight cohorts fail?
+The earlier study lacked enough cohorts for even the first Holm step.
+The new design clears that arithmetic hurdle but still leaves too few informative cohorts against the strongest simple comparator.
+Even with unlimited precision on each training outcome, the four forced zeros remain.
+Dropping coverage after observing these choices would change the question.
+A new study needs a fixed sample with more independently informative cohorts, a full test family chosen before sampling, and a comparison of total costs including probing.
+At least five informative cohorts are necessary for the last Holm step.
+That minimum alone gives no assurance of adequate power.

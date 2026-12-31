@@ -27,6 +27,31 @@ def table(data):
     return "\n".join([*lines, r"\bottomrule", r"\end{tabular}", ""])
 
 
+def disagreements(data):
+    """Map the four nonzero-capable blocks to the individual policy choices."""
+    lines = [
+        r"% Generated from Experiment 08 summary.json by paper_table.py.",
+        r"\begin{tabular}{@{}lrrrrrrrr@{}}",
+        r"\toprule",
+        r"Model & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 \\",
+        r"\midrule",
+    ]
+    codes = dict(zip(v2.ENV_NAMES, "GLHU", strict=True))
+    model_names = ("Qwen2.5", "SmolLM2", "Granite")
+    for model, policy in zip(model_names, v2.NOMINATED_POLICIES, strict=True):
+        cells = [model]
+        for i in range(6, 14):
+            pick = next(
+                p["picks"]
+                for p in data["panels"]
+                if p["model"] == policy["policy_id"] and p["cohort"] == f"cohort_{i}"
+            )
+            x, y = codes[pick[RHO]], codes[pick[COVER]]
+            cells.append(x if x == y else rf"\textcolor{{red!65!black}}{{\textbf{{{x}/{y}}}}}")
+        lines.append(" & ".join(cells) + r" \\")
+    return "\n".join([*lines, r"\bottomrule", r"\end{tabular}", ""])
+
+
 def supplement(data):
     lines = [
         r"% Generated from Experiment 08 summary.json by paper_table.py.",
@@ -56,3 +81,4 @@ if __name__ == "__main__":
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "feasibility.tex").write_text(table(summary))
     (args.out / "choices.tex").write_text(supplement(summary))
+    (args.out / "disagreements.tex").write_text(disagreements(summary))

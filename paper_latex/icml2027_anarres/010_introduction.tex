@@ -1,0 +1,30 @@
+% !TEX root = main.tex
+\section{Introduction}
+Suppose we can afford to train a language model on one of four math problem sets.
+Which set should we choose?
+Reinforcement learning (RL) with verifiable rewards makes a preliminary experiment possible~\citep{shao2024deepseekmath,yang2025qwen3}.
+We can sample several answers to each question and check which answers pass.
+
+A group containing both correct and incorrect answers supplies a contrast for the policy update.
+One rule values this signal per generated token.
+Another favors environments that spread signal across more questions.
+If both rules pick the same set, even a precise estimate of its training benefit cannot tell us which rule to use.
+
+We study this problem through the choices the rules actually make.
+Each candidate panel pairs one starting model with a set of training environments and a common held-out evaluation.
+We measure the utility lost by choosing an environment instead of the best observed candidate.
+We also record the starting score because every candidate could make the model worse.
+
+% Provenance: prospective-natural-math-rl-v2/results/NATURAL_MATH_PROSPECTIVE_SCORE.json
+The distinction matters in a preregistered experiment on \NatMathPanels~model--cohort panels.
+Our \NatMathArms~training runs share just \NatMathCohorts~disjoint cohorts of math questions.
+With six cohorts the exact paired test cannot pass the first Holm threshold for four comparisons.
+We identified this limitation after scoring.
+
+We derive a check for this failure that uses only the frozen choices.
+We apply it before training on eight new cohorts, with the strongest simple coverage rule included.
+The check asks whether any combination of downstream utilities could establish all five comparisons.
+
+We connect this design question to three other risks.
+We examine how normalization hides regressions, how engineered curricula make competing rules coincide, and how ties can make abstention appear reliable.
+Figure~\ref{fig:chronology} separates forecasts made before training from retrospective evidence.

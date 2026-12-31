@@ -1,0 +1,23 @@
+% !TEX root = 00_main_arxiv.tex
+\clearpage
+\onecolumn
+\section{Supplementary material: all choices on the new cohorts}
+The main analysis fixes one choice per rule and panel before any downstream training.
+The eight cohorts share no tasks with the earlier six.
+All three models see the same questions within each cohort.
+Table~\ref{tab:choices} lists their choices and generated-token counts.
+
+\begin{table}[h]
+  \centering
+  \caption{\textbf{Each row is a model--cohort panel, with three rows per independent task cohort.} The columns $\rho$ and $H$ maximize signal density and coverage.
+  Closest minimizes the distance from 50\% success and Easiest maximizes success.
+  The final two columns use only the first eight prompts of each 16-prompt probe.
+  The codes are G for short GSM8K, L for MATH levels 1--2, H for MATH levels 4--5 and U for the mixture.
+  The fixed mixture always selects U, and Random assigns probability $1/4$ to each candidate.}
+  \label{tab:choices}
+  \input{generated/choices}
+\end{table}
+The seed for model index $i$, cohort $c$ and environment index $j$ is $20261230+1000i+10c+j$.
+Both indices start at zero, in the order of models and environments given above.
+We retained all eight binary rewards and generated lengths per question.
+The table reports generation cost only.

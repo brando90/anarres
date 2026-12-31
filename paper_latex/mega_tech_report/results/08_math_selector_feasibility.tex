@@ -1,0 +1,49 @@
+%% title: Eight math cohorts cannot distinguish all five rules (12-30-2026)
+%% result-date: 12-30-2026
+%% result-time: 20:18
+%% experiment: experiments/08_math_selector_feasibility_start_30Dec2026
+%% headline: Density and coverage differed in four of eight cohorts. Even ideal outcomes give a minimum p of 0.0625. We stopped before 192 training runs.
+
+\subsection*{Bottom line}
+The earlier 144 runs had only six independent task cohorts and yielded Holm-adjusted $p=0.125$ against each of four primary baselines.
+A cheaper probe on eight fresh cohorts makes those four comparisons possible.
+The fifth, maximum coverage, still cannot clear 0.05.
+We stopped before training and reserved all 640 new evaluation questions.
+
+\subsection*{Results}
+Density maximizes signal per token, while coverage favors signal spread across questions.
+They differed on five panels in four cohorts.
+The table gives the most favorable possible result for density.
+
+\FitWidth{\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Comparator & Different panels & Cohorts & Raw minimum & Holm minimum \\ \midrule
+Closest to 50\% & 17/24 & 8/8 & 0.00390625 & 0.01953125 \\
+Easiest & 11/24 & 8/8 & 0.00390625 & 0.01953125 \\
+Uniform mixture & 22/24 & 8/8 & 0.00390625 & 0.01953125 \\
+Random expectation & 24/24 & 8/8 & 0.00390625 & 0.01953125 \\
+Maximum coverage & 5/24 & 4/8 & 0.0625 & 0.0625 \\
+\bottomrule
+\end{tabular}}
+
+The probe consumed 3,182,696 generated tokens across 24 panels.
+The mean ratio to the target for training all four candidates once was 0.553
+(95\% interval $[0.543,0.562]$, range 0.460--0.643).
+The mean ratio to a single candidate was 2.210 ($[2.171,2.247]$, range 1.841--2.574).
+Restricting each pool to the first eight of 16 questions preserved the density choice on 16/24 panels ($[0.417,0.917]$) and the coverage choice on 14/24 ($[0.417,0.792]$).
+We drew 10,000 whole-cohort bootstrap samples with seed 20261230.
+
+\subsection*{Caveats}
+If $D$ cohorts have any disagreement, agreement forces the remaining contrasts to zero.
+A one-sided sign-flip test therefore has minimum $2^{-D}$.
+Giving the density choice utility one and all others zero attains all bounds together.
+We enumerated 256 assignments and applied the five-test Holm procedure.
+Training utility, power and end-to-end cost remain unknown.
+
+\subsection*{Appendix: methods, harness and model}
+Qwen2.5-1.5B, SmolLM2-1.7B and Granite-3.3-2B generated 12,288 scored responses on 512 questions, eight per question and model.
+We used Transformers 4.55.4 with bfloat16 on one H200, temperature 0.7, top-$p$ 0.95 and a 384-token cap.
+All attempts completed at a new paid cost of \$0.00.
+See the \href{https://github.com/brando90/anarres/commit/9e40aa1dd674a73cdb8f9bba43e08e285e129fca}{frozen plan},
+\href{https://github.com/brando90/anarres/commit/bd6a5913ae2f80070b71bfc71af1bbdfc1ada6b1}{verified records} and
+\href{https://github.com/brando90/anarres/blob/main/experiments/08_math_selector_feasibility_start_30Dec2026/results.md}{results and reproduction instructions}.
