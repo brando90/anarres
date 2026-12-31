@@ -230,6 +230,8 @@ test without rerunning training.
 
 ## ICML 2027 paper-impact experiment ranking
 
+The [Wave 5 fixed-cohort calculator](experiments/09_math_fixed_cohort_power_start_31Dec2026/README.md) sizes the five-comparator math study before probes or training so Anarres can identify an informative environment comparison before committing compute.
+
 **Predictable Post-Training Environment Selection** · [Anonymous paper](paper_latex/icml2027_anarres/anarres_icml2027_draft.pdf) · [Paper with supplementary tables](paper_latex/icml2027_anarres/00_main_arxiv.pdf) · [Technical report](paper_latex/mega_tech_report/mega_tech_report.pdf) · [Readiness history](docs/HONEST_ICML2027_READINESS_ASSESSMENT_12-26-2026.md)
 
 **As of 12-30-2026, ICML 2027 main track readiness is 5.5/10. I would not submit yet. Award NO (1/10).** These are judgment scores. The strongest current fit is a workshop on evaluation methodology or negative results. The paper shows how a study can fail before training begins, but the 144 earlier runs did not establish a gain over simple rules. The cheaper probe still costs 2.21 times the token target of training one candidate.
