@@ -103,6 +103,29 @@ def check_new(summary, folder):
         require(np.isclose(denom["mean"], tokens / (24 * int(name))), "cost")
     for name, k in stable.items():
         require(k == summary["secondary"]["stability"][name]["same"], "stability")
+    # Independently draw whole cohorts. Each draw retains all three models.
+    costs = np.array([p["tokens"] for p in summary["panels"]]).reshape(3, 8)
+    indices = np.random.default_rng(20261230).choice(8, size=(10000, 8))
+    token_draws = costs[:, indices].mean(axis=(0, 2))
+    for budget in (60000, 240000):
+        measured = summary["secondary"]["cost"][str(budget)]
+        require(
+            np.allclose([costs.min() / budget, costs.max() / budget], measured["range"])
+            and np.allclose(np.percentile(token_draws / budget, [2.5, 97.5]), measured["ci95"]),
+            "cost interval",
+        )
+    for selector in (RHO, COVER):
+        same = np.array(
+            [p["half"][selector] == p["picks"][selector] for p in summary["panels"]]
+        ).reshape(3, 8)
+        fractions = same[:, indices].mean(axis=(0, 2))
+        require(
+            np.allclose(
+                np.percentile(fractions, [2.5, 97.5]),
+                summary["secondary"]["stability"][selector]["ci95"],
+            ),
+            "stability interval",
+        )
     running = 0.0
     for j, name in enumerate(sorted(FIVE, key=lambda k: -len(active[k]))):
         row = summary["fresh"]["comparisons"][name]

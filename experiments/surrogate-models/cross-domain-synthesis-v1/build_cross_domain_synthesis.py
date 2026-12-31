@@ -592,8 +592,8 @@ def generate_figures(src: dict[str, Any], ledger: list[dict[str, Any]]) -> list[
     )
     ax.set_yticks(y_pos)
     ax.set_yticklabels([lbl for _, lbl, _ in chron_spec])
-    ax.set_xlabel(f"Number of Independent Interventions (Total = {len(ledger)})")
-    ax.set_title(f"Per-Intervention Chronology Ledger Across {len(ledger)} Studies")
+    ax.set_xlabel(f"Study entries (total = {len(ledger)})")
+    ax.set_title("When did each study record its predictions?")
     ax.set_xlim(0, max(counts) + 1.4)
     for bar, cnt in zip(bars, counts, strict=True):
         ax.text(
