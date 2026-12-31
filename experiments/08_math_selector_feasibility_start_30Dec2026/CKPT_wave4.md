@@ -1,6 +1,6 @@
 # Anarres selector feasibility, 12-30-2026
 Created: 12-30-2026 19:48 CST
-Last updated: 12-30-2026 20:18 CST
+Last updated: 12-30-2026 20:31 CST
 
 ## Goal
 Check if a budgeted probe leaves enough cohort disagreements for Holm across five comparisons.
@@ -21,3 +21,7 @@ None.
 12-30-2026 20:05 CST -- SmolLM2 hashes matched on all 8 panels. Granite loaded.
 12-30-2026 20:17 CST -- Granite completed. The exit check showed zero allocated MiB. All 25 file hashes matched, including the manifest. Removed the private RAM directory.
 12-30-2026 20:18 CST -- Replayed the exact bounds, independent rational choices and cohort bootstrap. The stopping rule applied. No training or held-out generation.
+12-30-2026 20:22 CST -- Pushed the anonymous eight-page main draft, supplement, report and ranked experiments at eca8111.
+12-30-2026 20:25 CST -- Restored the missing clean worktree at the identical fork commit and checked that the rebuilt paper matched. The reviewer confirmed the commit again before continuing.
+12-30-2026 20:29 CST -- Stanford Claude Light QA (1 model, 1 stage) reproduced the measurements and flagged the supplementary identifier plus four wording issues.
+12-30-2026 20:31 CST -- Removed the identifying filename, strengthened the anonymity check and clarified the analysis timeline, tied rules, Holm stopping condition and worked example. Verified the old PDF fails the new check and the rebuilt PDF passes.

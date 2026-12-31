@@ -19,13 +19,15 @@ Applying this forecast convention to the earlier six cohorts gives $D_j=6,4,6,6,
 The smallest attainable maximum adjusted value is $0.0625$ for the original four and $0.125$ for all five.
 These are design calculations.
 The original training analysis averaged outcomes of tied maxima.
-On one SmolLM2 panel the two easiest environments both scored $0.4609375$.
-Averaging their utilities lets a fifth cohort contribute to that comparison.
+For SmolLM2 in cohort 1, short GSM8K and MATH levels 1--2 both scored $0.4609375$.
+They tied for easiest and for closest to 50\%.
+Averaging their utilities lets a fifth cohort contribute to the easiest comparison.
+For closest, all six cohorts already contained a disagreement.
 We retain the original scoring results in Table~\ref{tab:natmath}.
 
 The sign-flip calculation counts every assignment, including assignments tied with the observed statistic.
-For example, with eight cohorts and three forced zeros, eight of 256 assignments tie at the most favorable possible statistic.
-More training seeds on those panels could improve precision within a cohort, but the three zeros would remain.
+Against coverage, the four forced zeros give 16 of 256 assignments tied at the most favorable possible statistic.
+More training seeds could improve precision within a cohort, but those four zeros would remain.
 The supplementary table records all individual choices.
 
 \paragraph{How much does selection cost?}

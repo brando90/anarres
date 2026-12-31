@@ -17,6 +17,9 @@ were generated. The earlier six cohorts remain a separate historical check.
 model outputs, including sampled math responses and the earlier training
 evaluations. The adjustments for multiple testing and the new analysis
 were specified in [the pre-data commit](https://github.com/brando90/anarres/commit/9e40aa1dd674a73cdb8f9bba43e08e285e129fca).
+We froze the written protocol before collection. We implemented it during
+collection and committed the analysis code with the first eight panels
+in [9093c84](https://github.com/brando90/anarres/commit/9093c842a9e90bf2910e8164407eb84c8e5fc783).
 The word "Partly" in the immutable protocol describes which parts of the
 paper were preregistered. The [submission question](https://blog.icml.cc/2026/12/28/introducing-protections-against-p-hacking-and-llm-based-p-hacking/)
 asks about newly collected data. Leave the optional anonymous public
@@ -58,6 +61,13 @@ export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1
 python "$study/probe.py" --out "$new_directory" --split-only
 python "$study/probe.py" --out "$new_directory"
 ```
+
+To build both PDFs and verify the page limit, anonymous text, fonts and
+generated tables, install LaTeX with latexmk and Poppler. From the root, run
+
+~~~bash
+uv run --group surrogate-test make -C paper_latex/icml2027_anarres check
+~~~
 
 The analysis pins the original manifest checksum. A changed cache or
 dataset needs a provenance review. Each environment in each panel uses a separate seed.

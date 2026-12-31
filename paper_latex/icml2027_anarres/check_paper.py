@@ -35,7 +35,7 @@ def check(pdf, stem, extended):
     require("Anonymous Authors" in pages[0] and "Anonymous Authors" in info, "author field")
     visible = text.replace("anon.email@domain.com", "") + info + output("pdfinfo", "-url", pdf)
     leaks = re.findall(
-        r"brando|miranda|stanford|vals\.ai|/Users/|github\.com|[\w.-]+@[\w.-]+\.\w+|\?\?",
+        r"anarres|brando|miranda|stanford|vals\.ai|/Users/|github\.com|[\w.-]+@[\w.-]+\.\w+|\?\?",
         visible,
         re.IGNORECASE,
     )

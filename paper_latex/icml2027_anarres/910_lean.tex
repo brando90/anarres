@@ -1,10 +1,14 @@
 % !TEX root = main.tex
 \section{Machine-Checked Lean 4 Proof Summary}
 \label{app:lean}
-All \LeanTheoremsVerified~theorems in our Lean~4 proof module (\texttt{AnarresIdentifiability.lean}) compile cleanly under Lean~4.18.0 with zero placeholder proofs and standard axioms only (\texttt{propext}, \texttt{Quot.sound}), cross-checked by \LeanExactFractionChecks~exact \texttt{Fraction} evaluations:
+Lean~4.18.0 checked \LeanTheoremsVerified~declarations with no placeholders.
+They use only the axioms \texttt{propext} and \texttt{Quot.sound}.
+We also checked \LeanExactFractionChecks~examples by exact rational arithmetic.
+The declarations cover the algebraic steps below.
+
 \begin{itemize}
-  \item \texttt{minmax\_shift\_invariant},\\ \texttt{pi0\_positive\_lift\_nonidentifiable} (Theorem~\ref{thm:pi0})
-  \item \texttt{reference\_retention\_zero\_harm},\\ \texttt{reference\_retention\_harm\_bound} (Theorem~\ref{thm:retention})
-  \item \texttt{grpo\_loo\_advantage\_mass\_exact},\\ \texttt{grpo\_loo\_zero\_iff\_saturated},\\ \texttt{grpo\_loo\_upper\_bound} (Theorem~\ref{thm:grpo})
-  \item \texttt{random\_panel\_failure\_prob\_monotone} (Theorem~\ref{thm:card})
+  \item Two integer identities establish shift invariance and construct opposite lift signs for the same normalized panel (Theorem~\ref{thm:pi0}).
+  \item Two integer bounds cover zero harm and harm bounded by prediction error (Theorem~\ref{thm:retention}).
+  \item Three natural-number statements establish the scaled binary advantage mass, its zeros and its upper bound (Theorem~\ref{thm:grpo}).
+  \item One cross-multiplied inequality establishes monotonicity in the candidate count (Theorem~\ref{thm:card}).
 \end{itemize}
