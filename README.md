@@ -230,6 +230,8 @@ test without rerunning training.
 
 ## ICML 2027 paper-impact experiment ranking
 
+[Experiment 08](experiments/08_math_selector_feasibility_start_30Dec2026/PREREG.md) checks whether a cheaper probe can distinguish training choices before committing to a five-comparator replication.
+
 This table ranks the repository's verified experiments in descending order of
 impact for the International Conference on Machine Learning (ICML) 2027
 manuscript ([working draft](paper_latex/icml2027_anarres/anarres_icml2027_draft.pdf);
