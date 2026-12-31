@@ -1,13 +1,13 @@
 # Anarres selector feasibility, 12-30-2026
 Created: 12-30-2026 19:48 CST
-Last updated: 12-30-2026 19:50 CST
+Last updated: 12-30-2026 19:57 CST
 
 ## Goal
 Check if a budgeted probe leaves enough cohort disagreements for Holm across five comparisons.
 ## What ran
 Protocol 9e40aa1, exact split prefix check and Transformers probe. Codex (vals-codex) owns the run and notices.
 ## Results
-4,704 distinct tasks verified. Target 24 panels. Cash cap USD 0.
+4,704 distinct tasks verified. Verified 8/24 panels. Cash cap USD 0.
 ## Stuck / blocked
 Nothing. Use RAM scratch and read-only caches. The shared disk is nearly full.
 ## Next steps
@@ -20,3 +20,4 @@ None.
 ## Log
 12-30-2026 19:48 CST -- Verified gateway reuse, direct node, empty scheduler queue and old study provenance.
 12-30-2026 19:50 CST -- Freeze verified. Qwen loaded, 91% GPU utilization. Start mail verified.
+12-30-2026 19:57 CST -- Verified Qwen2.5-1.5B outputs and hashes. 8/24 panels complete.
