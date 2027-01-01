@@ -120,6 +120,11 @@ class SelectionTests(unittest.TestCase):
 
 
 class SplitTests(unittest.TestCase):
+    def test_reference_float_sum_order(self):
+        # Eight additions of 0.1 differ by one ULP with compensated summation.
+        result = study.estimate([0.1] * 8, [tuple(range(8))])
+        self.assertEqual(result["ci95"], [0.09999999999999999] * 2)
+
     def test_balanced_partitions_are_disjoint_and_reproducible(self):
         rng = random.Random(87)
         replay = random.Random(87)

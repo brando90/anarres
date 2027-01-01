@@ -306,7 +306,15 @@ def percentile(ordered: list[float], p: float) -> float:
 
 
 def estimate(values: list[float], draws: list[tuple[int, ...]]) -> dict:
-    sampled = sorted(sum(values[i] for i in indices) / len(indices) for indices in draws)
+    # Keep the original Python 3.11 accumulation order. Python 3.12 changed
+    # the built-in float sum, shifting the last digits of the saved intervals.
+    def draw_mean(indices: tuple[int, ...]) -> float:
+        total = 0.0
+        for i in indices:
+            total += values[i]
+        return total / len(indices)
+
+    sampled = sorted(draw_mean(indices) for indices in draws)
     return {"mean": mean(values), "ci95": [percentile(sampled, p) for p in (0.025, 0.975)]}
 
 

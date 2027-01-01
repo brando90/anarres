@@ -100,7 +100,12 @@ python3 -B -m unittest discover -s "$study" -v
 
 The [preregistration](PREREG.md) specifies the estimands and seeds. The
 [aggregate receipt](summary.json) includes the cohort means and all
-bootstrap intervals. The implementation has 15 synthetic unit tests.
+bootstrap intervals. The implementation has 16 synthetic unit tests.
+
+**Reproduction check, 01-01-2027.** Python 3.12 changed the built-in floating-point
+sum. Adding each sampled cohort in draw order preserves the Python 3.11.6
+reference values on both Python 3.11.6 and 3.12.3. The stored intervals and
+reported conclusions are unchanged.
 
 The [Experiment 09 stop](../09_math_fixed_cohort_power_start_31Dec2026/README.md)
 still applies. A future training comparison requires a verified supply of
