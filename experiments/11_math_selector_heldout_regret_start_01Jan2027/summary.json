@@ -1,0 +1,230 @@
+{
+  "attempts_per_half_panel": 256,
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20270102,
+  "candidates_per_panel": 4,
+  "cohort_means": {
+    "cohort_10": {
+      "density": {
+        "coverage": 134.08212977761355,
+        "density": 47.648862255717034,
+        "uniform": 892.0497817761251
+      },
+      "effective_coverage": {
+        "coverage": 6.442841259587403,
+        "density": 3.485001504507466,
+        "uniform": 26.116450147057908
+      }
+    },
+    "cohort_11": {
+      "density": {
+        "coverage": 436.1016003398533,
+        "density": 297.72303033828035,
+        "uniform": 588.8052930382414
+      },
+      "effective_coverage": {
+        "coverage": 15.128800435057522,
+        "density": 11.43611620949077,
+        "uniform": 17.054803760607665
+      }
+    },
+    "cohort_12": {
+      "density": {
+        "coverage": 294.51843878966434,
+        "density": 219.19176754441227,
+        "uniform": 669.9766848088934
+      },
+      "effective_coverage": {
+        "coverage": 13.148934525655662,
+        "density": 10.863086493573915,
+        "uniform": 20.578304407861264
+      }
+    },
+    "cohort_13": {
+      "density": {
+        "coverage": 302.42766801941565,
+        "density": 96.68898809671553,
+        "uniform": 865.8750313714742
+      },
+      "effective_coverage": {
+        "coverage": 7.1310775537332285,
+        "density": 5.989892902816957,
+        "uniform": 26.646281433887847
+      }
+    },
+    "cohort_6": {
+      "density": {
+        "coverage": 416.13014947929577,
+        "density": 174.2698253552213,
+        "uniform": 602.5452015850191
+      },
+      "effective_coverage": {
+        "coverage": 13.82050326014429,
+        "density": 10.278171653496067,
+        "uniform": 19.758867095382893
+      }
+    },
+    "cohort_7": {
+      "density": {
+        "coverage": 449.51626383586853,
+        "density": 250.65787892801941,
+        "uniform": 639.6925908481034
+      },
+      "effective_coverage": {
+        "coverage": 14.209738052125912,
+        "density": 11.823002849813372,
+        "uniform": 19.1339126353848
+      }
+    },
+    "cohort_8": {
+      "density": {
+        "coverage": 222.0617030501078,
+        "density": 260.9260353407604,
+        "uniform": 634.2461772416724
+      },
+      "effective_coverage": {
+        "coverage": 8.847301406519243,
+        "density": 8.755827749335873,
+        "uniform": 21.23447704833074
+      }
+    },
+    "cohort_9": {
+      "density": {
+        "coverage": 451.40700589504604,
+        "density": 265.1758246699154,
+        "uniform": 720.5186962914831
+      },
+      "effective_coverage": {
+        "coverage": 12.159300850258807,
+        "density": 13.073955040602184,
+        "uniform": 19.851381408459634
+      }
+    }
+  },
+  "cohorts": 8,
+  "decision": "density_dominant",
+  "estimates": {
+    "density": {
+      "contrasts": {
+        "coverage_minus_uniform": {
+          "ci95": [
+            -505.1279571851374,
+            -236.43210847754418
+          ],
+          "mean": -363.4330622217684
+        },
+        "density_minus_coverage": {
+          "ci95": [
+            -192.36408861986183,
+            -75.47173208096666
+          ],
+          "mean": -136.74534333222792
+        },
+        "density_minus_uniform": {
+          "ci95": [
+            -635.3845789050254,
+            -386.87809395607735
+          ],
+          "mean": -500.1784055539963
+        }
+      },
+      "policies": {
+        "coverage": {
+          "ci95": [
+            257.9100553196607,
+            410.093277546693
+          ],
+          "mean": 338.2806198983581
+        },
+        "density": {
+          "ci95": [
+            140.7122918808024,
+            253.72263778106156
+          ],
+          "mean": 201.53527656613022
+        },
+        "uniform": {
+          "ci95": [
+            631.7885372529804,
+            781.5855496725756
+          ],
+          "mean": 701.7136821201265
+        }
+      }
+    },
+    "effective_coverage": {
+      "contrasts": {
+        "coverage_minus_uniform": {
+          "ci95": [
+            -14.387336023584666,
+            -5.9079529242873035
+          ],
+          "mean": -9.935747574236334
+        },
+        "density_minus_coverage": {
+          "ci95": [
+            -2.9184405894279033,
+            -0.7648890940467992
+          ],
+          "mean": -1.8979303674306829
+        },
+        "density_minus_uniform": {
+          "ci95": [
+            -16.250306312154805,
+            -8.038709954829525
+          ],
+          "mean": -11.833677941667018
+        }
+      },
+      "policies": {
+        "coverage": {
+          "ci95": [
+            9.139985915404978,
+            13.446522424984561
+          ],
+          "mean": 11.361062167885258
+        },
+        "density": {
+          "ci95": [
+            7.236628583842432,
+            11.376452869972066
+          ],
+          "mean": 9.463131800454576
+        },
+        "uniform": {
+          "ci95": [
+            19.303954820826664,
+            23.538447644138692
+          ],
+          "mean": 21.296809742121592
+        }
+      }
+    }
+  },
+  "models_per_cohort": 3,
+  "new_generated_tokens": 0,
+  "observation_revision": "e209ecfd1a3a7c46241a4edc813a13cbee867567",
+  "question_replay_checks": {
+    "coverage_agreement": 21141,
+    "density_agreement": 29107,
+    "directed_evaluations": 98304,
+    "replayed_evaluation_tokens": 6518161408,
+    "selector_disagreement": 25076,
+    "split_pairs": 49152
+  },
+  "regret_units": {
+    "density": "corrected signal mass per million generated tokens",
+    "effective_coverage": "percentage points"
+  },
+  "released_panel_checks": {
+    "cohorts_with_full_panel_disagreements": 4,
+    "full_panel_disagreements": 5,
+    "panels_verified": 24,
+    "total_unique_generated_tokens": 3182696,
+    "unique_probed_questions": 512,
+    "unique_saved_attempts": 12288
+  },
+  "replay_revision": "c2886b87052c7583007c183c06d869db64548e17",
+  "split_seed": 20270101,
+  "splits_per_panel": 2048
+}
