@@ -234,6 +234,8 @@ The [Wave 5 fixed-cohort calculator](experiments/09_math_fixed_cohort_power_star
 
 The [Wave 6 split analysis](experiments/10_math_selector_split_stability_start_01Jan2027/results.md) measures how repeatable environment choices are at a fixed probe size before Anarres commits to training.
 
+The [Wave 7 held-out replay](experiments/11_math_selector_heldout_regret_start_01Jan2027/PREREG.md) tests whether an environment chosen on one probe half retains signal density and effective coverage on disjoint questions before Anarres commits a training budget.
+
 **Predictable Post-Training Environment Selection** · [Anonymous paper](paper_latex/icml2027_anarres/anarres_icml2027_draft.pdf) · [Paper with supplementary tables](paper_latex/icml2027_anarres/00_main_arxiv.pdf) · [Technical report](paper_latex/mega_tech_report/mega_tech_report.pdf) · [Readiness history](docs/HONEST_ICML2027_READINESS_ASSESSMENT_12-26-2026.md)
 
 **As of 12-30-2026, ICML 2027 main track readiness is 5.5/10. I would not submit yet. Award NO (1/10).** These are judgment scores. The strongest current fit is a workshop on evaluation methodology or negative results. The paper shows how a study can fail before training begins, but the 144 earlier runs did not establish a gain over simple rules. The cheaper probe still costs 2.21 times the token target of training one candidate.
